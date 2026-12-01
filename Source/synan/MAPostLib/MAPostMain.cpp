@@ -11,6 +11,8 @@ void CMAPost::RunRules()
 {
 	try
 	{
+		Rule_DeleteRareHomonyms();
+
 		Rule_TwoPredicates();
 
 		Rule_FilterProperName();
@@ -1415,6 +1417,35 @@ void CMAPost::Rule_AdverbFromAdjectives()
 				W.GetHomonym(i)->m_AdjectiveParadigmId = AdjectiveParadigmId;
 	}
 };
+
+/*
+	A homonym whose weight (StatData.txt, homoweight.bin) is 100000 times less than the weight of another homonym of
+	the word is removed always: a rare word of Wiktionary that is a homonym of a frequent word ("По" in "Эдгар По" and
+	the preposition "по"). The homonyms not listed in StatData.txt have the weight 1, so the line of the frequent
+	homonym with the weight 100000 is enough. This is a crutch until a contextual disambiguation.
+*/
+const long RareHomonymRatio = 100000;
+
+void CMAPost::Rule_DeleteRareHomonyms()
+{
+	for (CLineIter it = m_Words.begin(); it != m_Words.end(); it++)
+	{
+		CLemWord& W = *it;
+		if (W.GetHomonymsCount() < 2) continue;
+		long max_weight = 0;
+		for (int i = 0; i < W.GetHomonymsCount(); i++)
+			max_weight = std::max(max_weight, W.GetHomonym(i)->m_lFreqHom);
+		bool found = false;
+		for (int i = 0; i < W.GetHomonymsCount(); i++)
+		{
+			long weight = W.GetHomonym(i)->m_lFreqHom;
+			W.GetHomonym(i)->m_bDelete = weight > 0 && max_weight / weight >= RareHomonymRatio;
+			found = found || W.GetHomonym(i)->m_bDelete;
+		}
+		if (found)
+			W.SafeDeleteMarkedHomonyms();
+	}
+}
 
 /*
 	если слово  пришло из словаря имен, и было написано с маленькой  буквы
