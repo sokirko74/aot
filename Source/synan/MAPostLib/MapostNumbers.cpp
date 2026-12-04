@@ -158,12 +158,17 @@ void CMAPost::Cifrdef()
 		std::string AnCodes = GetSimilarNumAncode(numeral->m_Cardinal, Flexia, numeral->m_bNoun);
 		if (AnCodes.empty() && Flexia != "")
 			AnCodes = GetSimilarNumAncode(numeral->m_Ordinal, Flexia, numeral->m_bNoun);
-		if (numeral->m_Cardinal == "ОДИН") {
+		// `1`, `I`: all genders; `1-го`, `I-го`: the ending chooses the forms
+		if (numeral->m_Cardinal == "ОДИН" && Flexia.empty()) {
 			AnCodes =  m_pRusGramTab->GramCodes().m_GenderNumeral;
 		}
 		std::string AnCodes0 = AnCodes; //числ
 		if (NumWordForm != "0") {
 			AnCodes = GetSimilarNumAncode(numeral->m_Ordinal, Flexia, numeral->m_bNoun);
+		}
+		// a Roman number with an ending is ordinal: `Павла I-го`, `XX-го века`
+		if (W.HasDes(ORoman) && !Flexia.empty() && !AnCodes.empty()) {
+			AnCodes0 = "";
 		}
 		if (Flexia == "") {
 			// 1. удаляем грамкоды множес. числа

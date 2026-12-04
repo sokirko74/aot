@@ -215,6 +215,8 @@ void CMAPost::ILeDefLe()
 
 		int hyp = W.m_strWord.find("-");
 		if (hyp == std::string::npos) continue;
+		// `I-го`, `XX-го` are numerals already (Cifrdef): `го` (the interjection, the particle) is not the ending
+		if (W.HasPos(NUMERAL) || W.HasPos(NUMERAL_P)) continue;
 		// первая часть - латиница, второая - русская
 		if (!CheckEnglishUtf8(W.m_strWord.substr(0, hyp))) {
 			continue;
