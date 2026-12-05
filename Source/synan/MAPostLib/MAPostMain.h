@@ -126,6 +126,8 @@ protected:
 	bool CanBeDubleDelimiter(CLineIter it);
 	void InsertComma(CLineIter it);
 	void Rule_UnknownNames();
+	void Rule_PredictProperNames();
+	bool IsSentenceStart(CLineIter it) const;
 	void Rule_SOROK();
 	void Rule_Abbreviation();
 	// по-восточному

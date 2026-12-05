@@ -17,6 +17,8 @@ void CMAPost::RunRules()
 
 		Rule_FilterProperName();
 
+		Rule_PredictProperNames();
+
 		Rule_AdverbFromAdjectives();
 
 		Odnobuk();
@@ -1450,6 +1452,54 @@ void CMAPost::Rule_DeleteRareHomonyms()
 		}
 		if (found)
 			W.SafeDeleteMarkedHomonyms();
+	}
+}
+
+/*
+	the first word of a sentence: no word before it in the text or after the end of the previous sentence
+	(punctuation, quotes and dashes are skipped: `— Дэн, ответил он`)
+*/
+bool CMAPost::IsSentenceStart(CLineIter it) const
+{
+	while (it != m_Words.begin()) {
+		it--;
+		if (it->HasDes(OSentEnd)) return true;
+		if (it->m_bSpace || it->HasDes(OPun) || it->HasDes(OOpn) || it->HasDes(OCls)) continue;
+		return false;
+	}
+	return true;
+}
+
+/*
+	An unknown word written with a capital letter is often a proper name (`директор Дамблдор`, `Арлен Дюваль`),
+	but the prediction of a noun is an inanimate common noun. The rule adds the most frequent personal name or
+	surname of the same suffix (CLemmatizer::PredictProperName, animate in aot), unless the word is the first word
+	of a sentence, is written in capitals, is written in lowercase somewhere else in the text or has a name already.
+	It runs before Rule_Fio, that builds `Арлен Дюваль` with it.
+*/
+void CMAPost::Rule_PredictProperNames()
+{
+	std::set<std::string> lowercase;
+	for (const auto& W : m_Words)
+		if (W.HasDes(OLw))
+			lowercase.insert(W.m_strUpperWord);
+	for (CLineIter it = m_Words.begin(); it != m_Words.end(); it++)
+	{
+		CLemWord& W = *it;
+		if (!W.HasDes(ORLE) || !W.HasDes(OUpLw) || !W.IsPredicted()) continue;
+		if (lowercase.find(W.m_strUpperWord) != lowercase.end()) continue;
+		if (IsSentenceStart(it)) continue;
+		bool has_name = false;
+		for (int i = 0; i < W.GetHomonymsCount(); i++)
+			if ((W.GetHomonym(i)->m_iGrammems | W.GetHomonym(i)->m_TypeGrammems) & (_QM(rName) | _QM(rSurName)))
+				has_name = true;
+		if (has_name) continue;
+		std::vector<CFormInfo> paradigms;
+		std::string s8 = _R(W.m_strWord);
+		if (!m_pRusLemmatizer->PredictProperName(m_pRusGramTab, s8, paradigms)) continue;
+		LOGV << "apply Rule_PredictProperNames to " << W.m_strWord;
+		CHomonym* pH = W.AddNewHomonym();
+		pH->SetHomonym(&paradigms[0]);
 	}
 }
 
