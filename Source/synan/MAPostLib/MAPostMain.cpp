@@ -1359,6 +1359,10 @@ void CMAPost::Rule_Abbreviation()
 							&& m_pRusGramTab->GetPartOfSpeech(P.GetAncode(k).c_str()) == m_pRusGramTab->GetPartOfSpeech(AnCodes.c_str())
 							)
 							pH->SetGramCodes(pH->GetGramCodes() + P.GetAncode(k));
+					// no gramcode fits (`сс`, `ла`: the indeclinable abbreviations СС, ЛА written in lowercase):
+					// the homonym keeps its gramcodes, a homonym without gramcodes breaks the next rules and the output
+					if (pH->GetGramCodes().empty())
+						pH->SetGramCodes(AnCodes);
 				}
 	};
 };
