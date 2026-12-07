@@ -20,6 +20,7 @@ logging.basicConfig(filename=os.path.join(RML, 'logs', "ddc_search.log"),
 DDC_SERVER_URL = "http://127.0.0.1:17000/run_query"
 DDC_TIMEOUT = 30
 HITS_PER_PAGE = 10
+COUNT_ROWS = 2000  # the rows of a count(...) #by[...] query
 TEMPLATE_FILE = os.path.join(RML, "Source/www/wwwroot/search_ddc.html")
 if not os.path.exists(TEMPLATE_FILE):
     TEMPLATE_FILE = os.path.join(RML, "Source/www/search_ddc.html")
@@ -70,7 +71,18 @@ def hit_title(meta):
     return html.escape(s)
 
 
+def counts_html(answer):
+    """count(...) #by[...]: counts_ is a list of [count, key, ...] rows instead of hits_."""
+    rows = answer.get('counts_') or []
+    s = "<br/><br/> Всего {}, строк {}<br/><table>\n".format(sum(r[0] for r in rows), len(rows))
+    for r in rows:
+        s += "<tr><td>{}</td><td>{}</td></tr>\n".format(html.escape(" ".join(map(str, r[1:]))), r[0])
+    return s + "</table>\n"
+
+
 def result_html(query, answer, start):
+    if 'counts_' in answer:
+        return counts_html(answer)
     nhits = "{:,}".format(answer['nhits_']).replace(',', '&nbsp;')
     if answer.get('nhits_estimated_'):
         nhits = "примерно " + nhits   # EstimateHitsCount in the opt-file of the corpus
@@ -104,7 +116,9 @@ def main():
         start = 0
     logging.info("query={}, start_hit_no={}".format(query, start))
     try:
-        result = result_html(query, run_query(query, start, HITS_PER_PAGE), start)
+        is_count = query.lower().startswith('count')
+        result = result_html(query, run_query(query, 0 if is_count else start,
+                                              COUNT_ROWS if is_count else HITS_PER_PAGE), start)
     except Exception as exp:
         logging.error("query={}: {}".format(query, exp))
         result = "<br/><br/>Ошибка: " + html.escape(str(exp))

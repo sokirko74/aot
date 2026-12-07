@@ -81,6 +81,111 @@ function showResult(holder, query, start, answer) {
     }
 }
 
+// count(...) #by[...]: the answer has counts_ ([count, key, ...] rows) instead of hits_
+const CountPageSize = 99;    // the limit of the nginx proxy
+const CountMaxRows = 2000;
+const MinYear = 1700, MaxYear = new Date().getFullYear();
+
+function isCountQuery(query) {
+    return /^\s*count\s*\(/i.test(query);
+}
+
+async function fetchAnswer(query, start, limit) {
+    const params = new URLSearchParams({query: query, format: 'json', start: start, limit: limit});
+    const response = await fetch(DdcUrl + '?' + params);
+    if (!response.ok)
+        throw new Error('http status ' + response.status);
+    const answer = await response.json();
+    if (answer.nstatus_ || answer.istatus_ || answer.error_)
+        throw new Error(answer.error_ || ('ddc status ' + answer.nstatus_ + '/' + answer.istatus_));
+    return answer;
+}
+
+// all the rows of a count query, by pages of CountPageSize
+async function fetchCounts(query) {
+    let rows = [], start = 0;
+    while (rows.length < CountMaxRows) {
+        const answer = await fetchAnswer(query, start, CountPageSize);
+        const page = answer.counts_ || [];
+        rows = rows.concat(page);
+        start += page.length;
+        if (page.length === 0 || start >= answer.nhits_)
+            break;
+    }
+    return rows;
+}
+
+// a histogram of the counts by year (the keys of #by[date/1] or #by[date/10]); other keys: null
+function yearHistogram(rows) {
+    const years = rows.map(r => [parseInt(r[1], 10), r[0]])
+        .filter(([y]) => /^\d{4}$/.test(String(y)) && y >= MinYear && y <= MaxYear);
+    if (years.length < 2)
+        return null;
+    years.sort((a, b) => a[0] - b[0]);
+    const maxCount = Math.max(...years.map(y => y[1]));
+    const W = 900, H = 260, left = 60, bottom = 30, top = 10;
+    const stepYears = years.every(([y]) => y % 10 === 0) ? 10 : 1;   // #by[date/10]: decades
+    const span = years[years.length - 1][0] - years[0][0] + stepYears;
+    const bw = (W - left - 10) / span;
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('width', '100%');
+    svg.style.maxWidth = W + 'px';
+    const add = (tag, attrs, text) => {
+        const el = document.createElementNS(ns, tag);
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+        if (text !== undefined) el.textContent = text;
+        svg.appendChild(el);
+        return el;
+    };
+    for (const [y, c] of years) {
+        const h = (H - bottom - top) * c / maxCount;
+        const bar = add('rect', {x: left + (y - years[0][0]) * bw, y: H - bottom - h,
+                                 width: Math.max(bw * stepYears - 1, 1), height: h, fill: '#4a78b0'});
+        const title = document.createElementNS(ns, 'title');
+        title.textContent = y + ': ' + c.toLocaleString('ru-RU');
+        bar.appendChild(title);
+    }
+    add('line', {x1: left, y1: H - bottom, x2: W - 10, y2: H - bottom, stroke: '#888'});
+    add('text', {x: left - 5, y: top + 10, 'text-anchor': 'end', 'font-size': 12}, maxCount.toLocaleString('ru-RU'));
+    add('text', {x: left - 5, y: H - bottom, 'text-anchor': 'end', 'font-size': 12}, '0');
+    const step = span > 200 ? 50 : span > 60 ? 20 : span > 20 ? 10 : 1;
+    for (let y = Math.ceil(years[0][0] / step) * step; y <= years[years.length - 1][0]; y += step)
+        add('text', {x: left + (y - years[0][0] + stepYears / 2) * bw, y: H - bottom + 16, 'text-anchor': 'middle',
+                     'font-size': 12}, String(y));
+    return svg;
+}
+
+function showCounts(holder, rows) {
+    holder.replaceChildren();
+    const total = rows.reduce((s, r) => s + r[0], 0);
+    const head = document.createElement('p');
+    head.textContent = 'Всего ' + total.toLocaleString('ru-RU') + ', строк ' + rows.length.toLocaleString('ru-RU')
+        + (rows.length >= CountMaxRows ? ' (показаны первые ' + CountMaxRows + ')' : '');
+    holder.appendChild(head);
+    const svg = yearHistogram(rows);
+    if (svg) {
+        const note = document.createElement('p');
+        note.textContent = 'По годам ' + MinYear + '–' + MaxYear + ' (книги без года не показаны):';
+        holder.appendChild(note);
+        holder.appendChild(svg);
+    }
+    const table = document.createElement('table');
+    const sorted = svg ? [...rows].sort((a, b) => (parseInt(a[1], 10) || 0) - (parseInt(b[1], 10) || 0))
+                       : [...rows].sort((a, b) => b[0] - a[0]);
+    for (const r of sorted) {
+        const tr = document.createElement('tr');
+        for (const v of [r.slice(1).join(' '), r[0].toLocaleString('ru-RU')]) {
+            const td = document.createElement('td');
+            td.textContent = v;
+            tr.appendChild(td);
+        }
+        table.appendChild(tr);
+    }
+    holder.appendChild(table);
+}
+
 async function search(query, start) {
     const holder = document.getElementById('ddc_result');
     document.getElementById('search_text').value = query;
@@ -88,16 +193,13 @@ async function search(query, start) {
         holder.replaceChildren();
         return;
     }
-    showMessage(holder, 'Ищем...');
-    const params = new URLSearchParams({query: query, format: 'json', start: start, limit: HitsPerPage});
+    showMessage(holder, isCountQuery(query) ? 'Считаем...' : 'Ищем...');
     try {
-        const response = await fetch(DdcUrl + '?' + params);
-        if (!response.ok)
-            throw new Error('http status ' + response.status);
-        const answer = await response.json();
-        if (answer.nstatus_ || answer.istatus_ || answer.error_)
-            throw new Error(answer.error_ || ('ddc status ' + answer.nstatus_ + '/' + answer.istatus_));
-        showResult(holder, query, start, answer);
+        if (isCountQuery(query)) {
+            showCounts(holder, await fetchCounts(query));
+        } else {
+            showResult(holder, query, start, await fetchAnswer(query, start, HitsPerPage));
+        }
         window.scrollTo(0, 0);
     } catch (e) {
         showMessage(holder, 'Ошибка: ' + e.message);
