@@ -82,7 +82,7 @@
 <p>&nbsp;</p>
                         <table width="540" border="0" cellspacing="0" cellpadding="0">
                           <tr>
-                            <td class="titleblack">Поиск по выборке из библиотеки Флибуста <font size=small> (30 тыс. самых популярных книг, версия 2026 года, 3.3 млрд. токенов) </font></td>
+                            <td class="titleblack">Поиск по корпусам Флибусты и Русской Википедии <font size=small> (версии 2026 года) </font></td>
                             <td align="right"><a href="#top" class="titleblack" title="наверх">^</a></td>
                           </tr>
                         </table>
@@ -95,11 +95,13 @@
 	<tr><td><form id="search_form">
          <input type="text"  size="36" name="q" id="search_text"> &nbsp;
          <input type="submit" value="Search"> &nbsp;
-         <a  href="/concor.html">Помощь</a>
+         <a  href="/concor.html">Помощь</a><br>
+         <label><input type="checkbox" id="corpus_flibusta" checked> Флибуста 2026</label> &nbsp;
+         <label><input type="checkbox" id="corpus_ruwiki" checked> Русская Википедия 2026</label>
 	</form></td></tr>
 	<tr><td id="ddc_result"></td></tr>
 </table>
-<script type="module" src="search_ddc.js"></script>
+<script type="module" src="search_ddc.js?v=2"></script>
 
                         <p>&nbsp;</p>
                         <p>&nbsp;</p></td>

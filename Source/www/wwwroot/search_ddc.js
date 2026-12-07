@@ -3,6 +3,13 @@
 // The page url keeps the query and the first hit: search_ddc.html?q=QUERY&start=N
 
 const DdcUrl = '/ddc-daemon/run_query';
+// the corpora of the checkboxes: the leaves of the ddc root server (ddc_server.cfg on the ddc host); a query to a
+// part of them gets the subcorpus directive " :leaf1,leaf2..." (ddc3/doc/ddc_query.md, Subcorpus Paths)
+const Corpora = {
+    flibusta: ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'part7', 'part8',
+               'extra1', 'extra2', 'extra3', 'extra4'],
+    ruwiki: ['wiki1', 'wiki2', 'wiki3', 'wiki4'],
+};
 const HitsPerPage = 10;
 const NoSpaceBefore = new Set(['.', ',', ';', ':', '!', '?', ')', '»']);
 
@@ -39,8 +46,25 @@ function hitTitle(meta) {
     return s;
 }
 
+function selectedCorpora() {
+    return Object.keys(Corpora).filter(c => document.getElementById('corpus_' + c).checked);
+}
+
+function setCorpora(names) {
+    for (const c of Object.keys(Corpora))
+        document.getElementById('corpus_' + c).checked = names.includes(c);
+}
+
+// the query sent to ddc: with " :leaves" if not all the corpora are selected and the query has no such directive
+function ddcQuery(query) {
+    const sel = selectedCorpora();
+    if (sel.length === 0 || sel.length === Object.keys(Corpora).length || /\s:[^\s"]+\s*$/.test(query))
+        return query;
+    return query + ' :' + sel.flatMap(c => Corpora[c]).join(',');
+}
+
 function pageUrl(query, start) {
-    return 'search_ddc.html?' + new URLSearchParams({q: query, start: start});
+    return 'search_ddc.html?' + new URLSearchParams({q: query, start: start, c: selectedCorpora().join(',')});
 }
 
 function showMessage(holder, text) {
@@ -91,7 +115,7 @@ function isCountQuery(query) {
 }
 
 async function fetchAnswer(query, start, limit) {
-    const params = new URLSearchParams({query: query, format: 'json', start: start, limit: limit});
+    const params = new URLSearchParams({query: ddcQuery(query), format: 'json', start: start, limit: limit});
     const response = await fetch(DdcUrl + '?' + params);
     if (!response.ok)
         throw new Error('http status ' + response.status);
@@ -209,6 +233,8 @@ async function search(query, start) {
 function searchFromUrl() {
     const params = new URLSearchParams(window.location.search);
     const start = Math.max(0, parseInt(params.get('start') || '0', 10) || 0);
+    if (params.has('c'))
+        setCorpora(params.get('c').split(','));
     search((params.get('q') || '').trim(), start);
 }
 
@@ -218,5 +244,12 @@ document.getElementById('search_form').addEventListener('submit', (e) => {
     history.pushState(null, '', pageUrl(query, 0));
     search(query, 0);
 });
+for (const c of Object.keys(Corpora)) {
+    document.getElementById('corpus_' + c).addEventListener('change', () => {
+        const query = document.getElementById('search_text').value.trim();
+        history.pushState(null, '', pageUrl(query, 0));
+        search(query, 0);
+    });
+}
 window.addEventListener('popstate', searchFromUrl);
 searchFromUrl();
