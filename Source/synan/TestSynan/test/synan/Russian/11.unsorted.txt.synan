@@ -6065,9 +6065,9 @@
                                         "modified_grammems": "3л,мр,им,ед,"
                                     },
                                     {
-                                        "lemma": "РАННИЙ",
-                                        "morph_info": "П сравн,но,од,; ",
-                                        "modified_grammems": "сравн,но,од,"
+                                        "lemma": "РАНЬШЕ",
+                                        "morph_info": "Н ; ",
+                                        "modified_grammems": ""
                                     },
                                     {
                                         "lemma": "ЖИТЬ",
@@ -6075,7 +6075,12 @@
                                         "modified_grammems": "дст,прш,мр,ед,"
                                     }
                                 ],
-                                "groups": [],
+                                "groups": [
+                                    {
+                                        "type": "НАРЕЧ_ГЛАГОЛ",
+                                        "words": "раньше жил"
+                                    }
+                                ],
                                 "clause_type": "ГЛ_ЛИЧН"
                             },
                             {
@@ -6091,9 +6096,9 @@
                                         "modified_grammems": "3л,мр,им,ед,"
                                     },
                                     {
-                                        "lemma": "РАННИЙ",
-                                        "morph_info": "П сравн,но,од,; ",
-                                        "modified_grammems": "сравн,но,од,"
+                                        "lemma": "РАНЬШЕ",
+                                        "morph_info": "Н ; ",
+                                        "modified_grammems": ""
                                     },
                                     {
                                         "lemma": "ЖИТЬ",
@@ -6101,7 +6106,12 @@
                                         "modified_grammems": "дст,прш,мр,ед,"
                                     }
                                 ],
-                                "groups": [],
+                                "groups": [
+                                    {
+                                        "type": "НАРЕЧ_ГЛАГОЛ",
+                                        "words": "раньше жил"
+                                    }
+                                ],
                                 "clause_type": "ГЛ_ЛИЧН"
                             },
                             {
@@ -6117,9 +6127,9 @@
                                         "modified_grammems": "3л,мр,им,ед,"
                                     },
                                     {
-                                        "lemma": "РАННИЙ",
-                                        "morph_info": "П сравн,но,од,; ",
-                                        "modified_grammems": "сравн,но,од,"
+                                        "lemma": "РАНЬШЕ",
+                                        "morph_info": "Н ; ",
+                                        "modified_grammems": ""
                                     },
                                     {
                                         "lemma": "ЖИТЬ",
@@ -6127,7 +6137,12 @@
                                         "modified_grammems": "дст,прш,мр,ед,"
                                     }
                                 ],
-                                "groups": [],
+                                "groups": [
+                                    {
+                                        "type": "НАРЕЧ_ГЛАГОЛ",
+                                        "words": "раньше жил"
+                                    }
+                                ],
                                 "clause_type": "ГЛ_ЛИЧН"
                             }
                         ]
@@ -6142,6 +6157,16 @@
                         "src_lemma": "ПРИЕХАТЬ",
                         "src_grm": "дст,нп,св,прш,мр,ед,",
                         "trg_lemma": "СЮДА",
+                        "trg_grm": ""
+                    },
+                    {
+                        "src": "жил",
+                        "trg": "раньше",
+                        "name": "НАРЕЧ_ГЛАГОЛ",
+                        "gramrel": "дст,нп,нс,прш,мр,ед,",
+                        "src_lemma": "ЖИТЬ",
+                        "src_grm": "дст,нп,нс,прш,мр,ед,",
+                        "trg_lemma": "РАНЬШЕ",
                         "trg_grm": ""
                     },
                     {
