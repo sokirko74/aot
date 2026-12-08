@@ -3610,6 +3610,136 @@
                                     },
                                     {
                                         "lemma": "КОГДА",
+                                        "morph_info": "СОЮЗ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "СУЩЕСТВОВАНИЕ",
+                                        "morph_info": "С ср,им,ед,; ср,вн,ед,; ",
+                                        "modified_grammems": "ср,вн,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "ВАШ",
+                                        "morph_info": "МС-П но,од,ср,им,ед,; но,од,ср,вн,ед,; ",
+                                        "modified_grammems": "но,од,ср,вн,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "НИКТО",
+                                        "morph_info": "МС мр,рд,ед,; мр,вн,ед,; ",
+                                        "modified_grammems": "мр,вн,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": "ПОСТОРОННИЙ",
+                                        "morph_info": "С мр,рд,ед,; мр,вн,ед,; ",
+                                        "modified_grammems": "мр,вн,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": "НЕ",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "МОЧЬ",
+                                        "morph_info": "Г дст,3л,нст,ед,; ",
+                                        "modified_grammems": "дст,3л,нст,ед,"
+                                    },
+                                    {
+                                        "lemma": "ИНТЕРЕСОВАТЬ",
+                                        "morph_info": "ИНФИНИТИВ дст,; ",
+                                        "modified_grammems": "дст,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ОТР_ФОРМА",
+                                        "words": "не может"
+                                    },
+                                    {
+                                        "type": "ПЕР_ГЛАГ_ИНФ",
+                                        "words": "не может интересовать"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "КОГДА",
+                                        "morph_info": "СОЮЗ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "СУЩЕСТВОВАНИЕ",
+                                        "morph_info": "С ср,им,ед,; ср,вн,ед,; ",
+                                        "modified_grammems": "ср,вн,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "ВАШ",
+                                        "morph_info": "МС-П но,од,ср,им,ед,; но,од,ср,вн,ед,; ",
+                                        "modified_grammems": "но,од,ср,вн,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "НИКТО",
+                                        "morph_info": "МС мр,рд,ед,; мр,вн,ед,; ",
+                                        "modified_grammems": "мр,вн,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": "ПОСТОРОННИЙ",
+                                        "morph_info": "С мр,рд,ед,; мр,вн,ед,; ",
+                                        "modified_grammems": "мр,вн,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": "НЕ",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "МОЧЬ",
+                                        "morph_info": "Г дст,3л,нст,ед,; ",
+                                        "modified_grammems": "дст,3л,нст,ед,"
+                                    },
+                                    {
+                                        "lemma": "ИНТЕРЕСОВАТЬ",
+                                        "morph_info": "ИНФИНИТИВ дст,; ",
+                                        "modified_grammems": "дст,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ОТР_ФОРМА",
+                                        "words": "не может"
+                                    },
+                                    {
+                                        "type": "ПЕР_ГЛАГ_ИНФ",
+                                        "words": "не может интересовать"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "КОГДА",
                                         "morph_info": "Н вопр,; ",
                                         "modified_grammems": "вопр,"
                                     },
@@ -3697,6 +3827,136 @@
                                         "lemma": "ПОСТОРОННИЙ",
                                         "morph_info": "П но,од,мр,рд,ед,; од,мр,вн,ед,; но,од,ср,рд,ед,; ",
                                         "modified_grammems": "но,од,ср,мр,вн,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": "НЕ",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "МОЧЬ",
+                                        "morph_info": "Г дст,3л,нст,ед,; ",
+                                        "modified_grammems": "дст,3л,нст,ед,"
+                                    },
+                                    {
+                                        "lemma": "ИНТЕРЕСОВАТЬ",
+                                        "morph_info": "ИНФИНИТИВ дст,; ",
+                                        "modified_grammems": "дст,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ОТР_ФОРМА",
+                                        "words": "не может"
+                                    },
+                                    {
+                                        "type": "ПЕР_ГЛАГ_ИНФ",
+                                        "words": "не может интересовать"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "КОГДА",
+                                        "morph_info": "Н вопр,; ",
+                                        "modified_grammems": "вопр,"
+                                    },
+                                    {
+                                        "lemma": "СУЩЕСТВОВАНИЕ",
+                                        "morph_info": "С ср,им,ед,; ср,вн,ед,; ",
+                                        "modified_grammems": "ср,вн,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "ВАШ",
+                                        "morph_info": "МС-П но,од,ср,им,ед,; но,од,ср,вн,ед,; ",
+                                        "modified_grammems": "но,од,ср,вн,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "НИКТО",
+                                        "morph_info": "МС мр,рд,ед,; мр,вн,ед,; ",
+                                        "modified_grammems": "мр,вн,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": "ПОСТОРОННИЙ",
+                                        "morph_info": "С мр,рд,ед,; мр,вн,ед,; ",
+                                        "modified_grammems": "мр,вн,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": "НЕ",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "МОЧЬ",
+                                        "morph_info": "Г дст,3л,нст,ед,; ",
+                                        "modified_grammems": "дст,3л,нст,ед,"
+                                    },
+                                    {
+                                        "lemma": "ИНТЕРЕСОВАТЬ",
+                                        "morph_info": "ИНФИНИТИВ дст,; ",
+                                        "modified_grammems": "дст,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ОТР_ФОРМА",
+                                        "words": "не может"
+                                    },
+                                    {
+                                        "type": "ПЕР_ГЛАГ_ИНФ",
+                                        "words": "не может интересовать"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "КОГДА",
+                                        "morph_info": "Н вопр,; ",
+                                        "modified_grammems": "вопр,"
+                                    },
+                                    {
+                                        "lemma": "СУЩЕСТВОВАНИЕ",
+                                        "morph_info": "С ср,им,ед,; ср,вн,ед,; ",
+                                        "modified_grammems": "ср,вн,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "ВАШ",
+                                        "morph_info": "МС-П но,од,ср,им,ед,; но,од,ср,вн,ед,; ",
+                                        "modified_grammems": "но,од,ср,вн,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "НИКТО",
+                                        "morph_info": "МС мр,рд,ед,; мр,вн,ед,; ",
+                                        "modified_grammems": "мр,вн,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": "ПОСТОРОННИЙ",
+                                        "morph_info": "С мр,рд,ед,; мр,вн,ед,; ",
+                                        "modified_grammems": "мр,вн,рд,ед,"
                                     },
                                     {
                                         "lemma": "НЕ",
