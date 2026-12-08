@@ -17692,8 +17692,8 @@
                 "groups": [
                     {
                         "start": 0,
-                        "last": 3,
-                        "words": "Вот так мы пререкались",
+                        "last": 4,
+                        "words": "Вот так мы пререкались скандально",
                         "good_synvars": [
                             {
                                 "syn_units": [
@@ -17716,6 +17716,11 @@
                                         "lemma": "ПРЕРЕКАТЬСЯ",
                                         "morph_info": "Г дст,прш,мн,; ",
                                         "modified_grammems": "дст,прш,мн,"
+                                    },
+                                    {
+                                        "lemma": "СКАНДАЛЬНО",
+                                        "morph_info": "Н ; ",
+                                        "modified_grammems": ""
                                     }
                                 ],
                                 "groups": [],
@@ -17742,6 +17747,11 @@
                                         "lemma": "ПРЕРЕКАТЬСЯ",
                                         "morph_info": "Г дст,прш,мн,; ",
                                         "modified_grammems": "дст,прш,мн,"
+                                    },
+                                    {
+                                        "lemma": "СКАНДАЛЬНО",
+                                        "morph_info": "Н ; ",
+                                        "modified_grammems": ""
                                     }
                                 ],
                                 "groups": [],
@@ -17768,28 +17778,15 @@
                                         "lemma": "ПРЕРЕКАТЬСЯ",
                                         "morph_info": "Г дст,прш,мн,; ",
                                         "modified_grammems": "дст,прш,мн,"
+                                    },
+                                    {
+                                        "lemma": "СКАНДАЛЬНО",
+                                        "morph_info": "Н ; ",
+                                        "modified_grammems": ""
                                     }
                                 ],
                                 "groups": [],
                                 "clause_type": "ГЛ_ЛИЧН"
-                            }
-                        ]
-                    },
-                    {
-                        "start": 4,
-                        "last": 4,
-                        "words": "скандально",
-                        "good_synvars": [
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": "СКАНДАЛЬНЫЙ",
-                                        "morph_info": "КР_ПРИЛ но,од,ср,ед,; ",
-                                        "modified_grammems": "но,од,ср,ед,"
-                                    }
-                                ],
-                                "groups": [],
-                                "clause_type": "КР_ПРИЛ"
                             }
                         ]
                     },

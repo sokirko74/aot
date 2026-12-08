@@ -25,4 +25,5 @@
 не  119 2  RLE aa EXPR1 EXPR2 EXPR_NO326  + НЕ  ЧАСТ 
 видно  122 5  RLE aa EXPR1 EXPR2 EXPR_NO277  + ВИДНО  ПРЕДК нст,
   видно  122 5  RLE aa EXPR1 EXPR2 EXPR_NO277  + ВИДНО  ВВОДН 
+  видно  122 5  RLE aa EXPR1 EXPR2 EXPR_NO277  + ВИДНЫЙ * кач, КР_ПРИЛ но,од,ср,ед,
 .  127 1  PUN CS? SENT_END 
