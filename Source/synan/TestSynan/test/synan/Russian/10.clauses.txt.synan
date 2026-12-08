@@ -526,9 +526,9 @@
                             {
                                 "syn_units": [
                                     {
-                                        "lemma": "ДАВАТЬ",
-                                        "morph_info": "Г дст,пвл,2л,мн,; ",
-                                        "modified_grammems": "дст,пвл,2л,мн,"
+                                        "lemma": "ДАВАЙТЕ",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
                                     },
                                     {
                                         "lemma": "БЫТЬ",
