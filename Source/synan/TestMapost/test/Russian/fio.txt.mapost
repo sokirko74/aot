@@ -26,7 +26,7 @@ II  99 2  LLE AA SENT_END ROMAN FAM2  - II * но, С мр,им,ед, С мр,р
 Иван  129 4  RLE Aa SENT_END  + ИВАН * од, С имя,мр,им,ед,
 система  135 7  RLE aa  + СИСТЕМА * но, С жр,им,ед,
 А  143 1  RLE AA SENT_END EXPR1 EXPR2 EXPR_NO3  + А  ЧАСТ 
-Т  146 1  RLE AA BUL INDENT EXPR1 ABB1 EXPR_NO484  - Т * но, С ср,жр,мр,пр,тв,вн,дт,рд,им,ед,мн,
+Т  146 1  RLE AA BUL INDENT EXPR1 ABB1 EXPR_NO485  - Т * но, С ср,жр,мр,пр,тв,вн,дт,рд,им,ед,мн,
 .  147 1  PUN 
 Е  148 1  RLE AA  + Е * дфст,но, С ср,им,ед, С ср,рд,ед, С ср,дт,ед, С ср,вн,ед, С ср,тв,ед, С ср,пр,ед,
 .  149 1  PUN EXPR2 
