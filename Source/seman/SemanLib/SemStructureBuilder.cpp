@@ -120,8 +120,8 @@ std::string CSemStructureBuilder::TranslateRussianText(const std::string& russia
 			LOGI << "FindSituationsForNextSentence";
 			if (!FindSituationsForNextSentence()) break;
 		}
-		//остаются недопереведенные слова
-		return convert_to_utf8(res.c_str(), morphRussian);
+		// the words are in utf-8, the untranslated Russian words too
+		return res;
 	}
 	catch (CExpc c) {
 		LOGE << c.what();
