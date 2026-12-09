@@ -3,6 +3,7 @@
 // ==========  Copyright by Dmitry Pankratov, Alexey Sokirko (1999-2002)
 
 #include "MAPostMain.h"
+#include <unordered_set>
 
 
 
@@ -70,6 +71,69 @@ bool IsPartOfNonSingleOborot(const CHomonym* pH)
 }
 
 template bool get_next_variant(const std::vector<std::vector<CHomonym*>>& base, std::vector<size_t>& cur_variant);
+
+
+/*
+ Фамилия, склоняемая как прилагательное и совпадающая с прилагательным словаря (Торопецкая: ТОРОПЕЦКИЙ П, город
+ Торопец), получает в группе ФИО разбор существительного-фамилии, как ДОСТОЕВСКИЙ С фам,од: лемма та же (мужская форма),
+ род, число и падеж прилагательного; в мн. ч. фамилия имеет оба рода (Достоевские: жр,мр,мн).
+   + Поликсена Васильевна Торопецкая -> ТОРОПЕЦКИЙ С фам,од жр,им,ед
+   + к Поликсене Торопецкой -> ТОРОПЕЦКИЙ С фам,од жр,дт,ед
+*/
+static std::string SurnameTypeGramCode(const CAgramtab* G)
+{
+	for (size_t i = 0; i < G->GetMaxGrmCount(); i++) {
+		const CAgramtabLine* L = G->GetLine(i);
+		if (L && L->m_Grammems == (_QM(rSurName) | _QM(rAnimative))) {
+			return G->LineIndexToGramcode((uint16_t)i);
+		}
+	}
+	return "";
+}
+
+// прозвища правителей и святых (Петр Великий, Иван Грозный): часть имени, но не фамилия
+static const std::unordered_set<std::string> Epithets = {
+	"ВЕЛИКИЙ", "ГРОЗНЫЙ", "МУДРЫЙ", "ТИШАЙШИЙ", "СВЯТОЙ", "ТЕМНЫЙ", "КРОТКИЙ", "СТРАШНЫЙ", "БЛАЖЕННЫЙ",
+	"ОКАЯННЫЙ", "УДАЛОЙ", "ПРЕКРАСНЫЙ", "ПРЕМУДРЫЙ", "БОГОСЛОВ", "ГРЕШНЫЙ", "МЛАДШИЙ", "СТАРШИЙ", "ГОРДЫЙ",
+	"ХРАБРЫЙ", "ЛЮТЫЙ", "ВЕЩИЙ", "ДОБРЫЙ", "МИЛОСТИВЫЙ", "ПРЕПОДОБНЫЙ", "ПЕРВОЗВАННЫЙ", "РАВНОАПОСТОЛЬНЫЙ"
+};
+
+static void MakeAdjectiveSurname(const CAgramtab* G, CHomonym* pH)
+{
+	if (!pH->HasPos(ADJ_FULL)) return;
+	if (Epithets.count(pH->GetLemma())) return;
+	if ((pH->m_iGrammems | pH->m_TypeGrammems) & _QM(rSurName)) return;
+	static const std::string type_code = SurnameTypeGramCode(G);
+	if (type_code.empty()) return;
+	std::string codes;
+	const std::string& old = pH->GetGramCodes();
+	for (size_t j = 0; j + 1 < old.length(); j += 2) {
+		grammems_mask_t g = 0;
+		if (!G->GetGrammems(old.c_str() + j, g)) continue;
+		if (G->GetPartOfSpeech(old.c_str() + j) != ADJ_FULL) continue;
+		// вн. ед. мр. неод. (Торопецкий) - не форма фамилии, фамилия одушевлена (Торопецкого)
+		if ((g & _QM(rNonAnimative)) && !(g & _QM(rAnimative))) continue;
+		// у фамилии нет среднего рода (Торопецкого: мр, но не ср)
+		if (g & _QM(rNeutrum)) continue;
+		grammems_mask_t number = g & rAllNumbers;
+		grammems_mask_t target = (g & rAllCases) | number;
+		if (number == _QM(rPlural)) {
+			target |= _QM(rMasculinum) | _QM(rFeminum);
+		}
+		else {
+			target |= g & rAllGenders;
+		}
+		std::string code;
+		if (G->GetGramCodeByGrammemsAndPartofSpeechIfCan(NOUN, target, code) && codes.find(code) == std::string::npos) {
+			codes += code;
+		}
+	}
+	if (codes.empty()) return;
+	pH->SetGramCodes(codes);
+	pH->m_CommonGramCode = type_code;
+	pH->InitAncodePattern();
+	LOGV << "adjective surname " << pH->GetLemma();
+}
 
 
 bool CMAPost::SetFioFormat(const CFIOFormat* Format, CLineIter it)
@@ -148,6 +212,9 @@ bool CMAPost::SetFioFormat(const CFIOFormat* Format, CLineIter it)
 	{
 		CLemWord& W = *FioWords[i];
 		CHomonym* pH = Hypots[i][best_var[i]];
+		if (Format->m_FioItems[i].m_fiType == fiSurname) {
+			MakeAdjectiveSurname(m_pRusGramTab, pH);
+		}
 		W.SetHomonymsDel(true);
 		pH->m_bDelete = false;
 		pH->DeleteOborotMarks(); // удаляем однословные оборотыб (многословных там быть не может)
