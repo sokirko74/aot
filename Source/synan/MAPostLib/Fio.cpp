@@ -98,13 +98,13 @@ static const std::unordered_set<std::string> Epithets = {
 	"ХРАБРЫЙ", "ЛЮТЫЙ", "ВЕЩИЙ", "ДОБРЫЙ", "МИЛОСТИВЫЙ", "ПРЕПОДОБНЫЙ", "ПЕРВОЗВАННЫЙ", "РАВНОАПОСТОЛЬНЫЙ"
 };
 
-static void MakeAdjectiveSurname(const CAgramtab* G, CHomonym* pH)
+static bool MakeAdjectiveSurname(const CAgramtab* G, CHomonym* pH)
 {
-	if (!pH->HasPos(ADJ_FULL)) return;
-	if (Epithets.count(pH->GetLemma())) return;
-	if ((pH->m_iGrammems | pH->m_TypeGrammems) & _QM(rSurName)) return;
+	if (!pH->HasPos(ADJ_FULL)) return false;
+	if (Epithets.count(pH->GetLemma())) return false;
+	if ((pH->m_iGrammems | pH->m_TypeGrammems) & _QM(rSurName)) return false;
 	static const std::string type_code = SurnameTypeGramCode(G);
-	if (type_code.empty()) return;
+	if (type_code.empty()) return false;
 	std::string codes;
 	const std::string& old = pH->GetGramCodes();
 	for (size_t j = 0; j + 1 < old.length(); j += 2) {
@@ -128,11 +128,12 @@ static void MakeAdjectiveSurname(const CAgramtab* G, CHomonym* pH)
 			codes += code;
 		}
 	}
-	if (codes.empty()) return;
+	if (codes.empty()) return false;
 	pH->SetGramCodes(codes);
 	pH->m_CommonGramCode = type_code;
 	pH->InitAncodePattern();
 	LOGV << "adjective surname " << pH->GetLemma();
+	return true;
 }
 
 
@@ -212,8 +213,8 @@ bool CMAPost::SetFioFormat(const CFIOFormat* Format, CLineIter it)
 	{
 		CLemWord& W = *FioWords[i];
 		CHomonym* pH = Hypots[i][best_var[i]];
-		if (Format->m_FioItems[i].m_fiType == fiSurname) {
-			MakeAdjectiveSurname(m_pRusGramTab, pH);
+		if (Format->m_FioItems[i].m_fiType == fiSurname && MakeAdjectiveSurname(m_pRusGramTab, pH)) {
+			m_AdjectiveSurnames.insert(pH->GetLemma());
 		}
 		W.SetHomonymsDel(true);
 		pH->m_bDelete = false;
@@ -253,6 +254,7 @@ bool CMAPost::SetFioFormat(const CFIOFormat* Format, CLineIter it)
 
 void CMAPost::Rule_Fio()
 {
+	m_AdjectiveSurnames.clear();
 	std::vector<CFIOFormat> FioFormats = {
 		{ { fiName, fiMiddle, fiSurname }, true },
 		{ { fiName, fiMiddle, fiSurname }, true},
@@ -279,6 +281,57 @@ void CMAPost::Rule_Fio()
 				break;
 			}
 	};
-	
+	Rule_AdjectiveSurnames();
 };
+
+
+/*
+ Фамилии-прилагательные вне группы ФИО (после поиска групп ФИО):
+ 1. распространение по тексту: прилагательное с заглавной буквы, лемма которого уже стала фамилией в группе ФИО
+    этого текста, само становится фамилией ("Поликсена Васильевна Торопецкая ... закричала Торопецкая");
+ 2. прилагательное с заглавной буквы не в начале предложения, рядом с которым нет существительного или прилагательного,
+    с которым оно согласуется, получает еще и омоним фамилии ("закричала Торопецкая ,", "Княжка Торопецкая"), омоним
+    прилагательного остается; "Тихий океан", "Красная площадь" не меняются.
+*/
+static bool AgreesWithNext(const CHomonym* pAdj, const CLemWord& Next)
+{
+	for (int i = 0; i < Next.GetHomonymsCount(); i++) {
+		const CHomonym* pH = Next.GetHomonym(i);
+		if (!pH->HasPos(NOUN) && !pH->HasPos(ADJ_FULL) && !pH->HasPos(PRONOUN_P) && !pH->HasPos(NUMERAL_P)) continue;
+		grammems_mask_t g = pAdj->m_iGrammems & pH->m_iGrammems;
+		if ((g & rAllCases) && (g & rAllNumbers)) return true;
+	}
+	return false;
+}
+
+void CMAPost::Rule_AdjectiveSurnames()
+{
+	bool bSentenceStart = true;
+	for (CLineIter it = m_Words.begin(); it != m_Words.end(); it++)
+	{
+		if (it->m_bSpace) continue;
+		CLemWord& W = *it;
+		bool bStart = bSentenceStart;
+		bSentenceStart = W.HasDes(OSentEnd) || (W.HasDes(OPun) && (W.m_strWord == "--" || W.m_strWord == "-"
+			|| W.m_strWord == "Â«" || W.m_strWord == "\"" || W.m_strWord == ":" || W.m_strWord == "("));
+		if (!W.HasDes(ORLE) || !W.m_bFirstUpperAlpha) continue;
+		if (W.HasDes(OFAM1) || W.HasDes(OFAM2)) continue;
+		int AdjNo = -1;
+		for (int i = 0; i < W.GetHomonymsCount(); i++) {
+			const CHomonym* pH = W.GetHomonym(i);
+			if (pH->HasPos(ADJ_FULL) && !Epithets.count(pH->GetLemma())) { AdjNo = i; break; }
+		}
+		if (AdjNo == -1) continue;
+		if (m_AdjectiveSurnames.count(W.GetHomonym(AdjNo)->GetLemma())) {
+			MakeAdjectiveSurname(m_pRusGramTab, W.GetHomonym(AdjNo));
+			continue;
+		}
+		if (bStart) continue;
+		CLineIter next_it = NextNotSpace(it);
+		if (next_it != m_Words.end() && AgreesWithNext(W.GetHomonym(AdjNo), *next_it)) continue;
+		CHomonym copy = *W.GetHomonym(AdjNo);
+		if (!MakeAdjectiveSurname(m_pRusGramTab, &copy)) continue;
+		*W.AddNewHomonym() = copy;
+	}
+}
 

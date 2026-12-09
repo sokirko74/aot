@@ -61,6 +61,8 @@ class CMAPost  : public CPostMorphInteface
 	//грамматический код ДУРНОВО (неизменяеммое существительное всех родов)
 	std::string          m_DURNOVOGramCode;
     std::set<std::string> m_AbbrIndeclGramCodes;
+    // the lemmas of adjectives that became surnames in a group ФИО of this text (Торопецкая)
+    std::set<std::string> m_AdjectiveSurnames;
 	std::list<CLemWord>	m_Words;
     
 	bool is_russian_numeral( std::string& word) const;
@@ -122,6 +124,7 @@ protected:
 	void Rule_CHTO_ZA();
 	void Rule_VOT_UZHE();
 	void Rule_Fio();
+	void Rule_AdjectiveSurnames();
 	
 	bool CanBeDubleDelimiter(CLineIter it);
 	void InsertComma(CLineIter it);
