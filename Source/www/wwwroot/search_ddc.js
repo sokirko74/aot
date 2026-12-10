@@ -6,8 +6,8 @@ const DdcUrl = '/ddc-daemon/run_query';
 // the corpora of the checkboxes: the leaves of the ddc root server (ddc_server.cfg on the ddc host); a query to a
 // part of them gets the subcorpus directive " :leaf1,leaf2..." (ddc3/doc/ddc_query.md, Subcorpus Paths)
 const Corpora = {
-    flibusta: ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'part7', 'part8',
-               'extra1', 'extra2', 'extra3', 'extra4'],
+    flibusta: ['flibusta01', 'flibusta02', 'flibusta03', 'flibusta04',
+               'flibusta05', 'flibusta06', 'flibusta07', 'flibusta08'],
     ruwiki: ['wiki1', 'wiki2', 'wiki3', 'wiki4'],
 };
 const HitsPerPage = 10;
