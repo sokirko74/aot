@@ -11,6 +11,9 @@ const Corpora = {
     ruwiki: ['wiki1', 'wiki2', 'wiki3', 'wiki4'],
 };
 const HitsPerPage = 10;
+// seconds for a query (the ddc default is 10): a frequent morphological pattern ("[С од,ед,мр] Путин") takes
+// ~9 s on all the Flibusta leaves, a far page twice as long
+const TimeOut = 40;
 const NoSpaceBefore = new Set(['.', ',', ';', ':', '!', '?', ')', '»']);
 
 function appendText(parent, text) {
@@ -115,7 +118,8 @@ function isCountQuery(query) {
 }
 
 async function fetchAnswer(query, start, limit) {
-    const params = new URLSearchParams({query: ddcQuery(query), format: 'json', start: start, limit: limit});
+    const params = new URLSearchParams({query: ddcQuery(query), format: 'json', start: start, limit: limit,
+                                        timeout: TimeOut});
     const response = await fetch(DdcUrl + '?' + params);
     if (!response.ok)
         throw new Error('http status ' + response.status);
