@@ -335,8 +335,8 @@
                     "words": [
                         {
                             "word": "ХВАТИЛО",
-                            "lemma": "ХВАТАТЬ",
-                            "inner_morph": "Г безл,нс,прш,"
+                            "lemma": "ХВАТИТЬ",
+                            "inner_morph": "Г безл,св,прш,"
                         },
                         {
                             "word": "ДУХУ",
@@ -345,7 +345,7 @@
                         }
                     ],
                     "index": 1,
-                    "morph": "Г безл,нс,прш,",
+                    "morph": "Г безл,св,прш,",
                     "interps": [
                         " +  RusCollocs: не_хватать_духу 1"
                     ],
@@ -397,18 +397,6 @@
             ],
             "relations": [
                 {
-                    "name": "ADR",
-                    "source": "СКАЗАТЬ",
-                    "target": "ЕМУ",
-                    "syntax_rel": "к_доп"
-                },
-                {
-                    "name": "THEME",
-                    "source": "СКАЗАТЬ",
-                    "target": "ЭТОМ",
-                    "syntax_rel": "к_доп"
-                },
-                {
                     "name": "SUB",
                     "source": "ХВАТИЛО ДУХУ (НЕ)",
                     "target": "КОГО",
@@ -418,6 +406,18 @@
                     "name": "CONTEN",
                     "source": "ХВАТИЛО ДУХУ (НЕ)",
                     "target": "СКАЗАТЬ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "ADR",
+                    "source": "СКАЗАТЬ",
+                    "target": "ЕМУ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "THEME",
+                    "source": "СКАЗАТЬ",
+                    "target": "ЭТОМ",
                     "syntax_rel": "к_доп"
                 },
                 {
