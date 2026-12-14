@@ -17350,65 +17350,6 @@
                                         "modified_grammems": ""
                                     },
                                     {
-                                        "lemma": "САМ",
-                                        "morph_info": "МС-П но,од,мр,рд,ед,; од,мр,вн,ед,; но,од,ср,рд,ед,; ",
-                                        "modified_grammems": "но,од,мр,рд,ед,"
-                                    },
-                                    {
-                                        "lemma": "ГОРИЗОНТ",
-                                        "morph_info": "С мр,рд,ед,; ",
-                                        "modified_grammems": "мр,рд,ед,"
-                                    },
-                                    {
-                                        "lemma": ".",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    }
-                                ],
-                                "groups": [
-                                    {
-                                        "type": "ПРИЛ_СУЩ",
-                                        "words": "Длинная унылая дорога"
-                                    },
-                                    {
-                                        "type": "ПРИЛ_СУЩ",
-                                        "words": "самого горизонта"
-                                    },
-                                    {
-                                        "type": "ПГ",
-                                        "words": "до самого горизонта"
-                                    }
-                                ],
-                                "clause_type": "ГЛ_ЛИЧН"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": "ДЛИННЫЙ",
-                                        "morph_info": "П но,од,жр,им,ед,; ",
-                                        "modified_grammems": "но,од,жр,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "УНЫЛЫЙ",
-                                        "morph_info": "П но,од,жр,им,ед,; ",
-                                        "modified_grammems": "но,од,жр,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "ДОРОГА",
-                                        "morph_info": "С жр,им,ед,; ",
-                                        "modified_grammems": "жр,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "ТЯНУТЬСЯ",
-                                        "morph_info": "Г дст,прш,жр,ед,; ",
-                                        "modified_grammems": "дст,прш,жр,ед,"
-                                    },
-                                    {
-                                        "lemma": "ДО",
-                                        "morph_info": "ПРЕДЛ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
                                         "lemma": "САМЫЙ",
                                         "morph_info": "МС-П но,од,мр,рд,ед,; од,мр,вн,ед,; но,од,ср,рд,ед,; ",
                                         "modified_grammems": "но,од,мр,рд,ед,"
@@ -17471,7 +17412,7 @@
                         "gramrel": "мр,рд,ед,",
                         "src_lemma": "ГОРИЗОНТ",
                         "src_grm": "но,мр,рд,ед,",
-                        "trg_lemma": "САМ",
+                        "trg_lemma": "САМЫЙ",
                         "trg_grm": "но,од,мр,рд,ед,"
                     },
                     {
@@ -36372,6 +36313,184 @@
                         "src_grm": "дст,пе,нс,1л,нст,ед,",
                         "trg_lemma": "ЗАИНТЕРЕСОВАТЬ",
                         "trg_grm": "дст,пе,св,прш,ср,ед,"
+                    }
+                ],
+                "terms": []
+            }
+        ]
+    },
+    {
+        "input": "Он рассказал это самому Пете.",
+        "comments": "// САМ, не САМЫЙ: одушевленное существительное (Rule_SAM)",
+        "result": [
+            {
+                "analytical": [],
+                "groups": [
+                    {
+                        "start": 0,
+                        "last": 5,
+                        "words": "Он рассказал это самому Пете .",
+                        "good_synvars": [
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "ОН",
+                                        "morph_info": "МС 3л,мр,им,ед,; ",
+                                        "modified_grammems": "3л,мр,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "РАССКАЗАТЬ",
+                                        "morph_info": "Г дст,прш,мр,ед,; ",
+                                        "modified_grammems": "дст,прш,мр,ед,"
+                                    },
+                                    {
+                                        "lemma": "ЭТО",
+                                        "morph_info": "МС ср,им,ед,; ср,вн,ед,; ",
+                                        "modified_grammems": "ср,вн,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "САМ",
+                                        "morph_info": "МС-П но,од,мр,дт,ед,; но,од,ср,дт,ед,; ",
+                                        "modified_grammems": "но,од,мр,дт,ед,"
+                                    },
+                                    {
+                                        "lemma": "ПЕТЯ",
+                                        "morph_info": "С имя,мр,дт,ед,; имя,мр,пр,ед,; ",
+                                        "modified_grammems": "имя,мр,дт,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРЯМ_ДОП",
+                                        "words": "рассказал это"
+                                    },
+                                    {
+                                        "type": "ПРИЛ_СУЩ",
+                                        "words": "самому Пете"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "ОН",
+                                        "morph_info": "МС 3л,мр,им,ед,; ",
+                                        "modified_grammems": "3л,мр,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "РАССКАЗАТЬ",
+                                        "morph_info": "Г дст,прш,мр,ед,; ",
+                                        "modified_grammems": "дст,прш,мр,ед,"
+                                    },
+                                    {
+                                        "lemma": "ЭТОТ",
+                                        "morph_info": "МС-П но,од,ср,им,ед,; но,од,ср,вн,ед,; ",
+                                        "modified_grammems": "но,од,ср,вн,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "САМ",
+                                        "morph_info": "МС-П но,од,мр,дт,ед,; но,од,ср,дт,ед,; ",
+                                        "modified_grammems": "но,од,мр,дт,ед,"
+                                    },
+                                    {
+                                        "lemma": "ПЕТЯ",
+                                        "morph_info": "С имя,мр,дт,ед,; имя,мр,пр,ед,; ",
+                                        "modified_grammems": "имя,мр,дт,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРИЛ_СУЩ",
+                                        "words": "самому Пете"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "ОН",
+                                        "morph_info": "МС 3л,мр,им,ед,; ",
+                                        "modified_grammems": "3л,мр,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "РАССКАЗАТЬ",
+                                        "morph_info": "Г дст,прш,мр,ед,; ",
+                                        "modified_grammems": "дст,прш,мр,ед,"
+                                    },
+                                    {
+                                        "lemma": "ЭТО",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "САМ",
+                                        "morph_info": "МС-П но,од,мр,дт,ед,; но,од,ср,дт,ед,; ",
+                                        "modified_grammems": "но,од,мр,дт,ед,"
+                                    },
+                                    {
+                                        "lemma": "ПЕТЯ",
+                                        "morph_info": "С имя,мр,дт,ед,; имя,мр,пр,ед,; ",
+                                        "modified_grammems": "имя,мр,дт,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРИЛ_СУЩ",
+                                        "words": "самому Пете"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            }
+                        ]
+                    }
+                ],
+                "relations": [
+                    {
+                        "src": "Пете",
+                        "trg": "самому",
+                        "name": "ПРИЛ_СУЩ",
+                        "gramrel": "мр,дт,ед,",
+                        "src_lemma": "ПЕТЯ",
+                        "src_grm": "имя,од,мр,дт,ед,",
+                        "trg_lemma": "САМ",
+                        "trg_grm": "но,од,мр,дт,ед,"
+                    },
+                    {
+                        "src": "рассказал",
+                        "trg": "это",
+                        "name": "ПРЯМ_ДОП",
+                        "gramrel": "дст,пе,св,прш,мр,ед,",
+                        "src_lemma": "РАССКАЗАТЬ",
+                        "src_grm": "дст,пе,св,прш,мр,ед,",
+                        "trg_lemma": "ЭТО",
+                        "trg_grm": "ср,вн,им,ед,"
+                    },
+                    {
+                        "src": "рассказал",
+                        "trg": "Он",
+                        "name": "ПОДЛ",
+                        "gramrel": "",
+                        "src_lemma": "РАССКАЗАТЬ",
+                        "src_grm": "дст,пе,св,прш,мр,ед,",
+                        "trg_lemma": "ОН",
+                        "trg_grm": "3л,мр,им,ед,"
                     }
                 ],
                 "terms": []

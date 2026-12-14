@@ -114,6 +114,7 @@ protected:
 	void SemiAdjectives();
 	void SemiNouns();
 	void Rule_UZHE();
+	void Rule_SAM();
 	void Rule_DO();
 	void Rule_KAK();
 	void Rule_Ideclinable();

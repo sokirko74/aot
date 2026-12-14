@@ -97,6 +97,8 @@ void CMAPost::RunRules()
 
 		Rule_NeuralTagger();
 
+		Rule_SAM();
+
 	}
 	catch (...)
 	{
@@ -709,6 +711,43 @@ void CMAPost::Rule_UZHE()
 
 };
 
+
+
+/*
+	"самого", "самому", "самом" are forms of САМ and of САМЫЙ. If both are left (no neural tagger or it is not sure,
+	so the rule goes after it) and the next word is a noun, an animate noun keeps САМ ("самому Пете", "самого
+	президента"), an inanimate one keeps САМЫЙ ("в самом центре", "до самого горизонта"; САМ of "в самом тексте" is
+	lost without the neural tagger).
+*/
+void CMAPost::Rule_SAM()
+{
+	for (CLineIter it = m_Words.begin(); it != m_Words.end(); it++)
+	{
+		CLemWord& W = *it;
+		if (!W.HasDes(ORLE)) continue;
+		int sam = -1, samyj = -1;
+		for (int h = 0; h < W.GetHomonymsCount(); h++)
+		{
+			if (W.GetHomonym(h)->GetLemma() == "САМ") sam = h;
+			if (W.GetHomonym(h)->GetLemma() == "САМЫЙ") samyj = h;
+		}
+		if (sam == -1 || samyj == -1) continue;
+
+		CLineIter next_it = NextNotSpace(it);
+		if (next_it == m_Words.end()) continue;
+		bool animate = false, inanimate = false;
+		for (int h = 0; h < next_it->GetHomonymsCount(); h++)
+		{
+			const CHomonym* pH = next_it->GetHomonym(h);
+			if (!pH->HasPos(NOUN)) continue;
+			animate = animate || pH->HasGrammem(rAnimative);
+			inanimate = inanimate || pH->HasGrammem(rNonAnimative);
+		}
+		if (animate == inanimate) continue;
+		W.GetHomonym(animate ? samyj : sam)->m_bDelete = true;
+		W.SafeDeleteMarkedHomonyms();
+	};
+};
 
 
 /*
