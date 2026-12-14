@@ -41,7 +41,7 @@ void CMAPost::Rule_NeuralTagger() {
         return;
     std::vector<CLineIter> sent;
     for (CLineIter it = m_Words.begin(); it != m_Words.end(); it++) {
-        if (it->m_bDeleted || it->m_bSpace)
+        if (it->m_bDeleted || it->m_bSpace || it->m_bArtificial)
             continue;
         sent.push_back(it);
         if (it->HasDes(OSentEnd)) {
@@ -60,7 +60,7 @@ void CMAPost::Rule_NeuralTagger() {
  corresponds to a reading with the same lemma, part of speech and grammems (an indeclinable reading `0` covers all the
  gramcodes the rules expanded it to). The softmax goes over the readings of the kept homonyms only; if the best one
  has the probability >= m_NeuralThreshold, the homonyms and gramcodes of the other readings are deleted.
- A word is left as is if any of its gramcodes has no reading (a lemma changed by the rules: `КТО?` of a fixed
+ A word is left as is if a rule chose its homonyms (m_bKeepHomonyms), if any of its gramcodes has no reading (a lemma changed by the rules: `КТО?` of a fixed
  collocation, a patronymic), if it is a part of an oborot or if it is not in the dictionary.
 */
 void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
@@ -76,7 +76,7 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
     for (size_t i = 0; i < sent.size(); i++) {
         const CLemWord& w = *sent[i];
         words.push_back(w.m_strWord);
-        if (!w.m_bWord || w.GetHomonymsCount() == 0)
+        if (!w.m_bWord || w.GetHomonymsCount() == 0 || w.m_bKeepHomonyms)
             continue;
         std::string form = w.m_strWord;
         MakeLowerUtf8(form);

@@ -1234,6 +1234,7 @@ void CMAPost::InsertComma(CLineIter it)
 	w.SetWordStr(",");
 	w.AddDes(OPun);
 	w.m_bComma = true;
+	w.m_bArtificial = true;
 	w.CreateDefaultHomonym(-1);
 	m_Words.insert(it, w);
 };
@@ -1243,6 +1244,8 @@ void CMAPost::InsertComma(CLineIter it)
  например, "вот уже несколько лет как он уехал".
  Переводим  ее в конструкцию
 	"вот уже несколько лет прошло, как он уехал".
+ Числительное от "вот" до "как" нейронная модель не трогает: в НКРЯ "несколько лет" здесь вн (длительность),
+ а вставленному "прошли" нужно подлежащее в им.
 */
 
 void CMAPost::Rule_VOT_UZHE()
@@ -1273,6 +1276,9 @@ void CMAPost::Rule_VOT_UZHE()
 			WordCount++;
 		};
 		if (!bFound) break;
+		for (CLineIter k = it; k != next_it; k++)
+			if (k->HasPos(NUMERAL))
+				k->m_bKeepHomonyms = true;
 
 		CLemWord P(morphRussian);
 		P.m_bWord = true;
@@ -1280,6 +1286,8 @@ void CMAPost::Rule_VOT_UZHE()
 		P.AddDes(OLw);
 		P.LemmatizeFormUtf8("прошли", m_pRusLemmatizer);
 		P.SetWordStr("прошли");
+		P.m_bArtificial = true;
+		P.m_bKeepHomonyms = true;
 		m_Words.insert(next_it, P);
 		InsertComma(next_it);
 	};

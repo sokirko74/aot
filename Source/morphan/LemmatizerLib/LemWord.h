@@ -60,6 +60,12 @@ public:
 	bool	m_bFirstUpperAlpha;
 	bool    m_bQuoteMark;
 
+	// inserted by a rule of MAPost, not in the text ("прошли" of "вот уже ... как"): the neural tagger does not see it
+	bool    m_bArtificial = false;
+
+	// the homonyms are chosen by a rule of MAPost, the neural tagger does not change them
+	bool    m_bKeepHomonyms = false;
+
 
 	std::set<CInputSymbol> m_AutomatSymbolInterpetationUnion;
 
