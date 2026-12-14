@@ -320,8 +320,11 @@ bool CRusFormatCaller::format_for_number_adverb(CGroup &G) {
         }
 
 
-        if ((Wj.has_grammem(rNominativ) && Wj.has_grammem(rAccusativ))
-            || ((Wj.GetGrammems() & rAllCases) == 0)
+        // "много" им,вн, или только им или вн после снятия омонимии ("в комнате было много детей"):
+        // существительное в родительном, падеж группы - падеж числительного
+        uint64_t num_cases = Wj.GetGrammems() & rAllCases;
+        if ((num_cases & (_QM(rNominativ) | _QM(rAccusativ))) && !(num_cases & ~(_QM(rNominativ) | _QM(rAccusativ)))
+            || (num_cases == 0)
                 ) {
             change_words_in_group_grammems(get_maximal_group(i), (1 << rGenitiv) | (1 << number),
                                            rAllCases | rAllNumbers);
