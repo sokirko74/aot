@@ -290,7 +290,10 @@ void CRusSemStructure::ApplySubordinationCases() {
             CRusSemNode &NounN = m_Nodes[r.m_SourceNodeNo];
             CRusSemNode &NumN = m_Nodes[r.m_TargetNodeNo];
             std::string gcNoun = NounN.m_Words[NounN.m_MainWordNo].m_GramCodes;
-            if (NumN.m_GramCodes.length() == 2 && gcNoun.length() == 2) continue;
+            // "больше", "меньше": граммемы узла затерты граммемами группы (вн,им,ед), их надо восстановить по
+            // грам-коду сравнительной степени и тогда, когда грам-коды однозначны ("нет больше надежды")
+            bool comparative = pGramTab->GetAllGrammems(NumN.m_GramCodes.c_str()) & _QM(rComparative);
+            if (NumN.m_GramCodes.length() == 2 && gcNoun.length() == 2 && !comparative) continue;
             grammems_mask_t cases_genders = NounN.GetGrammems() & (rAllCases | rAllGenders);
 
             auto gc_num_new = pGramTab->GleicheAncode1(
