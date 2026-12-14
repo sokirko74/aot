@@ -149,8 +149,10 @@ bool CRusFormatCaller::format_for_selective_groups(CGroup& G)
 
 	G.m_iLastWord = prep_gr.m_iLastWord;
 	G.m_GroupType = SELECTIVE_GR;
-	//проверяем род и удаляем лишние граммемы
-	uint64_t LWGen = sent[G.m_iLastWord].GetGrammems() & rAllGenders;
+	//проверяем род по главному слову после предлога (не по последнему слову: "одной из задач года") и удаляем лишние граммемы
+	if (prep_gr.m_iFirstWord + 1 > prep_gr.m_iLastWord)
+		return false;
+	uint64_t LWGen = sent[get_main_word(prep_gr.m_iFirstWord + 1)].GetGrammems() & rAllGenders;
 	if( (sent[G.m_iFirstWord].GetGrammems() & rAllGenders)>0 && LWGen>0 &&
 		((sent[G.m_iFirstWord].GetGrammems() & rAllGenders & LWGen) == 0) )
 		return false;
