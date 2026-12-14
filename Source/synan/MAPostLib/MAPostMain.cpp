@@ -457,12 +457,24 @@ void CMAPost::OtherRules()
 		if (it != m_Words.begin())
 		{
             // рассказ о ели  (удаляем омоним "есть" после предлога)
+            // only if the word keeps a non-verb homonym: `из заинтересовало` (a verb after a preposition, a broken
+            // text of the corpus) lost all its homonyms and the output asserted
 			prev_it--;
 			if (W.HasPos(VERB) && W.GetHomonymsCount() > 0 && (*prev_it).GetHomonymsCount() == 1 && (*prev_it).HasPos(PREP))
+			{
+				bool keeps = false;
 				for (int HomNo = 0; HomNo < W.GetHomonymsCount(); HomNo++)
-					if (W.GetHomonym(HomNo)->HasPos(VERB)) {
-						W.EraseHomonym(HomNo);
-                    }
+				{
+					CHomonym* pH = W.GetHomonym(HomNo);
+					pH->m_bDelete = pH->HasPos(VERB);
+					keeps = keeps || !pH->m_bDelete;
+				}
+				if (keeps)
+					W.SafeDeleteMarkedHomonyms();
+				else
+					for (int HomNo = 0; HomNo < W.GetHomonymsCount(); HomNo++)
+						W.GetHomonym(HomNo)->m_bDelete = false;
+			}
 		}
 		if (W.HasDes(ONumChar) &&  W.GetPoses() == 0)
 		{

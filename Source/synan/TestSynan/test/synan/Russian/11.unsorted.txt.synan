@@ -36246,5 +36246,136 @@
                 "terms": []
             }
         ]
+    },
+    {
+        "input": "Не знаю, что из заинтересовало.",
+        "comments": "",
+        "result": [
+            {
+                "analytical": [],
+                "groups": [
+                    {
+                        "start": 2,
+                        "last": 6,
+                        "words": ", что из заинтересовало .",
+                        "good_synvars": [
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЧТО",
+                                        "morph_info": "СОЮЗ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ИЗ",
+                                        "morph_info": "ПРЕДЛ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЗАИНТЕРЕСОВАТЬ",
+                                        "morph_info": "Г дст,прш,ср,ед,; ",
+                                        "modified_grammems": "дст,прш,ср,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЧТО",
+                                        "morph_info": "МС ср,им,ед,; ср,вн,ед,; ",
+                                        "modified_grammems": "ср,вн,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "ИЗ",
+                                        "morph_info": "ПРЕДЛ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЗАИНТЕРЕСОВАТЬ",
+                                        "morph_info": "Г дст,прш,ср,ед,; ",
+                                        "modified_grammems": "дст,прш,ср,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            }
+                        ]
+                    },
+                    {
+                        "start": 0,
+                        "last": 6,
+                        "words": "Не знаю , что из заинтересовало .",
+                        "good_synvars": [
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "НЕ",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЗНАТЬ",
+                                        "morph_info": "Г дст,1л,нст,ед,; ",
+                                        "modified_grammems": "дст,1л,нст,ед,"
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ОТР_ФОРМА",
+                                        "words": "Не знаю"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            }
+                        ]
+                    }
+                ],
+                "relations": [
+                    {
+                        "src": "знаю",
+                        "trg": "Не",
+                        "name": "ОТР_ФОРМА",
+                        "gramrel": "",
+                        "src_lemma": "ЗНАТЬ",
+                        "src_grm": "дст,пе,нс,1л,нст,ед,",
+                        "trg_lemma": "НЕ",
+                        "trg_grm": ""
+                    },
+                    {
+                        "src": "знаю",
+                        "trg": "заинтересовало",
+                        "name": "ПОДКЛАУЗА",
+                        "gramrel": "",
+                        "src_lemma": "ЗНАТЬ",
+                        "src_grm": "дст,пе,нс,1л,нст,ед,",
+                        "trg_lemma": "ЗАИНТЕРЕСОВАТЬ",
+                        "trg_grm": "дст,пе,св,прш,ср,ед,"
+                    }
+                ],
+                "terms": []
+            }
+        ]
     }
 ]
