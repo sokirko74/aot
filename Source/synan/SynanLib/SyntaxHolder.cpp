@@ -44,6 +44,14 @@ void CSyntaxHolder::LoadSyntax()
 		throw CExpc("Cannot load postmorphology\n");				
 	}
 
+	// the neural disambiguation of MAPost for every program that loads the syntax (RML built with USE_ONNXRUNTIME):
+	// RML_NEURAL_TAGGER = the directory of the model, RML_NEURAL_THRESHOLD = the probability (0.95)
+	if (m_Language == morphRussian && getenv("RML_NEURAL_TAGGER") && *getenv("RML_NEURAL_TAGGER"))
+	{
+		const char* threshold = getenv("RML_NEURAL_THRESHOLD");
+		m_pPostMorph->LoadNeuralTagger(getenv("RML_NEURAL_TAGGER"), threshold ? atof(threshold) : 0.95, 1);
+	}
+
 	m_Synan.CreateOptions(m_Language);
 
 	if (m_Language == morphGerman)
