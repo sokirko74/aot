@@ -23,3 +23,7 @@
     смотреть падежи GF(n)/PREP(n) статьи.
 16. Seman: "Нужно навести порядок в налогообложении внешнеторговой деятельности" -> "the taxation of a a Foreign Trade
     activity" (без нейронной модели): артикль удваивается. С моделью то же в corpora100 (внешнеторговой сужено до рд).
+17. Сборка словарей: ошибка StructDictLoader (ConvertStructDict в cmake) не ломает сборку - пишет
+    "ERROR ... std::exception, line no = N" в struct_dict_load.log и на экран, но make успешен, а старые *.bin
+    остаются. Так значение GF(3) = "рд, ед" в Collocs (нет в domitems.tsv, есть только "рд,ед") молча не попало
+    в словарь. Нужно: ненулевой код возврата StructDictLoader при ошибке и падение цели cmake.
