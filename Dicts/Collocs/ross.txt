@@ -1662,7 +1662,7 @@ CAT     = 1  LABL.SIT
 GF      = 1  ГГ
 SF      = 1  ESTIM
 VAL     =  CONTEN , A1 , C
-GF(3)   = 1  рд, ед, мр
+GF(3)   = 1  рд,ед
 GF1     = 1  к_доп : что+ГГ
           2  к_доп : в+П
 SYNR    =  упр ( C1 , C2 )
