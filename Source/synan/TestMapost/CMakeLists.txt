@@ -36,6 +36,26 @@ endmacro()
 
 TestMapostMacro(Russian test/Russian)
 
+# the tokenizer of the neural tagger
+add_executable (TestWordPiece TestWordPiece.cpp ../MAPostLib/WordPieceTokenizer.cpp)
+set (wordpiece_dir ${PROJECT_SOURCE_DIR}/test/wordpiece)
+add_test(NAME WordPiece COMMAND TestWordPiece ${wordpiece_dir}/vocab.txt ${wordpiece_dir}/input.txt
+         ${CMAKE_CURRENT_BINARY_DIR}/wordpiece.out)
+add_test(NAME WordPiece_cmp COMMAND ${CMAKE_COMMAND} -E compare_files ${wordpiece_dir}/input.txt.expected
+         ${CMAKE_CURRENT_BINARY_DIR}/wordpiece.out)
+set_tests_properties(WordPiece_cmp PROPERTIES DEPENDS WordPiece)
+
+# MAPost with the neural tagger: only with ONNX Runtime and the exported model (not in the repository),
+# cmake -DUSE_ONNXRUNTIME=ON -DNEURAL_TAGGER_DIR=.../nn/models/onnx; test/neural/neural.txt.mapost depends on the model
+if (USE_ONNXRUNTIME AND NEURAL_TAGGER_DIR)
+    set (neural_dir ${PROJECT_SOURCE_DIR}/test/neural)
+    add_test(NAME Mapost_Neural COMMAND TestMapost --language Russian --input-file ${neural_dir}/neural.txt
+             --output-file ${CMAKE_CURRENT_BINARY_DIR}/neural.txt.mapost --neural-tagger ${NEURAL_TAGGER_DIR})
+    add_test(NAME Mapost_Neural_cmp COMMAND ${CMAKE_COMMAND} -E compare_files ${neural_dir}/neural.txt.mapost
+             ${CMAKE_CURRENT_BINARY_DIR}/neural.txt.mapost)
+    set_tests_properties(Mapost_Neural_cmp PROPERTIES DEPENDS Mapost_Neural)
+endif()
+
 
 if (BUILD_DICTS)
     add_dependencies (TestLem MorphDicts)

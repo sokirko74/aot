@@ -180,6 +180,8 @@ void initArgParser(int argc, const char **argv, ArgumentParser& parser) {
     parser.AddArgument("--output-folder", "", true);
     parser.AddArgument("--language", "language");
     parser.AddArgument("--log-level", "log level", true);
+    parser.AddArgument("--neural-tagger", "the directory of the neural tagger of MAPost (nn/export_onnx.py)", true);
+    parser.AddArgument("--neural-threshold", "the probability of the neural tagger to disambiguate (0.95)", true);
 
     parser.Parse(argc, argv);
 }
@@ -194,6 +196,10 @@ int main(int argc, const char** argv) {
     CSyntaxHolder H(langua);
     try {
         H.LoadSyntax();
+        if (args.Exists("neural-tagger")) {
+            double threshold = args.Exists("neural-threshold") ? std::stod(args.Retrieve("neural-threshold")) : 0.95;
+            H.m_pPostMorph->LoadNeuralTagger(args.Retrieve("neural-tagger"), threshold, 1);
+        }
 
         std::cerr << "ok\n";
         std::vector <std::pair<std::string, std::string> > file_pairs;

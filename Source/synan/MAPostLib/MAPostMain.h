@@ -15,6 +15,8 @@
 #include "nlp_base/lemmatizer_base_lib/Lemmatizers.h"
 #include "nlp_base/agramtab/RusGramTab.h"
 #include "list"
+#include <memory>
+#include "NeuralTagger.h"
 
 struct CFixedColloc
 {
@@ -64,6 +66,9 @@ class CMAPost  : public CPostMorphInteface
     // the lemmas of adjectives that became surnames in a group ФИО of this text (Торопецкая)
     std::set<std::string> m_AdjectiveSurnames;
 	std::list<CLemWord>	m_Words;
+	std::unique_ptr<CNeuralTagger> m_pNeuralTagger;
+	double m_NeuralThreshold = 0.95;
+	void NeuralTagSentence(const std::vector<CLineIter>& sent);
     
 	bool is_russian_numeral( std::string& word) const;
 
@@ -75,6 +80,7 @@ public:
     
 	void Init(const CLemmatizer* RusLemmatizer, const CAgramtab* RusGramTab);
 	void ProcessData(CLemmatizedText& text) override;
+	void LoadNeuralTagger(const std::string& dir, double threshold, int threads) override;
 	CLineIter Remove(CLineIter it, bool bRemoveSpaceAfterDeletedWord);
     CLineIter PassSpaces(CLineIter it);
     CLineIter BackSpaces(CLineIter it);
@@ -115,6 +121,7 @@ protected:
 	void Rule_RelationalAdjective();
 	void Rule_ExpandIndeclinableGramcodes();
 	void OtherRules();
+	void Rule_NeuralTagger();
 	
 	std::string GetNormSurnameSuffix(uint32_t ParadigmNo) const;
 	void Rule_QuoteMarks();

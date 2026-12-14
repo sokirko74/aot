@@ -95,6 +95,8 @@ void CMAPost::RunRules()
 
 		OtherRules();
 
+		Rule_NeuralTagger();
+
 	}
 	catch (...)
 	{

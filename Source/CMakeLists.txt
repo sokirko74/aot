@@ -4,6 +4,8 @@ set(CMAKE_LEGACY_CYGWIN_WIN32 0)
 declare_cmake_min_version()
 
 include_directories("${CMAKE_CURRENT_SOURCE_DIR}")
+
+option(USE_ONNXRUNTIME "build the neural tagger of MAPostLib with ONNX Runtime (the executables become dynamic)" OFF)
 set (CMAKE_CXX_STANDARD 17)
 
 IF (WIN32)
@@ -15,7 +17,11 @@ IF (WIN32)
     add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/utf-8>")
 ELSE (WIN32)
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -lstdc++fs")
-    SET (CMAKE_EXE_LINKER_FLAGS  "${CMAKE_EXE_LINKER_FLAGS} -pthread -lstdc++fs -static")
+    SET (CMAKE_EXE_LINKER_FLAGS  "${CMAKE_EXE_LINKER_FLAGS} -pthread -lstdc++fs")
+    # ONNX Runtime (the neural tagger of MAPostLib) is available only as a shared library
+    IF (NOT USE_ONNXRUNTIME)
+        SET (CMAKE_EXE_LINKER_FLAGS  "${CMAKE_EXE_LINKER_FLAGS} -static")
+    ENDIF()
     SET (FLEX_TOOL flex) 
     SET (BISON_TOOL bison) 
 ENDIF()
