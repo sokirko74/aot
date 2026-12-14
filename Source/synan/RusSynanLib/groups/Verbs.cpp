@@ -59,14 +59,21 @@ bool CRusFormatCaller::format_for_dir_obj(CGroup& G)
 
 
 
-	if (!(ObjGroup.GetGrammems() & _QM(rAccusativ)))
+	// родительный при отрицании: "не читал книг", но не дательный: "не дал дочери денег"
+	uint64_t obj_cases = _QM(rAccusativ);
+	if (VerbGroup.m_GroupType == NEG_VERB
+		&& (ObjGroup.GetGrammems() & _QM(rGenitiv))
+		&& !(ObjGroup.GetGrammems() & _QM(rDativ)))
+		obj_cases |= _QM(rGenitiv);
+
+	if (!(ObjGroup.GetGrammems() & obj_cases))
 		return false;
 
 	G.m_iLastWord = ObjGroup.m_iLastWord;
 	G.m_MainGroup = VerbGroup;
 	G.m_GroupType = DIR_OBJ;
 	G.SetGrammems(Wi.GetGrammems());
-	uint64_t g = ObjGroup.GetGrammems() & (_QM(rAccusativ) | ~rAllCases); //убиваем лишние падежи, "открыл дверь"
+	uint64_t g = ObjGroup.GetGrammems() & (obj_cases | ~rAllCases); //убиваем лишние падежи, "открыл дверь"
 	((CGroup&)ObjGroup).SetGrammems(g);
 
 	// "он отправляется попытать счастья в Лондоне" менять граммемы пока не будем, поскольку здесь родительный
