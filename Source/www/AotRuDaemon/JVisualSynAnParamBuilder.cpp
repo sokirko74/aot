@@ -24,7 +24,7 @@ public:
         o.add_int("last", m_W2);
         o.add_bool("isGroup", m_IsGroup);
         o.add_bool("isSubj", m_IsSubj);
-        o.add_string("descr", m_strDescr);
+        o.add_string_copy("descr", m_strDescr); // a copy: the groups are moved before the serialization
 	}
 
 };
@@ -72,7 +72,7 @@ void JVisualSynAnParamBuilder::WriteWords(const CSentence& piSent, long StartWor
 	for(int i = StartWord ; i <= LastWord ; i++ ) {
 		const CSynWord& W = piSent.m_Words[i];
         CJsonObject word(words.get_doc());
-        word.add_string("str",  W.m_strWord);
+        word.add_string_copy("str",  W.m_strWord);
 
         CJsonObject homs(words.get_doc(), rapidjson::kArrayType);
 		for(auto& h : W.m_Homonyms)	{

@@ -10,6 +10,7 @@
     error_log  /var/log/nginx/aot-error.log;
 
 
+    # aot_ru_daemon serves both /synan-daemon/ and /seman-daemon/ (the urls of the demo pages)
     location /synan-daemon/ {
         proxy_pass http://127.0.0.1:17017/;
         proxy_set_header Host $host;
@@ -17,7 +18,7 @@
     }
 
     location /seman-daemon/ {
-        proxy_pass http://127.0.0.1:17018/;
+        proxy_pass http://127.0.0.1:17017/;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
     }

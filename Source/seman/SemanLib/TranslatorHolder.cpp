@@ -23,7 +23,9 @@ std::string CTranslatorHolder::GetThesPath(int ThesId) const {
 }
 
 
-CTranslatorHolder::CTranslatorHolder(): m_RusHolder(morphRussian) {
+CTranslatorHolder::CTranslatorHolder():
+    m_OwnRusHolder(std::make_unique<CSyntaxHolder>(morphRussian)),
+    m_pRusHolder(m_OwnRusHolder.get()) {
 
     m_LastUpdateTime = 0;
     m_bSilentMode = false;
@@ -33,8 +35,14 @@ CTranslatorHolder::~CTranslatorHolder() {
 }
 
 
+void CTranslatorHolder::SetRussianSyntaxHolder(CSyntaxHolder* pHolder) {
+    assert(pHolder);
+    m_pRusHolder = pHolder;
+    m_OwnRusHolder.reset();
+}
+
 CSentencesCollection *CTranslatorHolder::GetSynan() {
-    return &m_RusHolder.m_Synan;
+    return &m_pRusHolder->m_Synan;
 };
 
 const CLemmatizer *CTranslatorHolder::GetRusLemmatizer() const {
@@ -77,7 +85,7 @@ const CAgramtab *CTranslatorHolder::GetGramTab(MorphLanguageEnum langua) const {
 
 const CThesaurus *CTranslatorHolder::GetThes(int ThesId) const {
     // by default it was FinThes in Seman and LocThes in Synan, now LocThes is default everywhere
-    return m_RusHolder.m_Synan.GetOpt()->GetThesByThesId(ThesId);
+    return m_pRusHolder->m_Synan.GetOpt()->GetThesByThesId(ThesId);
 };
 
 std::string CTranslatorHolder::GetThesStr(int ThesId) const {
@@ -98,7 +106,9 @@ std::string CTranslatorHolder::GetThesStr(int ThesId) const {
 void CTranslatorHolder::Init() {
     GlobalLoadMorphHolder(morphRussian);
     GlobalLoadMorphHolder(morphEnglish);
-    m_RusHolder.LoadSyntax();
+    if (!m_pRusHolder->m_pPostMorph) {
+        m_pRusHolder->LoadSyntax();
+    }
     m_AspDict.Load();
     m_CompFreq.Load(GetRegistryString(g_strFreqCompPath));
     m_FinFreq.Load(GetRegistryString(g_strFreqFinPath));
@@ -228,5 +238,5 @@ uint32_t CTranslatorHolder::GetFirstParadigmId(const MorphLanguageEnum langua, s
 };
 
 bool CTranslatorHolder::MakeSyntaxStr(const char *utf8text, CMyTimeSpanHolder &GlobalSpan) {
-    return m_RusHolder.GetSentencesFromSynAn(utf8text, false);
+    return m_pRusHolder->GetSentencesFromSynAn(utf8text, false);
 }

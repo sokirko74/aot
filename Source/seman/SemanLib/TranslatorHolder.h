@@ -11,6 +11,8 @@
 
 #include  "synan/SynanLib/SyntaxHolder.h"
 
+#include <memory>
+
 
 class CStructDictHolder;
 class CRusGramTab;
@@ -18,7 +20,10 @@ class CEngGramTab;
 
 class CTranslatorHolder  
 {
-	CSyntaxHolder			m_RusHolder;
+	// the Russian syntax: its own one, or the one of the program (aot_ru_daemon shares it with the syntax requests,
+	// one MAPost with the neural tagger in memory)
+	std::unique_ptr<CSyntaxHolder>	m_OwnRusHolder;
+	CSyntaxHolder*			m_pRusHolder;
 
 public:
 	
@@ -49,6 +54,8 @@ public:
 	std::string					GetThesStr (int ThesId) const ;
 	
 	void InitThesaurus(int ThesId);
+	// before Init(): use the Russian syntax of the caller (loaded by the caller or by Init) instead of its own one
+	void SetRussianSyntaxHolder(CSyntaxHolder* pHolder);
 	void Init();
 
 	StringVector GetAspVerb (uint32_t ParadigmId, bool IsPerfective);

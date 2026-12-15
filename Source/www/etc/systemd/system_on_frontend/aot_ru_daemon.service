@@ -1,0 +1,18 @@
+[Unit]
+Description=aot.ru daemon: morphology, bigrams, syntax, semantics, translation (the former rml_synan and rml_seman)
+After=network.target
+StartLimitIntervalSec=0
+[Service]
+Type=simple
+User=sokirko
+Restart=on-failure
+RestartSec=5s
+Environment="RML=/home/sokirko/RML"
+# the neural disambiguation of MAPost: the binary must be built with -DUSE_ONNXRUNTIME=ON (libonnxruntime.so on this
+# host), otherwise the daemon does not start with this variable; remove the line to run without the model
+Environment="RML_NEURAL_TAGGER=/home/sokirko/RML/Dicts/NeuralTagger"
+ExecStart=/home/sokirko/RML/Bin/aot_ru_daemon --host localhost --port 17017
+
+
+[Install]
+WantedBy=multi-user.target
