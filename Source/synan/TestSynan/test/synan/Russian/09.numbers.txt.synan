@@ -2543,7 +2543,7 @@
                                     },
                                     {
                                         "lemma": "КРАСИВЫЙ",
-                                        "morph_info": "П но,од,им,мн,; но,вн,мн,; ",
+                                        "morph_info": "П но,од,им,мн,; ",
                                         "modified_grammems": "но,од,им,мн,"
                                     },
                                     {
@@ -3767,8 +3767,8 @@
                                     },
                                     {
                                         "lemma": "ПЯТЬСОТ",
-                                        "morph_info": "ЧИСЛ им,; ",
-                                        "modified_grammems": "им,"
+                                        "morph_info": "ЧИСЛ им,; вн,; ",
+                                        "modified_grammems": "вн,им,"
                                     },
                                     {
                                         "lemma": "ДЕВЯНОСТО",

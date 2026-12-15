@@ -45,9 +45,9 @@ add_test(NAME WordPiece_cmp COMMAND ${CMAKE_COMMAND} -E compare_files ${wordpiec
          ${CMAKE_CURRENT_BINARY_DIR}/wordpiece.out)
 set_tests_properties(WordPiece_cmp PROPERTIES DEPENDS WordPiece)
 
-# MAPost with the neural tagger: only with ONNX Runtime and the exported model (not in the repository: 160 MB, the
-# corpus nkrya2005, nn/run_v4.sh), cmake -DUSE_ONNXRUNTIME=ON -DNEURAL_TAGGER_DIR=.../nn/models/onnx_v4.
-# test/neural/neural.txt.mapost and the references of the Russian synan and seman tests are made with the model v4.
+# MAPost with the neural tagger: only with ONNX Runtime (cmake -DUSE_ONNXRUNTIME=ON), the model Dicts/NeuralTagger
+# (v4 int8, the default of NEURAL_TAGGER_DIR in Source/CMakeLists.txt). test/neural/neural.txt.mapost and the
+# references of the Russian synan and seman tests are made with it.
 if (USE_ONNXRUNTIME AND NEURAL_TAGGER_DIR)
     set (neural_dir ${PROJECT_SOURCE_DIR}/test/neural)
     add_test(NAME Mapost_Neural COMMAND TestMapost --language Russian --input-file ${neural_dir}/neural.txt

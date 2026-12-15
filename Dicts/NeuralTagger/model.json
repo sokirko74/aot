@@ -1,0 +1,8 @@
+{
+ "dim": 256,
+ "max_subtokens": 256,
+ "cls": 2,
+ "sep": 3,
+ "unk": 1,
+ "pad": 0
+}

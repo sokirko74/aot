@@ -402,8 +402,94 @@
                                     },
                                     {
                                         "lemma": "ОН",
-                                        "morph_info": "МС 3л,мр,вн,ед,; ",
-                                        "modified_grammems": "3л,мр,вн,ед,"
+                                        "morph_info": "МС 3л,мр,рд,ед,; 3л,мр,вн,ед,; ",
+                                        "modified_grammems": "3л,мр,вн,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": "ВЕЛИКИЙ",
+                                        "morph_info": "П но,од,мр,тв,ед,; ",
+                                        "modified_grammems": "но,од,мр,тв,ед,"
+                                    },
+                                    {
+                                        "lemma": "УЧИТЕЛЬ",
+                                        "morph_info": "С мр,тв,ед,; ",
+                                        "modified_grammems": "мр,тв,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРЯМ_ДОП",
+                                        "words": "считал его"
+                                    },
+                                    {
+                                        "type": "ПРИЛ_СУЩ",
+                                        "words": "великим учителем"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "Я",
+                                        "morph_info": "МС 1л,им,ед,; ",
+                                        "modified_grammems": "1л,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "СЧИТАТЬ",
+                                        "morph_info": "Г дст,прш,мр,ед,; ",
+                                        "modified_grammems": "дст,прш,мр,ед,"
+                                    },
+                                    {
+                                        "lemma": "ЕГО",
+                                        "morph_info": "МС-П 0,но,од,ср,жр,мр,зв,пр,тв,вн,дт,рд,им,ед,мн,; ",
+                                        "modified_grammems": "0,но,од,ср,жр,мр,зв,пр,тв,вн,дт,рд,им,ед,мн,"
+                                    },
+                                    {
+                                        "lemma": "ВЕЛИКИЙ",
+                                        "morph_info": "П но,од,мр,тв,ед,; ",
+                                        "modified_grammems": "но,од,мр,тв,ед,"
+                                    },
+                                    {
+                                        "lemma": "УЧИТЕЛЬ",
+                                        "morph_info": "С мр,тв,ед,; ",
+                                        "modified_grammems": "мр,тв,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРИЛ_СУЩ",
+                                        "words": "его великим учителем"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "Я",
+                                        "morph_info": "МС 1л,им,ед,; ",
+                                        "modified_grammems": "1л,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "СЧИТАТЬ",
+                                        "morph_info": "Г дст,прш,мр,ед,; ",
+                                        "modified_grammems": "дст,прш,мр,ед,"
+                                    },
+                                    {
+                                        "lemma": "ОНО",
+                                        "morph_info": "МС 3л,ср,рд,ед,; 3л,ср,вн,ед,; ",
+                                        "modified_grammems": "3л,ср,вн,рд,ед,"
                                     },
                                     {
                                         "lemma": "ВЕЛИКИЙ",
@@ -447,8 +533,94 @@
                                     },
                                     {
                                         "lemma": "ОН",
-                                        "morph_info": "МС 3л,мр,вн,ед,; ",
-                                        "modified_grammems": "3л,мр,вн,ед,"
+                                        "morph_info": "МС 3л,мр,рд,ед,; 3л,мр,вн,ед,; ",
+                                        "modified_grammems": "3л,мр,вн,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": "ВЕЛИКИЙ",
+                                        "morph_info": "П но,од,мр,тв,ед,; ",
+                                        "modified_grammems": "но,од,мр,тв,ед,"
+                                    },
+                                    {
+                                        "lemma": "УЧИТЕЛЬ",
+                                        "morph_info": "С мр,тв,ед,; ",
+                                        "modified_grammems": "мр,тв,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРЯМ_ДОП",
+                                        "words": "считал его"
+                                    },
+                                    {
+                                        "type": "ПРИЛ_СУЩ",
+                                        "words": "великим учителем"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "Я",
+                                        "morph_info": "МС 1л,им,ед,; ",
+                                        "modified_grammems": "1л,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "СЧИТАТЬ",
+                                        "morph_info": "Г дст,прш,мр,ед,; ",
+                                        "modified_grammems": "дст,прш,мр,ед,"
+                                    },
+                                    {
+                                        "lemma": "ЕГО",
+                                        "morph_info": "МС-П 0,но,од,ср,жр,мр,зв,пр,тв,вн,дт,рд,им,ед,мн,; ",
+                                        "modified_grammems": "0,но,од,ср,жр,мр,зв,пр,тв,вн,дт,рд,им,ед,мн,"
+                                    },
+                                    {
+                                        "lemma": "ВЕЛИКИЙ",
+                                        "morph_info": "П но,од,мр,тв,ед,; ",
+                                        "modified_grammems": "но,од,мр,тв,ед,"
+                                    },
+                                    {
+                                        "lemma": "УЧИТЕЛЬ",
+                                        "morph_info": "С мр,тв,ед,; ",
+                                        "modified_grammems": "мр,тв,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРИЛ_СУЩ",
+                                        "words": "его великим учителем"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "Я",
+                                        "morph_info": "МС 1л,им,ед,; ",
+                                        "modified_grammems": "1л,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "СЧИТАТЬ",
+                                        "morph_info": "Г дст,прш,мр,ед,; ",
+                                        "modified_grammems": "дст,прш,мр,ед,"
+                                    },
+                                    {
+                                        "lemma": "ОНО",
+                                        "morph_info": "МС 3л,ср,рд,ед,; 3л,ср,вн,ед,; ",
+                                        "modified_grammems": "3л,ср,вн,рд,ед,"
                                     },
                                     {
                                         "lemma": "ВЕЛИКИЙ",
@@ -500,7 +672,7 @@
                         "src_lemma": "СЧИТАТЬ",
                         "src_grm": "дст,пе,нс,прш,мр,ед,",
                         "trg_lemma": "ОН",
-                        "trg_grm": "3л,мр,вн,ед,"
+                        "trg_grm": "3л,мр,вн,рд,ед,"
                     },
                     {
                         "src": "считал",
