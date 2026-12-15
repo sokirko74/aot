@@ -234,6 +234,28 @@ void CRusSentence::TryToRebuildDashInClause()
 			}
 		else Vozrast = false;
 
+		// "тот же самый человек", "тот человек": a determiner (ТОТ, КАЖДЫЙ, ДРУГОЙ МС-П) agreeing with the next nominative noun
+		// is not a subject; without the neural tagger the ambiguity of ТОТ or of the noun hid it from this rule
+		for (int k = 0; k + 1 < Noun_Nom.size(); )
+		{
+			const CSynWord& D = m_Words[Noun_Nom[k]];
+			const CSynWord& N = m_Words[Noun_Nom[k + 1]];
+			bool between = true;
+			for (int b = Noun_Nom[k] + 1; b < Noun_Nom[k + 1] && between; b++)
+			{
+				const CSynHomonym& H = m_Words[b].GetSynHomonym(0);
+				between = m_Words[b].GetHomonymByPOS(PARTICLE) != -1 // же
+					|| (H.HasGrammem(rNominativ) && (H.HasPos(ADJ_FULL) || H.HasPos(PRONOUN_P) // самый, мой
+						|| H.HasPos(PARTICIPLE) || H.HasPos(NUMERAL_P)));
+			}
+			uint64_t g = D.GetGrammems() & N.GetGrammems();
+			if (D.GetSynHomonym(0).HasPos(PRONOUN_P) && between
+				&& (g & rAllNumbers) && ((g & _QM(rPlural)) || (g & rAllGenders)))
+				Noun_Nom.erase(Noun_Nom.begin() + k);
+			else
+				k++;
+		}
+
 		if (Noun_Nom.size() > 1)
 		{
 			if (!m_Words[Noun_Nom[1]].HasDes(OUpLw))
