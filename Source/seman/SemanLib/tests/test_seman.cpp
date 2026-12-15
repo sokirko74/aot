@@ -107,6 +107,8 @@ TEST_CASE("test_free_prep") {
 
 int main(int argc, char** argv) {
 	init_plog(plog::Severity::verbose, "test_seman.log");
+	// the mechanisms of the semantics without the neural tagger (test_clause_vars needs the ambiguity of ели, дали)
+	SetNeuralTaggerFromSettings(false);
 	SemBuilder.InitDicts();
 
 	doctest::Context context;

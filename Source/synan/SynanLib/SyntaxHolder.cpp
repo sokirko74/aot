@@ -28,6 +28,13 @@ void CSyntaxHolder::ClearHolder() {
 
 
 
+static bool g_bNeuralTaggerFromSettings = true;
+
+void SetNeuralTaggerFromSettings(bool value)
+{
+	g_bNeuralTaggerFromSettings = value;
+}
+
 void CSyntaxHolder::LoadSyntax()
 {
 	InitGraphan();
@@ -44,12 +51,23 @@ void CSyntaxHolder::LoadSyntax()
 		throw CExpc("Cannot load postmorphology\n");				
 	}
 
-	// the neural disambiguation of MAPost for every program that loads the syntax (RML built with USE_ONNXRUNTIME):
-	// RML_NEURAL_TAGGER = the directory of the model, RML_NEURAL_THRESHOLD = the probability (0.95)
-	if (m_Language == morphRussian && getenv("RML_NEURAL_TAGGER") && *getenv("RML_NEURAL_TAGGER"))
+	// the neural disambiguation of MAPost for every program that loads the Russian syntax: the directory of the model is
+	// RML_NEURAL_TAGGER_RU of Bin/rml.ini (an environment variable RML_NEURAL_TAGGER_RU overrides it, an empty one
+	// switches the model off), RML_NEURAL_THRESHOLD = the probability (0.95)
+	if (m_Language == morphRussian)
 	{
-		const char* threshold = getenv("RML_NEURAL_THRESHOLD");
-		m_pPostMorph->LoadNeuralTagger(getenv("RML_NEURAL_TAGGER"), threshold ? atof(threshold) : 0.95, 1);
+		std::string dir;
+		if (!g_bNeuralTaggerFromSettings)
+			;
+		else if (const char* env = getenv("RML_NEURAL_TAGGER_RU"))
+			dir = env;
+		else if (CanGetRegistryString("RML_NEURAL_TAGGER_RU"))
+			dir = GetRegistryString("RML_NEURAL_TAGGER_RU");
+		if (!dir.empty())
+		{
+			const char* threshold = getenv("RML_NEURAL_THRESHOLD");
+			m_pPostMorph->LoadNeuralTagger(dir, threshold ? atof(threshold) : 0.95, 1);
+		}
 	}
 
 	m_Synan.CreateOptions(m_Language);

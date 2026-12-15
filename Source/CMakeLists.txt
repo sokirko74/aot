@@ -5,24 +5,11 @@ declare_cmake_min_version()
 
 include_directories("${CMAKE_CURRENT_SOURCE_DIR}")
 
-option(USE_ONNXRUNTIME "build the neural tagger of MAPostLib with ONNX Runtime (the executables become dynamic)" OFF)
 set (CMAKE_CXX_STANDARD 17)
 
-# The references of the Russian synan and seman tests are made with the neural tagger (Dicts/NeuralTagger, the model
-# v4 int8 of the corpus nkrya2005): the test runs with RML_NEURAL_TAGGER; without the model its comparisons fail
-if (USE_ONNXRUNTIME AND NOT NEURAL_TAGGER_DIR)
-    set (NEURAL_TAGGER_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../Dicts/NeuralTagger)
-endif()
-if (USE_ONNXRUNTIME AND NEURAL_TAGGER_DIR)
-    message ("the neural tagger of the tests: ${NEURAL_TAGGER_DIR}")
-else()
-    message (WARNING "no neural tagger (USE_ONNXRUNTIME, NEURAL_TAGGER_DIR): the references of the Russian synan and seman tests are made with it, their comparisons will fail")
-endif()
-macro (SetNeuralTaggerEnvironment test_name)
-    if (USE_ONNXRUNTIME AND NEURAL_TAGGER_DIR)
-        set_tests_properties(${test_name} PROPERTIES ENVIRONMENT "RML_NEURAL_TAGGER=${NEURAL_TAGGER_DIR}")
-    endif()
-endmacro()
+# The neural tagger of MAPost (ONNX Runtime, a shared library: the executables are dynamic) is RML_NEURAL_TAGGER_RU of
+# Bin/rml.ini (Dicts/NeuralTagger, the model v4 int8 of the corpus nkrya2005); the references of the Russian synan and
+# seman tests are made with it
 
 IF (WIN32)
     # download from https://sourceforge.net/projects/winflexbison/?source=typ_redirect
@@ -34,10 +21,6 @@ IF (WIN32)
 ELSE (WIN32)
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -lstdc++fs")
     SET (CMAKE_EXE_LINKER_FLAGS  "${CMAKE_EXE_LINKER_FLAGS} -pthread -lstdc++fs")
-    # ONNX Runtime (the neural tagger of MAPostLib) is available only as a shared library
-    IF (NOT USE_ONNXRUNTIME)
-        SET (CMAKE_EXE_LINKER_FLAGS  "${CMAKE_EXE_LINKER_FLAGS} -static")
-    ENDIF()
     SET (FLEX_TOOL flex) 
     SET (BISON_TOOL bison) 
 ENDIF()

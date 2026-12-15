@@ -5,9 +5,7 @@
 #include <sstream>
 #include <stdexcept>
 
-#ifdef USE_ONNXRUNTIME
 #include <onnxruntime_cxx_api.h>
-#endif
 
 namespace {
 
@@ -44,23 +42,16 @@ size_t json_int(const std::string& json, const std::string& key) {
 }  // namespace
 
 
-#ifdef USE_ONNXRUNTIME
 struct CNeuralTagger::CImpl {
     Ort::Env m_Env{ORT_LOGGING_LEVEL_WARNING, "NeuralTagger"};
     std::unique_ptr<Ort::Session> m_Session;
 };
-#else
-struct CNeuralTagger::CImpl {};
-#endif
 
 CNeuralTagger::CNeuralTagger() = default;
 CNeuralTagger::~CNeuralTagger() = default;
 
 
 void CNeuralTagger::Load(const std::string& dir, int threads) {
-#ifndef USE_ONNXRUNTIME
-    throw std::runtime_error("the neural tagger needs RML built with ONNX Runtime");
-#else
     std::ifstream js(dir + "/model.json");
     if (!js)
         throw std::runtime_error("cannot open " + dir + "/model.json");
@@ -80,14 +71,12 @@ void CNeuralTagger::Load(const std::string& dir, int threads) {
     opts.SetInterOpNumThreads(1);
     opts.SetGraphOptimizationLevel(GraphOptimizationLevel::ORT_ENABLE_ALL);
     m_pImpl->m_Session = std::make_unique<Ort::Session>(m_pImpl->m_Env, (dir + "/encoder.onnx").c_str(), opts);
-#endif
 }
 
 
 std::vector<std::vector<float>> CNeuralTagger::Score(const std::vector<std::string>& words,
                                                      const std::vector<std::vector<CCandidate>>& cands) const {
     std::vector<std::vector<float>> scores(words.size());
-#ifdef USE_ONNXRUNTIME
     if (!m_pImpl || !m_pImpl->m_Session)
         throw std::runtime_error("the neural tagger is not loaded");
     std::vector<int> first;
@@ -129,6 +118,5 @@ std::vector<std::vector<float>> CNeuralTagger::Score(const std::vector<std::stri
             scores[i].push_back(s);
         }
     }
-#endif
     return scores;
 }

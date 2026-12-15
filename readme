@@ -47,6 +47,10 @@ More detail about Morphology dicts is here: Docs/Morph_UNIX.txt
     Under Windows install Qt6 (https://www.qt.io/download) and give cmake its path, e.g.
         cmake .. -DCMAKE_PREFIX_PATH=C:/Qt/6.8.0/msvc2022_64
 
+4a. ONNX Runtime (the neural tagger of MAPost, Dicts/NeuralTagger, RML_NEURAL_TAGGER_RU of Bin/rml.ini), a shared
+    library, so the executables are dynamic:
+        sudo apt install libonnxruntime-dev
+
 5.  The HTTP daemon aot_ru_daemon (morphology, syntax, semantics; BUILD_HTTP_SERVERS) uses cpp-httplib,
     which is bundled in Source/nlp_base/contrib/httplib: nothing to install.
 

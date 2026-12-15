@@ -41,6 +41,9 @@ int main(int argc, const char **argv) {
     GlobalLoadMorphHolder(language);
     CSyntaxHolder H(language);
     try {
+        // the neural tagger only from --neural-tagger, not from RML_NEURAL_TAGGER_RU of rml.ini (the references of the
+        // tests without the model)
+        SetNeuralTaggerFromSettings(false);
         H.LoadSyntax();
 
         H.m_pPostMorph->m_bHumanFriendlyOutput = !args.Exists("print-ancodes");

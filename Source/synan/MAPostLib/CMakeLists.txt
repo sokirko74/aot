@@ -16,19 +16,16 @@ add_library(MAPostLib
         WordPieceTokenizer.h
 )
 
-# the neural disambiguation (CNeuralTagger) needs ONNX Runtime (apt install libonnxruntime-dev, cmake -DUSE_ONNXRUNTIME=ON);
-# without it RML is built as before and LoadNeuralTagger throws
-if (USE_ONNXRUNTIME)
+# the neural disambiguation (CNeuralTagger) needs ONNX Runtime (apt install libonnxruntime-dev), a shared library:
+# the executables of RML are dynamic
 find_path(ONNXRUNTIME_INCLUDE_DIR onnxruntime_cxx_api.h PATH_SUFFIXES onnxruntime onnxruntime/core/session)
 find_library(ONNXRUNTIME_LIBRARY onnxruntime)
 if (ONNXRUNTIME_INCLUDE_DIR AND ONNXRUNTIME_LIBRARY)
     message("use ONNX Runtime ${ONNXRUNTIME_LIBRARY}")
-    target_compile_definitions(MAPostLib PUBLIC USE_ONNXRUNTIME)
     target_include_directories(MAPostLib PRIVATE ${ONNXRUNTIME_INCLUDE_DIR})
     target_link_libraries(MAPostLib ${ONNXRUNTIME_LIBRARY})
 else()
-    message(FATAL_ERROR "USE_ONNXRUNTIME=ON, but no ONNX Runtime found")
-endif()
+    message(FATAL_ERROR "no ONNX Runtime found (apt install libonnxruntime-dev)")
 endif()
 
 if (BUILD_DICTS)

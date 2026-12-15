@@ -45,17 +45,14 @@ add_test(NAME WordPiece_cmp COMMAND ${CMAKE_COMMAND} -E compare_files ${wordpiec
          ${CMAKE_CURRENT_BINARY_DIR}/wordpiece.out)
 set_tests_properties(WordPiece_cmp PROPERTIES DEPENDS WordPiece)
 
-# MAPost with the neural tagger: only with ONNX Runtime (cmake -DUSE_ONNXRUNTIME=ON), the model Dicts/NeuralTagger
-# (v4 int8, the default of NEURAL_TAGGER_DIR in Source/CMakeLists.txt). test/neural/neural.txt.mapost and the
-# references of the Russian synan and seman tests are made with it.
-if (USE_ONNXRUNTIME AND NEURAL_TAGGER_DIR)
-    set (neural_dir ${PROJECT_SOURCE_DIR}/test/neural)
-    add_test(NAME Mapost_Neural COMMAND TestMapost --language Russian --input-file ${neural_dir}/neural.txt
-             --output-file ${CMAKE_CURRENT_BINARY_DIR}/neural.txt.mapost --neural-tagger ${NEURAL_TAGGER_DIR})
-    add_test(NAME Mapost_Neural_cmp COMMAND ${CMAKE_COMMAND} -E compare_files ${neural_dir}/neural.txt.mapost
-             ${CMAKE_CURRENT_BINARY_DIR}/neural.txt.mapost)
-    set_tests_properties(Mapost_Neural_cmp PROPERTIES DEPENDS Mapost_Neural)
-endif()
+# MAPost with the neural tagger Dicts/NeuralTagger (the model v4 int8, RML_NEURAL_TAGGER_RU of Bin/rml.ini); the other
+# tests of TestMapost run without it (TestMapost takes the model only from --neural-tagger)
+set (neural_dir ${PROJECT_SOURCE_DIR}/test/neural)
+add_test(NAME Mapost_Neural COMMAND TestMapost --language Russian --input-file ${neural_dir}/neural.txt
+         --output-file ${CMAKE_CURRENT_BINARY_DIR}/neural.txt.mapost --neural-tagger ${PROJECT_SOURCE_DIR}/../../../Dicts/NeuralTagger)
+add_test(NAME Mapost_Neural_cmp COMMAND ${CMAKE_COMMAND} -E compare_files ${neural_dir}/neural.txt.mapost
+         ${CMAKE_CURRENT_BINARY_DIR}/neural.txt.mapost)
+set_tests_properties(Mapost_Neural_cmp PROPERTIES DEPENDS Mapost_Neural)
 
 
 if (BUILD_DICTS)

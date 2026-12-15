@@ -14,10 +14,6 @@ macro (TestSynanMacro lang test_directory)
         NAME Synan_${lang} 
         COMMAND TestSynan --language ${lang} --input-file-mask ${file_mask} --output-folder ${test_directory_in_build}
     )
-    # the Russian references are made with the neural tagger (Source/synan/TestMapost/CMakeLists.txt)
-    if (${lang} STREQUAL "Russian")
-        SetNeuralTaggerEnvironment(Synan_${lang})
-    endif()
     file(GLOB synan_tests ${file_mask} )
     foreach (input_file ${synan_tests})
         get_filename_component(base_name ${input_file} NAME)

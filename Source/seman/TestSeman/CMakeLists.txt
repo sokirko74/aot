@@ -19,8 +19,6 @@ macro (TestSemanMacro lang test_directory mode)
         NAME Seman_${lang}__${base_name} 
         COMMAND TestSeman --input-file-mask ${file_mask} ${mode}
     )
-    # the references are made with the neural tagger (Source/synan/TestMapost/CMakeLists.txt)
-    SetNeuralTaggerEnvironment(Seman_${lang}__${base_name})
     file(GLOB tests ${file_mask} )
     foreach (input_file ${tests})
         get_filename_component(base_name ${input_file} NAME)
