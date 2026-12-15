@@ -1378,6 +1378,7 @@ SF      = 1  TOGETHER
 VAL     =  F-ACT , A1 , C
            S-ACT , A2 , C
 GF(3)   = 1  вн,ед
+          2  рд,ед
 GF1     = 1  подл : И
 GF2     = 1  к_доп : с+Т
 SYNR    =  упр ( C1 , C3 )
