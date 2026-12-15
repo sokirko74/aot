@@ -112,7 +112,7 @@
     {
         "input": "Одной из главных задач 1999 года Банк России считает восстановление доверия населения и хозяйствующих субъектов к российскому рублю , в значительной степени подорванного его резкой девальвацией .",
         "comments": "",
-        "result": "The bank of Russia considers the reconstruction of the confidence of population and housewifing subjects to rouble which was considerably undermined by his abrupt devaluation one of the important objectives of the one thousand nine hundred ninety-nine years."
+        "result": "The bank of Russia considers the reconstruction of the confidence of population and housewifing subjects to rouble which was considerably undermined by his abrupt devaluation one of the important objectives of the one thousand nine hundred ninety-nineth year."
     },
     {
         "input": "Ощущение, что за нами пристально следят, преследовало меня весь день",
@@ -142,7 +142,7 @@
     {
         "input": "Считается , что миллионы новых работников в развивающихся рынках не зарабатывают достаточно",
         "comments": "",
-        "result": "It is considered that the millions of the new worker do not earn enough in the emerging markets."
+        "result": "It is considered that the millions of the new workers do not earn enough in the emerging markets."
     },
     {
         "input": "Средний доход клиентской базы Электросвязи низок , а сами клиенты разбросаны по большой территории , что затрудняет эффективное расширение сети .",
@@ -162,7 +162,7 @@
     {
         "input": "Большинство общедоступных систем имеют несколько различных систем электронной почты , каждая из которых позволяет вам как посылать , так и получать письма",
         "comments": "",
-        "result": "The majority of the public systems have several various e-mail systems, each of which permits you both to send, and to receive letters."
+        "result": "The majority of public systems have several various e-mail systems, each of which permits you both to send, and to receive letters."
     },
     {
         "input": "Она питала уверенность , что на ее существование влияет множество мертвых друзей , каждый из которых по очереди правит ее судьбой",
@@ -277,7 +277,7 @@
     {
         "input": "Дети знали, что в тот момент мама сидела в комнате одна.",
         "comments": "",
-        "result": "The children knew that at that moment mam had been sitting in room one."
+        "result": "The children knew that at that moment mam had been sitting alone in the room."
     },
     {
         "input": "Капитан объявил, что основная опасность уже миновала",
@@ -477,7 +477,7 @@
     {
         "input": "Мы специализируемся на продвижении программных продуктов на американском рынке.",
         "comments": "",
-        "result": "We will specialize in the promotion of software to the american market."
+        "result": "We specialize in the promotion of software to the american market."
     },
     {
         "input": "В частности, мы хотели бы знать, как это устроено.",
@@ -537,7 +537,7 @@
     {
         "input": "С такими воспоминаниями он и засыпал, не снимая дорогого его сердцу парадного кителя.",
         "comments": "",
-        "result": "With such memories he went to sleep, not taking off dear to his heart parade uniforms."
+        "result": "With such memories he went to sleep, not taking off dear to his heart parade uniform."
     },
     {
         "input": "У московской элиты есть мнение, что Путин боится принимать решения.",
@@ -662,7 +662,7 @@
     {
         "input": "Однажды вечером после лекций Джефферсон Томс зашел  в  автокафе  выпить чашечку кофе и позаниматься",
         "comments": "",
-        "result": "One evening, coffee called in the autocafe after Jefferson Toms lectures to drink cup and to study."
+        "result": "One evening, called in the autocafe after Jefferson Toms lectures to drink the cup of coffee and to study."
     },
     {
         "input": "Усевшись за столик и аккуратно разложив  учебники  по  философии,  он  заметил  девушку,  подающую   команды роботам-официантам.",
@@ -672,12 +672,12 @@
     {
         "input": "Требование следователя о вызове специалиста обязательно для руководителя предприятия, учреждения или организации, где работает специалист.",
         "comments": "",
-        "result": "Coroner's request for the call to the specialist is bound for enterprise's head, an institution or an organization where specialist works."
+        "result": "Coroner's request for the call to the specialist for enterprise's head, institution or organization is bound, where specialist works."
     },
     {
         "input": "Перед началом следственного действия, в котором участвует специалист, следователь удостоверяется в личности и компетентности специалиста, выясняет его отношение к обвиняемому и потерпевшему.",
         "comments": "",
-        "result": "The coroner makes sure of the personality and specialist's competence before the beginning inquisitional of the action in which specialist participates, attitude towards culprit and victim learns it."
+        "result": "The coroner makes sure of the personality and specialist's competence before the beginning inquisitional of the action in which specialist participates, he learns his attitude towards culprit and victim."
     },
     {
         "input": "Следователь объясняет специалисту его права и обязанности и предупреждает об ответственности за отказ или уклонение от выполнения своих обязанностей.",
@@ -747,7 +747,7 @@
     {
         "input": "Нужно вернуть в доход бюджета природную ренту, пресечь нелегальный вывоз капитала, навести порядок в налогообложении внешнеторговой деятельности.",
         "comments": "",
-        "result": "It is necessary to return a natural rent to a budget revenue, to stop the illegal export of a capital, to make order in the taxation of Foreign Trade activity."
+        "result": "It is necessary to return a natural rent to a budget revenue, to stop the illegal export of a capital, to make an order in the taxation of a a Foreign Trade activity."
     },
     {
         "input": "Опытные пилоты сомневаются в том, что самолет мог взорваться в воздухе по техническим причинам.",
@@ -857,7 +857,7 @@
     {
         "input": "Спасибо!",
         "comments": "",
-        "result": "Thank you!"
+        "result": "Спасибо!"
     },
     {
         "input": "Спасибо тебе!",

@@ -8,6 +8,20 @@ include_directories("${CMAKE_CURRENT_SOURCE_DIR}")
 option(USE_ONNXRUNTIME "build the neural tagger of MAPostLib with ONNX Runtime (the executables become dynamic)" OFF)
 set (CMAKE_CXX_STANDARD 17)
 
+# The references of the Russian synan and seman tests are made with the neural tagger (the model v4 of the corpus
+# nkrya2005, -DNEURAL_TAGGER_DIR=.../nn/models/onnx_v4): the test runs with RML_NEURAL_TAGGER; without the model its
+# comparisons fail
+if (USE_ONNXRUNTIME AND NEURAL_TAGGER_DIR)
+    message ("the neural tagger of the tests: ${NEURAL_TAGGER_DIR}")
+else()
+    message (WARNING "no neural tagger (USE_ONNXRUNTIME, NEURAL_TAGGER_DIR): the references of the Russian synan and seman tests are made with it, their comparisons will fail")
+endif()
+macro (SetNeuralTaggerEnvironment test_name)
+    if (USE_ONNXRUNTIME AND NEURAL_TAGGER_DIR)
+        set_tests_properties(${test_name} PROPERTIES ENVIRONMENT "RML_NEURAL_TAGGER=${NEURAL_TAGGER_DIR}")
+    endif()
+endmacro()
+
 IF (WIN32)
     # download from https://sourceforge.net/projects/winflexbison/?source=typ_redirect
     SET (WIN_FLEX_FOLDER ${RML}/external/winflex)

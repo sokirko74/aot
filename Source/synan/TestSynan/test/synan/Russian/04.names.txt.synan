@@ -61,8 +61,8 @@
                                     },
                                     {
                                         "lemma": "ПЕРВЫЙ",
-                                        "morph_info": "ЧИСЛ-П но,од,мр,им,ед,; но,мр,вн,ед,; ",
-                                        "modified_grammems": "но,од,мр,вн,им,ед,"
+                                        "morph_info": "ЧИСЛ-П но,од,мр,им,ед,; ",
+                                        "modified_grammems": "но,од,мр,им,ед,"
                                     }
                                 ],
                                 "groups": [
@@ -215,27 +215,6 @@
                                         "lemma": "САМАРА",
                                         "morph_info": "С жр,им,ед,; ",
                                         "modified_grammems": "жр,им,ед,"
-                                    }
-                                ],
-                                "groups": [],
-                                "clause_type": "EMPTY"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": "Г",
-                                        "morph_info": "С ср,жр,мр,пр,тв,вн,дт,рд,им,ед,мн,; ",
-                                        "modified_grammems": "ср,жр,мр,пр,тв,вн,дт,рд,им,ед,мн,"
-                                    },
-                                    {
-                                        "lemma": ".",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "САМАР",
-                                        "morph_info": "С мр,рд,ед,; ",
-                                        "modified_grammems": "мр,рд,ед,"
                                     }
                                 ],
                                 "groups": [],
