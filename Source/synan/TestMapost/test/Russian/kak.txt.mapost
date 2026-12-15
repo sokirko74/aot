@@ -28,7 +28,7 @@
   как  78 3  RLE aa EXPR1 EXPR2 EXPR_NO247  + КАК  ЧАСТ 
   как  78 3  RLE aa EXPR1 EXPR2 EXPR_NO247  + КАКА * но, С жр,рд,мн,
 .  81 1  PUN SENT_END 
-На  83 2  RLE Aa EXPR1 EXPR2 EXPR_NO279  + НА  ПРЕДЛ 
+На  83 2  RLE Aa EXPR1 EXPR2 EXPR_NO280  + НА  ПРЕДЛ 
 полу  86 4  RLE aa  + ПОЛ * но, С 2,мр,рд,ед, С мр,дт,ед, С 2,мр,пр,ед,
   полу  86 4  RLE aa  + ПОЛА * но, С жр,вн,ед,
 было  91 4  RLE aa  + БЫТЬ * нп,нс, Г дст,прш,ср,ед,
