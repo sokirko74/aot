@@ -44,7 +44,7 @@ AUTHOR       = alex
 REDACT       = alex
 TIME_CREATE       = 15/5/1 14:24:1
 ROOT    =  2
-CONTENT =  много нечего
+CONTENT =  больше нечего
 EXM     =  мне больше нечего добавить к тому, что вы уже сказали
 CAT     = 1  LABL.SIT
 SF      = 1  NEG
@@ -1994,7 +1994,7 @@ TITLE        = пожимать_плечами
 SENSE       = 1
 AUTHOR       = graf
 TIME_CREATE       = 15/5/1 14:24:37
-CONTENT =  пожимать плечи
+CONTENT =  пожимать плечо
 ROOT    =  1
 EXM     =  Когда я спрашивал соседей, они лишь пожимали плечами
            в ответ.
