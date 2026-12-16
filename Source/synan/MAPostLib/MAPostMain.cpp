@@ -1405,8 +1405,9 @@ void CMAPost::Rule_Abbreviation()
 			if (W.GetHomonym(HomNo)->HasGrammem(rInitialism))
 				if (W.GetHomonymsCount() > 1 && W.GetHomonym(HomNo)->GetLemma() == W.m_strUpperWord) //свыше 50 проц
 					W.EraseHomonym(HomNo);
-				else
+				else if (W.GetHomonym(HomNo)->m_lPradigmID != UnknownParadigmId)
 				{
+					// a predicted homonym has no paradigm to choose the gramcodes from (`тонно-км` failed in GetAncode)
 					CHomonym* pH = W.GetHomonym(HomNo);
 					std::vector<CFormInfo> Paradigms;
 					CFormInfo P;

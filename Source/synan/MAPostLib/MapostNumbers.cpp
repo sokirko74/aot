@@ -118,17 +118,26 @@ void CMAPost::Cifrdef()
 				}
 				else
 					continue;
+		// "в 1 300 световых годах" -> 1300, "1 000 000" -> 1000000: the next groups of three digits are appended to this
+		// word (before, the number was moved to the next word, but this word was not erased, erase(it, it) is empty, and
+		// stayed without homonyms)
+		if (!foundHyp && W.HasDes(ODigits) && W.m_strWord.length() <= 3) {
+			while (next_it != m_Words.end() && next_it->m_strWord.length() == 3 && isdigit((BYTE)next_it->m_strWord[0])
+				&& next_it->HasDes(ODigits))
+			{
+				W.m_strWord += next_it->m_strWord;
+				W.m_strUpperWord += next_it->m_strUpperWord;
+				W.m_LettersCount += next_it->m_LettersCount;
+				if (next_it->HasDes(OSentEnd)) {
+					W.AddDes(OSentEnd);
+				}
+				next_it = m_Words.erase(next_it);
+			}
+		}
+
 		// первая часть - цифры, второая - русская, если есть окончание
 		std::string NumWordForm = !foundHyp ? it->m_strWord : it->m_strWord.substr(0, hyp);
 		std::string Flexia = !foundHyp ? "" : it->m_strWord.substr(hyp + 1);
-
-		if (Flexia == "" && next_it != m_Words.end() && isdigit((BYTE)next_it->m_strWord[0]) && next_it->m_strWord.length() == 3) // "в 1 300 световых годах" -> 1300
-		{
-			next_it->m_strWord = W.m_strWord + next_it->m_strWord;
-			W.DeleteAllHomonyms();
-			m_Words.erase(it, it);
-			continue;
-		}
 		//  Идем с  конца ищем числительное, которое максимально совпадает с конца с числительным во входном тексте.
 		std::string NumWordForm2 = NumWordForm;
 		while (atoi(NumWordForm2.c_str()) >= 1000 && NumWordForm2.substr(NumWordForm2.length() - 3) == "000")
