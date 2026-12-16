@@ -5,6 +5,20 @@
 #include <fstream>
 
 
+// the combining acute and grave accents (U+0301, U+0300)
+static std::string RemoveStressMarks(const std::string& s) {
+	if (s.find("\xCC") == std::string::npos) {
+		return s;
+	}
+	std::string r = s;
+	for (const char* mark : { "\xCC\x81", "\xCC\x80" }) {
+		for (size_t i = r.find(mark); i != std::string::npos; i = r.find(mark, i)) {
+			r.erase(i, 2);
+		}
+	}
+	return r;
+}
+
 CLemmatizedText::CLemmatizedText(MorphLanguageEnum l)
 {
 	m_Language = l;
@@ -45,9 +59,12 @@ void CLemmatizedText::CreateFromTokenized(const CGraphmatFile* Gr)
 		}
 		else if (m_Language == token.GetTokenLanguage())
 		{
-			std::string word_s8 = token.GetToken();
+			// the graphematics is in utf-8, the morphology is single-byte: a word with a character that does not exist in
+			// the encoding (e.g. Ukrainian "ґ") is not lemmatized; the stress marks are removed ("Москва́")
+			std::string word_s8;
 			std::vector<CFormInfo> paradigms;
-			lemmatizer->CreateParadigmCollection(false, word_s8, !token.HasDes(OLw), true, paradigms);
+			if (convert_from_utf8_strict(RemoveStressMarks(token.GetToken()), m_Language, word_s8))
+				lemmatizer->CreateParadigmCollection(false, word_s8, !token.HasDes(OLw), true, paradigms);
 			for(auto& p: paradigms)
 			{
 				CHomonym* h = word.AddNewHomonym();
