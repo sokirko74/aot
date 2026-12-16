@@ -34,6 +34,7 @@ void CLemmatizedText::CreateFromTokenized(const CGraphmatFile* Gr)
 
 		CLemWord word(m_Language);
 		word.CreateFromToken(token);
+		word.m_pOborDic = Gr->GetOborDic();
 		word.m_bHasSpaceBefore = bHasSpaceAfter;
 		bHasSpaceAfter = word.m_bSpace || token.HasSingleSpaceAfter();
 

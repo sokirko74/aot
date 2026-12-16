@@ -197,14 +197,6 @@ void CLemWord::ProcessGraphematicalDescriptors()
 }
 
 
-int ParseOborotNo(const std::string& Descriptors)
-{
-	const char* strObor = strstr(Descriptors.c_str(),"EXPR_NO");
-	if( strObor )
-		return atoi (strObor+7);
-    else
-        return -1;
-};
 
 
 
@@ -296,17 +288,6 @@ void CLemWord::DeleteOborotMarks()
 {
     DelDes(OEXPR1);
     DelDes(OEXPR2);
-
-    size_t i = m_UnparsedGraphemDescriptorsStr.find("EXPR_NO");
-    if (i != std::string::npos)
-	{
-		m_UnparsedGraphemDescriptorsStr.erase(i,strlen ("EXPR_NO"));
-
-		while	(			(i < m_UnparsedGraphemDescriptorsStr.length())
-					&&		(isdigit((unsigned char)m_UnparsedGraphemDescriptorsStr[i]))
-				)
-		m_UnparsedGraphemDescriptorsStr.erase(i, 1);
-	};
 
 	for(int i = 0 ; i < GetHomonymsCount() ; i++ )
 		GetHomonym(i)->DeleteOborotMarks();
@@ -483,7 +464,7 @@ std::string CLemWord :: BuildGraphemDescr ()  const
 {
 	std::string result = " " + CGraLine::GetStringByDescriptors(m_GraDescrs);
 	if (HasDes(OEXPR1) && !m_MorphHomonyms.empty()) {
-		result += Format(" EXPR_NO%i", m_MorphHomonyms[0].m_OborotNo);
+		result += " EXPR=" + GetOborotRef(m_pOborDic, m_MorphHomonyms[0].m_OborotNo);
 	}
 	result += " " + m_UnparsedGraphemDescriptorsStr;
     return result;

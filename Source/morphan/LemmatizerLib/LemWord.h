@@ -25,6 +25,9 @@ public:
 	
 	std::string  m_UnparsedGraphemDescriptorsStr;
 
+	// the oborot dictionary of the graphematics, to print the oborot of the word as TITLE_SENSE (BuildGraphemDescr)
+	const CDictionary* m_pOborDic = nullptr;
+
 	// input word form
 	std::string m_strWord;
 
