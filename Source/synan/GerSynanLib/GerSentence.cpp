@@ -4,6 +4,13 @@
 #include "GerFormatCaller.h"
 #include "GerWord.h"
 
+// the second character of a utf-8 word is a lowercase German letter (before, the second byte of the utf-8 string was
+// checked as a cp1252 byte: wrong for "Ü..." and the like)
+static bool IsLowerSecondChar(const std::string& word_utf8) {
+	std::string s8;
+	return convert_from_utf8_strict(word_utf8, morphGerman, s8) && s8.length() > 1 && is_lower_alpha((BYTE)s8[1], morphGerman);
+}
+
 
 
 CSentence* NewSentenceGerman (const CSyntaxOpt* pSyntaxOptions)
@@ -168,7 +175,7 @@ void CGerSentence::DeleteHomonymsUsingGrossSchriebung()
 
 			if	(		H.HasGrammem (gAbbreviation)
 					&&	(W.m_strWord.length() > 1)
-					&&  is_lower_alpha(W.m_strWord[1], morphGerman)
+					&&  IsLowerSecondChar(W.m_strWord)
 				)
 			{
 				/*
