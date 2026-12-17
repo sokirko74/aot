@@ -473,7 +473,7 @@ void CStructDictHolder::GetLexFuncts(size_t UnitNo, std::vector<CLexicalFunction
 									   отрезать все, что стоит после "+" нужно только, если
 									   мы имеем дело с английским словарем
 									*/
-									if (is_english_alpha((BYTE)S[0]))
+									if ((BYTE)S[0] < 128 && is_english_alpha((BYTE)S[0]))   //-- S is utf-8, an ASCII letter
 										S = S.substr(0, ii);
 
 									long UnitNo = pRossHolderObor->LocateUnit(S.c_str(), 1);
