@@ -27045,5 +27045,477 @@
                 "terms": []
             }
         ]
+    },
+    {
+        "input": "Наконец, вызвали дядю Романа.",
+        "comments": "// НАКОНЕЦ ВВОДН (обособлено), не Н: StatData НАКОНЕЦ ВВОДН 10000, модель не уверена",
+        "result": [
+            {
+                "analytical": [],
+                "groups": [
+                    {
+                        "start": 0,
+                        "last": 0,
+                        "words": "Наконец",
+                        "good_synvars": [
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "НАКОНЕЦ",
+                                        "morph_info": "ВВОДН ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "ВВОД"
+                            }
+                        ]
+                    },
+                    {
+                        "start": 0,
+                        "last": 5,
+                        "words": "Наконец , вызвали дядю Романа .",
+                        "good_synvars": [
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ВЫЗВАТЬ",
+                                        "morph_info": "Г дст,прш,мн,; ",
+                                        "modified_grammems": "дст,прш,мн,"
+                                    },
+                                    {
+                                        "lemma": "ДЯДЯ",
+                                        "morph_info": "С мр,вн,ед,; ",
+                                        "modified_grammems": "мр,вн,ед,"
+                                    },
+                                    {
+                                        "lemma": "РОМАН",
+                                        "morph_info": "С мр,рд,ед,; ",
+                                        "modified_grammems": "мр,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРЯМ_ДОП",
+                                        "words": "вызвали дядю"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ВЫЗВАТЬ",
+                                        "morph_info": "Г дст,прш,мн,; ",
+                                        "modified_grammems": "дст,прш,мн,"
+                                    },
+                                    {
+                                        "lemma": "ДЯДЯ",
+                                        "morph_info": "С мр,вн,ед,; ",
+                                        "modified_grammems": "мр,вн,ед,"
+                                    },
+                                    {
+                                        "lemma": "РОМАН",
+                                        "morph_info": "С мр,рд,ед,; ",
+                                        "modified_grammems": "мр,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРЯМ_ДОП",
+                                        "words": "вызвали дядю"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ВЫЗВАТЬ",
+                                        "morph_info": "Г дст,прш,мн,; ",
+                                        "modified_grammems": "дст,прш,мн,"
+                                    },
+                                    {
+                                        "lemma": "ДЯДЯ",
+                                        "morph_info": "С мр,вн,ед,; ",
+                                        "modified_grammems": "мр,вн,ед,"
+                                    },
+                                    {
+                                        "lemma": "РОМАН",
+                                        "morph_info": "С имя,мр,рд,ед,; имя,мр,вн,ед,; ",
+                                        "modified_grammems": "имя,мр,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРЯМ_ДОП",
+                                        "words": "вызвали дядю"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ВЫЗВАТЬ",
+                                        "morph_info": "Г дст,прш,мн,; ",
+                                        "modified_grammems": "дст,прш,мн,"
+                                    },
+                                    {
+                                        "lemma": "ДЯДЯ",
+                                        "morph_info": "С мр,вн,ед,; ",
+                                        "modified_grammems": "мр,вн,ед,"
+                                    },
+                                    {
+                                        "lemma": "РОМАН",
+                                        "morph_info": "С имя,мр,рд,ед,; имя,мр,вн,ед,; ",
+                                        "modified_grammems": "имя,мр,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРЯМ_ДОП",
+                                        "words": "вызвали дядю"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ВЫЗВАТЬ",
+                                        "morph_info": "Г дст,прш,мн,; ",
+                                        "modified_grammems": "дст,прш,мн,"
+                                    },
+                                    {
+                                        "lemma": "ДЯДЯ",
+                                        "morph_info": "С мр,вн,ед,; ",
+                                        "modified_grammems": "мр,вн,ед,"
+                                    },
+                                    {
+                                        "lemma": "РОМАН",
+                                        "morph_info": "С мр,рд,ед,; мр,вн,ед,; ",
+                                        "modified_grammems": "мр,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРЯМ_ДОП",
+                                        "words": "вызвали дядю"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ВЫЗВАТЬ",
+                                        "morph_info": "Г дст,прш,мн,; ",
+                                        "modified_grammems": "дст,прш,мн,"
+                                    },
+                                    {
+                                        "lemma": "ДЯДЯ",
+                                        "morph_info": "С мр,вн,ед,; ",
+                                        "modified_grammems": "мр,вн,ед,"
+                                    },
+                                    {
+                                        "lemma": "РОМАН",
+                                        "morph_info": "С мр,рд,ед,; мр,вн,ед,; ",
+                                        "modified_grammems": "мр,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРЯМ_ДОП",
+                                        "words": "вызвали дядю"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ВЫЗВАТЬ",
+                                        "morph_info": "Г дст,прш,мн,; ",
+                                        "modified_grammems": "дст,прш,мн,"
+                                    },
+                                    {
+                                        "lemma": "ДЯДЯ",
+                                        "morph_info": "С мр,вн,ед,; ",
+                                        "modified_grammems": "мр,вн,ед,"
+                                    },
+                                    {
+                                        "lemma": "РОМАНА",
+                                        "morph_info": "С имя,жр,им,ед,; ",
+                                        "modified_grammems": "имя,жр,им,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРЯМ_ДОП",
+                                        "words": "вызвали дядю"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ВЫЗВАТЬ",
+                                        "morph_info": "Г дст,прш,мн,; ",
+                                        "modified_grammems": "дст,прш,мн,"
+                                    },
+                                    {
+                                        "lemma": "ДЯДЯ",
+                                        "morph_info": "С мр,вн,ед,; ",
+                                        "modified_grammems": "мр,вн,ед,"
+                                    },
+                                    {
+                                        "lemma": "РОМАНА",
+                                        "morph_info": "С имя,жр,им,ед,; ",
+                                        "modified_grammems": "имя,жр,им,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРЯМ_ДОП",
+                                        "words": "вызвали дядю"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            }
+                        ]
+                    }
+                ],
+                "relations": [
+                    {
+                        "src": "вызвали",
+                        "trg": "дядю",
+                        "name": "ПРЯМ_ДОП",
+                        "gramrel": "дст,пе,св,прш,мн,",
+                        "src_lemma": "ВЫЗВАТЬ",
+                        "src_grm": "дст,пе,св,прш,мн,",
+                        "trg_lemma": "ДЯДЯ",
+                        "trg_grm": "од,мр,вн,ед,"
+                    },
+                    {
+                        "src": "вызвали",
+                        "trg": "Наконец",
+                        "name": "ВВОДН_КЛАУЗА",
+                        "gramrel": "",
+                        "src_lemma": "ВЫЗВАТЬ",
+                        "src_grm": "дст,пе,св,прш,мн,",
+                        "trg_lemma": "НАКОНЕЦ",
+                        "trg_grm": ""
+                    }
+                ],
+                "terms": []
+            }
+        ]
+    },
+    {
+        "input": "Было, конечно, огорчительно.",
+        "comments": "// КОНЕЧНО ВВОДН, не ЧАСТ: StatData КОНЕЧНО ВВОДН 10000, модель не уверена",
+        "result": [
+            {
+                "analytical": [],
+                "groups": [
+                    {
+                        "start": 1,
+                        "last": 2,
+                        "words": ", конечно",
+                        "good_synvars": [
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "КОНЕЧНО",
+                                        "morph_info": "ВВОДН ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "ВВОД"
+                            }
+                        ]
+                    },
+                    {
+                        "start": 0,
+                        "last": 2,
+                        "words": "Было , конечно",
+                        "good_synvars": [
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "БЫТЬ",
+                                        "morph_info": "Г дст,прш,ср,ед,; ",
+                                        "modified_grammems": "дст,прш,ср,ед,"
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "БЫТЬ",
+                                        "morph_info": "Г дст,прш,ср,ед,; ",
+                                        "modified_grammems": "дст,прш,ср,ед,"
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            }
+                        ]
+                    },
+                    {
+                        "start": 3,
+                        "last": 5,
+                        "words": ", огорчительно .",
+                        "good_synvars": [
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ОГОРЧИТЕЛЬНЫЙ",
+                                        "morph_info": "КР_ПРИЛ но,од,ср,ед,; ",
+                                        "modified_grammems": "но,од,ср,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "КР_ПРИЛ"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ОГОРЧИТЕЛЬНО",
+                                        "morph_info": "ПРЕДК нст,; ",
+                                        "modified_grammems": "нст,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "ПРЕДК"
+                            }
+                        ]
+                    }
+                ],
+                "relations": [
+                    {
+                        "src": "Было",
+                        "trg": "конечно",
+                        "name": "ВВОДН_КЛАУЗА",
+                        "gramrel": "",
+                        "src_lemma": "БЫТЬ",
+                        "src_grm": "дст,нп,нс,прш,ср,ед,",
+                        "trg_lemma": "КОНЕЧНО",
+                        "trg_grm": ""
+                    }
+                ],
+                "terms": []
+            }
+        ]
     }
 ]
