@@ -27517,5 +27517,280 @@
                 "terms": []
             }
         ]
+    },
+    {
+        "input": "Вернее, обрывистой тропкой.",
+        "comments": "// ВЕРНЕЕ ВВОДН первым, не ВЕРНЫЙ П: StatData ВЕРНЕЕ ВВОДН 10000",
+        "result": [
+            {
+                "analytical": [],
+                "groups": [
+                    {
+                        "start": 0,
+                        "last": 0,
+                        "words": "Вернее",
+                        "good_synvars": [
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "ВЕРНЕЕ",
+                                        "morph_info": "ВВОДН ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "ВВОД"
+                            }
+                        ]
+                    },
+                    {
+                        "start": 0,
+                        "last": 4,
+                        "words": "Вернее , обрывистой тропкой .",
+                        "good_synvars": [
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ОБРЫВИСТЫЙ",
+                                        "morph_info": "П но,од,жр,тв,ед,; ",
+                                        "modified_grammems": "но,од,жр,тв,ед,"
+                                    },
+                                    {
+                                        "lemma": "ТРОПКА",
+                                        "morph_info": "С жр,тв,ед,; ",
+                                        "modified_grammems": "жр,тв,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРИЛ_СУЩ",
+                                        "words": "обрывистой тропкой"
+                                    }
+                                ],
+                                "clause_type": "EMPTY"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ОБРЫВИСТЫЙ",
+                                        "morph_info": "П но,од,жр,тв,ед,; ",
+                                        "modified_grammems": "но,од,жр,тв,ед,"
+                                    },
+                                    {
+                                        "lemma": "ТРОПКА",
+                                        "morph_info": "С жр,тв,ед,; ",
+                                        "modified_grammems": "жр,тв,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРИЛ_СУЩ",
+                                        "words": "обрывистой тропкой"
+                                    }
+                                ],
+                                "clause_type": "EMPTY"
+                            }
+                        ]
+                    }
+                ],
+                "relations": [
+                    {
+                        "src": "тропкой",
+                        "trg": "обрывистой",
+                        "name": "ПРИЛ_СУЩ",
+                        "gramrel": "жр,тв,ед,",
+                        "src_lemma": "ТРОПКА",
+                        "src_grm": "но,жр,тв,ед,",
+                        "trg_lemma": "ОБРЫВИСТЫЙ",
+                        "trg_grm": "кач,но,од,жр,тв,ед,"
+                    }
+                ],
+                "terms": []
+            }
+        ]
+    },
+    {
+        "input": "Пилота, видимо, начали мучить рефлексии.",
+        "comments": "// ВИДИМО ВВОДН первым, не ВИДЕТЬ КР_ПРИЧАСТИЕ: StatData ВИДИМО ВВОДН 10000",
+        "result": [
+            {
+                "analytical": [],
+                "groups": [
+                    {
+                        "start": 1,
+                        "last": 2,
+                        "words": ", видимо",
+                        "good_synvars": [
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ВИДИМО",
+                                        "morph_info": "ВВОДН ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "ВВОД"
+                            }
+                        ]
+                    },
+                    {
+                        "start": 0,
+                        "last": 7,
+                        "words": "Пилота , видимо , начали мучить рефлексии .",
+                        "good_synvars": [
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "ПИЛОТ",
+                                        "morph_info": "С мр,рд,ед,; мр,вн,ед,; ",
+                                        "modified_grammems": "мр,вн,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НАЧАТЬ",
+                                        "morph_info": "Г дст,прш,мн,; ",
+                                        "modified_grammems": "дст,прш,мн,"
+                                    },
+                                    {
+                                        "lemma": "МУЧИТЬ",
+                                        "morph_info": "ИНФИНИТИВ дст,; ",
+                                        "modified_grammems": "дст,"
+                                    },
+                                    {
+                                        "lemma": "РЕФЛЕКСИЯ",
+                                        "morph_info": "С жр,рд,ед,; жр,дт,ед,; жр,пр,ед,; жр,им,мн,; жр,вн,мн,; ",
+                                        "modified_grammems": "жр,пр,вн,дт,рд,им,ед,мн,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРЯМ_ДОП",
+                                        "words": "мучить рефлексии"
+                                    },
+                                    {
+                                        "type": "ПЕР_ГЛАГ_ИНФ",
+                                        "words": "начали мучить рефлексии"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "ПИЛОТ",
+                                        "morph_info": "С мр,рд,ед,; мр,вн,ед,; ",
+                                        "modified_grammems": "мр,вн,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НАЧАТЬ",
+                                        "morph_info": "Г дст,прш,мн,; ",
+                                        "modified_grammems": "дст,прш,мн,"
+                                    },
+                                    {
+                                        "lemma": "МУЧИТЬ",
+                                        "morph_info": "ИНФИНИТИВ дст,; ",
+                                        "modified_grammems": "дст,"
+                                    },
+                                    {
+                                        "lemma": "РЕФЛЕКСИЯ",
+                                        "morph_info": "С жр,рд,ед,; жр,дт,ед,; жр,пр,ед,; жр,им,мн,; жр,вн,мн,; ",
+                                        "modified_grammems": "жр,пр,вн,дт,рд,им,ед,мн,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРЯМ_ДОП",
+                                        "words": "мучить рефлексии"
+                                    },
+                                    {
+                                        "type": "ПЕР_ГЛАГ_ИНФ",
+                                        "words": "начали мучить рефлексии"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            }
+                        ]
+                    }
+                ],
+                "relations": [
+                    {
+                        "src": "начали",
+                        "trg": "мучить",
+                        "name": "ПЕР_ГЛАГ_ИНФ",
+                        "gramrel": "дст,пе,св,прш,мн,",
+                        "src_lemma": "НАЧАТЬ",
+                        "src_grm": "дст,пе,св,прш,мн,",
+                        "trg_lemma": "МУЧИТЬ",
+                        "trg_grm": "дст,пе,нс,"
+                    },
+                    {
+                        "src": "мучить",
+                        "trg": "рефлексии",
+                        "name": "ПРЯМ_ДОП",
+                        "gramrel": "дст,пе,нс,",
+                        "src_lemma": "МУЧИТЬ",
+                        "src_grm": "дст,пе,нс,",
+                        "trg_lemma": "РЕФЛЕКСИЯ",
+                        "trg_grm": "но,жр,пр,вн,дт,рд,им,ед,мн,"
+                    },
+                    {
+                        "src": "начали",
+                        "trg": "видимо",
+                        "name": "ВВОДН_КЛАУЗА",
+                        "gramrel": "",
+                        "src_lemma": "НАЧАТЬ",
+                        "src_grm": "дст,пе,св,прш,мн,",
+                        "trg_lemma": "ВИДИМО",
+                        "trg_grm": ""
+                    }
+                ],
+                "terms": []
+            }
+        ]
     }
 ]
