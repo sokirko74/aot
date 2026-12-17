@@ -30,7 +30,7 @@ bool CRusSentence::IsAdjDeclination (const CSynHomonym& H) const
 		if (  g & _QM(rSingular) )
 			if ( g & _QM(rGenitiv) )
 			{
-				std::string Form = Info.GetWordFormUtf8(k);
+				std::string Form = Info.GetWordForm(k);
 				if (bMasc)
 					return		endswith(Form, "ЕГО")
 							||  endswith(Form, "ОГО");

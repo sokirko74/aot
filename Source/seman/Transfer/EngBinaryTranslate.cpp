@@ -58,15 +58,15 @@ std::string translate_helper::create_form_by_id(long Id, grammems_mask_t eng_gra
 	bool bRes = GetEngLemmatizer()->CreateParadigmFromID(Id, Paradigm);
 	assert(bRes);
 	int count = Paradigm.GetCount();
-	LOGV << "lemma %s try to find a word form with grammems " << Paradigm.GetSrcNormUtf8().c_str(), GetEngGramTab()->GrammemsToStr(eng_grammems);
+	LOGV << "lemma %s try to find a word form with grammems " << Paradigm.GetSrcNorm().c_str(), GetEngGramTab()->GrammemsToStr(eng_grammems);
 	for (j = 0; j < count; j++)
 	{
 		if (GetEngGramTab()->FindGrammems(Paradigm.GetAncode(j).c_str(), eng_grammems))
 			break;
 	}
 	if (j == count) j = 0;
-	std::string res = Paradigm.GetWordFormUtf8(j);
-	MakeLowerUtf8(res);
+	std::string res = Paradigm.GetWordForm(j);
+	MakeLower(res);
 	return res;
 }
 
@@ -79,7 +79,7 @@ std::string translate_helper::create_norm_by_id(long EngId) const
 	CFormInfo p;
 	bool bRes = GetEngLemmatizer()->CreateParadigmFromID(EngId, p);
 	if (bRes && p.GetCount() > 0)
-		return p.GetWordFormUtf8(0);
+		return p.GetWordForm(0);
 	else
 		return "";
 }
@@ -231,7 +231,7 @@ void add_rel_operators(CEngSemNode& Node)
 								)
 							{
 								std::string s = Node.m_Words[WordNo].GetWord();
-								MakeLowerUtf8(s);
+								MakeLower(s);
 								Trim(s);
 								Node.m_Words[WordNo].AddPostfix(" and  " + s + " ");
 							};
@@ -454,14 +454,14 @@ uint32_t  translate_helper::GetParadigmIdByLemma(MorphLanguageEnum langua, std::
 	const CLemmatizer* lemmatizer = GetLemmatizer(langua);
 	const CAgramtab* GramTab = GetGramTab(langua);
 
-	MakeUpperUtf8(lemma);
+	MakeUpper(lemma);
 	
-	if (!lemmatizer->CheckABCUtf8(lemma))
+	if (!lemmatizer->CheckABC(lemma))
 		return UnknownParadigmId;
 
 	try
 	{
-		lemmatizer->CreateParadigmCollectionUtf8(true, lemma, true, false, ParadigmCollection);
+		lemmatizer->CreateParadigmCollection(true, lemma, true, false, ParadigmCollection);
 	}
 	catch (...)
 	{
@@ -548,7 +548,7 @@ std::string translate_helper::an_article_before(const std::string& _str) const
 bool translate_helper::starts_with(const std::string& s, const StringVector& starts) const
 {
 	std::string word = s;
-	MakeLowerUtf8(word);
+	MakeLower(word);
 	for (const auto& prefix : starts)
 	{
 		if (startswith(word, prefix)) {
@@ -599,7 +599,7 @@ struct CTransliteration {
 		};
 	}
 	std::string transliterate(std::string str) const {
-		MakeUpperUtf8(str);
+		MakeUpper(str);
 		auto wstr = utf8_to_wstring(str);
 		const std::u32string before_e = U"УЕЪЫАОЭЯИЬЮ";
 		std::string res;
@@ -658,7 +658,7 @@ void translate_helper::init_list_from_ross(const CStructDictHolder* RossHolder, 
 				)
 			{
 				std::string Item = RossHolder->GetRoss()->GetDomItemStr(i, 0);
-				MakeLowerUtf8(Item);
+				MakeLower(Item);
 				res.push_back(Item);
 			};
 }

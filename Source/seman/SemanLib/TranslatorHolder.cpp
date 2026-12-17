@@ -134,7 +134,7 @@ StringVector CTranslatorHolder::GetAspVerb(uint32_t ParadigmId, bool IsPerfectiv
         CFormInfo p;
         bool b = GetRusLemmatizer()->CreateParadigmFromID(paradigm_id, p);
         assert (b);
-        res.push_back(p.GetWordFormUtf8(0));
+        res.push_back(p.GetWordForm(0));
     };
 
     return res;
@@ -145,7 +145,7 @@ StringVector CTranslatorHolder::GetAspVerb(std::string verb, bool IsPerfective) 
     try {
 
         std::vector<CFormInfo> ParadigmCollection;
-        GetRusLemmatizer()->CreateParadigmCollectionUtf8(true, verb, false, false, ParadigmCollection);
+        GetRusLemmatizer()->CreateParadigmCollection(true, verb, false, false, ParadigmCollection);
 
         for (int i = 0; i < ParadigmCollection.size(); i++)
             if (GetRusGramTab()->GetPartOfSpeech(ParadigmCollection[i].GetSrcAncode().c_str()) == INFINITIVE) {
@@ -185,12 +185,12 @@ uint32_t CTranslatorHolder::GetFirstParadigmIdAndLemma(const MorphLanguageEnum l
     try {
 
         std::vector<CFormInfo> paradigms;
-        L->CreateParadigmCollectionUtf8(false, WordForm, false, false, paradigms);
+        L->CreateParadigmCollection(false, WordForm, false, false, paradigms);
         for (auto& p: paradigms) {
             std::string AnCode = p.GetAncode(0);
             part_of_speech_t POS = G->GetPartOfSpeech(AnCode.c_str());
             if (((1 << POS) & Poses) == Poses) {
-                ResultLemma = p.GetWordFormUtf8(0);
+                ResultLemma = p.GetWordForm(0);
                 return p.GetParadigmId();
             };
         };
@@ -211,7 +211,7 @@ uint32_t CTranslatorHolder::GetFirstParadigmId(const MorphLanguageEnum langua, s
     try {
 
         std::vector<CFormInfo> ParadigmCollection;
-        L->CreateParadigmCollectionUtf8(true, Lemma, false, false, ParadigmCollection);
+        L->CreateParadigmCollection(true, Lemma, false, false, ParadigmCollection);
 
 
         if (Poses == 0) {

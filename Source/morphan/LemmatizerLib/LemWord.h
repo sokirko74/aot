@@ -114,7 +114,7 @@ public:
 	void SetHomonymsDel(bool Value);
 	void DeleteAllHomonyms();
 	void SafeDeleteMarkedHomonyms();
-	bool LemmatizeFormUtf8(const std::string& s, const CLemmatizer* pLemmatizer);
+	bool LemmatizeForm(const std::string& s, const CLemmatizer* pLemmatizer);
 
 	bool IsFirstOfGraPair(EGraPairType type) const;
 	bool IsFirstOfGraPair() const;

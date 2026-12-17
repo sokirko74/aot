@@ -253,7 +253,7 @@ int CThesaurus::GetTerminIdBySingleWord(std::string WordStr) const
 	CInnerSynItem I;
 	I.m_ItemStr = WordStr;
 
-	MakeUpperUtf8(I.m_ItemStr);
+	MakeUpper(I.m_ItemStr);
 
 	for (std::vector<CInnerSynItem>::const_iterator It = lower_bound(m_SynItems.begin(), m_SynItems.end(), I);
 		(It < m_SynItems.end()) && (It->m_ItemStr == I.m_ItemStr);

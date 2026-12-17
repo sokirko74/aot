@@ -37,7 +37,7 @@ public:
     bool isThesRoss() const;
     int getThesId() const;
     // the entry string, thesaurus dictionaries contain termin ids instead of entries
-    std::string GetEntryStrUtf8(uint16_t UnitNo) const;
+    std::string GetEntryStr(uint16_t UnitNo) const;
 
     bool isReadOnly() const { return m_ReadOnly; }
     // changes the user (guest makes the dictionary read only)

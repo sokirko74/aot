@@ -1510,7 +1510,7 @@ void SetSpacesAndRegisterInSentence(std::string& str)
 	auto wstr = utf8_to_wstring(str);
 	for (size_t k = 0; k < wstr.size(); k++)
 		if (!std::iswpunct(wstr[k]))
-			if (IsUnicodeAlpha(wstr[k])) {
+			if (IsRussianOrGermanLetter(wstr[k])) {
 				wstr[k] = toupper_utf32(wstr[k]);
 				break;
 			}

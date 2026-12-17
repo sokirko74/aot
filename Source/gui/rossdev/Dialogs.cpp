@@ -36,7 +36,7 @@ PocketWindow::PocketWindow(const std::vector<PocketItem>& items, const QString& 
     m_Table->setColumnWidth(0, 250);
     for (int i = 0; i < (int)items.size(); i++) {
         auto& it = items[i];
-        m_Table->setItem(i, 0, new QTableWidgetItem(fromUtf8(it.m_Dict->GetEntryStrUtf8(it.m_UnitNo))));
+        m_Table->setItem(i, 0, new QTableWidgetItem(fromUtf8(it.m_Dict->GetEntryStr(it.m_UnitNo))));
         m_Table->setItem(i, 1, new QTableWidgetItem(QString::number(it.m_Dict->GetRoss()->GetUnitMeanNum(it.m_UnitNo))));
         m_Table->setItem(i, 2, new QTableWidgetItem(it.m_Dict->dictName()));
     }
@@ -137,7 +137,7 @@ void FindByStrDialog::accept() {
             }
             try {
                 A.ReadFromDictionary(UnitNo, false, true);
-                if (A.GetArticleStrUtf8().find(substr) != std::string::npos) {
+                if (A.GetArticleStr().find(substr) != std::string::npos) {
                     items.push_back({ dict, UnitNo });
                 }
             }

@@ -101,7 +101,7 @@ bool CRusOborDic::ReadOborDic (const CDictionary* piOborDic)
 		{
 			COborotForSyntax oborot;
 			oborot.m_OborotEntryStr = piOborDic->GetEntryStr(UnitNo);
-			MakeUpperUtf8(oborot.m_OborotEntryStr);
+			MakeUpper(oborot.m_OborotEntryStr);
 			oborot.m_AllPossibleDependCases = 0;
 			if (piOborDic->IsEmptyArticle(UnitNo)) {
 				m_Entries.push_back(oborot);

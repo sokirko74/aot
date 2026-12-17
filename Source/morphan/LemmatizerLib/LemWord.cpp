@@ -130,17 +130,17 @@ void CLemWord::SafeDeleteMarkedHomonyms()
 
 void CLemWord::CreateFromToken(const CGraLine& token) {
 	m_GraDescrs = token.GetDescriptors();
-	m_strWord = token.GetTokenUtf8();
-	m_strUpperWord = token.GetTokenUpperUtf8();
+	m_strWord = token.GetToken();
+	m_strUpperWord = token.GetTokenUpper();
 	m_LettersCount = token.GetLettersCount();
 	m_GraphematicalUnitOffset = token.GetInputOffset();
 	ProcessGraphematicalDescriptors();
 }
 
-bool CLemWord::LemmatizeFormUtf8(const std::string& s, const CLemmatizer* pLemmatizer)
+bool CLemWord::LemmatizeForm(const std::string& s, const CLemmatizer* pLemmatizer)
 {
 	std::vector<CFormInfo> Paradigms;
-	if (!pLemmatizer->CreateParadigmCollectionUtf8(false, s, false, false, Paradigms)) return false;
+	if (!pLemmatizer->CreateParadigmCollection(false, s, false, false, Paradigms)) return false;
 	if (Paradigms.empty()) return false;
 	DeleteAllHomonyms();
 	for (size_t i = 0; i < Paradigms.size(); i++)
@@ -375,7 +375,7 @@ void	CLemWord::SetWordStr (std::string NewValue)
 {
 	m_strWord = NewValue;
 	m_strUpperWord =  NewValue;
-	MakeUpperUtf8(m_strUpperWord);
+	MakeUpper(m_strUpperWord);
 	m_LettersCount = CountLettersInUtf8(NewValue);
 	
 };

@@ -51,14 +51,14 @@ void CEngSemWord::fix_case()
 {
 	if (m_WordStr.empty() || m_bDoNotChangeForm) return;
 	if (m_CharCase == UpUp) {
-		MakeUpperUtf8(m_WordStr);
+		MakeUpper(m_WordStr);
 	}
 	else if ((m_CharCase == UpLow) || HasOneGrammem(eProper))
 	{
-		MakeTitleUtf8(m_WordStr);
+		MakeTitle(m_WordStr);
 	}
 	else {
-		MakeLowerUtf8(m_WordStr);
+		MakeLower(m_WordStr);
 	}
 }
 

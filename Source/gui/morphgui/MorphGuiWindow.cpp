@@ -53,7 +53,7 @@ static QString getAccentedForms(const CFormInfo& paradigm, const QString& form, 
     QString result;
     QString upperForm = form.toUpper();
     for (uint16_t i = 0; i < paradigm.GetCount(); i++) {
-        QString s = fromUtf8(paradigm.GetWordFormUtf8(i));
+        QString s = fromUtf8(paradigm.GetWordForm(i));
         if (s != upperForm) {
             continue;
         }
@@ -181,7 +181,7 @@ bool MorphGuiWindow::buildParadigmsForOneLanguage(MorphLanguageEnum langua, cons
         }
     }
     else {
-        lemmatizer->CreateParadigmCollectionUtf8(false, src.toUtf8().constData(), src[0].isUpper(), true, paradigms);
+        lemmatizer->CreateParadigmCollection(false, src.toUtf8().constData(), src[0].isUpper(), true, paradigms);
     }
 
     bool foundSomething = false;
@@ -206,7 +206,7 @@ bool MorphGuiWindow::buildParadigmsForOneLanguage(MorphLanguageEnum langua, cons
             setText(ColumnAccents, getAccentedForms(paradigm, src, langua));
         }
         else {
-            setText(ColumnId, fromUtf8(paradigm.GetSrcNormUtf8()));
+            setText(ColumnId, fromUtf8(paradigm.GetSrcNorm()));
         }
 
         std::string typeAncode = paradigm.GetCommonAncode();
@@ -216,7 +216,7 @@ bool MorphGuiWindow::buildParadigmsForOneLanguage(MorphLanguageEnum langua, cons
             setText(ColumnType, fromUtf8(gramtab->GrammemsToStr(grammems)));
         }
 
-        setText(ColumnNorm, fromUtf8(paradigm.GetWordFormUtf8(0)));
+        setText(ColumnNorm, fromUtf8(paradigm.GetWordForm(0)));
         QString ancode;
         try {
             ancode = fromUtf8(paradigm.GetSrcAncode());

@@ -506,7 +506,7 @@ void UnitDisruptedConjunctions(CRusSemStructure& R, long ClauseNo)
 			R.m_Nodes[i].DelAllInterps();
 
 			std::string UnitStr = W.m_Lemma;
-			MakeLowerUtf8(UnitStr);
+			MakeLower(UnitStr);
 			uint16_t UnitNo = R.GetRossHolder(Ross)->LocateUnit(UnitStr.c_str(), 1);
 			if (UnitNo != ErrUnitNo)
 				for (long j = UnitNo; UnitStr == R.GetRoss(Ross)->GetEntryStr(j); j++)
@@ -1204,7 +1204,7 @@ bool CRusSemStructure::SetLemmasToReplace(std::string LemmasToReplace)
 {
 	m_SynthLemmaToReplace.clear();
 
-	MakeUpperUtf8(LemmasToReplace);
+	MakeUpper(LemmasToReplace);
 	StringTokenizer tok(LemmasToReplace.c_str(), ";");
 	while (tok())
 	{

@@ -62,7 +62,7 @@ public:
     void open(bool runAccentWizard = false);
 
     std::string getSavedLemma() const;
-    std::string getLemmaUtf8() const;
+    std::string getLemma() const;
     std::string getBase() const;
 
     // reads controls into fields (save = true) or writes fields to controls (save = false)

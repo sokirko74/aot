@@ -865,14 +865,14 @@ long CRusSemStructure::IsLexFetAgree(long NodeNo) const
 	if (m_Nodes[NodeNo].GetType() == CollocRoss)
 	{
 		Lemmas.push_back(GetRoss(CollocRoss)->GetEntryStr(m_Nodes[NodeNo].GetUnitNo()));
-		MakeUpperUtf8(Lemmas.back());
+		MakeUpper(Lemmas.back());
 	};
 
 	if (m_Nodes[NodeNo].IsPrimitive())
 		for (long j = 0; j < m_Nodes[NodeNo].m_Words[0].m_WordEquals.size(); j++)
 		{
 			Lemmas.push_back(m_Nodes[NodeNo].m_Words[0].m_WordEquals[j]);
-			MakeUpperUtf8(Lemmas.back());
+			MakeUpper(Lemmas.back());
 		};
 
 	for (auto& lem: Lemmas)

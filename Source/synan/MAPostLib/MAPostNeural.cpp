@@ -14,7 +14,7 @@ std::string replace_all(std::string s, const std::string& from, const std::strin
 
 // the lemma as in the vocabulary of the model: upper case, Ё -> Е
 std::string norm_lemma(std::string s) {
-    MakeUpperUtf8(s);
+    MakeUpper(s);
     return replace_all(s, "Ё", "Е");
 }
 
@@ -78,14 +78,14 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
         if (!w.m_bWord || w.GetHomonymsCount() == 0 || w.m_bKeepHomonyms)
             continue;
         std::string form = w.m_strWord;
-        MakeLowerUtf8(form);
+        MakeLower(form);
         form = replace_all(form, "ё", "е");
         std::vector<CFormInfo> paradigms;
-        m_pRusLemmatizer->CreateParadigmCollectionUtf8(false, form, false, true, paradigms);
+        m_pRusLemmatizer->CreateParadigmCollection(false, form, false, true, paradigms);
         for (auto& f : paradigms) {
             if (!f.m_bFound)
                 continue;
-            std::string lemma = norm_lemma(f.GetWordFormUtf8(0));
+            std::string lemma = norm_lemma(f.GetWordForm(0));
             std::string codes = f.GetSrcAncode();
             part_of_speech_t pos = gramtab->GetPartOfSpeech(codes.c_str());
             for (size_t k = 0; k + 1 < codes.size(); k += 2) {

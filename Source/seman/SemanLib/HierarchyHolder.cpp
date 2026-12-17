@@ -94,7 +94,7 @@ void CHierarchyHolder::WriteToRoss(std::string Entry)
 	UnitNo = GetRoss()->InsertUnit(EntryName.c_str(), 1);
 	CTempArticle A(const_cast<CDictionary*>(GetRoss()));
 	A.ReadFromDictionary(UnitNo, true, false);
-	A.ReadFromUtf8String(Entry.c_str());
+	A.ReadFromString(Entry.c_str());
 	A.WriteToDictionary();
 };
 

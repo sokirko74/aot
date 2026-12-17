@@ -5,10 +5,10 @@
 
 bool CMAPost::is_russian_numeral(std::string& word) const {
 	std::vector<CFormInfo> Paradigms;
-	m_pRusLemmatizer->CreateParadigmCollectionUtf8(false, word, false, false, Paradigms);
+	m_pRusLemmatizer->CreateParadigmCollection(false, word, false, false, Paradigms);
 	for (auto& p : Paradigms)
 	{
-		auto form = p.GetWordFormUtf8(0);
+		auto form = p.GetWordForm(0);
 		if (RussianNumerals.CheckIsNumeral(form)) {
 			return true;
 		}
@@ -20,7 +20,7 @@ std::string CMAPost::GetSimilarNumAncode(const std::string& Lemma, const std::st
 {
 	if (Lemma.length() == 0) return "";
 	std::vector<CFormInfo> Paradigms;
-	m_pRusLemmatizer->CreateParadigmCollectionUtf8(false, Lemma, false, false, Paradigms);
+	m_pRusLemmatizer->CreateParadigmCollection(false, Lemma, false, false, Paradigms);
 	if (Paradigms.size() == 0) return ""; // например, нету в Ё-словаре слова ЧЕТВЕРТЫЙ
 	// ищем числительное
 	long k = 0;
@@ -43,8 +43,8 @@ std::string CMAPost::GetSimilarNumAncode(const std::string& Lemma, const std::st
 	std::string AnCodes;
 	for (k = 0; k < P.GetCount(); k++)
 	{
-		std::string Form = P.GetWordFormUtf8(k);
-		MakeLowerUtf8(Form);
+		std::string Form = P.GetWordForm(k);
+		MakeLower(Form);
 		if (IsNoun && Form != Lemma && m_AbbrIndeclGramCodes.find(P.GetAncode(k)) != m_AbbrIndeclGramCodes.end())
             // 1000 - не аббр, "свыше 1000 человек"
 			continue;
@@ -81,7 +81,7 @@ void CMAPost::Cifrdef()
 		if (W.IsInOborot()) continue;
 
 		// Доллары
-		if (!isdigit((BYTE)W.m_strWord[0]) && !(foundHyp && CheckRussianUtf8(W.m_strWord.substr(hyp))))
+		if (!isdigit((BYTE)W.m_strWord[0]) && !(foundHyp && IsRussianWord(W.m_strWord.substr(hyp))))
 			if (dollar == prev_it)//$9,4 млрд
 			{
 				if (is_russian_numeral(W.m_strWord)) {
@@ -94,14 +94,14 @@ void CMAPost::Cifrdef()
 				}
 			}
 			else
-				if (isdigit((BYTE)W.m_strWord.back()) && foundHyp && CheckRussianUtf8(W.m_strWord.substr(0, hyp)))
+				if (isdigit((BYTE)W.m_strWord.back()) && foundHyp && IsRussianWord(W.m_strWord.substr(0, hyp)))
 				{
 					W.DelDes(ONumChar);
 					W.AddDes(ORLE);
 					W.DeleteAllHomonyms();
 					CHomonym* pNew = W.AddNewHomonym();
 					std::vector<CFormInfo> paradigms;
-					m_pRusLemmatizer->CreateParadigmCollectionUtf8(false, W.m_strWord.substr(0, hyp), false, false, paradigms);
+					m_pRusLemmatizer->CreateParadigmCollection(false, W.m_strWord.substr(0, hyp), false, false, paradigms);
 					pNew->SetLemma(W.m_strUpperWord);
 					if (!paradigms.empty()) // плутония-238
 					{
@@ -160,7 +160,7 @@ void CMAPost::Cifrdef()
 		};
 		if (numeral == nullptr)  continue;
 
-		MakeLowerUtf8(Flexia);
+		MakeLower(Flexia);
 		std::string AnCodes = GetSimilarNumAncode(numeral->m_Cardinal, Flexia, numeral->m_bNoun);
 		if (AnCodes.empty() && Flexia != "")
 			AnCodes = GetSimilarNumAncode(numeral->m_Ordinal, Flexia, numeral->m_bNoun);
@@ -189,7 +189,7 @@ void CMAPost::Cifrdef()
 		if (AnCodes.empty() && AnCodes0.empty())
 		{
 			// "20-летний"
-			if (W.LemmatizeFormUtf8(Flexia, m_pRusLemmatizer))
+			if (W.LemmatizeForm(Flexia, m_pRusLemmatizer))
 			{
 				W.DelDes(ONumChar);
 				W.AddDes(ORLE);
@@ -243,7 +243,7 @@ void CMAPost::Cifrdef()
 					W2.m_strUpperWord = W2.m_strWord = "№";
 					pH->SetLemma("НОМЕР");
 				}
-				m_pRusLemmatizer->CreateParadigmCollectionUtf8(true, pH->GetLemma(), true, false, Paradigms);
+				m_pRusLemmatizer->CreateParadigmCollection(true, pH->GetLemma(), true, false, Paradigms);
 				pH->m_lPradigmID = Paradigms[0].GetParadigmId();
 				pH->m_SearchStatus = DictionaryWord;
 				pH->InitAncodePattern();

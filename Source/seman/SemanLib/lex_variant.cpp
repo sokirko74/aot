@@ -59,7 +59,7 @@ bool CRusSemStructure::VerbCanBeWithoutReflexiveSuffix(std::string lemma) const 
     if (!HasReflexiveSuffix(lemma)) return false;
     lemma.erase(lemma.length() - ReflexiveSuffixLen);
     std::vector<CFormInfo> ParadigmCollection;
-    m_pData->GetRusLemmatizer()->CreateParadigmCollectionUtf8(true, lemma, false, false, ParadigmCollection);
+    m_pData->GetRusLemmatizer()->CreateParadigmCollection(true, lemma, false, false, ParadigmCollection);
 
     for (auto& p: ParadigmCollection) {
         part_of_speech_t POS = m_pData->GetRusGramTab()->GetPartOfSpeech(p.GetAncode(0).c_str());
@@ -96,7 +96,7 @@ std::string CRusSemStructure::GetNormOfParticiple(const CRusSemWord &W) const {
     };
     if (k == Paradigm.GetCount()) return "error_!";
 
-    return Paradigm.GetWordFormUtf8(k);
+    return Paradigm.GetWordForm(k);
 };
 
 
@@ -104,7 +104,7 @@ uint16_t CRusSemStructure::GetInterpWithoutPrefix(CRusSemWord &W) const {
     for (auto& p : Prefixes)
         if (startswith(W.m_Lemma, p.m_Prefix)) {
             std::string UnitStr = W.m_Lemma.substr(p.m_Prefix.length());
-            MakeLowerUtf8(UnitStr);
+            MakeLower(UnitStr);
             uint16_t UnitNo = GetRossHolder(Ross)->LocateUnit(UnitStr.c_str(), 1);
             if (UnitNo == ErrUnitNo) continue;
 
@@ -139,7 +139,7 @@ void CRusSemStructure::InitInterps(CRusSemWord &W, bool PassiveForm, long Clause
                 (W.m_Poses & (1 << PARTICIPLE_SHORT))
                 ) {
             UnitStr = GetNormOfParticiple(W);
-            MakeLowerUtf8(UnitStr);
+            MakeLower(UnitStr);
             UnitNo = GetRossHolder(Ross)->LocateUnit(UnitStr.c_str(), 1);
             /*
             (1)	Там	были лица, не заинтересованные в нормализации обстановки
@@ -156,7 +156,7 @@ void CRusSemStructure::InitInterps(CRusSemWord &W, bool PassiveForm, long Clause
 
         if (UnitNo == ErrUnitNo) {
             UnitStr = W.m_Lemma;
-            MakeLowerUtf8(UnitStr);
+            MakeLower(UnitStr);
         };
 
         bool bHasSuffixFemine = true;
@@ -171,7 +171,7 @@ void CRusSemStructure::InitInterps(CRusSemWord &W, bool PassiveForm, long Clause
         if (UnitNo == ErrUnitNo)
             for (auto& s: W.m_WordEquals) {
                 UnitStr = s;
-                MakeLowerUtf8(UnitStr);
+                MakeLower(UnitStr);
                 UnitNo = GetRossHolder(Ross)->LocateUnit(UnitStr.c_str(), 1);
                 if (UnitNo != ErrUnitNo) break;
             };
@@ -412,7 +412,7 @@ CRusSemNode CRusSemStructure::CreatePrimitiveNode(size_t WordNo) {
             bool bRes = m_pData->GetRusLemmatizer()->CreateParadigmFromID(ParadigmId, Paradigm);
             assert (bRes);
             SemWord.m_ParadigmId = ParadigmId;
-            SemWord.m_Lemma = Paradigm.GetWordFormUtf8(0);
+            SemWord.m_Lemma = Paradigm.GetWordForm(0);
             SemWord.m_Poses = (1 << ADV);
             SemWord.SetFormGrammems(0);
             GramCodes = "";
@@ -440,7 +440,7 @@ CRusSemNode CRusSemStructure::CreatePrimitiveNode(size_t WordNo) {
         CFormInfo P;
         if (m_pData->GetRusLemmatizer()->CreateParadigmFromID(H.m_AdjectiveParadigmId, P)) {
             SemWord.m_ParadigmId = H.m_AdjectiveParadigmId;
-            SemWord.m_Lemma = P.GetWordFormUtf8(0);
+            SemWord.m_Lemma = P.GetWordForm(0);
             SemWord.m_bAdverbFromAdjective = true;
         }
     };
@@ -523,7 +523,7 @@ bool CRusSemStructure::HasAuxiliaryPOS(std::string lemma) const {
 
 
     std::vector<CFormInfo> ParadigmCollection;
-    m_pData->GetRusLemmatizer()->CreateParadigmCollectionUtf8(true, lemma, true, false, ParadigmCollection);
+    m_pData->GetRusLemmatizer()->CreateParadigmCollection(true, lemma, true, false, ParadigmCollection);
     for (auto& p: ParadigmCollection) {
         std::string ancode = p.GetSrcAncode();
         BYTE POS = m_pData->GetRusGramTab()->GetPartOfSpeech(ancode.c_str());
@@ -541,7 +541,7 @@ bool CRusSemStructure::HasAuxiliaryPOS(std::string lemma) const {
 
 void CRusSemStructure::GetMaxWordWeightByLemma(std::string lemma, CRusSemWord &SemWord) const {
     std::vector<CFormInfo> paradigms;
-    m_pData->GetRusLemmatizer()->CreateParadigmCollectionUtf8(true, lemma, true, false, paradigms);
+    m_pData->GetRusLemmatizer()->CreateParadigmCollection(true, lemma, true, false, paradigms);
     for (auto& p : paradigms) {
         if (SemWord.m_WordWeight < p.GetWordWeight())
             SemWord.m_WordWeight = p.GetWordWeight();
@@ -979,12 +979,12 @@ CRusSemNode Create_EST_Node(CRusSemStructure &R, long ClauseNo) {
     const CLemmatizer *P = R.m_pData->GetRusLemmatizer();
 
     std::vector<CFormInfo> paradigms;
-    P->CreateParadigmCollectionUtf8(false, "есть", false, false, paradigms);
+    P->CreateParadigmCollection(false, "есть", false, false, paradigms);
 
 
     assert (!paradigms.empty());
     for (auto& p : paradigms) {
-        if (p.GetWordFormUtf8(0) == "БЫТЬ") {
+        if (p.GetWordForm(0) == "БЫТЬ") {
             std::string GramCodes = p.GetSrcAncode();
             CRusSemWord SemWord(-1, "БЫТЬ");
             uint64_t dummy = R.m_pData->GetRusGramTab()->GetAllGrammems(GramCodes.c_str());

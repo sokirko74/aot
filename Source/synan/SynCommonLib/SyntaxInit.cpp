@@ -105,7 +105,7 @@ StringHashSet CollectLowerTerms(const CThesaurus* Thes, std::string conceptStr, 
     for (auto i : Thes->QueryLowerTermins("PROF", lang))
     {
         std::string terminStr = Thes->m_Termins[i].m_TerminStr;
-        MakeLowerUtf8(terminStr);
+        MakeLower(terminStr);
         lowerTerms.insert(terminStr);
     };
     return lowerTerms;

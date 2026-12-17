@@ -247,7 +247,7 @@ void CSentence::FindTermins()
 					
 					if( !strLemma.size() )
 						continue;
-					MakeUpperUtf8(strLemma);
+					MakeUpper(strLemma);
 					pred.SetStringToCompare(strLemma.c_str());					
 
 					// Ищем термины, которые начинаются со слова strLemma

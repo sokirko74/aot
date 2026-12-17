@@ -118,9 +118,9 @@ interp_t CBigramsCreator::GetTokensBySentences(CGraphmatFile& Graphan)
 		{
 			if (IsBigramToken(Graphan.GetUnits()[k]) )
 			{
-				std::string s = Graphan.GetTokenUtf8(k);
+				std::string s = Graphan.GetToken(k);
 				if (!s.empty()) {
-                    MakeUpperUtf8(s);
+                    MakeUpper(s);
 					sentence.push_back(s);
 				}
 			}

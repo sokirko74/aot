@@ -57,7 +57,7 @@ QVariant WordListModel::data(const QModelIndex& index, int role) const {
         return QVariant();
     }
     switch (index.column()) {
-        case 0: return fromUtf8(m_Dict->GetEntryStrUtf8(UnitNo));
+        case 0: return fromUtf8(m_Dict->GetEntryStr(UnitNo));
         case 1: return ross->GetUnitMeanNum(UnitNo);
         case 2: {
             auto c = ross->GetCommentsByUnitId(ross->GetEntries()[UnitNo].m_EntryId);
@@ -229,7 +229,7 @@ void WordListWindow::buildIndex() {
         // termins are sorted by their strings
         std::vector<std::pair<std::string, uint16_t>> termins;
         for (auto i : m_Index) {
-            termins.push_back({ m_Dict->GetEntryStrUtf8(i), i });
+            termins.push_back({ m_Dict->GetEntryStr(i), i });
         }
         std::sort(termins.begin(), termins.end());
         m_Index.clear();
@@ -297,7 +297,7 @@ void WordListWindow::onLocatorChanged(const QString& text) {
     if (m_Dict->isThesRoss()) {
         std::string s = toUtf8(text);
         for (size_t k = 0; k < m_Index.size(); k++) {
-            if (m_Dict->GetEntryStrUtf8(m_Index[k]) >= s) {
+            if (m_Dict->GetEntryStr(m_Index[k]) >= s) {
                 m_Table->selectRow((int)k);
                 m_Table->scrollTo(m_Model->index((int)k, 0), QAbstractItemView::PositionAtTop);
                 break;
@@ -333,7 +333,7 @@ void WordListWindow::onAdd() {
             ross->SetUnitEditor(UnitNo, m_Dict->author().c_str());
             CTempArticle A(ross);
             A.ReadFromDictionary(UnitNo, true, false);
-            A.ReadFromUtf8String(article.c_str());
+            A.ReadFromString(article.c_str());
             A.WriteToDictionary();
             return UnitNo;
         };
@@ -374,7 +374,7 @@ void WordListWindow::onDelete() {
     if (!getSelectedUnitNo(UnitNo)) {
         return;
     }
-    QString q = QString("Delete entry %1%2 ?").arg(fromUtf8(m_Dict->GetEntryStrUtf8(UnitNo))).arg(m_Dict->GetRoss()->GetUnitMeanNum(UnitNo));
+    QString q = QString("Delete entry %1%2 ?").arg(fromUtf8(m_Dict->GetEntryStr(UnitNo))).arg(m_Dict->GetRoss()->GetUnitMeanNum(UnitNo));
     if (QMessageBox::question(this, "RossDev", q, QMessageBox::Ok | QMessageBox::Cancel) != QMessageBox::Ok) {
         return;
     }
@@ -525,7 +525,7 @@ void WordListWindow::onSaveWordlist() {
     }
     out << exportHeader(m_Dict, m_Index.size(), isFiltered());
     for (auto u : m_Index) {
-        out << m_Dict->GetEntryStrUtf8(u) << " " << (int)m_Dict->GetRoss()->GetUnitMeanNum(u) << "\r\n";
+        out << m_Dict->GetEntryStr(u) << " " << (int)m_Dict->GetRoss()->GetUnitMeanNum(u) << "\r\n";
     }
 }
 
@@ -546,7 +546,7 @@ void WordListWindow::onSaveRossToTxt() {
         out << "============\r\n" << m_Dict->GetRoss()->GetUnitTextHeader(u);
         try {
             A.ReadFromDictionary(u, false, true);
-            out << A.GetArticleStrUtf8();
+            out << A.GetArticleStr();
         }
         catch (...) {
             out << "Error! Cannot get the article\r\n";
@@ -579,7 +579,7 @@ void WordListWindow::onSearchByArticle() {
         }
     }
     QApplication::restoreOverrideCursor();
-    MainWindow::instance()->openPocket(items, QString("dictionary entry %1%2").arg(fromUtf8(m_Dict->GetEntryStrUtf8(UnitNo))).arg(ross->GetUnitMeanNum(UnitNo)));
+    MainWindow::instance()->openPocket(items, QString("dictionary entry %1%2").arg(fromUtf8(m_Dict->GetEntryStr(UnitNo))).arg(ross->GetUnitMeanNum(UnitNo)));
 }
 
 void WordListWindow::onStatisticFieldValue() {

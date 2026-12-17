@@ -317,13 +317,13 @@ void CRusSentence::CutPrefixEksAndVize() {
 
 
         std::vector<CFormInfo> Paradigms;
-        GetOpt()->GetLemmatizer()->CreateParadigmCollectionUtf8(false, word, false, false, Paradigms);
+        GetOpt()->GetLemmatizer()->CreateParadigmCollection(false, word, false, false, Paradigms);
 
         if (Paradigms.empty()) continue;
 
         std::vector<CSynHomonym> vec_Homonyms;
         for (auto& p : Paradigms) {
-            std::string sLemma = p.GetWordFormUtf8(0);
+            std::string sLemma = p.GetWordForm(0);
             if (!GetOpt()->m_Professions.has_lemma(sLemma))
                 continue;
             CSynHomonym NewHom(morphRussian);
@@ -731,7 +731,7 @@ void CRusSentence::CloneHomonymsForOborots() {
             for (int j = i; j < m_Words.size(); j++) {
                 //"судя по многочисленным фак
                 std::string title = GetOpt()->GetOborDic()->m_Entries[m_Words[j].m_Homonyms[0].m_OborotNo].m_OborotEntryStr;
-                MakeUpperUtf8(title);
+                MakeUpper(title);
                 int b = title.find(m_Words[j].m_strUpperWord + "(");
                 if (b != -1) {
                     b += m_Words[j].m_strUpperWord.length();

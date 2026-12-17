@@ -741,7 +741,7 @@ bool CRusSemStructure::TryClauseCHTOBY_GG(long ClauseRuleNo, long ClauseNo1, lon
 		if (Nodes2.size() != 2) return false;
 		long RootNodeNo2 = Nodes2[Nodes2.size() - 1];
 
-		MakeLowerUtf8(ConjStr);
+		MakeLower(ConjStr);
 		std::string SynFet1 = std::string(ConjStr) + std::string("+ГГ");
 		std::string SynFet2 = std::string(ConjStr) + std::string("+инф");
 		std::string SynFet3 = std::string(ConjStr) + std::string("+ГГ_прш");
@@ -1102,7 +1102,7 @@ CRusSemNode  CRusSemStructure::CreatePronounByLemma(std::string Lemma)
 {
 	const CLemmatizer* P = m_pData->GetRusLemmatizer();
 	std::vector<CFormInfo> ParadigmCollection;
-	P->CreateParadigmCollectionUtf8(true, Lemma, false, false, ParadigmCollection);
+	P->CreateParadigmCollection(true, Lemma, false, false, ParadigmCollection);
 	assert(!ParadigmCollection.empty());
 	std::string GramCodes = ParadigmCollection[0].GetSrcAncode();
 	grammems_mask_t Grammems = m_pData->GetRusGramTab()->GetAllGrammems(GramCodes.c_str());
@@ -1122,7 +1122,7 @@ CRusSemNode  CRusSemStructure::CreatePronounByLemma(std::string Lemma)
 	N.m_GramCodes = GramCodes;
 	N.m_SynGroupTypeStr = "";
 	N.SetMainWordNo(0);
-	MakeLowerUtf8(Lemma);
+	MakeLower(Lemma);
 	CDictUnitInterp I;
 	I.m_UnitNo = GetRossHolder(Ross)->LocateUnit(Lemma.c_str(), 1);
 	I.m_DictType = Ross;

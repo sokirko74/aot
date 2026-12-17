@@ -209,7 +209,7 @@ bool CEngSynthes::lemma_is_demonstrative_pronoun (std::string Lemma) const
   try
   {
 	std::vector<CFormInfo> ParadigmCollection; 
-	E.m_pData->GetEngLemmatizer()->CreateParadigmCollectionUtf8(true, Lemma, false, false, ParadigmCollection);
+	E.m_pData->GetEngLemmatizer()->CreateParadigmCollection(true, Lemma, false, false, ParadigmCollection);
 
 	for(int i = 0; i < ParadigmCollection.size(); i++)
 	{

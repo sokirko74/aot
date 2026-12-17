@@ -112,7 +112,7 @@ int RossDictionary::getThesId() const {
     return GetThesIdByRossId(m_RossId);
 }
 
-std::string RossDictionary::GetEntryStrUtf8(uint16_t UnitNo) const {
+std::string RossDictionary::GetEntryStr(uint16_t UnitNo) const {
     std::string entry = GetRoss()->GetEntryStr(UnitNo);
     if (!isThesRoss()) {
         return entry;

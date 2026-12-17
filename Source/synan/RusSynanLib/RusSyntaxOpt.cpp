@@ -84,8 +84,8 @@ void CRusSyntaxOpt::DestroyOptions() {
 };
 
 
-static void BuildArticleFromUtf8String(CDictionary *piRossDict, std::string s, CTempArticle &A1) {
-    A1.ReadFromUtf8String(s.c_str());
+static void BuildArticleFromString(CDictionary *piRossDict, std::string s, CTempArticle &A1) {
+    A1.ReadFromString(s.c_str());
 };
 
 
@@ -100,13 +100,13 @@ void CRusSyntaxOpt::LoadFromRoss(CDictionary *piRossDict) {
         m_SynDependOnAdj.set_poses(_QM(ADV));
 
         CTempArticle A1(piRossDict);
-        A1.ReadFromUtf8String("GF = * НАР:нар_опр");
+        A1.ReadFromString("GF = * НАР:нар_опр");
 
         CTempArticle A2(piRossDict);
-        A2.ReadFromUtf8String("GF1 = * X!:НАР");
+        A2.ReadFromString("GF1 = * X!:НАР");
 
         CTempArticle A3(piRossDict);
-        A3.ReadFromUtf8String("GF1 = * X!:ПРИЛ");
+        A3.ReadFromString("GF1 = * X!:ПРИЛ");
 
 
         CTempArticle A(piRossDict);
@@ -159,7 +159,7 @@ void CRusSyntaxOpt::InitOptionsLanguageSpecific() {
     }
 
     std::vector<CFormInfo> Paradigms;
-    GetLemmatizer()->CreateParadigmCollectionUtf8(true, "нечего", false, false, Paradigms);
+    GetLemmatizer()->CreateParadigmCollection(true, "нечего", false, false, Paradigms);
 
     for (auto p: Paradigms) {
         BYTE POS = GetGramTab()->GetPartOfSpeech(p.GetAncode(0).c_str());

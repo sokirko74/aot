@@ -216,7 +216,7 @@ void CGrammarItem::AddAttribute(std::string Name, std::string Value, MorphLangua
 	else  if (Name == "form")
 	{
 		m_Token = Value;
-		MakeUpperUtf8(m_Token);
+		MakeUpper(m_Token);
 		m_ItemStrId = Value;
 
 		if ((m_TokenType == OTHER_TOKEN_TYPE) && !m_Token.empty())
@@ -237,18 +237,18 @@ void CGrammarItem::AddAttribute(std::string Name, std::string Value, MorphLangua
 				else
 					if (Language == morphRussian)
 					{
-						if (CheckRussianUtf8(m_Token))
+						if (IsRussianWord(m_Token))
 							m_TokenType = ORLE;
 					}
 					else if (Language == morphGerman)
 					{
-						if (CheckGermanUtf8(m_Token))
+						if (IsGermanWord(m_Token))
 							m_TokenType = OLLE;
 
 						else
 						{
 							LOGI << "use english abc for unknown language";
-							if (CheckEnglishUtf8(m_Token))
+							if (IsEnglishWord(m_Token))
 								m_TokenType = OLLE;
 						}
 					};

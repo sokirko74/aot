@@ -224,16 +224,16 @@ void CMAPost::ILeDefLe()
 		// `I-го`, `XX-го` are numerals already (Cifrdef): `го` (the interjection, the particle) is not the ending
 		if (W.HasPos(NUMERAL) || W.HasPos(NUMERAL_P)) continue;
 		// первая часть - латиница, второая - русская
-		if (!CheckEnglishUtf8(W.m_strWord.substr(0, hyp))) {
+		if (!IsEnglishWord(W.m_strWord.substr(0, hyp))) {
 			continue;
 		}
 
 		std::string after_hyp = W.m_strWord.substr(hyp + 1);
-		if (!CheckRussianUtf8(after_hyp)) {
+		if (!IsRussianWord(after_hyp)) {
 			continue;
 		}
 
-		if (W.LemmatizeFormUtf8(after_hyp, m_pRusLemmatizer))
+		if (W.LemmatizeForm(after_hyp, m_pRusLemmatizer))
 			for (int i = 0; i < W.GetHomonymsCount(); i++)
 			{
 				CHomonym* pH = W.GetHomonym(i);
@@ -349,7 +349,7 @@ void CMAPost::PronounP_Pronoun_Homonymy()
 bool CMAPost::HasParadigmOfFormAndPoses(std::string WordForm, part_of_speech_mask_t Poses) const
 {
 	std::vector<CFormInfo> Paradigms;
-	m_pRusLemmatizer->CreateParadigmCollectionUtf8(false, WordForm, false, false, Paradigms);
+	m_pRusLemmatizer->CreateParadigmCollection(false, WordForm, false, false, Paradigms);
 
 	for (auto& p: Paradigms)
 	{
@@ -486,7 +486,7 @@ void CMAPost::OtherRules()
 			pNew->SetPredictedWord(m_pRusGramTab->GetAllGramCodes(NOUN, rAllCases | rAllNumbers | rAllGenders, 0),
 				m_pRusGramTab->GramCodes().m_InanimIndeclNoun);
 			pNew->SetLemma(W.m_strUpperWord);
-			W.AddDes(ContainsRussianUtf8(W.m_strWord) ? ORLE : OLLE);
+			W.AddDes(ContainsRussianLetter(W.m_strWord) ? ORLE : OLLE);
 		}
 	};
 }
@@ -1199,7 +1199,7 @@ void CMAPost::Rule_CHTO_ZA()
 
 
 		std::vector<CFormInfo> Kakoi;
-		m_pRusLemmatizer->CreateParadigmCollectionUtf8(true, "какой", false, false, Kakoi);
+		m_pRusLemmatizer->CreateParadigmCollection(true, "какой", false, false, Kakoi);
 		if (Kakoi.empty()) return;
 
 		std::string GramCodes;
@@ -1211,14 +1211,14 @@ void CMAPost::Rule_CHTO_ZA()
 				if (m_pRusGramTab->GleicheGenderNumberCase(pNoun->m_CommonGramCode.c_str(), pNoun->GetGramCodes().c_str(), Kakoi[0].GetAncode(j).c_str()))
 				{
 					GramCodes += Kakoi[0].GetAncode(j);
-					WordForm = Kakoi[0].GetWordFormUtf8(j);
+					WordForm = Kakoi[0].GetWordForm(j);
 				}
 			}
 		W.DeleteAllHomonyms();
 		CHomonym* pNew = W.AddNewHomonym();
 		pNew->SetHomonym(&Kakoi[0]);
 		pNew->SetGramCodes(GramCodes);
-		MakeLowerUtf8(WordForm);
+		MakeLower(WordForm);
 		W.SetWordStr(WordForm);
 		W.DeleteOborotMarks();
 		m_Words.erase(za_it);
@@ -1282,7 +1282,7 @@ void CMAPost::Rule_VOT_UZHE()
 		P.m_bWord = true;
 		P.AddDes(ORLE);
 		P.AddDes(OLw);
-		P.LemmatizeFormUtf8("прошли", m_pRusLemmatizer);
+		P.LemmatizeForm("прошли", m_pRusLemmatizer);
 		P.SetWordStr("прошли");
 		P.m_bArtificial = true;
 		P.m_bKeepHomonyms = true;
@@ -1436,7 +1436,7 @@ void CMAPost::Rule_Abbreviation()
 uint32_t CMAPost::GetAdjectiveParadigmId(std::string WordForm, bool bLemma) const
 {
 	std::vector<CFormInfo> Paradigms;
-	m_pRusLemmatizer->CreateParadigmCollectionUtf8(bLemma, WordForm, false, false, Paradigms);
+	m_pRusLemmatizer->CreateParadigmCollection(bLemma, WordForm, false, false, Paradigms);
 	for (auto& p : Paradigms)
 		if (m_pRusGramTab->GetPartOfSpeech(p.GetAncode(0).c_str()) == ADJ_FULL)
 			return p.GetParadigmId();
@@ -1554,7 +1554,7 @@ void CMAPost::Rule_PredictProperNames()
 				has_name = true;
 		if (has_name) continue;
 		std::vector<CFormInfo> paradigms;
-		if (!m_pRusLemmatizer->PredictProperNameUtf8(m_pRusGramTab, W.m_strWord, paradigms)) continue;
+		if (!m_pRusLemmatizer->PredictProperName(m_pRusGramTab, W.m_strWord, paradigms)) continue;
 		LOGV << "apply Rule_PredictProperNames to " << W.m_strWord;
 		CHomonym* pH = W.AddNewHomonym();
 		pH->SetHomonym(&paradigms[0]);
@@ -1596,7 +1596,7 @@ void CMAPost::Rule_ChangePatronymicLemmas()
 		CHomonym* pH = W.GetHomonym(HomNo);
 
 		std::vector<CFormInfo> Paradigms;
-		m_pRusLemmatizer->CreateParadigmCollectionUtf8(false, W.m_strWord, true, true, Paradigms);
+		m_pRusLemmatizer->CreateParadigmCollection(false, W.m_strWord, true, true, Paradigms);
 		for (long k = 0; k < Paradigms.size(); k++)
 			if (Paradigms[k].GetSrcAncode() == pH->GetGramCodes())
 			{
@@ -1610,7 +1610,7 @@ void CMAPost::Rule_ChangePatronymicLemmas()
 						&& (rAllGenders & g & pH->m_iGrammems)
 						)
 					{
-						pH->SetLemma(Paradigms[k].GetWordFormUtf8(j));
+						pH->SetLemma(Paradigms[k].GetWordForm(j));
 						break;
 					}
 				};

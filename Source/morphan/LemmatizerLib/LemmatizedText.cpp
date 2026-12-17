@@ -62,7 +62,7 @@ void CLemmatizedText::CreateFromTokenized(const CGraphmatFile* Gr)
 			// a word with a character that does not exist in the dictionary encoding (e.g. Ukrainian "ґ") is not
 			// lemmatized; the stress marks are removed ("Москва́")
 			std::vector<CFormInfo> paradigms;
-			lemmatizer->CreateParadigmCollectionUtf8(false, RemoveStressMarks(token.GetToken()), !token.HasDes(OLw), true, paradigms);
+			lemmatizer->CreateParadigmCollection(false, RemoveStressMarks(token.GetToken()), !token.HasDes(OLw), true, paradigms);
 			for(auto& p: paradigms)
 			{
 				CHomonym* h = word.AddNewHomonym();

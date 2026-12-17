@@ -399,7 +399,7 @@ void CRusSemStructure::FindConceptFetsFromArticles(long ClauseNo)
 							)
 						{
 							std::string S = RossDoc->GetDomItemStrWrapper(C.GetItem(0));
-							MakeUpperUtf8(S);
+							MakeUpper(S);
 							if (startswith(S, "#"))
 								ConceptStrs.push_back(S);
 						}

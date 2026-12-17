@@ -161,7 +161,7 @@ void AddByLemma(const std::vector<SLexFunIndexes>& base, std::string Lemma, std:
 {
 	SLexFunIndexes LexFunIndexes;
 	LexFunIndexes.m_LexFunValue.m_UnitStr = Lemma;
-	MakeLowerUtf8(LexFunIndexes.m_LexFunValue.m_UnitStr);
+	MakeLower(LexFunIndexes.m_LexFunValue.m_UnitStr);
 	for (
 		std::vector<SLexFunIndexes>::const_iterator  it = lower_bound(base.begin(), base.end(), LexFunIndexes, LexFunValueComp);
 		 (		(it != base.end() )
@@ -202,7 +202,7 @@ void CRusSemStructure::FindVerbsOfS0(long NodeNo)
 	if (!m_Nodes[NodeNo].IsPrimitive()) return;
 	SLexFunIndexes LexFunIndexes;
 	LexFunIndexes.m_LexFunValue.m_UnitStr = m_Nodes[NodeNo].m_Words[0].m_Lemma;
-	MakeLowerUtf8(LexFunIndexes.m_LexFunValue.m_UnitStr);
+	MakeLower(LexFunIndexes.m_LexFunValue.m_UnitStr);
 	const std::vector<SLexFunIndexes>& base = m_pData->m_LexFunIndexesRusByValue;
 	for (
 		auto  it = lower_bound(base.begin(), base.end(), LexFunIndexes, LexFunValueComp);
@@ -213,7 +213,7 @@ void CRusSemStructure::FindVerbsOfS0(long NodeNo)
 		 if (it->m_LexFun == "S0")
 		 {
 		    m_Nodes[NodeNo].m_VerbsOfS0.push_back(it->m_LexFunArg.m_UnitStr);
-			MakeUpperUtf8(m_Nodes[NodeNo].m_VerbsOfS0.back());
+			MakeUpper(m_Nodes[NodeNo].m_VerbsOfS0.back());
 		 };
 
 };
@@ -243,7 +243,7 @@ void  CRusSemStructure::BuildVerbLexFunctParameterForTheNodes (long  SitNodeNo, 
 		{
 			// берем TITLЕ	  
 			std::string UnitStr = GetRoss(CollocRoss)->GetEntryStr(ParamNode.GetInterp()->m_UnitNo);
-			MakeUpperUtf8(UnitStr);
+			MakeUpper(UnitStr);
 			It = find(SitNode.m_LexFunctFields.begin(), SitNode.m_LexFunctFields.end(), UnitStr);
 		};
 

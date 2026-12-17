@@ -115,7 +115,7 @@ void ChangeAllDialog::updateParadigmList() {
         if (!prefixSet.empty()) {
             lemma = prefixSet + '|' + lemma;
         }
-        MakeLowerUtf8(lemma);
+        MakeLower(lemma);
         m_list->setItem(count, 1, new QTableWidgetItem(fromUtf8(lemma)));
         ++count;
     }

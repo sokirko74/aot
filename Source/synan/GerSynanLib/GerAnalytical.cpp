@@ -72,7 +72,7 @@ void CGerSentence::BuildTrennbarePraefixe()
 						std::string  NewWord = Praefix+MainWord.m_strWord;
 						// checking, if nlp_base has such a verb
 						std::vector<CFormInfo> Paradigms;
-						GetOpt()->GetLemmatizer()->CreateParadigmCollectionUtf8(false, NewWord, true, false, Paradigms);
+						GetOpt()->GetLemmatizer()->CreateParadigmCollection(false, NewWord, true, false, Paradigms);
 						if (Paradigms.empty()) continue;
 
 						if (		(MainWordNo != 0) // to prohibit "dem auswartigen Dienst aus"

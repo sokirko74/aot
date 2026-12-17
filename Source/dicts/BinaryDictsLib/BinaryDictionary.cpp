@@ -195,7 +195,7 @@ DwordVector GetParadigmIdsByNormAndPos(const CMorphanHolder& holder, std::string
 {
     std::vector<CFormInfo> ParadigmCollection;
     DwordVector res;
-    if (!holder.CreateParadigmCollectionUtf8(true, str, true, false, ParadigmCollection))
+    if (!holder.CreateParadigmCollection(true, str, true, false, ParadigmCollection))
         throw CExpc("Cannot lemmatize %s", str.c_str());
 
     for (auto& p : ParadigmCollection)

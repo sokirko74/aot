@@ -160,7 +160,7 @@ bool CRusFormatCaller::format_for_preps (CGroup& G)
 	*/
 	if (GetGramTab()->is_morph_personal_pronoun(Wk.GetPoses(), Wk.GetGrammems())) {
 		auto& w = Wk.get_upper_word();
-		if (!w.empty() && IsUnicodeUpperRussianVowel(GetFirstUnicodeLetterFromUtf8(w)))
+		if (!w.empty() && IsUpperRussianVowel(GetFirstChar(w)))
 		{
 			return false;
 		}

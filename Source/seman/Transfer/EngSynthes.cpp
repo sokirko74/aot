@@ -973,7 +973,7 @@ std::string CEngSynthes::translate_son(int node_no)
 
 bool IsWh_NounWord(std::string Lemma)
 {
-	MakeUpperUtf8(Lemma);
+	MakeUpper(Lemma);
 	return    (Lemma == "WHO") 
 			||(Lemma == "WHICH")  
 			||(Lemma == "WHAT")  

@@ -224,18 +224,18 @@ std::string SlfEditor::getSavedLemma() const {
     // without accents: MorphoWizard::find_lemm cannot find an accented utf-8 lemma
     // (it compares a byte position with a char position of the accent)
     std::string lemma = toUtf8(firstWord(m_SaveParadigmText).remove('\''));
-    MakeUpperUtf8(lemma);
+    MakeUpper(lemma);
     return lemma;
 }
 
-std::string SlfEditor::getLemmaUtf8() const {
+std::string SlfEditor::getLemma() const {
     std::string lemma = toUtf8(firstWord(m_ParadigmText).remove('\''));
-    MakeUpperUtf8(lemma);
+    MakeUpper(lemma);
     return lemma;
 }
 
 std::string SlfEditor::getBase() const {
-    std::string lemma = getLemmaUtf8();
+    std::string lemma = getLemma();
     if (m_Paradigm.m_FlexiaModelNo != UnknownFlexiaModelNo) {
         std::string flexia = GetWizard()->m_FlexiaModels[m_Paradigm.m_FlexiaModelNo].get_first_flex();
         if (flexia.length() <= lemma.length()) {
@@ -580,7 +580,7 @@ void SlfEditor::onChangeParadigm() {
         return;
     }
     std::string s = toUtf8(ss.trimmed());
-    MakeUpperUtf8(s);
+    MakeUpper(s);
     if (s.empty()) {
         return;
     }
@@ -607,12 +607,12 @@ void SlfEditor::onChangeParadigm() {
         return;
     }
 
-    std::string Lemma = getLemmaUtf8();
+    std::string Lemma = getLemma();
     const CFlexiaModel& new_par = GetWizard()->m_FlexiaModels[ParadigmNo];
     if (m_Paradigm.m_FlexiaModelNo != UnknownFlexiaModelNo) {
         std::string new_flexia = new_par.get_first_flex();
         std::string lemma_suffix = Lemma.length() >= new_flexia.length() ? Lemma.substr(Lemma.length() - new_flexia.length()) : "";
-        MakeUpperUtf8(lemma_suffix);
+        MakeUpper(lemma_suffix);
         if (new_flexia != lemma_suffix) {
             errorMessage(this, "Your choice will change lemma of the edited word. Is is not allowed.");
             return;

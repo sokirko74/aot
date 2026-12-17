@@ -277,7 +277,7 @@ void MainWindow::onArticleSaved(RossDictionary* dict, uint16_t unitNo) {
         }
     }
     statusBar()->showMessage(QString("The article %1 is written to %2 (in memory, save the dictionary to write it to disk)")
-        .arg(fromUtf8(dict->GetEntryStrUtf8(unitNo)), dict->dictName()), 10000);
+        .arg(fromUtf8(dict->GetEntryStr(unitNo)), dict->dictName()), 10000);
 }
 
 void MainWindow::openHierarchy(CHierarchyEnum type) {

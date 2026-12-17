@@ -130,7 +130,7 @@ bool CRusSemStructure::IsEqualTimeWord(std::string DictLemma, const CRusSemNode&
 	if (DictLemma == "#DAY-OF-WEEK")	  return IsWeekDay(N);
 	if (N.m_Words.empty()) return false;
 	const CRusSemWord& W = N.m_Words[0];
-	MakeUpperUtf8(DictLemma);
+	MakeUpper(DictLemma);
 	AbbrFunctNo = -1;
 	if (DictLemma.back() == '$') DictLemma.pop_back();
 	if (   IsEqualWithPhonetics(W.m_Lemma, DictLemma)
@@ -352,16 +352,16 @@ bool CRusSemStructure::TimeHypotIsSyntaxAgree(CNodeHypotVector& V, const CTimeUn
 // инициализация словарных статей TimeRoss
 void CRusSemStructure::GetTimeInterps(std::string Lemma, std::string WordStr, std::string PostPuncts, CRusSemNode& N) const
 {
-	MakeLowerUtf8(Lemma);
+	MakeLower(Lemma);
 	if (PostPuncts.find('.') != string::npos)
 	{
 		std::string WordUpper = WordStr;
-		MakeUpperUtf8(WordUpper);
+		MakeUpper(WordUpper);
 		long AbbrFunctNo = GetFullForm(m_pData->m_TimeAbbrPairs, WordUpper + ".");
 		if (AbbrFunctNo != -1)
 		{
 			Lemma = m_pData->m_TimeAbbrPairs[AbbrFunctNo].m_FullForm;
-			MakeLowerUtf8(Lemma);
+			MakeLower(Lemma);
 		};
 	};
 

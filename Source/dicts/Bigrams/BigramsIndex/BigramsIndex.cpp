@@ -60,7 +60,7 @@ std::vector<CWordInfo> ReadWordFreqs(std::string WordFreqFileName) {
         CWordInfo I;
         I.m_Freq = freq;
         I.m_WordStr = w;
-        MakeUpperUtf8(I.m_WordStr);
+        MakeUpper(I.m_WordStr);
         if (!wordInfos.empty())
             if (!(wordInfos.back() < w)) {
                 throw CExpc("Wrong  position  for word \"%s\" is found, the input file is not sorted\n", w);
@@ -94,8 +94,8 @@ void ReadBigrams(std::string path, std::vector<CWordInfo> &wordInfos) {
         std::string w1 = items[0];
         std::string w2 = items[1];
         uint32_t bigramFreq = atoi(items[2].c_str());
-        MakeUpperUtf8(w1);
-        MakeUpperUtf8(w2);
+        MakeUpper(w1);
+        MakeUpper(w2);
         auto curr_it = lower_bound(wordInfos.begin(), wordInfos.end(), w1);
         if (curr_it == wordInfos.end()) {
             throw CExpc("Cannot find word \"%s\" in at line %zu\n", w1, linesCount);

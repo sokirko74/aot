@@ -11,13 +11,13 @@ void CLemmaList::set_poses(part_of_speech_mask_t poses) {
 
 void CLemmaList::add_lemma(const std::string& lemma) {
 	std::string  lowerLemma = lemma;
-	MakeLowerUtf8(lowerLemma);
+	MakeLower(lowerLemma);
 	m_WordDict.insert(lowerLemma);
 }
 
 bool CLemmaList::has_lemma(const std::string& lemma) const {
 	std::string  lowerLemma = lemma;
-	MakeLowerUtf8(lowerLemma);
+	MakeLower(lowerLemma);
 	return m_WordDict.find(lowerLemma) != m_WordDict.end();
 };
 
@@ -26,7 +26,7 @@ bool CLemmaList::has_lemma_with_poses(part_of_speech_mask_t poses, const std::st
 		return false;
 
 	std::string  lowerLemma = lemma;
-	MakeLowerUtf8(lowerLemma);
+	MakeLower(lowerLemma);
 	return m_WordDict.find(lowerLemma) != m_WordDict.end();
 };
 

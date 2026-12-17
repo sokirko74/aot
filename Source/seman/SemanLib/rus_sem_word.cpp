@@ -101,7 +101,7 @@ const std::string& CRusSemWord::GetWord() const {
 
 void CRusSemWord::SetWord(const std::string& s)  {
     m_WordUpper = s;
-    MakeUpperUtf8(m_WordUpper);
+    MakeUpper(m_WordUpper);
 }
 
 // является ли данное слово кавычкой

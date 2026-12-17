@@ -78,7 +78,7 @@ std::vector<int> COborDic::FindAllArticlesForSimplePrep(std::string strPrep) con
 {
 	std::vector<int> v;
 	if (strPrep.empty()) return v;
-	MakeLowerUtf8(strPrep);
+	MakeLower(strPrep);
 
 	CSimplePrepToArticles::const_iterator it = m_mapSimplePrep.find(strPrep);
 
@@ -96,7 +96,7 @@ std::vector<int> COborDic::FindAllArticlesForSimplePrep(std::string strPrep) con
 
 int COborDic::FindSimplePrep(std::string strPrep) const
 {
-	MakeLowerUtf8(strPrep);
+	MakeLower(strPrep);
 	auto it = m_mapSimplePrep.find(strPrep);
 	if( it != m_mapSimplePrep.end() )	
 	{
@@ -185,7 +185,7 @@ void COborDic::TokenizeDoubleConj(std::string s, int OborotNo)
 	while( word = token() )
 	{
 		std::string s = word;
-		MakeUpperUtf8(s);
+		MakeUpper(s);
 
 		if( s == "...")
 			InFirstPart = false;
@@ -206,7 +206,7 @@ void COborDic::TokenizeDoubleConj(std::string s, int OborotNo)
 
 void  COborDic::WriteSimpleSubConj(std::string s, int OborotNo)
 {
-	MakeUpperUtf8 (s);
+	MakeUpper (s);
 	m_SimpleSubConj.push_back(s);
 }
 

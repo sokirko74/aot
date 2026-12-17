@@ -95,12 +95,12 @@ void setbackslash(std::string& s)
 DictTypeEnum  CAllRossesHolder::GetRegisteredRossId(std::string FileName)  const
 {
 	setbackslash(FileName);
-	MakeLowerUtf8(FileName);
+	MakeLower(FileName);
 	for (int i=0; i < NoneRoss; i++)
 	{
 		std::string path = GetRossPath((DictTypeEnum)i);
 		setbackslash(path);
-		MakeLowerUtf8(path);
+		MakeLower(path);
 		if ( path == FileName)
 			return (DictTypeEnum)i;
 	}

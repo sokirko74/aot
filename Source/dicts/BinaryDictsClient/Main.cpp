@@ -28,7 +28,7 @@ void string_to_id(const CMorphanHolder& Holder, const char *str, DwordVector &id
 {
 	bool is_capital = FirstLetterIsUpper(str);
 	std::vector<CFormInfo> ParadigmCollection;
-	if (!Holder.CreateParadigmCollectionUtf8(false, str, is_capital, false, ParadigmCollection))
+	if (!Holder.CreateParadigmCollection(false, str, is_capital, false, ParadigmCollection))
 	{
 		std::cerr << "Catch " << str<< std::endl;
 		return;
@@ -130,7 +130,7 @@ int main()
 			CFormInfo FormInfo;
 			if (Holder.m_pLemmatizer->CreateParadigmFromID(ids[i], FormInfo))
 			{
-				code += FormInfo.GetWordFormUtf8(0);
+				code += FormInfo.GetWordForm(0);
 				code += " ";
 				code += FormInfo.GetAncode(0); // ancodes are ASCII
 				std::cout << code << std::endl;

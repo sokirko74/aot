@@ -288,7 +288,7 @@ void CEngSemStructure::ConvertClosedCollocToOpen()
 			int no = vecSArt[k].m_BracketLeafId - 1;
 			if (no >= 0 && no < nWords) {
 				std::string  s = GetCortegeStr(type, vecSArt[k]);
-				MakeLowerUtf8(s);
+				MakeLower(s);
 				articles[no] = ArticleTypeByString(s);
 				assert(articles[no] != UnknownArticle);
 			}
@@ -545,7 +545,7 @@ void CEngSemStructure::ConvertClosedCollocToOpen()
 			{
 				try{
 				  CTempArticle A(const_cast<CDictionary*> (GetRoss(Aoss)));
-				  A.ReadFromUtf8String("GF*     = *  NP_poss");
+				  A.ReadFromString("GF*     = *  NP_poss");
 				  TCortege C = A.GetCortege(0);	
 				  newRels[k].m_SynReal.m_Cortege = C;		
 				}

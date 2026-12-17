@@ -449,7 +449,7 @@ void CStructDictHolder::GetLexFuncts(size_t UnitNo, std::vector<CLexicalFunction
 			if (GetRoss()->GetCortegeFieldNo(i) == LexFunctFieldNo)
 			{
 				std::string Lemma = GetDomItemStrWrapper1(i, 1);
-				MakeUpperUtf8(Lemma);
+				MakeUpper(Lemma);
 				//Lemma = Lemma.SpanExcluding(" ");
 				std::string LexFunct = GetDomItemStrWrapper1(i, 0);
 				long MeanNum = -1;

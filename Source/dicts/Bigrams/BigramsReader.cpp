@@ -126,7 +126,7 @@ std::vector<CBigramAndFreq> CBigrams::GetBigrams(std::string Word, int MinBigram
     std::vector<CBigramAndFreq> Result;
     if (!m_Bigrams) return Result;
     if (!m_BigramsRev) return Result;
-    MakeUpperUtf8(Word);
+    MakeUpper(Word);
     // find word in the index
     auto it = lower_bound(m_Word2Infos.begin(), m_Word2Infos.end(), Word,
                                                               IsLessBigramsWordInfo());

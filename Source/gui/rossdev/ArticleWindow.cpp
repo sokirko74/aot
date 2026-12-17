@@ -292,7 +292,7 @@ ArticleWindow::ArticleWindow(RossDictionary* dict, uint16_t unitNo, QWidget* par
 
     updateTitle();
     m_Article.ReadFromDictionary(unitNo, true, false);
-    setText(fromUtf8(m_Article.GetArticleStrUtf8()));
+    setText(fromUtf8(m_Article.GetArticleStr()));
     if (markout(false) && !m_Article.m_Fields.empty()) {
         setFocusToField(0);
     }
@@ -300,7 +300,7 @@ ArticleWindow::ArticleWindow(RossDictionary* dict, uint16_t unitNo, QWidget* par
 }
 
 void ArticleWindow::updateTitle() {
-    setWindowTitle(QString("%1:   %2%3").arg(m_Dict->dictName(), fromUtf8(m_Dict->GetEntryStrUtf8(m_UnitNo)))
+    setWindowTitle(QString("%1:   %2%3").arg(m_Dict->dictName(), fromUtf8(m_Dict->GetEntryStr(m_UnitNo)))
         .arg(m_Dict->GetRoss()->GetUnitMeanNum(m_UnitNo)));
 }
 
@@ -319,9 +319,9 @@ void ArticleWindow::updateFieldScroll() {
 
 bool ArticleWindow::markout(bool showError) {
     try {
-        m_Article.ReadFromUtf8String(toUtf8(m_Edit->toPlainText()).c_str());
+        m_Article.ReadFromString(toUtf8(m_Edit->toPlainText()).c_str());
         bool modified = m_Edit->document()->isModified();
-        QString text = fromUtf8(m_Article.GetArticleStrUtf8());
+        QString text = fromUtf8(m_Article.GetArticleStr());
         if (text != m_Edit->toPlainText()) {
             setText(text);
             m_Edit->document()->setModified(modified);
@@ -486,7 +486,7 @@ bool ArticleWindow::saveArticle() {
         ross->SetUnitCurrentTime(m_UnitNo);
         // the article is reread from the dictionary to know what has been really written
         m_Article.ReadFromDictionary(m_UnitNo, true, false);
-        setText(fromUtf8(m_Article.GetArticleStrUtf8()));
+        setText(fromUtf8(m_Article.GetArticleStr()));
         updateFieldScroll();
     }
     catch (std::exception& e) {

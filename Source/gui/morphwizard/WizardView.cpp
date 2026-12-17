@@ -59,7 +59,7 @@ static std::string lemmaWithPrefixes(const MorphoWizard& wizard, const_lemma_ite
     if (!prefixSet.empty()) {
         lemma = prefixSet + '|' + lemma;
     }
-    MakeLowerUtf8(lemma);
+    MakeLower(lemma);
     return lemma;
 }
 
@@ -423,7 +423,7 @@ void WizardView::onFind() {
                 m_Wizard->find_lemm_by_grammem(find_what_u8, m_FoundParadigms);
                 break;
             case FindByWordForm:
-                MakeUpperUtf8(find_what_u8);
+                MakeUpper(find_what_u8);
                 m_FoundParadigms = m_Wizard->find_wordforms(find_what_u8);
                 break;
             case FindByGramCode:
@@ -687,7 +687,7 @@ bool WizardView::saveModified() {
         if (e) {
             e->updateData();
             if (e->isModified()) {
-                modifiedLemmas << fromUtf8(e->getLemmaUtf8());
+                modifiedLemmas << fromUtf8(e->getLemma());
             }
         }
     }
@@ -831,7 +831,7 @@ void WizardView::onToolsExport() {
                 if (p->second.m_SessionNo != UnknownSessionNo) {
                     P.m_Session = m_Wizard->get_session(p->second.m_SessionNo);
                 }
-                std::string s = P.ToStringUtf8();
+                std::string s = P.ToString();
                 fwrite(s.data(), 1, s.size(), fp);
                 p->second.m_bToDelete = true;
                 meter.AddPos();
@@ -981,7 +981,7 @@ void WizardView::onToolsSelectByFile() {
             break;
         }
 
-        MakeUpperUtf8(lemma);
+        MakeUpper(lemma);
         bool bFound = false;
         for (auto& r : m_Wizard->find_lemm(lemma, true)) {
             std::string str_pos = m_Wizard->m_FlexiaModels[r->second.m_FlexiaModelNo].get_first_code();

@@ -211,7 +211,7 @@ std::string CSemanticsHolder::GetContentsOborStr(long UnitNo, std::vector<CUnitC
 
 bool GetLemmaFromTitle(std::string S, long PlaceNo, std::string& Lemma)
 {
-	MakeUpperUtf8(S);
+	MakeUpper(S);
 	for (size_t i = 0; i < PlaceNo + 1; i++)
 	{
 		int u = S.find_first_of(" ");
@@ -230,7 +230,7 @@ StringVector InitThesList(const CThesaurus* Thes, const std::string& conceptStr)
 	for (auto i : Thes->QueryLowerTermins(conceptStr, morphRussian))
 	{
 		std::string terminStr = Thes->m_Termins[i].m_TerminStr;
-		MakeUpperUtf8(terminStr);
+		MakeUpper(terminStr);
 		result.push_back(terminStr);
 	};
 	sort(result.begin(), result.end());
@@ -321,9 +321,9 @@ bool CSemanticsHolder::InitTimeUnits()
 							)
 							continue;
 						std::string FullForm = GetRoss(TimeRoss)->GetEntryStr(UnitNo);
-						MakeUpperUtf8(FullForm);
+						MakeUpper(FullForm);
 						std::string AbbrForm = GetRossHolder(TimeRoss)->GetDomItemStrWrapper(C.GetItem(1));
-						MakeUpperUtf8(AbbrForm);
+						MakeUpper(AbbrForm);
 						m_TimeAbbrPairs.push_back(CAbbrFunct(AbbrForm, FullForm, GetRossHolder(TimeRoss)->GetDomItemStrWrapper(C.GetItem(0))));
 					};
 
@@ -333,7 +333,7 @@ bool CSemanticsHolder::InitTimeUnits()
 					if (FieldStr == "LEX")
 					{
 						std::string S = GetRossHolder(TimeRoss)->GetDomItemStrWrapper(C.GetItem(0));
-						MakeUpperUtf8(S);
+						MakeUpper(S);
 						long LexFillingNoNo = U.GetLexicalFillingNo(CTimeLexicalFilling(C.m_LeafId, C.m_BracketLeafId));
 						U.m_LexicalFillings[LexFillingNoNo].m_LexFets.push_back(StringLong(S, C.m_LevelId));
 					}
@@ -667,7 +667,7 @@ bool CSemanticsHolder::TokenizeDoubleConj()
 			while (word = token())
 			{
 				std::string s = word;
-				MakeUpperUtf8(s);
+				MakeUpper(s);
 
 				if (!strcmp(word, "..."))
 					InFirstPart = false;
@@ -708,7 +708,7 @@ bool  CSemanticsHolder::BuildOborottos()
 		Oborottos.clear();
 		size_t count = GetRoss(OborRoss)->GetUnitsSize();
 		CTempArticle A(GetRoss(OborRoss));
-		A.ReadFromUtf8String("GF      = *  НАР : УСИЛ");
+		A.ReadFromString("GF      = *  НАР : УСИЛ");
 
 		for (size_t UnitNo = 0; UnitNo < count; UnitNo++)
 		{
@@ -817,7 +817,7 @@ uint32_t CSemanticsHolder::GetAdverbWith_O_ByAdjective(uint32_t AdjParadigmId, s
 		GetRusGramTab()->ProcessPOSAndGrammems(AnCode.c_str(), POS, Grammems);
 
 		if ((Grammems & _QM(rNeutrum)) && POS == ADJ_SHORT) {
-			auto s = Paradigm.GetWordFormUtf8(k);
+			auto s = Paradigm.GetWordForm(k);
 			return GetFirstParadigmId(morphRussian, s, (1 << ADV));
 		}
 	};
@@ -975,7 +975,7 @@ bool CSemanticsHolder::BuildColloc(std::string ContentFieldStr, int CollocUnitNo
 
 CCollocItemRefCollect* CSemanticsHolder::InsertRusCollocItemRef(std::string S)
 {
-	MakeUpperUtf8(S);
+	MakeUpper(S);
 	std::vector<CCollocItemRefCollect>::iterator It = lower_bound(m_RusCollocItemRefs.begin(), m_RusCollocItemRefs.end(), S, LessCollocItemRefCollect());
 	if ((It == m_RusCollocItemRefs.end())
 		|| !(It->Item == S)
@@ -1016,7 +1016,7 @@ bool CSemanticsHolder::BuildCollocs()
 			{
 
 				std::string S = m_RusCollocs[i].Items[k].Item;
-				MakeUpperUtf8(S);
+				MakeUpper(S);
 				CCollocItemRefCollect* It = InsertRusCollocItemRef(S);
 				It->Refs.push_back(CCollocItemRef(i, k));
 
