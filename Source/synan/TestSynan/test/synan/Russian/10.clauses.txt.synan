@@ -602,6 +602,22 @@
                                 ],
                                 "groups": [],
                                 "clause_type": "ВВОД"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НАВЕРНО",
+                                        "morph_info": "Н ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "EMPTY"
                             }
                         ]
                     },
@@ -738,6 +754,22 @@
                                 ],
                                 "groups": [],
                                 "clause_type": "ВВОД"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НАВЕРНО",
+                                        "morph_info": "Н ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "EMPTY"
                             }
                         ]
                     },
@@ -1294,6 +1326,22 @@
                                 ],
                                 "groups": [],
                                 "clause_type": "ВВОД"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НАВЕРНО",
+                                        "morph_info": "Н ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "EMPTY"
                             }
                         ]
                     },
@@ -1399,6 +1447,22 @@
                                 ],
                                 "groups": [],
                                 "clause_type": "ВВОД"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НАВЕРНО",
+                                        "morph_info": "Н ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "EMPTY"
                             }
                         ]
                     },
@@ -1487,6 +1551,22 @@
                                         "modified_grammems": ""
                                     },
                                     {
+                                        "lemma": "ВИДЕТЬ",
+                                        "morph_info": "КР_ПРИЧАСТИЕ стр,но,од,нст,ср,ед,; ",
+                                        "modified_grammems": "стр,но,од,нст,ср,ед,"
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "КР_ПРЧ"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
                                         "lemma": "ВИДИМО",
                                         "morph_info": "ВВОДН ; ",
                                         "modified_grammems": ""
@@ -1494,6 +1574,22 @@
                                 ],
                                 "groups": [],
                                 "clause_type": "ВВОД"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ВИДИМО",
+                                        "morph_info": "Н ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "EMPTY"
                             }
                         ]
                     },
@@ -1563,22 +1659,42 @@
                                 ],
                                 "groups": [],
                                 "clause_type": "ТИРЕ"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "ДОМ",
+                                        "morph_info": "С мр,им,ед,; ",
+                                        "modified_grammems": "мр,им,ед,"
+                                    },
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "-",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "БОЛЬШОЙ",
+                                        "morph_info": "П но,од,мр,им,ед,; ",
+                                        "modified_grammems": "но,од,мр,им,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "ТИРЕ"
                             }
                         ]
                     }
                 ],
-                "relations": [
-                    {
-                        "src": "-",
-                        "trg": "видимо",
-                        "name": "ВВОДН_КЛАУЗА",
-                        "gramrel": "",
-                        "src_lemma": "-",
-                        "src_grm": "",
-                        "trg_lemma": "ВИДИМО",
-                        "trg_grm": ""
-                    }
-                ],
+                "relations": [],
                 "terms": []
             }
         ]
@@ -1672,6 +1788,22 @@
                                 ],
                                 "groups": [],
                                 "clause_type": "ВВОД"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НАВЕРНО",
+                                        "morph_info": "Н ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "EMPTY"
                             }
                         ]
                     },
@@ -1830,6 +1962,22 @@
                                 ],
                                 "groups": [],
                                 "clause_type": "ВВОД"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "КОНЕЧНО",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "EMPTY"
                             }
                         ]
                     },
@@ -2018,6 +2166,22 @@
                                 ],
                                 "groups": [],
                                 "clause_type": "ВВОД"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НАВЕРНО",
+                                        "morph_info": "Н ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "EMPTY"
                             }
                         ]
                     },
@@ -2134,6 +2298,38 @@
                                 ],
                                 "groups": [],
                                 "clause_type": "ВВОД"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "КОНЕЧНЫЙ",
+                                        "morph_info": "КР_ПРИЛ но,од,ср,ед,; ",
+                                        "modified_grammems": "но,од,ср,ед,"
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "КР_ПРИЛ"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "КОНЕЧНО",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "EMPTY"
                             }
                         ]
                     },
@@ -2142,6 +2338,32 @@
                         "last": 5,
                         "words": "Это , конечно , здорово .",
                         "good_synvars": [
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "ЭТО",
+                                        "morph_info": "МС ср,им,ед,; ",
+                                        "modified_grammems": "ср,им,ед,"
+                                    },
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЗДОРОВЫЙ",
+                                        "morph_info": "КР_ПРИЛ но,од,ср,ед,; но,од,ср,ед,; ",
+                                        "modified_grammems": "но,од,ср,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "КР_ПРИЛ"
+                            },
                             {
                                 "syn_units": [
                                     {
@@ -2751,6 +2973,22 @@
                                 ],
                                 "groups": [],
                                 "clause_type": "ВВОД"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НАВЕРНО",
+                                        "morph_info": "Н ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "EMPTY"
                             }
                         ]
                     },
@@ -2950,6 +3188,22 @@
                                 ],
                                 "groups": [],
                                 "clause_type": "ВВОД"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НАВЕРНО",
+                                        "morph_info": "Н ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "EMPTY"
                             }
                         ]
                     },
@@ -3095,6 +3349,22 @@
                                 ],
                                 "groups": [],
                                 "clause_type": "ВВОД"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НАВЕРНО",
+                                        "morph_info": "Н ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "EMPTY"
                             }
                         ]
                     },
@@ -3375,6 +3645,22 @@
                                 ],
                                 "groups": [],
                                 "clause_type": "ВВОД"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НАВЕРНО",
+                                        "morph_info": "Н ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "EMPTY"
                             }
                         ]
                     },
@@ -3521,6 +3807,22 @@
                                 ],
                                 "groups": [],
                                 "clause_type": "ВВОД"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "КОНЕЧНО",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "EMPTY"
                             }
                         ]
                     },
@@ -3806,6 +4108,22 @@
                                 ],
                                 "groups": [],
                                 "clause_type": "ВВОД"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НАВЕРНО",
+                                        "morph_info": "Н ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "EMPTY"
                             }
                         ]
                     },
@@ -4499,6 +4817,22 @@
                                 ],
                                 "groups": [],
                                 "clause_type": "ВВОД"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НАВЕРНО",
+                                        "morph_info": "Н ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "EMPTY"
                             }
                         ]
                     },
@@ -4655,6 +4989,38 @@
                                 ],
                                 "groups": [],
                                 "clause_type": "ВВОД"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "КОНЕЧНЫЙ",
+                                        "morph_info": "КР_ПРИЛ но,од,ср,ед,; ",
+                                        "modified_grammems": "но,од,ср,ед,"
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "КР_ПРИЛ"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "КОНЕЧНО",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "EMPTY"
                             }
                         ]
                     },
@@ -4699,6 +5065,22 @@
                                 "syn_units": [
                                     {
                                         "lemma": "ДА",
+                                        "morph_info": "СОЮЗ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НЕТ",
+                                        "morph_info": "ПРЕДК 0,; ",
+                                        "modified_grammems": "0,"
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "ПРЕДК"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "ДА",
                                         "morph_info": "ЧАСТ ; ",
                                         "modified_grammems": ""
                                     },
@@ -4722,6 +5104,38 @@
                                         "lemma": "НЕТ",
                                         "morph_info": "ПРЕДК 0,; ",
                                         "modified_grammems": "0,"
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "ПРЕДК"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "ДА",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НЕТ",
+                                        "morph_info": "ПРЕДК 0,; ",
+                                        "modified_grammems": "0,"
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "ПРЕДК"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "ДА",
+                                        "morph_info": "ПРЕДК 0,; ",
+                                        "modified_grammems": "0,"
+                                    },
+                                    {
+                                        "lemma": "НЕТ",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
                                     }
                                 ],
                                 "groups": [],
@@ -4780,6 +5194,38 @@
                                     {
                                         "lemma": "ДА",
                                         "morph_info": "СОЮЗ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НЕТ",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "EMPTY"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "ДА",
+                                        "morph_info": "СОЮЗ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НЕТ",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "EMPTY"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "ДА",
+                                        "morph_info": "ЧАСТ ; ",
                                         "modified_grammems": ""
                                     },
                                     {
