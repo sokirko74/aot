@@ -167,8 +167,10 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
         for (size_t r = 0; r < rs.size(); r++)
             if (allowed[r])
                 z += std::exp(scores[i][r] - max_s);
-        if (1.0 / z < m_NeuralThreshold)
+        if (1.0 / z < m_NeuralThreshold) {
+            SetNeuralHomonymWeights(w, match, scores[i], allowed, max_s);
             continue;
+        }
 
         for (size_t h = 0; h < w.GetHomonymsCount(); h++) {
             CHomonym* pH = w.GetHomonym(h);
@@ -187,4 +189,37 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
         }
         w.SafeDeleteMarkedHomonyms();
     }
+}
+
+
+/*
+ The model is not sure (the best reading has the probability < m_NeuralThreshold): the probabilities of the homonyms
+ (the sum over the readings of a homonym) become their weights m_lFreqHom from 1 to 50, the best homonym gets 50.
+ The syntax prefers a clause variant whose homonym is 50 times more frequent (CClause::AddVariantWeightWithHomOneToFifty),
+ so a homonym with less than 1/50 of the probability of the best one loses to it. The weights of StatData.txt greater
+ than 50 (the homonyms that the syntax deletes by the ratio 1000, DeleteHomOneToThousand) are kept.
+*/
+void CMAPost::SetNeuralHomonymWeights(CLemWord& w, const std::vector<std::vector<std::vector<size_t>>>& match,
+                                      const std::vector<float>& scores, const std::vector<bool>& allowed,
+                                      double max_s) {
+    for (size_t h = 0; h < w.GetHomonymsCount(); h++)
+        if (w.GetHomonym(h)->m_lFreqHom > MaxNeuralHomonymWeight)
+            return;
+    std::vector<double> p(w.GetHomonymsCount(), 0);
+    double best = 0;
+    for (size_t h = 0; h < w.GetHomonymsCount(); h++) {
+        std::vector<bool> used(scores.size(), false);
+        for (const auto& m : match[h])
+            for (size_t r : m)
+                if (allowed[r] && !used[r]) {
+                    used[r] = true;
+                    p[h] += std::exp(scores[r] - max_s);
+                }
+        best = std::max(best, p[h]);
+    }
+    if (best <= 0)
+        return;
+    for (size_t h = 0; h < w.GetHomonymsCount(); h++)
+        w.GetHomonym(h)->m_lFreqHom = std::max(1L, std::lround(MaxNeuralHomonymWeight * p[h] / best));
+    w.m_bNeuralWeights = true;
 }

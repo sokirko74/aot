@@ -69,6 +69,9 @@ class CMAPost  : public CPostMorphInteface
 	std::unique_ptr<CNeuralTagger> m_pNeuralTagger;
 	double m_NeuralThreshold = 0.95;
 	void NeuralTagSentence(const std::vector<CLineIter>& sent);
+	static const long MaxNeuralHomonymWeight = 50;
+	void SetNeuralHomonymWeights(CLemWord& w, const std::vector<std::vector<std::vector<size_t>>>& match,
+	                             const std::vector<float>& scores, const std::vector<bool>& allowed, double max_s);
     
 	bool is_russian_numeral( std::string& word) const;
 

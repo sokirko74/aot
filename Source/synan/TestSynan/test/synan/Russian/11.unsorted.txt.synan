@@ -184,41 +184,20 @@
                 "groups": [
                     {
                         "start": 0,
-                        "last": 2,
-                        "words": "это твое право",
+                        "last": 3,
+                        "words": "это - твое право",
                         "good_synvars": [
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": "ЭТОТ",
-                                        "morph_info": "МС-П но,од,ср,им,ед,; но,од,ср,вн,ед,; ",
-                                        "modified_grammems": "но,од,ср,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "ТВОЙ",
-                                        "morph_info": "МС-П но,од,ср,им,ед,; ",
-                                        "modified_grammems": "но,од,ср,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "ПРАВО",
-                                        "morph_info": "С ср,им,ед,; ",
-                                        "modified_grammems": "ср,им,ед,"
-                                    }
-                                ],
-                                "groups": [
-                                    {
-                                        "type": "ПРИЛ_СУЩ",
-                                        "words": "это твое право"
-                                    }
-                                ],
-                                "clause_type": "EMPTY"
-                            },
                             {
                                 "syn_units": [
                                     {
                                         "lemma": "ЭТО",
                                         "morph_info": "МС ср,им,ед,; ср,вн,ед,; ",
-                                        "modified_grammems": "ср,вн,им,ед,"
+                                        "modified_grammems": "ср,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "-",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
                                     },
                                     {
                                         "lemma": "ТВОЙ",
@@ -237,22 +216,74 @@
                                         "words": "твое право"
                                     }
                                 ],
-                                "clause_type": "EMPTY"
+                                "clause_type": "ТИРЕ"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "ЭТОТ",
+                                        "morph_info": "МС-П но,од,ср,им,ед,; но,од,ср,вн,ед,; ",
+                                        "modified_grammems": "но,од,ср,вн,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "-",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ТВОЙ",
+                                        "morph_info": "МС-П но,од,ср,им,ед,; ",
+                                        "modified_grammems": "но,од,ср,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "ПРАВО",
+                                        "morph_info": "С ср,им,ед,; ",
+                                        "modified_grammems": "ср,им,ед,"
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРИЛ_СУЩ",
+                                        "words": "твое право"
+                                    }
+                                ],
+                                "clause_type": "ТИРЕ"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "ЭТО",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "-",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ТВОЙ",
+                                        "morph_info": "МС-П но,од,ср,им,ед,; ",
+                                        "modified_grammems": "но,од,ср,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "ПРАВО",
+                                        "morph_info": "С ср,им,ед,; ",
+                                        "modified_grammems": "ср,им,ед,"
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРИЛ_СУЩ",
+                                        "words": "твое право"
+                                    }
+                                ],
+                                "clause_type": "ТИРЕ"
                             }
                         ]
                     }
                 ],
                 "relations": [
-                    {
-                        "src": "право",
-                        "trg": "это",
-                        "name": "ПРИЛ_СУЩ",
-                        "gramrel": "ср,им,ед,",
-                        "src_lemma": "ПРАВО",
-                        "src_grm": "но,ср,им,ед,",
-                        "trg_lemma": "ЭТОТ",
-                        "trg_grm": "но,од,ср,им,ед,"
-                    },
                     {
                         "src": "право",
                         "trg": "твое",
@@ -262,6 +293,16 @@
                         "src_grm": "но,ср,им,ед,",
                         "trg_lemma": "ТВОЙ",
                         "trg_grm": "но,од,ср,им,ед,"
+                    },
+                    {
+                        "src": "право",
+                        "trg": "это",
+                        "name": "ПОДЛ",
+                        "gramrel": "",
+                        "src_lemma": "ПРАВО",
+                        "src_grm": "но,ср,им,ед,",
+                        "trg_lemma": "ЭТО",
+                        "trg_grm": "ср,им,ед,"
                     }
                 ],
                 "terms": []
@@ -6256,65 +6297,6 @@
                                     {
                                         "type": "ПРЯМ_ДОП",
                                         "words": "показать это новое качество"
-                                    }
-                                ],
-                                "clause_type": "ТИРЕ"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": "ДЕЛО",
-                                        "morph_info": "С ср,им,ед,; ср,вн,ед,; ",
-                                        "modified_grammems": "ср,вн,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "ХУДОЖНИК",
-                                        "morph_info": "С мр,рд,ед,; ",
-                                        "modified_grammems": "мр,рд,ед,"
-                                    },
-                                    {
-                                        "lemma": "-",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ПОКАЗАТЬ",
-                                        "morph_info": "ИНФИНИТИВ дст,; ",
-                                        "modified_grammems": "дст,"
-                                    },
-                                    {
-                                        "lemma": "ЭТО",
-                                        "morph_info": "МС ср,им,ед,; ср,вн,ед,; ",
-                                        "modified_grammems": "ср,вн,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "НОВЫЙ",
-                                        "morph_info": "П но,од,ср,вн,ед,; ",
-                                        "modified_grammems": "но,од,ср,вн,ед,"
-                                    },
-                                    {
-                                        "lemma": "КАЧЕСТВО",
-                                        "morph_info": "С ср,вн,ед,; ",
-                                        "modified_grammems": "ср,вн,ед,"
-                                    },
-                                    {
-                                        "lemma": ".",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    }
-                                ],
-                                "groups": [
-                                    {
-                                        "type": "ГЕНИТ_ИГ",
-                                        "words": "Дело художника"
-                                    },
-                                    {
-                                        "type": "ПРЯМ_ДОП",
-                                        "words": "показать это"
-                                    },
-                                    {
-                                        "type": "ПРИЛ_СУЩ",
-                                        "words": "новое качество"
                                     }
                                 ],
                                 "clause_type": "ТИРЕ"

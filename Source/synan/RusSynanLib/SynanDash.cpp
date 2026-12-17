@@ -108,6 +108,26 @@ void CRusSentence::BuildDash(int iClauseNum, int iWrdAfter, bool bCopul)
 }
 
 
+/*
+	"это" before a neuter singular noun: "это твое право" (ЭТО МС, a subject) or "это облако" (ЭТОТ МС-П). The corpus has
+	both nearly equally, so "это" is a subject only if ЭТОТ is deleted (by the neural tagger or a rule) or if the neural
+	tagger was not sure but gave ЭТО МС a weight not less than ЭТОТ.
+*/
+bool CRusSentence::IsEtoSubject(const CSynWord& Eto) const
+{
+	long eto = -1, etot = -1;
+	for (const auto& h : Eto.m_Homonyms)
+	{
+		if (h.IsLemma("ЭТО") && h.HasPos(PRONOUN))
+			eto = std::max(eto, h.m_lFreqHom);
+		if (h.IsLemma("ЭТОТ"))
+			etot = std::max(etot, h.m_lFreqHom);
+	}
+	if (eto == -1) return false;
+	if (etot == -1) return true;
+	return Eto.m_bNeuralWeights && eto >= etot;
+}
+
 void CRusSentence::TryToRebuildDashInClause()
 {
 	StringVector v_CopulList;
@@ -280,7 +300,7 @@ void CRusSentence::TryToRebuildDashInClause()
 			uint64_t tormoz = _QM(rNeutrum) |  _QM(rSingular) |  _QM(rNominativ); 
 			for (int k = 0; k < Eto.size() && k < Noun_Nom.size(); k++)
 				//  без "тормоза" во фразе "это облако" восстановится тире
-				if	(!m_Words[Noun_Nom[k]].GetSynHomonym(0).HasSetOfGrammemsExact(tormoz) )
+				if	(!m_Words[Noun_Nom[k]].GetSynHomonym(0).HasSetOfGrammemsExact(tormoz) || IsEtoSubject(m_Words[Eto[k]]))
 					if (Noun_Nom[k] > Eto[k])
 					{
 						BuildDash(ClauseNo, Eto[k]);

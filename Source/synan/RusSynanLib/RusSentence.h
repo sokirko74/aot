@@ -172,6 +172,7 @@ public:
 	void	TryBuildVerbLemmaWithKa();
 	void	TryToAddComparativeTypeToClause();
 	void	TryToRebuildDashInClause();
+	bool	IsEtoSubject(const CSynWord& Eto) const;
 
 	bool	BuildClauses() override;
 	void	BuildAnalyticalVerbForms();
