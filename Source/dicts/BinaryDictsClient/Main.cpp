@@ -130,10 +130,9 @@ int main()
 			CFormInfo FormInfo;
 			if (Holder.m_pLemmatizer->CreateParadigmFromID(ids[i], FormInfo))
 			{
-				// the ancodes of the Russian gramtab are cp1251
 				code += FormInfo.GetWordFormUtf8(0);
 				code += " ";
-				code += convert_to_utf8(FormInfo.GetAncode(0), Holder.m_CurrentLanguage);
+				code += FormInfo.GetAncode(0); // ancodes are ASCII
 				std::cout << code << std::endl;
 
 			}
@@ -155,7 +154,7 @@ int main()
 				CFormInfo TransFormInfo;
 				if (TransHolder.m_pLemmatizer->CreateParadigmFromID(to_id, TransFormInfo))
 				{
-					std::string code = convert_to_utf8(TransFormInfo.GetAncode(0), TransHolder.m_CurrentLanguage);
+					std::string code = TransFormInfo.GetAncode(0);
 					std::cout << (j+1) << ") " << to << " " << code << " ";;
 				}
 
