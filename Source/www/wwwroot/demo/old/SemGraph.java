@@ -8,7 +8,7 @@ import java.lang.Float;
 import java.io.*;
 import java.awt.TextComponent;
 /*
-   класс MessageBox, чтобы показывать сообщения
+   РєР»Р°СЃСЃ MessageBox, С‡С‚РѕР±С‹ РїРѕРєР°Р·С‹РІР°С‚СЊ СЃРѕРѕР±С‰РµРЅРёСЏ
 */
 class MessageBox extends Dialog
 {
@@ -18,7 +18,7 @@ class MessageBox extends Dialog
    setTitle (sTitle);
    setModal(true);
    
-   // пишем содержимое сообщения 
+   // РїРёС€РµРј СЃРѕРґРµСЂР¶РёРјРѕРµ СЃРѕРѕР±С‰РµРЅРёСЏ 
    Point point = Owner.getLocationOnScreen();
    
    setBounds(point.x+x,point.y+y,200,200);
@@ -26,7 +26,7 @@ class MessageBox extends Dialog
    T.setEditable (false);
    add (T);
    
-   // создаем кнопку OK
+   // СЃРѕР·РґР°РµРј РєРЅРѕРїРєСѓ OK
    Panel P = new Panel();
    FlowLayout layout = new FlowLayout();
    P.setLayout(layout);
@@ -57,24 +57,24 @@ class MessageBox extends Dialog
 
 }
 /*
-  класс  узел графа
+  РєР»Р°СЃСЃ  СѓР·РµР» РіСЂР°С„Р°
 */
 
 class Node {
-	// координаты узла
+	// РєРѕРѕСЂРґРёРЅР°С‚С‹ СѓР·Р»Р°
     double m_x;
     double m_y;
 	double m_width;
 	double m_height;
-    // является ли узел фокусным
+    // СЏРІР»СЏРµС‚СЃСЏ Р»Рё СѓР·РµР» С„РѕРєСѓСЃРЅС‹Рј
     boolean m_bFixed;
-	// метка узла
+	// РјРµС‚РєР° СѓР·Р»Р°
     String m_Label;
-	// морфология узла 
+	// РјРѕСЂС„РѕР»РѕРіРёСЏ СѓР·Р»Р° 
 	String m_Morphology;
 }
 /*
-  класс  отношения
+  РєР»Р°СЃСЃ  РѕС‚РЅРѕС€РµРЅРёСЏ
 */
 
 class Edge {
@@ -84,7 +84,7 @@ class Edge {
 }
 
 /*
-  класс  панели, которая показывает граф
+  РєР»Р°СЃСЃ  РїР°РЅРµР»Рё, РєРѕС‚РѕСЂР°СЏ РїРѕРєР°Р·С‹РІР°РµС‚ РіСЂР°С„
 */
 
 class GraphPanel extends Panel 
@@ -106,7 +106,7 @@ class GraphPanel extends Panel
 		this.parent = _parent;
     }
 
-	// добаляет узел в граф
+	// РґРѕР±Р°Р»СЏРµС‚ СѓР·РµР» РІ РіСЂР°С„
     void addNode(String lbl, int x, int y, String Morphology) 
 	{
 		Node n = new Node();
@@ -117,7 +117,7 @@ class GraphPanel extends Panel
 		m_Nodes[m_NodesCount] = n;
 		m_NodesCount++;
     }
-	// добаляет отношение  в граф
+	// РґРѕР±Р°Р»СЏРµС‚ РѕС‚РЅРѕС€РµРЅРёРµ  РІ РіСЂР°С„
     void addEdge(int  SourceNo, int TargetNo, String Label) 
 	{
 		Edge e = new Edge();
@@ -127,7 +127,7 @@ class GraphPanel extends Panel
 		m_Relations[m_RelationsCount++] = e;
     }
 	
-	// обнуляет граф
+	// РѕР±РЅСѓР»СЏРµС‚ РіСЂР°С„
 	void Clear() 
 	{
 		m_RelationsCount = 0;
@@ -139,16 +139,16 @@ class GraphPanel extends Panel
 	{
 	  repaint();
     }
-	// текущий узел (фокусный узел)
+	// С‚РµРєСѓС‰РёР№ СѓР·РµР» (С„РѕРєСѓСЃРЅС‹Р№ СѓР·РµР»)
     Node pick;
 	
-	// текущая графика
+	// С‚РµРєСѓС‰Р°СЏ РіСЂР°С„РёРєР°
     Image image;
     int image_width;
 	int image_height;
     Graphics image_graphics;
     
-	// цветовые константы
+	// С†РІРµС‚РѕРІС‹Рµ РєРѕРЅСЃС‚Р°РЅС‚С‹
     final Color fixedColor = Color.red;
     final Color selectColor = Color.pink;
     final Color edgeColor = Color.black;
@@ -156,7 +156,7 @@ class GraphPanel extends Panel
     final Color stressColor = Color.darkGray;
     final Color arcColor = Color.red;
 
-	// рисует узел 
+	// СЂРёСЃСѓРµС‚ СѓР·РµР» 
     public void paintNode(Graphics g, Node n, FontMetrics fm) 
 	{
 		int x = (int)n.m_x;
@@ -167,7 +167,7 @@ class GraphPanel extends Panel
 			g.setColor(fixedColor);
 		};
 
-		// рисуем метку узла
+		// СЂРёСЃСѓРµРј РјРµС‚РєСѓ СѓР·Р»Р°
 		String Label = n.m_Label;
 		Font font = new Font("Arial", Font.PLAIN, 12);
 		g.setFont(font);
@@ -183,7 +183,7 @@ class GraphPanel extends Panel
 		n.m_height = h;
     }
 	
-	// рисуем стрелку и название отношения
+	// СЂРёСЃСѓРµРј СЃС‚СЂРµР»РєСѓ Рё РЅР°Р·РІР°РЅРёРµ РѕС‚РЅРѕС€РµРЅРёСЏ
   public void draw_arrows() 
   {
 	int arrowLength = 15;   
@@ -196,19 +196,19 @@ class GraphPanel extends Panel
 	    int x2 = (int)m_Nodes[e.m_TargetNodeNo].m_x;
 	    int y2 = (int)m_Nodes[e.m_TargetNodeNo].m_y;
 		
-		// длина отношения
+		// РґР»РёРЅР° РѕС‚РЅРѕС€РµРЅРёСЏ
 		int len = (int)Math.abs(Math.sqrt((x1-x2)*(x1-x2) + (y1-y2)*(y1-y2)));
-		// тангенс угла 
+		// С‚Р°РЅРіРµРЅСЃ СѓРіР»Р° 
 		double gradient = ((double)(x2 - x1))/(y2 - y1);
 		
-		// перевод из радиан в градусы
+		// РїРµСЂРµРІРѕРґ РёР· СЂР°РґРёР°РЅ РІ РіСЂР°РґСѓСЃС‹
 		double a_const = (double)(360/(2*Math.PI));
 		double angle_in_radians = Math.atan(gradient);
-		// angle - угол наклона в градусах
+		// angle - СѓРіРѕР» РЅР°РєР»РѕРЅР° РІ РіСЂР°РґСѓСЃР°С…
 		int angle =  (int)(  a_const * angle_in_radians );
 		
-		// вычисление насколько нужно сместиться по прямой,
-		// чтобы конец стрелки указывал на прямоугольник метки узла 
+		// РІС‹С‡РёСЃР»РµРЅРёРµ РЅР°СЃРєРѕР»СЊРєРѕ РЅСѓР¶РЅРѕ СЃРјРµСЃС‚РёС‚СЊСЃСЏ РїРѕ РїСЂСЏРјРѕР№,
+		// С‡С‚РѕР±С‹ РєРѕРЅРµС† СЃС‚СЂРµР»РєРё СѓРєР°Р·С‹РІР°Р» РЅР° РїСЂСЏРјРѕСѓРіРѕР»СЊРЅРёРє РјРµС‚РєРё СѓР·Р»Р° 
 		double arrowx;
 		double arrowy;
 		double Offset = m_Nodes[e.m_TargetNodeNo].m_height/ (Math.cos(angle_in_radians)*2);
@@ -223,7 +223,7 @@ class GraphPanel extends Panel
 		   )
 			Offset = -m_Nodes[e.m_TargetNodeNo].m_width/ (Math.sin(angle_in_radians)*2);
 		
-		// рисуем стрелку
+		// СЂРёСЃСѓРµРј СЃС‚СЂРµР»РєСѓ
 		double label_x;
 		double label_y;
 		image_graphics.setColor(arcColor); 
@@ -246,7 +246,7 @@ class GraphPanel extends Panel
 		     label_y = y2 + Math.cos(angle_in_radians)*len/2;
 		};
 			
-		//рисуем метку отношения		
+		//СЂРёСЃСѓРµРј РјРµС‚РєСѓ РѕС‚РЅРѕС€РµРЅРёСЏ		
 		image_graphics.setColor(Color.black);
 		image_graphics.drawString(e.m_Label, (int)label_x, (int)label_y);
     }
@@ -254,17 +254,17 @@ class GraphPanel extends Panel
   
   public synchronized boolean calc_image_size() 
   {
-		// узнаем размеры текущего окна	  
+		// СѓР·РЅР°РµРј СЂР°Р·РјРµСЂС‹ С‚РµРєСѓС‰РµРіРѕ РѕРєРЅР°	  
 		Dimension d = size();
-		// узнаем максимальное значение х и у для данного рисунка
+		// СѓР·РЅР°РµРј РјР°РєСЃРёРјР°Р»СЊРЅРѕРµ Р·РЅР°С‡РµРЅРёРµ С… Рё Сѓ РґР»СЏ РґР°РЅРЅРѕРіРѕ СЂРёСЃСѓРЅРєР°
 		int new_image_width = d.width;
 		int new_image_height = d.height;
 		for (int i = 0 ; i < m_NodesCount ; i++) 
 		{
 			Node n = m_Nodes[i];
-			if (new_image_width <  (int)n.m_x + 60) // 30 - максимальная ширина узла (примерно)
+			if (new_image_width <  (int)n.m_x + 60) // 30 - РјР°РєСЃРёРјР°Р»СЊРЅР°СЏ С€РёСЂРёРЅР° СѓР·Р»Р° (РїСЂРёРјРµСЂРЅРѕ)
 				new_image_width = (int)n.m_x + 60;
-			if (new_image_height <  (int)n.m_y + 30) // 30 - максимальная высота узла (примерно)
+			if (new_image_height <  (int)n.m_y + 30) // 30 - РјР°РєСЃРёРјР°Р»СЊРЅР°СЏ РІС‹СЃРѕС‚Р° СѓР·Р»Р° (РїСЂРёРјРµСЂРЅРѕ)
 				new_image_height = (int)n.m_y + 30;
 		}
 		if (    (new_image_width == image_width)
@@ -295,10 +295,10 @@ class GraphPanel extends Panel
 		
 		
 
-		// очищаем экран 
+		// РѕС‡РёС‰Р°РµРј СЌРєСЂР°РЅ 
 		image_graphics.setColor(getBackground());
 		image_graphics.fillRect(0, 0, image_width, image_height);
-		// рисуем отношения
+		// СЂРёСЃСѓРµРј РѕС‚РЅРѕС€РµРЅРёСЏ
 		for (int i = 0 ; i < m_RelationsCount ; i++) 
 		{
 		    Edge e = m_Relations[i];
@@ -310,10 +310,10 @@ class GraphPanel extends Panel
 		    image_graphics.setColor(arcColor) ;
 		    image_graphics.drawLine(x1, y1, x2, y2);
 		}
-		// рисуем стрелки  и названия
+		// СЂРёСЃСѓРµРј СЃС‚СЂРµР»РєРё  Рё РЅР°Р·РІР°РЅРёСЏ
 		draw_arrows();
 	
-		// рисуем узлы
+		// СЂРёСЃСѓРµРј СѓР·Р»С‹
 		FontMetrics fm = image_graphics.getFontMetrics();
 		for (int i = 0 ; i < m_NodesCount ; i++) 
 		{
@@ -321,9 +321,9 @@ class GraphPanel extends Panel
 		}
 		
 		
-		// узнаем размеры текущего окна	  
+		// СѓР·РЅР°РµРј СЂР°Р·РјРµСЂС‹ С‚РµРєСѓС‰РµРіРѕ РѕРєРЅР°	  
 		Dimension d = size();
-		// устанавливаем вертикальный scrollbar
+		// СѓСЃС‚Р°РЅР°РІР»РёРІР°РµРј РІРµСЂС‚РёРєР°Р»СЊРЅС‹Р№ scrollbar
 		if(image_height == d.height)
 			yScrolBarVal = 0;
 		else 
@@ -333,7 +333,7 @@ class GraphPanel extends Panel
 			
 		
 		
-		// устанавливаем горизонтальный scrollbar
+		// СѓСЃС‚Р°РЅР°РІР»РёРІР°РµРј РіРѕСЂРёР·РѕРЅС‚Р°Р»СЊРЅС‹Р№ scrollbar
 		if(image_width == d.height)
 			xScrolBarVal = 0;
 		else 
@@ -345,7 +345,7 @@ class GraphPanel extends Panel
 		
 		
 		 
-		// копируем  картинку в текущее окно			
+		// РєРѕРїРёСЂСѓРµРј  РєР°СЂС‚РёРЅРєСѓ РІ С‚РµРєСѓС‰РµРµ РѕРєРЅРѕ			
 		image_graphics.copyArea(xScrolBarVal,yScrolBarVal, d.width, d.height, -xScrolBarVal, -yScrolBarVal);
 				
 		//======= debug
@@ -358,19 +358,19 @@ class GraphPanel extends Panel
 		*/
 		//===============
 		
-		// выкидываем картинку			
+		// РІС‹РєРёРґС‹РІР°РµРј РєР°СЂС‚РёРЅРєСѓ			
 		g.drawImage(image, 0, 0,  null);
    }
    /*
-     экранные координаты курсора мыши, где последний раз была нажата какая-та
-     кнопка мыши
+     СЌРєСЂР°РЅРЅС‹Рµ РєРѕРѕСЂРґРёРЅР°С‚С‹ РєСѓСЂСЃРѕСЂР° РјС‹С€Рё, РіРґРµ РїРѕСЃР»РµРґРЅРёР№ СЂР°Р· Р±С‹Р»Р° РЅР°Р¶Р°С‚Р° РєР°РєР°СЏ-С‚Р°
+     РєРЅРѕРїРєР° РјС‹С€Рё
    */
    int last_x;
    int last_y;
    
    public boolean action(Event evt, Object arg) 
    {
-	   // выводим сообщение на экран 
+	   // РІС‹РІРѕРґРёРј СЃРѕРѕР±С‰РµРЅРёРµ РЅР° СЌРєСЂР°РЅ 
 		if ("Morphology".equals(arg)) {
 			Frame frm = new Frame ("Properties");
 			MessageBox mbox;
@@ -386,10 +386,10 @@ class GraphPanel extends Panel
 
     public synchronized boolean mouseDown(Event evt, int x, int y) 
 	{
-		// сохраняем последние координаты
+		// СЃРѕС…СЂР°РЅСЏРµРј РїРѕСЃР»РµРґРЅРёРµ РєРѕРѕСЂРґРёРЅР°С‚С‹
 		last_x = x;
 		last_y = y;
-		// если была нажата правая кнопка мыши
+		// РµСЃР»Рё Р±С‹Р»Р° РЅР°Р¶Р°С‚Р° РїСЂР°РІР°СЏ РєРЅРѕРїРєР° РјС‹С€Рё
 		if (evt.modifiers == 4) {
 				PopupMenu P = new PopupMenu();
 				P.add ("Morphology");
@@ -399,14 +399,14 @@ class GraphPanel extends Panel
 		  	    return true;
 		};
 
-		// нужно учесть сколько мы уже прокрутили по scrollbar 
+		// РЅСѓР¶РЅРѕ СѓС‡РµСЃС‚СЊ СЃРєРѕР»СЊРєРѕ РјС‹ СѓР¶Рµ РїСЂРѕРєСЂСѓС‚РёР»Рё РїРѕ scrollbar 
 		yScrolBarVal = parent.vert_ranger.getValue();
 		y += yScrolBarVal;
 		
 		xScrolBarVal = parent.hor_ranger.getValue();
 		x += xScrolBarVal;
 
-		// вычисление ближайшего узла
+		// РІС‹С‡РёСЃР»РµРЅРёРµ Р±Р»РёР¶Р°Р№С€РµРіРѕ СѓР·Р»Р°
 		double bestdist = Double.MAX_VALUE;
 		for (int i = 0 ; i < m_NodesCount ; i++) 
 		{
@@ -419,7 +419,7 @@ class GraphPanel extends Panel
 				bestdist = dist;
 		    }
 		}
-		// запись фокусного узла
+		// Р·Р°РїРёСЃСЊ С„РѕРєСѓСЃРЅРѕРіРѕ СѓР·Р»Р°
 		pick.m_bFixed = true;
 		pick.m_x = x;
 		pick.m_y = y;
@@ -469,15 +469,15 @@ public class SemGraph extends Applet {
 	int m_Height;
 
 	/*
-	  Читаем граф из строки
-	  "nodes#(#x 31.5#y 65#label МАМА#)#(#x 31.5#y 18#label МЫЛА#)#edges#(#source_id 1#target_id 0#label СУБ #)#">
-	  из этой строки строится граф "мыла->мама"
+	  Р§РёС‚Р°РµРј РіСЂР°С„ РёР· СЃС‚СЂРѕРєРё
+	  "nodes#(#x 31.5#y 65#label РњРђРњРђ#)#(#x 31.5#y 18#label РњР«Р›Рђ#)#edges#(#source_id 1#target_id 0#label РЎРЈР‘ #)#">
+	  РёР· СЌС‚РѕР№ СЃС‚СЂРѕРєРё СЃС‚СЂРѕРёС‚СЃСЏ РіСЂР°С„ "РјС‹Р»Р°->РјР°РјР°"
 	*/
     public void read_graph() 
 	{
 		String graph = getParameter("graph");
 		
-		//"$$$" - обозначает конец строки 
+		//"$$$" - РѕР±РѕР·РЅР°С‡Р°РµС‚ РєРѕРЅРµС† СЃС‚СЂРѕРєРё 
 		for (int i =0;  i < graph.length()-3; i++)
 			if (graph.substring(i, i+3).equals ("$$$"))
 			{

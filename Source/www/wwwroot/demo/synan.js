@@ -110,7 +110,7 @@ class WordArc {
             var bSet = false;
             if(this.childArcs.length > 0) {
                 var wordArcLeft = this.childArcs[0];
-                //Ìàãè÷åñêîå êàêîå-òî óñëîâèå
+                //ÐœÐ°Ð³Ð¸Ñ‡ÐµÑÐºÐ¾Ðµ ÐºÐ°ÐºÐ¾Ðµ-Ñ‚Ð¾ ÑƒÑÐ»Ð¾Ð²Ð¸Ðµ
                 if ( (wordArcLeft.firstWord == this.firstWord) &&
                     ((wordArcLeft.groupArc && this.groupArc) ||
                     (!wordArcLeft.groupArc && !this.groupArc)||
@@ -458,7 +458,7 @@ function wrapAll() {
 function removePopups() {
     var wrapper = document.getElementById('canvasWrapper');
     var popDiv = wrapper.getElementsByClassName("synanWordPanel");
-    while (popDiv.length > 0){                                      //Èìåííî òàê, èíà÷å íå ðàáîòàåò
+    while (popDiv.length > 0){                                      //Ð˜Ð¼ÐµÐ½Ð½Ð¾ Ñ‚Ð°Ðº, Ð¸Ð½Ð°Ñ‡Ðµ Ð½Ðµ Ñ€Ð°Ð±Ð¾Ñ‚Ð°ÐµÑ‚
         for (var i = 0; i < popDiv.length; i++)
             popDiv[i].parentNode.removeChild(popDiv[i]);
         popDiv = wrapper.getElementsByClassName("synanWordPanel");

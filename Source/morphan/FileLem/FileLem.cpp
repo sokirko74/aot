@@ -12,7 +12,7 @@ void PrintUsage()
 		printf ("Usage: FileLem (RUSSIAN|ENGLISH|GERMAN) <input>\n");
 		printf ("Example: FileLem Russian input_list.txt\n");
 		printf ("<input> is a file with list of files (one file per line)\n");
-		printf ("Possible file encodings: Russian(windows-1251), German(windows-1252)\n");
+		printf ("The files are in utf-8\n");
 		exit(-1);	
 };
 

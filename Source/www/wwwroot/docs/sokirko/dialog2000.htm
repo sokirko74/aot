@@ -4,7 +4,7 @@ xmlns:w="urn:schemas-microsoft-com:office:word"
 xmlns="http://www.w3.org/TR/REC-html40">
 
 <head>
-<meta http-equiv=Content-Type content="text/html; charset=windows-1251">
+<meta http-equiv=Content-Type content="text/html; charset=utf-8">
 <meta name=ProgId content=Word.Document>
 <meta name=Generator content="Microsoft Word 9">
 <meta name=Originator content="Microsoft Word 9">
@@ -19,7 +19,7 @@ w\:* {behavior:url(#default#VML);}
 .shape {behavior:url(#default#VML);}
 </style>
 <![endif]-->
-<title>А</title>
+<title>Рђ</title>
 <!--[if gte mso 9]><xml>
  <o:DocumentProperties>
   <o:Author>Sokirko</o:Author>
@@ -903,15 +903,15 @@ ul
 <div class=Section1>
 
 <h1><a name="_Toc472517023"><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt;mso-fareast-language:RU;layout-grid-mode:line;font-weight:normal'>Реализация
-первичного семантического анализа</span></a><span style='mso-bookmark:_Toc472517023'></span><span
+10.0pt;mso-fareast-language:RU;layout-grid-mode:line;font-weight:normal'>Р РµР°Р»РёР·Р°С†РёСЏ
+РїРµСЂРІРёС‡РЅРѕРіРѕ СЃРµРјР°РЅС‚РёС‡РµСЃРєРѕРіРѕ Р°РЅР°Р»РёР·Р°</span></a><span style='mso-bookmark:_Toc472517023'></span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language:
 EN-US;mso-fareast-language:RU;layout-grid-mode:line;font-weight:normal'> </span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:
-RU;layout-grid-mode:line;font-weight:normal'>в системе Диалинг<o:p></o:p></span></h1>
+RU;layout-grid-mode:line;font-weight:normal'>РІ СЃРёСЃС‚РµРјРµ Р”РёР°Р»РёРЅРі<o:p></o:p></span></h1>
 
 <h1><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:
-RU;layout-grid-mode:line;font-weight:normal'>А.В.Сокирко<o:p></o:p></span></h1>
+RU;layout-grid-mode:line;font-weight:normal'>Рђ.Р’.РЎРѕРєРёСЂРєРѕ<o:p></o:p></span></h1>
 
 <p class=MsoNormal><span lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt;mso-ansi-language:EN-US'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
@@ -937,7 +937,7 @@ RU;layout-grid-mode:line'><o:p></o:p></span></h4>
 <p class=MsoNormal><i style='mso-bidi-font-style:normal'><span lang=EN-US
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language:EN-US;
 mso-fareast-language:RU;layout-grid-mode:line'>Some aspects<span
-style="mso-spacerun: yes">  </span>of preliminary semantic interpretation
+style="mso-spacerun: yes">В  </span>of preliminary semantic interpretation
 algorithm</span></i><i style='mso-bidi-font-style:normal'><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt'> are discussed.</span></i><i
 style='mso-bidi-font-style:normal'><span lang=EN-US style='font-size:12.0pt;
@@ -946,14 +946,14 @@ style='mso-bidi-font-style:normal'><span lang=RU style='font-size:12.0pt;
 mso-bidi-font-size:10.0pt'>the Russian General-Purpose Semantic Dictionary</span></i><i
 style='mso-bidi-font-style:normal'><span lang=EN-US style='font-size:12.0pt;
 mso-bidi-font-size:10.0pt;mso-ansi-language:EN-US'> and other semantic
-dictionaries and thesauri , the algorithm<span style="mso-spacerun: yes"> 
+dictionaries and thesauri , the algorithm<span style="mso-spacerun: yes">В 
 </span>builds the first semantic representation (semantic relations and nodes)
-for a sentence in Russian.<span style="mso-spacerun: yes">  </span>The article
-describes the principal scheme<span style="mso-spacerun: yes">  </span>of the
+for a sentence in Russian.<span style="mso-spacerun: yes">В  </span>The article
+describes the principal scheme<span style="mso-spacerun: yes">В  </span>of the
 algorithm, that is based on the Filter Method, and some special cases (nominal
-coordination<span style="mso-spacerun: yes">  </span>and valency structure for
+coordination<span style="mso-spacerun: yes">В  </span>and valency structure for
 lexical functions). All currently used filters are listed<span
-style="mso-spacerun: yes">  </span>together<span style="mso-spacerun: yes"> 
+style="mso-spacerun: yes">В  </span>together<span style="mso-spacerun: yes">В 
 </span>with short annotations. </span></i><i style='mso-bidi-font-style:normal'><span
 lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:"Arial CYR";
 mso-bidi-font-family:"Times New Roman";mso-ansi-language:EN-US;mso-fareast-language:
@@ -965,169 +965,169 @@ font-family:"Times New Roman CYR";mso-bidi-font-family:"Times New Roman";
 mso-fareast-language:RU;layout-grid-mode:line'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
 
 <h2><a name="_Toc472517024"><span lang=RU style='mso-fareast-language:RU;
-layout-grid-mode:line'>Введение</span></a><span lang=RU style='mso-fareast-language:
+layout-grid-mode:line'>Р’РІРµРґРµРЅРёРµ</span></a><span lang=RU style='mso-fareast-language:
 RU;layout-grid-mode:line'><o:p></o:p></span></h2>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:18.0pt'><span lang=RU style='font-size:
-12.0pt;mso-bidi-font-size:10.0pt'>В настоящей<span style="mso-spacerun: yes"> 
-</span>статье описывается алгоритм, строящий первичное семантическое
-представление предложений русского языка в прикладной системе Диалинг. Система
-Диалинг существует уже больше года на базе<span style="mso-spacerun: yes"> 
-</span>ООО Диатех. Диалинг – это система русско-английского машинного перевода.
-Ее создание началось не на пустом месте. Основные концепции и аппарат
-автоматического анализа русских текстов были разработаны Н.Н.Леонтьевой (см. </span><span
+12.0pt;mso-bidi-font-size:10.0pt'>Р’ РЅР°СЃС‚РѕСЏС‰РµР№<span style="mso-spacerun: yes">В 
+</span>СЃС‚Р°С‚СЊРµ РѕРїРёСЃС‹РІР°РµС‚СЃСЏ Р°Р»РіРѕСЂРёС‚Рј, СЃС‚СЂРѕСЏС‰РёР№ РїРµСЂРІРёС‡РЅРѕРµ СЃРµРјР°РЅС‚РёС‡РµСЃРєРѕРµ
+РїСЂРµРґСЃС‚Р°РІР»РµРЅРёРµ РїСЂРµРґР»РѕР¶РµРЅРёР№ СЂСѓСЃСЃРєРѕРіРѕ СЏР·С‹РєР° РІ РїСЂРёРєР»Р°РґРЅРѕР№ СЃРёСЃС‚РµРјРµ Р”РёР°Р»РёРЅРі. РЎРёСЃС‚РµРјР°
+Р”РёР°Р»РёРЅРі СЃСѓС‰РµСЃС‚РІСѓРµС‚ СѓР¶Рµ Р±РѕР»СЊС€Рµ РіРѕРґР° РЅР° Р±Р°Р·Рµ<span style="mso-spacerun: yes">В 
+</span>РћРћРћ Р”РёР°С‚РµС…. Р”РёР°Р»РёРЅРі вЂ“ СЌС‚Рѕ СЃРёСЃС‚РµРјР° СЂСѓСЃСЃРєРѕ-Р°РЅРіР»РёР№СЃРєРѕРіРѕ РјР°С€РёРЅРЅРѕРіРѕ РїРµСЂРµРІРѕРґР°.
+Р•Рµ СЃРѕР·РґР°РЅРёРµ РЅР°С‡Р°Р»РѕСЃСЊ РЅРµ РЅР° РїСѓСЃС‚РѕРј РјРµСЃС‚Рµ. РћСЃРЅРѕРІРЅС‹Рµ РєРѕРЅС†РµРїС†РёРё Рё Р°РїРїР°СЂР°С‚
+Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРѕРіРѕ Р°РЅР°Р»РёР·Р° СЂСѓСЃСЃРєРёС… С‚РµРєСЃС‚РѕРІ Р±С‹Р»Рё СЂР°Р·СЂР°Р±РѕС‚Р°РЅС‹ Рќ.Рќ.Р›РµРѕРЅС‚СЊРµРІРѕР№ (СЃРј. </span><span
 lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language:
 EN-US'>[</span><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>1</span><span
 lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language:
 EN-US'>]</span><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>
-и др.) и частично реализованы в системе «Политекст» </span><span lang=EN-US
+Рё РґСЂ.) Рё С‡Р°СЃС‚РёС‡РЅРѕ СЂРµР°Р»РёР·РѕРІР°РЅС‹ РІ СЃРёСЃС‚РµРјРµ В«РџРѕР»РёС‚РµРєСЃС‚В» </span><span lang=EN-US
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language:EN-US'>[2],</span><span
-lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt'> разрабатываемой
-лингвистической группой Центра Информационных Исследований (ЦИИ, который
-базировался в1991-98 гг. в Институте США и Канады РАН). В разное время к
-участию в работе над системой Политекст привлекались студенты и аспиранты РГГУ.
-Некоторые из них в настоящее время работают над системой Диалинг и продолжают
-развивать (в части русского анализа) те направления, которые были «заморожены»
-или отложены в составе ЦИИ. <o:p></o:p></span></p>
+lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt'> СЂР°Р·СЂР°Р±Р°С‚С‹РІР°РµРјРѕР№
+Р»РёРЅРіРІРёСЃС‚РёС‡РµСЃРєРѕР№ РіСЂСѓРїРїРѕР№ Р¦РµРЅС‚СЂР° РРЅС„РѕСЂРјР°С†РёРѕРЅРЅС‹С… РСЃСЃР»РµРґРѕРІР°РЅРёР№ (Р¦РР, РєРѕС‚РѕСЂС‹Р№
+Р±Р°Р·РёСЂРѕРІР°Р»СЃСЏ РІ1991-98 РіРі. РІ РРЅСЃС‚РёС‚СѓС‚Рµ РЎРЁРђ Рё РљР°РЅР°РґС‹ Р РђРќ). Р’ СЂР°Р·РЅРѕРµ РІСЂРµРјСЏ Рє
+СѓС‡Р°СЃС‚РёСЋ РІ СЂР°Р±РѕС‚Рµ РЅР°Рґ СЃРёСЃС‚РµРјРѕР№ РџРѕР»РёС‚РµРєСЃС‚ РїСЂРёРІР»РµРєР°Р»РёСЃСЊ СЃС‚СѓРґРµРЅС‚С‹ Рё Р°СЃРїРёСЂР°РЅС‚С‹ Р Р“Р“РЈ.
+РќРµРєРѕС‚РѕСЂС‹Рµ РёР· РЅРёС… РІ РЅР°СЃС‚РѕСЏС‰РµРµ РІСЂРµРјСЏ СЂР°Р±РѕС‚Р°СЋС‚ РЅР°Рґ СЃРёСЃС‚РµРјРѕР№ Р”РёР°Р»РёРЅРі Рё РїСЂРѕРґРѕР»Р¶Р°СЋС‚
+СЂР°Р·РІРёРІР°С‚СЊ (РІ С‡Р°СЃС‚Рё СЂСѓСЃСЃРєРѕРіРѕ Р°РЅР°Р»РёР·Р°) С‚Рµ РЅР°РїСЂР°РІР»РµРЅРёСЏ, РєРѕС‚РѕСЂС‹Рµ Р±С‹Р»Рё В«Р·Р°РјРѕСЂРѕР¶РµРЅС‹В»
+РёР»Рё РѕС‚Р»РѕР¶РµРЅС‹ РІ СЃРѕСЃС‚Р°РІРµ Р¦РР. <o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:18.0pt'><span lang=RU style='font-size:
-12.0pt;mso-bidi-font-size:10.0pt'>Автору данной статьи принадлежала программная
-реализация компонента графематического анализа и создание последней работающей
-версии базы данных РОСС (см. ниже), эти компоненты до сих пор функционируют в
-НИВЦ МГУ. В системе Диалинг они были воссозданы на новой платформе,
-переориентированы на задачу машинного перевода, время работы программ на
-порядок ускорено. Морфологический анализ воссоздан с небольшими изменениями,
-синтаксический анализ был развит и запрограммирован, а компонент семантического
-анализа полностью реализован автором. Все это не только позволяет решать
-конкретные практические задачи (улучшение качества машинного перевода), но и
-создает базу для исследовательских проектов. Так, результаты семантической
-интерпретации позволяют прослеживать некоторые свойства исходного текста,
-например, смысловой неполноты. (Сошлемся на поддерживаемые грантами Российского
-Фонда фундаментальных исследований исследовательские проекты РФФИ-97:
-97-06-80093 и РФФИ-99: 99-06-80296, в которых автор участвовал в 1997-99 гг.).<o:p></o:p></span></p>
+12.0pt;mso-bidi-font-size:10.0pt'>РђРІС‚РѕСЂСѓ РґР°РЅРЅРѕР№ СЃС‚Р°С‚СЊРё РїСЂРёРЅР°РґР»РµР¶Р°Р»Р° РїСЂРѕРіСЂР°РјРјРЅР°СЏ
+СЂРµР°Р»РёР·Р°С†РёСЏ РєРѕРјРїРѕРЅРµРЅС‚Р° РіСЂР°С„РµРјР°С‚РёС‡РµСЃРєРѕРіРѕ Р°РЅР°Р»РёР·Р° Рё СЃРѕР·РґР°РЅРёРµ РїРѕСЃР»РµРґРЅРµР№ СЂР°Р±РѕС‚Р°СЋС‰РµР№
+РІРµСЂСЃРёРё Р±Р°Р·С‹ РґР°РЅРЅС‹С… Р РћРЎРЎ (СЃРј. РЅРёР¶Рµ), СЌС‚Рё РєРѕРјРїРѕРЅРµРЅС‚С‹ РґРѕ СЃРёС… РїРѕСЂ С„СѓРЅРєС†РёРѕРЅРёСЂСѓСЋС‚ РІ
+РќРР’Р¦ РњР“РЈ. Р’ СЃРёСЃС‚РµРјРµ Р”РёР°Р»РёРЅРі РѕРЅРё Р±С‹Р»Рё РІРѕСЃСЃРѕР·РґР°РЅС‹ РЅР° РЅРѕРІРѕР№ РїР»Р°С‚С„РѕСЂРјРµ,
+РїРµСЂРµРѕСЂРёРµРЅС‚РёСЂРѕРІР°РЅС‹ РЅР° Р·Р°РґР°С‡Сѓ РјР°С€РёРЅРЅРѕРіРѕ РїРµСЂРµРІРѕРґР°, РІСЂРµРјСЏ СЂР°Р±РѕС‚С‹ РїСЂРѕРіСЂР°РјРј РЅР°
+РїРѕСЂСЏРґРѕРє СѓСЃРєРѕСЂРµРЅРѕ. РњРѕСЂС„РѕР»РѕРіРёС‡РµСЃРєРёР№ Р°РЅР°Р»РёР· РІРѕСЃСЃРѕР·РґР°РЅ СЃ РЅРµР±РѕР»СЊС€РёРјРё РёР·РјРµРЅРµРЅРёСЏРјРё,
+СЃРёРЅС‚Р°РєСЃРёС‡РµСЃРєРёР№ Р°РЅР°Р»РёР· Р±С‹Р» СЂР°Р·РІРёС‚ Рё Р·Р°РїСЂРѕРіСЂР°РјРјРёСЂРѕРІР°РЅ, Р° РєРѕРјРїРѕРЅРµРЅС‚ СЃРµРјР°РЅС‚РёС‡РµСЃРєРѕРіРѕ
+Р°РЅР°Р»РёР·Р° РїРѕР»РЅРѕСЃС‚СЊСЋ СЂРµР°Р»РёР·РѕРІР°РЅ Р°РІС‚РѕСЂРѕРј. Р’СЃРµ СЌС‚Рѕ РЅРµ С‚РѕР»СЊРєРѕ РїРѕР·РІРѕР»СЏРµС‚ СЂРµС€Р°С‚СЊ
+РєРѕРЅРєСЂРµС‚РЅС‹Рµ РїСЂР°РєС‚РёС‡РµСЃРєРёРµ Р·Р°РґР°С‡Рё (СѓР»СѓС‡С€РµРЅРёРµ РєР°С‡РµСЃС‚РІР° РјР°С€РёРЅРЅРѕРіРѕ РїРµСЂРµРІРѕРґР°), РЅРѕ Рё
+СЃРѕР·РґР°РµС‚ Р±Р°Р·Сѓ РґР»СЏ РёСЃСЃР»РµРґРѕРІР°С‚РµР»СЊСЃРєРёС… РїСЂРѕРµРєС‚РѕРІ. РўР°Рє, СЂРµР·СѓР»СЊС‚Р°С‚С‹ СЃРµРјР°РЅС‚РёС‡РµСЃРєРѕР№
+РёРЅС‚РµСЂРїСЂРµС‚Р°С†РёРё РїРѕР·РІРѕР»СЏСЋС‚ РїСЂРѕСЃР»РµР¶РёРІР°С‚СЊ РЅРµРєРѕС‚РѕСЂС‹Рµ СЃРІРѕР№СЃС‚РІР° РёСЃС…РѕРґРЅРѕРіРѕ С‚РµРєСЃС‚Р°,
+РЅР°РїСЂРёРјРµСЂ, СЃРјС‹СЃР»РѕРІРѕР№ РЅРµРїРѕР»РЅРѕС‚С‹. (РЎРѕС€Р»РµРјСЃСЏ РЅР° РїРѕРґРґРµСЂР¶РёРІР°РµРјС‹Рµ РіСЂР°РЅС‚Р°РјРё Р РѕСЃСЃРёР№СЃРєРѕРіРѕ
+Р¤РѕРЅРґР° С„СѓРЅРґР°РјРµРЅС‚Р°Р»СЊРЅС‹С… РёСЃСЃР»РµРґРѕРІР°РЅРёР№ РёСЃСЃР»РµРґРѕРІР°С‚РµР»СЊСЃРєРёРµ РїСЂРѕРµРєС‚С‹ Р Р¤Р¤Р-97:
+97-06-80093 Рё Р Р¤Р¤Р-99: 99-06-80296, РІ РєРѕС‚РѕСЂС‹С… Р°РІС‚РѕСЂ СѓС‡Р°СЃС‚РІРѕРІР°Р» РІ 1997-99 РіРі.).<o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:18.0pt'><span lang=RU style='font-size:
-12.0pt;mso-bidi-font-size:10.0pt'>С учетом сказанного вернемся к первичному
-семантическому анализу, который на основе результатов синтаксического анализа и
-с использованием нескольких словарных комплексов строит первичное семантическое
-представление. На вход алгоритма первичного семантического анализа подаются
-результаты синтаксического и фрагментационного анализов, выполненных коллективом
-системы Диалинг, формат и содержание которых будут описаны ниже. На выходе мы
-имеем первичный семантический граф одного предложения. Описываемый алгоритм
-использует в своей работе следующие семантические словари:<o:p></o:p></span></p>
+12.0pt;mso-bidi-font-size:10.0pt'>РЎ СѓС‡РµС‚РѕРј СЃРєР°Р·Р°РЅРЅРѕРіРѕ РІРµСЂРЅРµРјСЃСЏ Рє РїРµСЂРІРёС‡РЅРѕРјСѓ
+СЃРµРјР°РЅС‚РёС‡РµСЃРєРѕРјСѓ Р°РЅР°Р»РёР·Сѓ, РєРѕС‚РѕСЂС‹Р№ РЅР° РѕСЃРЅРѕРІРµ СЂРµР·СѓР»СЊС‚Р°С‚РѕРІ СЃРёРЅС‚Р°РєСЃРёС‡РµСЃРєРѕРіРѕ Р°РЅР°Р»РёР·Р° Рё
+СЃ РёСЃРїРѕР»СЊР·РѕРІР°РЅРёРµРј РЅРµСЃРєРѕР»СЊРєРёС… СЃР»РѕРІР°СЂРЅС‹С… РєРѕРјРїР»РµРєСЃРѕРІ СЃС‚СЂРѕРёС‚ РїРµСЂРІРёС‡РЅРѕРµ СЃРµРјР°РЅС‚РёС‡РµСЃРєРѕРµ
+РїСЂРµРґСЃС‚Р°РІР»РµРЅРёРµ. РќР° РІС…РѕРґ Р°Р»РіРѕСЂРёС‚РјР° РїРµСЂРІРёС‡РЅРѕРіРѕ СЃРµРјР°РЅС‚РёС‡РµСЃРєРѕРіРѕ Р°РЅР°Р»РёР·Р° РїРѕРґР°СЋС‚СЃСЏ
+СЂРµР·СѓР»СЊС‚Р°С‚С‹ СЃРёРЅС‚Р°РєСЃРёС‡РµСЃРєРѕРіРѕ Рё С„СЂР°РіРјРµРЅС‚Р°С†РёРѕРЅРЅРѕРіРѕ Р°РЅР°Р»РёР·РѕРІ, РІС‹РїРѕР»РЅРµРЅРЅС‹С… РєРѕР»Р»РµРєС‚РёРІРѕРј
+СЃРёСЃС‚РµРјС‹ Р”РёР°Р»РёРЅРі, С„РѕСЂРјР°С‚ Рё СЃРѕРґРµСЂР¶Р°РЅРёРµ РєРѕС‚РѕСЂС‹С… Р±СѓРґСѓС‚ РѕРїРёСЃР°РЅС‹ РЅРёР¶Рµ. РќР° РІС‹С…РѕРґРµ РјС‹
+РёРјРµРµРј РїРµСЂРІРёС‡РЅС‹Р№ СЃРµРјР°РЅС‚РёС‡РµСЃРєРёР№ РіСЂР°С„ РѕРґРЅРѕРіРѕ РїСЂРµРґР»РѕР¶РµРЅРёСЏ. РћРїРёСЃС‹РІР°РµРјС‹Р№ Р°Р»РіРѕСЂРёС‚Рј
+РёСЃРїРѕР»СЊР·СѓРµС‚ РІ СЃРІРѕРµР№ СЂР°Р±РѕС‚Рµ СЃР»РµРґСѓСЋС‰РёРµ СЃРµРјР°РЅС‚РёС‡РµСЃРєРёРµ СЃР»РѕРІР°СЂРё:<o:p></o:p></span></p>
 
 <p class=MsoNormal style='margin-left:20.25pt;text-indent:-18.0pt;mso-list:
 l22 level1 lfo9;tab-stops:list 20.25pt'><![if !supportLists]><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>1)<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 </span></span><![endif]><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'>Русский общесемантический словарь (РОСС);<o:p></o:p></span></p>
+10.0pt'>Р СѓСЃСЃРєРёР№ РѕР±С‰РµСЃРµРјР°РЅС‚РёС‡РµСЃРєРёР№ СЃР»РѕРІР°СЂСЊ (Р РћРЎРЎ);<o:p></o:p></span></p>
 
 <p class=MsoNormal style='margin-left:20.25pt;text-indent:-18.0pt;mso-list:
 l22 level1 lfo9;tab-stops:list 20.25pt'><![if !supportLists]><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>2)<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 </span></span><![endif]><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'>Словарь устойчивых оборотов;<o:p></o:p></span></p>
+10.0pt'>РЎР»РѕРІР°СЂСЊ СѓСЃС‚РѕР№С‡РёРІС‹С… РѕР±РѕСЂРѕС‚РѕРІ;<o:p></o:p></span></p>
 
 <p class=MsoNormal style='margin-left:20.25pt;text-indent:-18.0pt;mso-list:
 l22 level1 lfo9;tab-stops:list 20.25pt'><![if !supportLists]><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>3)<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 </span></span><![endif]><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'>Словарь групп времени;<o:p></o:p></span></p>
+10.0pt'>РЎР»РѕРІР°СЂСЊ РіСЂСѓРїРї РІСЂРµРјРµРЅРё;<o:p></o:p></span></p>
 
 <p class=MsoNormal style='margin-left:20.25pt;text-indent:-18.0pt;mso-list:
 l22 level1 lfo9;tab-stops:list 20.25pt'><![if !supportLists]><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>4)<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 </span></span><![endif]><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'>Словарь локативных слов;<o:p></o:p></span></p>
+10.0pt'>РЎР»РѕРІР°СЂСЊ Р»РѕРєР°С‚РёРІРЅС‹С… СЃР»РѕРІ;<o:p></o:p></span></p>
 
 <p class=MsoNormal style='margin-left:20.25pt;text-indent:-18.0pt;mso-list:
 l22 level1 lfo9;tab-stops:list 20.25pt'><![if !supportLists]><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>5)<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 </span></span><![endif]><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'>Общетематический тезаурус;<o:p></o:p></span></p>
+10.0pt'>РћР±С‰РµС‚РµРјР°С‚РёС‡РµСЃРєРёР№ С‚РµР·Р°СѓСЂСѓСЃ;<o:p></o:p></span></p>
 
 <p class=MsoNormal style='margin-left:20.25pt;text-indent:-18.0pt;mso-list:
 l5 level1 lfo10;tab-stops:list 20.25pt'><![if !supportLists]><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>7)<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 </span></span><![endif]><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'>Финансовый тезаурус.<o:p></o:p></span></p>
+10.0pt'>Р¤РёРЅР°РЅСЃРѕРІС‹Р№ С‚РµР·Р°СѓСЂСѓСЃ.<o:p></o:p></span></p>
 
 <p class=MsoNormal style='margin-left:2.25pt;text-indent:15.75pt'><span
-lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>Подробное описание
-первых двух словарей можно найти в работах [1, 3 и др.], где в основном задан и
-аппарат используемого нами семантического языка и представления.
-Графематический и морфологический анализы почти полностью совпадают с
-аналогичными анализами в системе ПОЛИТЕКСТ. Описание синтаксического и
-фрагментационного анализов будет дано в отдельной статье.<o:p></o:p></span></p>
+lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>РџРѕРґСЂРѕР±РЅРѕРµ РѕРїРёСЃР°РЅРёРµ
+РїРµСЂРІС‹С… РґРІСѓС… СЃР»РѕРІР°СЂРµР№ РјРѕР¶РЅРѕ РЅР°Р№С‚Рё РІ СЂР°Р±РѕС‚Р°С… [1, 3 Рё РґСЂ.], РіРґРµ РІ РѕСЃРЅРѕРІРЅРѕРј Р·Р°РґР°РЅ Рё
+Р°РїРїР°СЂР°С‚ РёСЃРїРѕР»СЊР·СѓРµРјРѕРіРѕ РЅР°РјРё СЃРµРјР°РЅС‚РёС‡РµСЃРєРѕРіРѕ СЏР·С‹РєР° Рё РїСЂРµРґСЃС‚Р°РІР»РµРЅРёСЏ.
+Р“СЂР°С„РµРјР°С‚РёС‡РµСЃРєРёР№ Рё РјРѕСЂС„РѕР»РѕРіРёС‡РµСЃРєРёР№ Р°РЅР°Р»РёР·С‹ РїРѕС‡С‚Рё РїРѕР»РЅРѕСЃС‚СЊСЋ СЃРѕРІРїР°РґР°СЋС‚ СЃ
+Р°РЅР°Р»РѕРіРёС‡РЅС‹РјРё Р°РЅР°Р»РёР·Р°РјРё РІ СЃРёСЃС‚РµРјРµ РџРћР›РРўР•РљРЎРў. РћРїРёСЃР°РЅРёРµ СЃРёРЅС‚Р°РєСЃРёС‡РµСЃРєРѕРіРѕ Рё
+С„СЂР°РіРјРµРЅС‚Р°С†РёРѕРЅРЅРѕРіРѕ Р°РЅР°Р»РёР·РѕРІ Р±СѓРґРµС‚ РґР°РЅРѕ РІ РѕС‚РґРµР»СЊРЅРѕР№ СЃС‚Р°С‚СЊРµ.<o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:18.0pt'><span lang=RU style='font-size:
-12.0pt;mso-bidi-font-size:10.0pt'>Первичный семантический анализ<span
-style="mso-spacerun: yes">  </span>мы далее называем семантическим, поскольку
-это первый из<span style="mso-spacerun: yes">  </span>этапов системы Диалинг,
-который использует валентную структуру, записанную в словаре РОСС.
-Семантический<span style="mso-spacerun: yes">  </span>анализ строит
-семантическую структуру одного предложения на русском языке. </span><span
+12.0pt;mso-bidi-font-size:10.0pt'>РџРµСЂРІРёС‡РЅС‹Р№ СЃРµРјР°РЅС‚РёС‡РµСЃРєРёР№ Р°РЅР°Р»РёР·<span
+style="mso-spacerun: yes">В  </span>РјС‹ РґР°Р»РµРµ РЅР°Р·С‹РІР°РµРј СЃРµРјР°РЅС‚РёС‡РµСЃРєРёРј, РїРѕСЃРєРѕР»СЊРєСѓ
+СЌС‚Рѕ РїРµСЂРІС‹Р№ РёР·<span style="mso-spacerun: yes">В  </span>СЌС‚Р°РїРѕРІ СЃРёСЃС‚РµРјС‹ Р”РёР°Р»РёРЅРі,
+РєРѕС‚РѕСЂС‹Р№ РёСЃРїРѕР»СЊР·СѓРµС‚ РІР°Р»РµРЅС‚РЅСѓСЋ СЃС‚СЂСѓРєС‚СѓСЂСѓ, Р·Р°РїРёСЃР°РЅРЅСѓСЋ РІ СЃР»РѕРІР°СЂРµ Р РћРЎРЎ.
+РЎРµРјР°РЅС‚РёС‡РµСЃРєРёР№<span style="mso-spacerun: yes">В  </span>Р°РЅР°Р»РёР· СЃС‚СЂРѕРёС‚
+СЃРµРјР°РЅС‚РёС‡РµСЃРєСѓСЋ СЃС‚СЂСѓРєС‚СѓСЂСѓ РѕРґРЅРѕРіРѕ РїСЂРµРґР»РѕР¶РµРЅРёСЏ РЅР° СЂСѓСЃСЃРєРѕРј СЏР·С‹РєРµ. </span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:
-RU;layout-grid-mode:line'>Семантическая структура состоит<span
-style="mso-spacerun: yes">  </span>из семантических<span style="mso-spacerun:
-yes">  </span>узлов и семантических<span style="mso-spacerun: yes"> 
-</span>отношений. Это центральные понятия используемой семантической теории, которую
-мы взяли за основу (см. подробнее [1-2]). Интуитивное определение узла
-формулируется примерно так:<br>
-<span style="mso-spacerun: yes">   </span>Семантический узел – это такой объект
-текстовой структуры,<span style="mso-spacerun: yes">  </span>у которого<span
-style="mso-spacerun: yes">  </span>заполнены все валентности, как эксплицитно
-выраженные в тексте, так и имплицитные – те, которые получаются из экстралингвистических<span
-style="mso-spacerun: yes">  </span>источников.<o:p></o:p></span></p>
+RU;layout-grid-mode:line'>РЎРµРјР°РЅС‚РёС‡РµСЃРєР°СЏ СЃС‚СЂСѓРєС‚СѓСЂР° СЃРѕСЃС‚РѕРёС‚<span
+style="mso-spacerun: yes">В  </span>РёР· СЃРµРјР°РЅС‚РёС‡РµСЃРєРёС…<span style="mso-spacerun:
+yes">В  </span>СѓР·Р»РѕРІ Рё СЃРµРјР°РЅС‚РёС‡РµСЃРєРёС…<span style="mso-spacerun: yes">В 
+</span>РѕС‚РЅРѕС€РµРЅРёР№. Р­С‚Рѕ С†РµРЅС‚СЂР°Р»СЊРЅС‹Рµ РїРѕРЅСЏС‚РёСЏ РёСЃРїРѕР»СЊР·СѓРµРјРѕР№ СЃРµРјР°РЅС‚РёС‡РµСЃРєРѕР№ С‚РµРѕСЂРёРё, РєРѕС‚РѕСЂСѓСЋ
+РјС‹ РІР·СЏР»Рё Р·Р° РѕСЃРЅРѕРІСѓ (СЃРј. РїРѕРґСЂРѕР±РЅРµРµ [1-2]). РРЅС‚СѓРёС‚РёРІРЅРѕРµ РѕРїСЂРµРґРµР»РµРЅРёРµ СѓР·Р»Р°
+С„РѕСЂРјСѓР»РёСЂСѓРµС‚СЃСЏ РїСЂРёРјРµСЂРЅРѕ С‚Р°Рє:<br>
+<span style="mso-spacerun: yes">В В  </span>РЎРµРјР°РЅС‚РёС‡РµСЃРєРёР№ СѓР·РµР» вЂ“ СЌС‚Рѕ С‚Р°РєРѕР№ РѕР±СЉРµРєС‚
+С‚РµРєСЃС‚РѕРІРѕР№ СЃС‚СЂСѓРєС‚СѓСЂС‹,<span style="mso-spacerun: yes">В  </span>Сѓ РєРѕС‚РѕСЂРѕРіРѕ<span
+style="mso-spacerun: yes">В  </span>Р·Р°РїРѕР»РЅРµРЅС‹ РІСЃРµ РІР°Р»РµРЅС‚РЅРѕСЃС‚Рё, РєР°Рє СЌРєСЃРїР»РёС†РёС‚РЅРѕ
+РІС‹СЂР°Р¶РµРЅРЅС‹Рµ РІ С‚РµРєСЃС‚Рµ, С‚Р°Рє Рё РёРјРїР»РёС†РёС‚РЅС‹Рµ вЂ“ С‚Рµ, РєРѕС‚РѕСЂС‹Рµ РїРѕР»СѓС‡Р°СЋС‚СЃСЏ РёР· СЌРєСЃС‚СЂР°Р»РёРЅРіРІРёСЃС‚РёС‡РµСЃРєРёС…<span
+style="mso-spacerun: yes">В  </span>РёСЃС‚РѕС‡РЅРёРєРѕРІ.<o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">   </span>Из определения следует, что окончательный
-семантический узел может быть построен только в самом конце семантического
-анализа. Собственно говоря, главная цель семантического анализа – построение
-семантических узлов, которое подразумевает заполнение всех валентностей. <o:p></o:p></span></p>
+style="mso-spacerun: yes">В В  </span>РР· РѕРїСЂРµРґРµР»РµРЅРёСЏ СЃР»РµРґСѓРµС‚, С‡С‚Рѕ РѕРєРѕРЅС‡Р°С‚РµР»СЊРЅС‹Р№
+СЃРµРјР°РЅС‚РёС‡РµСЃРєРёР№ СѓР·РµР» РјРѕР¶РµС‚ Р±С‹С‚СЊ РїРѕСЃС‚СЂРѕРµРЅ С‚РѕР»СЊРєРѕ РІ СЃР°РјРѕРј РєРѕРЅС†Рµ СЃРµРјР°РЅС‚РёС‡РµСЃРєРѕРіРѕ
+Р°РЅР°Р»РёР·Р°. РЎРѕР±СЃС‚РІРµРЅРЅРѕ РіРѕРІРѕСЂСЏ, РіР»Р°РІРЅР°СЏ С†РµР»СЊ СЃРµРјР°РЅС‚РёС‡РµСЃРєРѕРіРѕ Р°РЅР°Р»РёР·Р° вЂ“ РїРѕСЃС‚СЂРѕРµРЅРёРµ
+СЃРµРјР°РЅС‚РёС‡РµСЃРєРёС… СѓР·Р»РѕРІ, РєРѕС‚РѕСЂРѕРµ РїРѕРґСЂР°Р·СѓРјРµРІР°РµС‚ Р·Р°РїРѕР»РЅРµРЅРёРµ РІСЃРµС… РІР°Р»РµРЅС‚РЅРѕСЃС‚РµР№. <o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:18.0pt'><span lang=RU style='font-size:
-12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>Кроме
-семантических<span style="mso-spacerun: yes">  </span>узлов, существуют их
-атрибуты.<span style="mso-spacerun: yes">  </span>Проблема заключается в том,
-как отличить одно от другого. Семантические узлы строятся из слов исходного
-предложения.<span style="mso-spacerun: yes">  </span>Главный источник гипотез о
-составе семантического узла дает, безусловно, синтаксический<span
-style="mso-spacerun: yes">  </span>анализ. Многие синтаксические группы могут
-перейти в семантические узлы, другие должны превратиться в атрибуты узлов.
-Другими источниками являются<span style="mso-spacerun: yes">  </span>словарь
-временных<span style="mso-spacerun: yes">  </span>групп, РОСС и все тезаурусы.<o:p></o:p></span></p>
+12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>РљСЂРѕРјРµ
+СЃРµРјР°РЅС‚РёС‡РµСЃРєРёС…<span style="mso-spacerun: yes">В  </span>СѓР·Р»РѕРІ, СЃСѓС‰РµСЃС‚РІСѓСЋС‚ РёС…
+Р°С‚СЂРёР±СѓС‚С‹.<span style="mso-spacerun: yes">В  </span>РџСЂРѕР±Р»РµРјР° Р·Р°РєР»СЋС‡Р°РµС‚СЃСЏ РІ С‚РѕРј,
+РєР°Рє РѕС‚Р»РёС‡РёС‚СЊ РѕРґРЅРѕ РѕС‚ РґСЂСѓРіРѕРіРѕ. РЎРµРјР°РЅС‚РёС‡РµСЃРєРёРµ СѓР·Р»С‹ СЃС‚СЂРѕСЏС‚СЃСЏ РёР· СЃР»РѕРІ РёСЃС…РѕРґРЅРѕРіРѕ
+РїСЂРµРґР»РѕР¶РµРЅРёСЏ.<span style="mso-spacerun: yes">В  </span>Р“Р»Р°РІРЅС‹Р№ РёСЃС‚РѕС‡РЅРёРє РіРёРїРѕС‚РµР· Рѕ
+СЃРѕСЃС‚Р°РІРµ СЃРµРјР°РЅС‚РёС‡РµСЃРєРѕРіРѕ СѓР·Р»Р° РґР°РµС‚, Р±РµР·СѓСЃР»РѕРІРЅРѕ, СЃРёРЅС‚Р°РєСЃРёС‡РµСЃРєРёР№<span
+style="mso-spacerun: yes">В  </span>Р°РЅР°Р»РёР·. РњРЅРѕРіРёРµ СЃРёРЅС‚Р°РєСЃРёС‡РµСЃРєРёРµ РіСЂСѓРїРїС‹ РјРѕРіСѓС‚
+РїРµСЂРµР№С‚Рё РІ СЃРµРјР°РЅС‚РёС‡РµСЃРєРёРµ СѓР·Р»С‹, РґСЂСѓРіРёРµ РґРѕР»Р¶РЅС‹ РїСЂРµРІСЂР°С‚РёС‚СЊСЃСЏ РІ Р°С‚СЂРёР±СѓС‚С‹ СѓР·Р»РѕРІ.
+Р”СЂСѓРіРёРјРё РёСЃС‚РѕС‡РЅРёРєР°РјРё СЏРІР»СЏСЋС‚СЃСЏ<span style="mso-spacerun: yes">В  </span>СЃР»РѕРІР°СЂСЊ
+РІСЂРµРјРµРЅРЅС‹С…<span style="mso-spacerun: yes">В  </span>РіСЂСѓРїРї, Р РћРЎРЎ Рё РІСЃРµ С‚РµР·Р°СѓСЂСѓСЃС‹.<o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:18.0pt'><span lang=RU style='font-size:
-12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>Однако,<span
-style="mso-spacerun: yes">  </span>все вышесказанное – теория, а практика (<u>алгоритмические</u>
-определения тех же объектов) лишь приближается к этой теории. Ниже мы опишем
-нашу реализацию части этой теории.<o:p></o:p></span></p>
+12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>РћРґРЅР°РєРѕ,<span
+style="mso-spacerun: yes">В  </span>РІСЃРµ РІС‹С€РµСЃРєР°Р·Р°РЅРЅРѕРµ вЂ“ С‚РµРѕСЂРёСЏ, Р° РїСЂР°РєС‚РёРєР° (<u>Р°Р»РіРѕСЂРёС‚РјРёС‡РµСЃРєРёРµ</u>
+РѕРїСЂРµРґРµР»РµРЅРёСЏ С‚РµС… Р¶Рµ РѕР±СЉРµРєС‚РѕРІ) Р»РёС€СЊ РїСЂРёР±Р»РёР¶Р°РµС‚СЃСЏ Рє СЌС‚РѕР№ С‚РµРѕСЂРёРё. РќРёР¶Рµ РјС‹ РѕРїРёС€РµРј
+РЅР°С€Сѓ СЂРµР°Р»РёР·Р°С†РёСЋ С‡Р°СЃС‚Рё СЌС‚РѕР№ С‚РµРѕСЂРёРё.<o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:18.0pt'><span lang=RU style='font-size:
-12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>С
-точки зрения реализации, например,<span style="mso-spacerun: yes"> 
-</span>очень важно, образуют ли слова, вошедшие в сем. узел, непрерывный
-отрезок в предложении или нет. Все семантические узлы, которые получены из
-синтаксиса, тезаурусов и словаря групп времени, неразрывны. Но
-семантические<span style="mso-spacerun: yes">  </span>узлы, образованные<span
-style="mso-spacerun: yes">  </span>из значений лексических функций-параметров,
-могут быть разрывны. Например, предложение<span style="mso-spacerun: yes">  
-</span><i style='mso-bidi-font-style:normal'>Иванов отдал солдатам</i> <i
-style='mso-bidi-font-style:normal'>приказ </i>содержит три семантических узла:<br>
-<span style="mso-spacerun: yes">  </span>1) <i style='mso-bidi-font-style:normal'>Иванов</i><br>
-<span style="mso-spacerun: yes">  </span>2)<span style="mso-spacerun: yes"> 
-</span><i style='mso-bidi-font-style:normal'>отдать приказ</i><br>
-<span style="mso-spacerun: yes">  </span>3)<span style="mso-spacerun: yes"> 
-</span><i style='mso-bidi-font-style:normal'>солдаты</i></span><span lang=RU
+12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>РЎ
+С‚РѕС‡РєРё Р·СЂРµРЅРёСЏ СЂРµР°Р»РёР·Р°С†РёРё, РЅР°РїСЂРёРјРµСЂ,<span style="mso-spacerun: yes">В 
+</span>РѕС‡РµРЅСЊ РІР°Р¶РЅРѕ, РѕР±СЂР°Р·СѓСЋС‚ Р»Рё СЃР»РѕРІР°, РІРѕС€РµРґС€РёРµ РІ СЃРµРј. СѓР·РµР», РЅРµРїСЂРµСЂС‹РІРЅС‹Р№
+РѕС‚СЂРµР·РѕРє РІ РїСЂРµРґР»РѕР¶РµРЅРёРё РёР»Рё РЅРµС‚. Р’СЃРµ СЃРµРјР°РЅС‚РёС‡РµСЃРєРёРµ СѓР·Р»С‹, РєРѕС‚РѕСЂС‹Рµ РїРѕР»СѓС‡РµРЅС‹ РёР·
+СЃРёРЅС‚Р°РєСЃРёСЃР°, С‚РµР·Р°СѓСЂСѓСЃРѕРІ Рё СЃР»РѕРІР°СЂСЏ РіСЂСѓРїРї РІСЂРµРјРµРЅРё, РЅРµСЂР°Р·СЂС‹РІРЅС‹. РќРѕ
+СЃРµРјР°РЅС‚РёС‡РµСЃРєРёРµ<span style="mso-spacerun: yes">В  </span>СѓР·Р»С‹, РѕР±СЂР°Р·РѕРІР°РЅРЅС‹Рµ<span
+style="mso-spacerun: yes">В  </span>РёР· Р·РЅР°С‡РµРЅРёР№ Р»РµРєСЃРёС‡РµСЃРєРёС… С„СѓРЅРєС†РёР№-РїР°СЂР°РјРµС‚СЂРѕРІ,
+РјРѕРіСѓС‚ Р±С‹С‚СЊ СЂР°Р·СЂС‹РІРЅС‹. РќР°РїСЂРёРјРµСЂ, РїСЂРµРґР»РѕР¶РµРЅРёРµ<span style="mso-spacerun: yes">В В 
+</span><i style='mso-bidi-font-style:normal'>РРІР°РЅРѕРІ РѕС‚РґР°Р» СЃРѕР»РґР°С‚Р°Рј</i> <i
+style='mso-bidi-font-style:normal'>РїСЂРёРєР°Р· </i>СЃРѕРґРµСЂР¶РёС‚ С‚СЂРё СЃРµРјР°РЅС‚РёС‡РµСЃРєРёС… СѓР·Р»Р°:<br>
+<span style="mso-spacerun: yes">В  </span>1) <i style='mso-bidi-font-style:normal'>РРІР°РЅРѕРІ</i><br>
+<span style="mso-spacerun: yes">В  </span>2)<span style="mso-spacerun: yes">В 
+</span><i style='mso-bidi-font-style:normal'>РѕС‚РґР°С‚СЊ РїСЂРёРєР°Р·</i><br>
+<span style="mso-spacerun: yes">В  </span>3)<span style="mso-spacerun: yes">В 
+</span><i style='mso-bidi-font-style:normal'>СЃРѕР»РґР°С‚С‹</i></span><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt'><o:p></o:p></span></p>
 
 <h3><a name="_Toc472517047"><span lang=RU style='mso-fareast-language:RU;
-layout-grid-mode:line'>2. Вход семантического анализа</span></a><span lang=RU
+layout-grid-mode:line'>2. Р’С…РѕРґ СЃРµРјР°РЅС‚РёС‡РµСЃРєРѕРіРѕ Р°РЅР°Р»РёР·Р°</span></a><span lang=RU
 style='mso-fareast-language:RU;layout-grid-mode:line'><o:p></o:p></span></h3>
 
 <p class=MsoNormal><i style='mso-bidi-font-style:normal'><span lang=RU
@@ -1138,19 +1138,19 @@ tab-stops:18.0pt list 22.5pt'><![if !supportLists]><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;
 layout-grid-mode:line'>1)<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;
 </span></span><![endif]><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>Синтаксическое
-представление одного предложения на русском языке,<o:p></o:p></span></p>
+10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>РЎРёРЅС‚Р°РєСЃРёС‡РµСЃРєРѕРµ
+РїСЂРµРґСЃС‚Р°РІР»РµРЅРёРµ РѕРґРЅРѕРіРѕ РїСЂРµРґР»РѕР¶РµРЅРёСЏ РЅР° СЂСѓСЃСЃРєРѕРј СЏР·С‹РєРµ,<o:p></o:p></span></p>
 
 <p class=MsoNormal style='margin-left:22.5pt;text-indent:-18.0pt;mso-list:l11 level1 lfo3;
 tab-stops:18.0pt list 22.5pt'><![if !supportLists]><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;
 layout-grid-mode:line'>2)<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;
 </span></span><![endif]><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>Все семантические словари
-и тезаурусы, привлеченные к реализации в системе Диалинг.<o:p></o:p></span></p>
+10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>Р’СЃРµ СЃРµРјР°РЅС‚РёС‡РµСЃРєРёРµ СЃР»РѕРІР°СЂРё
+Рё С‚РµР·Р°СѓСЂСѓСЃС‹, РїСЂРёРІР»РµС‡РµРЅРЅС‹Рµ Рє СЂРµР°Р»РёР·Р°С†РёРё РІ СЃРёСЃС‚РµРјРµ Р”РёР°Р»РёРЅРі.<o:p></o:p></span></p>
 
 <h3><a name="_Toc472517048"><span lang=RU style='mso-fareast-language:RU;
-layout-grid-mode:line'>3. Выход семантического анализа</span></a><span lang=RU
+layout-grid-mode:line'>3. Р’С‹С…РѕРґ СЃРµРјР°РЅС‚РёС‡РµСЃРєРѕРіРѕ Р°РЅР°Р»РёР·Р°</span></a><span lang=RU
 style='mso-fareast-language:RU;layout-grid-mode:line'><o:p></o:p></span></h3>
 
 <p class=MsoNormal style='margin-left:18.0pt;text-indent:-18.0pt;tab-stops:
@@ -1221,9 +1221,9 @@ margin-top:53px;width:270px;height:78px'>
     class=shape>
     <p class=MsoNormal><span lang=EN-US style='mso-ansi-language:EN-US;
     mso-fareast-language:RU;layout-grid-mode:line'><span style="mso-spacerun:
-    yes">             </span></span><span lang=RU style='mso-fareast-language:
-    RU;layout-grid-mode:line'>ИДЕНТ<i style='mso-bidi-font-style:normal'>
-    (Пашков, дом</i></span><i style='mso-bidi-font-style:normal'><span
+    yes">В В В В В В В В В В В В  </span></span><span lang=RU style='mso-fareast-language:
+    RU;layout-grid-mode:line'>РР”Р•РќРў<i style='mso-bidi-font-style:normal'>
+    (РџР°С€РєРѕРІ, РґРѕРј</i></span><i style='mso-bidi-font-style:normal'><span
     lang=EN-US style='mso-ansi-language:EN-US;mso-fareast-language:RU;
     layout-grid-mode:line'>) <br>
     </span></i><span lang=RU style='font-size:18.0pt;mso-bidi-font-size:10.0pt;
@@ -1232,18 +1232,18 @@ margin-top:53px;width:270px;height:78px'>
     style='mso-char-type:symbol;mso-symbol-font-family:Wingdings'>&oacute;</span></span><i
     style='mso-bidi-font-style:normal'><span lang=EN-US style='mso-ansi-language:
     EN-US;mso-fareast-language:RU;layout-grid-mode:line'><span
-    style="mso-spacerun: yes">      </span></span></i><span lang=RU
-    style='mso-fareast-language:RU;layout-grid-mode:line'>ОБ<i
-    style='mso-bidi-font-style:normal'> (дом, стоять)</i><br>
+    style="mso-spacerun: yes">В В В В В  </span></span></i><span lang=RU
+    style='mso-fareast-language:RU;layout-grid-mode:line'>РћР‘<i
+    style='mso-bidi-font-style:normal'> (РґРѕРј, СЃС‚РѕСЏС‚СЊ)</i><br>
     </span><span lang=EN-US style='mso-ansi-language:EN-US;mso-fareast-language:
-    RU;layout-grid-mode:line'><span style="mso-spacerun: yes">     </span></span><span
+    RU;layout-grid-mode:line'><span style="mso-spacerun: yes">В В В В  </span></span><span
     lang=RU style='mso-fareast-language:RU;layout-grid-mode:line'><span
-    style="mso-spacerun: yes">   </span></span><span lang=EN-US
+    style="mso-spacerun: yes">В В В </span></span><span lang=EN-US
     style='mso-ansi-language:EN-US;mso-fareast-language:RU;layout-grid-mode:
-    line'><span style="mso-spacerun: yes">     </span></span><span lang=RU
-    style='mso-fareast-language:RU;layout-grid-mode:line'>ЛОК<i
-    style='mso-bidi-font-style:normal'> (на пригорке , стоять)</i> <span
-    style="mso-spacerun: yes">    </span><i style='mso-bidi-font-style:normal'><o:p></o:p></i></span></p>
+    line'><span style="mso-spacerun: yes">В В В В В </span></span><span lang=RU
+    style='mso-fareast-language:RU;layout-grid-mode:line'>Р›РћРљ<i
+    style='mso-bidi-font-style:normal'> (РЅР° РїСЂРёРіРѕСЂРєРµ , СЃС‚РѕСЏС‚СЊ)</i> <span
+    style="mso-spacerun: yes">В В В В </span><i style='mso-bidi-font-style:normal'><o:p></o:p></i></span></p>
     <p class=MsoNormal><span lang=EN-US style='font-size:18.0pt;mso-bidi-font-size:
     10.0pt;mso-ansi-language:EN-US'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
     </div>
@@ -1256,34 +1256,34 @@ margin-top:53px;width:270px;height:78px'>
 
 </span><![endif]><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;
 mso-fareast-language:RU;layout-grid-mode:line'><span style="mso-spacerun:
-yes">  </span>Множество семантических структур, построенных на основе входного
-синтаксического представления. Например, для предложения <i style='mso-bidi-font-style:
-normal'>Дом Пашкова стоит на пригорке</i> будет<span style="mso-spacerun:
-yes">  </span>построена следующая семантические структура:</span><span
+yes">В  </span>РњРЅРѕР¶РµСЃС‚РІРѕ СЃРµРјР°РЅС‚РёС‡РµСЃРєРёС… СЃС‚СЂСѓРєС‚СѓСЂ, РїРѕСЃС‚СЂРѕРµРЅРЅС‹С… РЅР° РѕСЃРЅРѕРІРµ РІС…РѕРґРЅРѕРіРѕ
+СЃРёРЅС‚Р°РєСЃРёС‡РµСЃРєРѕРіРѕ РїСЂРµРґСЃС‚Р°РІР»РµРЅРёСЏ. РќР°РїСЂРёРјРµСЂ, РґР»СЏ РїСЂРµРґР»РѕР¶РµРЅРёСЏ <i style='mso-bidi-font-style:
+normal'>Р”РѕРј РџР°С€РєРѕРІР° СЃС‚РѕРёС‚ РЅР° РїСЂРёРіРѕСЂРєРµ</i> Р±СѓРґРµС‚<span style="mso-spacerun:
+yes">В  </span>РїРѕСЃС‚СЂРѕРµРЅР° СЃР»РµРґСѓСЋС‰Р°СЏ СЃРµРјР°РЅС‚РёС‡РµСЃРєРёРµ СЃС‚СЂСѓРєС‚СѓСЂР°:</span><span
 lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language:
 EN-US;mso-fareast-language:RU;layout-grid-mode:line'><br>
 </span><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;
-mso-fareast-language:RU;layout-grid-mode:line'>Множество семантических структур
-должно <span style="mso-spacerun: yes"> </span>быть упорядочено по степени
-правдоподобности. Кроме слов, семантические<span style="mso-spacerun: yes"> 
-</span>узлы могут включать:<br>
-<span style="mso-spacerun: yes">  </span>1) Лексические функции </span><span
+mso-fareast-language:RU;layout-grid-mode:line'>РњРЅРѕР¶РµСЃС‚РІРѕ СЃРµРјР°РЅС‚РёС‡РµСЃРєРёС… СЃС‚СЂСѓРєС‚СѓСЂ
+РґРѕР»Р¶РЅРѕ <span style="mso-spacerun: yes">В </span>Р±С‹С‚СЊ СѓРїРѕСЂСЏРґРѕС‡РµРЅРѕ РїРѕ СЃС‚РµРїРµРЅРё
+РїСЂР°РІРґРѕРїРѕРґРѕР±РЅРѕСЃС‚Рё. РљСЂРѕРјРµ СЃР»РѕРІ, СЃРµРјР°РЅС‚РёС‡РµСЃРєРёРµ<span style="mso-spacerun: yes">В 
+</span>СѓР·Р»С‹ РјРѕРіСѓС‚ РІРєР»СЋС‡Р°С‚СЊ:<br>
+<span style="mso-spacerun: yes">В  </span>1) Р›РµРєСЃРёС‡РµСЃРєРёРµ С„СѓРЅРєС†РёРё </span><span
 lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language:
 EN-US;mso-fareast-language:RU;layout-grid-mode:line'>[6]</span><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;
-layout-grid-mode:line'>. Например, для предложения <i style='mso-bidi-font-style:
-normal'>Снижение составило восемь процентов</i>:<o:p></o:p></span></p>
+layout-grid-mode:line'>. РќР°РїСЂРёРјРµСЂ, РґР»СЏ РїСЂРµРґР»РѕР¶РµРЅРёСЏ <i style='mso-bidi-font-style:
+normal'>РЎРЅРёР¶РµРЅРёРµ СЃРѕСЃС‚Р°РІРёР»Рѕ РІРѕСЃРµРјСЊ РїСЂРѕС†РµРЅС‚РѕРІ</i>:<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt;font-family:"Times New Roman CYR";mso-bidi-font-family:"Times New Roman";
 mso-fareast-language:RU;layout-grid-mode:line'><span style="mso-spacerun:
-yes"> </span><o:p></o:p></span></p>
+yes">В </span><o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>2)<span
-style="mso-spacerun: yes">  </span>Множественный актант (МНА). Например, для
-предложения <i style='mso-bidi-font-style:normal'>Он смотрел на меня и на
-Петра:<o:p></o:p></i></span></p>
+style="mso-spacerun: yes">В  </span>РњРЅРѕР¶РµСЃС‚РІРµРЅРЅС‹Р№ Р°РєС‚Р°РЅС‚ (РњРќРђ). РќР°РїСЂРёРјРµСЂ, РґР»СЏ
+РїСЂРµРґР»РѕР¶РµРЅРёСЏ <i style='mso-bidi-font-style:normal'>РћРЅ СЃРјРѕС‚СЂРµР» РЅР° РјРµРЅСЏ Рё РЅР°
+РџРµС‚СЂР°:<o:p></o:p></i></span></p>
 
 <p class=MsoNormal><!--[if gte vml 1]><o:wrapblock><v:shape id="_x0000_s1045"
   type="#_x0000_t75" style='position:absolute;margin-left:0;margin-top:0;
@@ -1304,9 +1304,9 @@ RU;layout-grid-mode:line'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p><
 <br style='mso-ignore:vglayout' clear=ALL>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>3) Связку (Copul).
-Например, для предложения <i style='mso-bidi-font-style:normal'>Поле
-представлялось ему бесконечным:<br style='mso-special-character:line-break'>
+10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>3) РЎРІСЏР·РєСѓ (Copul).
+РќР°РїСЂРёРјРµСЂ, РґР»СЏ РїСЂРµРґР»РѕР¶РµРЅРёСЏ <i style='mso-bidi-font-style:normal'>РџРѕР»Рµ
+РїСЂРµРґСЃС‚Р°РІР»СЏР»РѕСЃСЊ РµРјСѓ Р±РµСЃРєРѕРЅРµС‡РЅС‹Рј:<br style='mso-special-character:line-break'>
 <![if !supportLineBreakNewLine]><br style='mso-special-character:line-break'>
 <![endif]></i></span><i style='mso-bidi-font-style:normal'><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:"Times New Roman CYR";
@@ -1333,78 +1333,78 @@ mso-bidi-font-size:10.0pt;font-family:"Times New Roman CYR";mso-bidi-font-family
 <br style='mso-ignore:vglayout' clear=ALL>
 
 <h3><a name="_Toc472517049"><span lang=RU style='mso-fareast-language:RU;
-layout-grid-mode:line'>Алгоритм</span></a><span lang=RU style='mso-fareast-language:
+layout-grid-mode:line'>РђР»РіРѕСЂРёС‚Рј</span></a><span lang=RU style='mso-fareast-language:
 RU;layout-grid-mode:line'> <o:p></o:p></span></h3>
 
 <h3><a name="_Toc472517050"><span lang=RU style='mso-fareast-language:RU;
-layout-grid-mode:line'>I. Инициализация<span style="mso-spacerun: yes"> 
-</span>семантических<span style="mso-spacerun: yes">  </span>узлов</span></a><span
+layout-grid-mode:line'>I. РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ<span style="mso-spacerun: yes">В 
+</span>СЃРµРјР°РЅС‚РёС‡РµСЃРєРёС…<span style="mso-spacerun: yes">В  </span>СѓР·Р»РѕРІ</span></a><span
 lang=RU style='mso-fareast-language:RU;layout-grid-mode:line'> <o:p></o:p></span></h3>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:9.0pt'><span lang=RU style='font-size:
-12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>Для
-каждого фрагмента берем лучшие синтаксические варианты<span
-style="mso-spacerun: yes">  </span>по размеру покрытия (покрытие - число слов,
-вошедших в синтаксические группы). <br>
-Для каждой группы или одиночного слова создаем узел, в который переносим всю
-необходимую информацию (из каких слов состоит , какие граммемы у группы,
-главное слово группы, тип группы). Эту информацию мы будем называть
-синтаксическими характеристиками семантического узла. <o:p></o:p></span></p>
+12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>Р”Р»СЏ
+РєР°Р¶РґРѕРіРѕ С„СЂР°РіРјРµРЅС‚Р° Р±РµСЂРµРј Р»СѓС‡С€РёРµ СЃРёРЅС‚Р°РєСЃРёС‡РµСЃРєРёРµ РІР°СЂРёР°РЅС‚С‹<span
+style="mso-spacerun: yes">В  </span>РїРѕ СЂР°Р·РјРµСЂСѓ РїРѕРєСЂС‹С‚РёСЏ (РїРѕРєСЂС‹С‚РёРµ - С‡РёСЃР»Рѕ СЃР»РѕРІ,
+РІРѕС€РµРґС€РёС… РІ СЃРёРЅС‚Р°РєСЃРёС‡РµСЃРєРёРµ РіСЂСѓРїРїС‹). <br>
+Р”Р»СЏ РєР°Р¶РґРѕР№ РіСЂСѓРїРїС‹ РёР»Рё РѕРґРёРЅРѕС‡РЅРѕРіРѕ СЃР»РѕРІР° СЃРѕР·РґР°РµРј СѓР·РµР», РІ РєРѕС‚РѕСЂС‹Р№ РїРµСЂРµРЅРѕСЃРёРј РІСЃСЋ
+РЅРµРѕР±С…РѕРґРёРјСѓСЋ РёРЅС„РѕСЂРјР°С†РёСЋ (РёР· РєР°РєРёС… СЃР»РѕРІ СЃРѕСЃС‚РѕРёС‚ , РєР°РєРёРµ РіСЂР°РјРјРµРјС‹ Сѓ РіСЂСѓРїРїС‹,
+РіР»Р°РІРЅРѕРµ СЃР»РѕРІРѕ РіСЂСѓРїРїС‹, С‚РёРї РіСЂСѓРїРїС‹). Р­С‚Сѓ РёРЅС„РѕСЂРјР°С†РёСЋ РјС‹ Р±СѓРґРµРј РЅР°Р·С‹РІР°С‚СЊ
+СЃРёРЅС‚Р°РєСЃРёС‡РµСЃРєРёРјРё С…Р°СЂР°РєС‚РµСЂРёСЃС‚РёРєР°РјРё СЃРµРјР°РЅС‚РёС‡РµСЃРєРѕРіРѕ СѓР·Р»Р°. <o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:9.0pt'><span lang=RU style='font-size:
-12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>Следуя
-определениям, данным в описании синтаксического анализа,<span
-style="mso-spacerun: yes">  </span>назовем<span style="mso-spacerun: yes"> 
-</span>группу максимальной, если она не входит ни в одну другую группу.<o:p></o:p></span></p>
+12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>РЎР»РµРґСѓСЏ
+РѕРїСЂРµРґРµР»РµРЅРёСЏРј, РґР°РЅРЅС‹Рј РІ РѕРїРёСЃР°РЅРёРё СЃРёРЅС‚Р°РєСЃРёС‡РµСЃРєРѕРіРѕ Р°РЅР°Р»РёР·Р°,<span
+style="mso-spacerun: yes">В  </span>РЅР°Р·РѕРІРµРј<span style="mso-spacerun: yes">В 
+</span>РіСЂСѓРїРїСѓ РјР°РєСЃРёРјР°Р»СЊРЅРѕР№, РµСЃР»Рё РѕРЅР° РЅРµ РІС…РѕРґРёС‚ РЅРё РІ РѕРґРЅСѓ РґСЂСѓРіСѓСЋ РіСЂСѓРїРїСѓ.<o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:9.0pt'><span lang=RU style='font-size:
-12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>Для
-максимальных групп типа ГЕНИТ_ИГ (именная группа, управляющая другой ИГ в
-генитиве)<span style="mso-spacerun: yes">  </span>и ПРЯМ_ДОП узел не создается,
-так как<span style="mso-spacerun: yes">  </span>в их основе лежит валентное
-отношение, информация о заполнении которого необходима<span
-style="mso-spacerun: yes">  </span>в семантическом анализе. <o:p></o:p></span></p>
+12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>Р”Р»СЏ
+РјР°РєСЃРёРјР°Р»СЊРЅС‹С… РіСЂСѓРїРї С‚РёРїР° Р“Р•РќРРў_РР“ (РёРјРµРЅРЅР°СЏ РіСЂСѓРїРїР°, СѓРїСЂР°РІР»СЏСЋС‰Р°СЏ РґСЂСѓРіРѕР№ РР“ РІ
+РіРµРЅРёС‚РёРІРµ)<span style="mso-spacerun: yes">В  </span>Рё РџР РЇРњ_Р”РћРџ СѓР·РµР» РЅРµ СЃРѕР·РґР°РµС‚СЃСЏ,
+С‚Р°Рє РєР°Рє<span style="mso-spacerun: yes">В  </span>РІ РёС… РѕСЃРЅРѕРІРµ Р»РµР¶РёС‚ РІР°Р»РµРЅС‚РЅРѕРµ
+РѕС‚РЅРѕС€РµРЅРёРµ, РёРЅС„РѕСЂРјР°С†РёСЏ Рѕ Р·Р°РїРѕР»РЅРµРЅРёРё РєРѕС‚РѕСЂРѕРіРѕ РЅРµРѕР±С…РѕРґРёРјР°<span
+style="mso-spacerun: yes">В  </span>РІ СЃРµРјР°РЅС‚РёС‡РµСЃРєРѕРј Р°РЅР°Р»РёР·Рµ. <o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:9.0pt'><span lang=RU style='font-size:
-12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>Максимальные
-группа типа ОДНОР_ИГ также не преобразуется в узел, поскольку<span
-style="mso-spacerun: yes">  </span>семантический анализ использует более общие
-механизмы<span style="mso-spacerun: yes">  </span>сборки однородных членов,
-впрочем,<span style="mso-spacerun: yes">  </span>информация о существовании
-такой группы все-таки используется.<o:p></o:p></span></p>
+12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>РњР°РєСЃРёРјР°Р»СЊРЅС‹Рµ
+РіСЂСѓРїРїР° С‚РёРїР° РћР”РќРћР _РР“ С‚Р°РєР¶Рµ РЅРµ РїСЂРµРѕР±СЂР°Р·СѓРµС‚СЃСЏ РІ СѓР·РµР», РїРѕСЃРєРѕР»СЊРєСѓ<span
+style="mso-spacerun: yes">В  </span>СЃРµРјР°РЅС‚РёС‡РµСЃРєРёР№ Р°РЅР°Р»РёР· РёСЃРїРѕР»СЊР·СѓРµС‚ Р±РѕР»РµРµ РѕР±С‰РёРµ
+РјРµС…Р°РЅРёР·РјС‹<span style="mso-spacerun: yes">В  </span>СЃР±РѕСЂРєРё РѕРґРЅРѕСЂРѕРґРЅС‹С… С‡Р»РµРЅРѕРІ,
+РІРїСЂРѕС‡РµРј,<span style="mso-spacerun: yes">В  </span>РёРЅС„РѕСЂРјР°С†РёСЏ Рѕ СЃСѓС‰РµСЃС‚РІРѕРІР°РЅРёРё
+С‚Р°РєРѕР№ РіСЂСѓРїРїС‹ РІСЃРµ-С‚Р°РєРё РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ.<o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:9.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
 
 <h3><a name="_Toc472517051"><span lang=RU style='mso-fareast-language:RU;
-layout-grid-mode:line'>II. Получение семантических вариантов по номерам
-значений</span></a><span lang=RU style='mso-fareast-language:RU;layout-grid-mode:
+layout-grid-mode:line'>II. РџРѕР»СѓС‡РµРЅРёРµ СЃРµРјР°РЅС‚РёС‡РµСЃРєРёС… РІР°СЂРёР°РЅС‚РѕРІ РїРѕ РЅРѕРјРµСЂР°Рј
+Р·РЅР°С‡РµРЅРёР№</span></a><span lang=RU style='mso-fareast-language:RU;layout-grid-mode:
 line'> <o:p></o:p></span></h3>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">  </span><o:p></o:p></span></p>
+style="mso-spacerun: yes">В  </span><o:p></o:p></span></p>
 
 <p class=MsoBodyTextIndent style='tab-stops:18.0pt'><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:"Times New Roman";
-mso-fareast-language:RU;layout-grid-mode:line'>Поскольку в РОССе слово может
-иметь несколько значений, а во фрагмент<span style="mso-spacerun: yes"> 
+mso-fareast-language:RU;layout-grid-mode:line'>РџРѕСЃРєРѕР»СЊРєСѓ РІ Р РћРЎРЎРµ СЃР»РѕРІРѕ РјРѕР¶РµС‚
+РёРјРµС‚СЊ РЅРµСЃРєРѕР»СЊРєРѕ Р·РЅР°С‡РµРЅРёР№, Р° РІРѕ С„СЂР°РіРјРµРЅС‚<span style="mso-spacerun: yes">В 
 </span><br>
-может входить много слов с неединственным значением, при анализе необходимо
-перебрать все варианты интерпретации слов номерами значений.<span
-style="mso-spacerun: yes">  </span>Например, если фрагмент состоит<span
-style="mso-spacerun: yes">  </span>из двух слов,<span style="mso-spacerun:
-yes">  </span>у каждого слова - по два значения, то число семантических
-вариантов по номерам значений будет 2*2 = 4.<span style="mso-spacerun: yes"> 
+РјРѕР¶РµС‚ РІС…РѕРґРёС‚СЊ РјРЅРѕРіРѕ СЃР»РѕРІ СЃ РЅРµРµРґРёРЅСЃС‚РІРµРЅРЅС‹Рј Р·РЅР°С‡РµРЅРёРµРј, РїСЂРё Р°РЅР°Р»РёР·Рµ РЅРµРѕР±С…РѕРґРёРјРѕ
+РїРµСЂРµР±СЂР°С‚СЊ РІСЃРµ РІР°СЂРёР°РЅС‚С‹ РёРЅС‚РµСЂРїСЂРµС‚Р°С†РёРё СЃР»РѕРІ РЅРѕРјРµСЂР°РјРё Р·РЅР°С‡РµРЅРёР№.<span
+style="mso-spacerun: yes">В  </span>РќР°РїСЂРёРјРµСЂ, РµСЃР»Рё С„СЂР°РіРјРµРЅС‚ СЃРѕСЃС‚РѕРёС‚<span
+style="mso-spacerun: yes">В  </span>РёР· РґРІСѓС… СЃР»РѕРІ,<span style="mso-spacerun:
+yes">В  </span>Сѓ РєР°Р¶РґРѕРіРѕ СЃР»РѕРІР° - РїРѕ РґРІР° Р·РЅР°С‡РµРЅРёСЏ, С‚Рѕ С‡РёСЃР»Рѕ СЃРµРјР°РЅС‚РёС‡РµСЃРєРёС…
+РІР°СЂРёР°РЅС‚РѕРІ РїРѕ РЅРѕРјРµСЂР°Рј Р·РЅР°С‡РµРЅРёР№ Р±СѓРґРµС‚ 2*2 = 4.<span style="mso-spacerun: yes">В 
 </span><o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:18.0pt;tab-stops:18.0pt'><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;
-layout-grid-mode:line'>Каждый семантический вариант по номерам значений
-рассматривается отдельно. Потом из них выбираются лучшие (ср. с </span><span
+layout-grid-mode:line'>РљР°Р¶РґС‹Р№ СЃРµРјР°РЅС‚РёС‡РµСЃРєРёР№ РІР°СЂРёР°РЅС‚ РїРѕ РЅРѕРјРµСЂР°Рј Р·РЅР°С‡РµРЅРёР№
+СЂР°СЃСЃРјР°С‚СЂРёРІР°РµС‚СЃСЏ РѕС‚РґРµР»СЊРЅРѕ. РџРѕС‚РѕРј РёР· РЅРёС… РІС‹Р±РёСЂР°СЋС‚СЃСЏ Р»СѓС‡С€РёРµ (СЃСЂ. СЃ </span><span
 lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language:
 EN-US;mso-fareast-language:RU;layout-grid-mode:line'>[</span><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;
@@ -1415,111 +1415,111 @@ mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>). <o:p
 
 <p class=MsoNormal style='text-indent:18.0pt;tab-stops:31.5pt'><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;
-layout-grid-mode:line'>Каждый вариант по номерам значений оценивается только
-после выполнения<span style="mso-spacerun: yes">  </span>следующих процедур:<o:p></o:p></span></p>
+layout-grid-mode:line'>РљР°Р¶РґС‹Р№ РІР°СЂРёР°РЅС‚ РїРѕ РЅРѕРјРµСЂР°Рј Р·РЅР°С‡РµРЅРёР№ РѕС†РµРЅРёРІР°РµС‚СЃСЏ С‚РѕР»СЊРєРѕ
+РїРѕСЃР»Рµ РІС‹РїРѕР»РЅРµРЅРёСЏ<span style="mso-spacerun: yes">В  </span>СЃР»РµРґСѓСЋС‰РёС… РїСЂРѕС†РµРґСѓСЂ:<o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:18.0pt;tab-stops:31.5pt'><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;
-layout-grid-mode:line'>1) вычисление семантически главных слов в синтаксических
-группах;<o:p></o:p></span></p>
+layout-grid-mode:line'>1) РІС‹С‡РёСЃР»РµРЅРёРµ СЃРµРјР°РЅС‚РёС‡РµСЃРєРё РіР»Р°РІРЅС‹С… СЃР»РѕРІ РІ СЃРёРЅС‚Р°РєСЃРёС‡РµСЃРєРёС…
+РіСЂСѓРїРїР°С…;<o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:18.0pt;tab-stops:31.5pt'><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;
-layout-grid-mode:line'>2) построение узлов в кавычках;<br>
-<span style="mso-spacerun: yes">      </span>3) построение узлов по словарю
-групп времени;<br>
-<span style="mso-spacerun: yes">      </span>4) построение узлов типа “друг
-друга”;<br>
-<span style="mso-spacerun: yes">      </span>5) построение узлов “краткое
-прилагательное+связка”;<o:p></o:p></span></p>
+layout-grid-mode:line'>2) РїРѕСЃС‚СЂРѕРµРЅРёРµ СѓР·Р»РѕРІ РІ РєР°РІС‹С‡РєР°С…;<br>
+<span style="mso-spacerun: yes">В В В В В  </span>3) РїРѕСЃС‚СЂРѕРµРЅРёРµ СѓР·Р»РѕРІ РїРѕ СЃР»РѕРІР°СЂСЋ
+РіСЂСѓРїРї РІСЂРµРјРµРЅРё;<br>
+<span style="mso-spacerun: yes">В В В В В  </span>4) РїРѕСЃС‚СЂРѕРµРЅРёРµ СѓР·Р»РѕРІ С‚РёРїР° вЂњРґСЂСѓРі
+РґСЂСѓРіР°вЂќ;<br>
+<span style="mso-spacerun: yes">В В В В В  </span>5) РїРѕСЃС‚СЂРѕРµРЅРёРµ СѓР·Р»РѕРІ вЂњРєСЂР°С‚РєРѕРµ
+РїСЂРёР»Р°РіР°С‚РµР»СЊРЅРѕРµ+СЃРІСЏР·РєР°вЂќ;<o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:31.5pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">      </span>6) подключение операторов типа “не”,
-“только”;<br>
-<span style="mso-spacerun: yes">      </span>7) построение семантических узлов
-по лексическим функциям типа Magn;<o:p></o:p></span></p>
+style="mso-spacerun: yes">В В В В В  </span>6) РїРѕРґРєР»СЋС‡РµРЅРёРµ РѕРїРµСЂР°С‚РѕСЂРѕРІ С‚РёРїР° вЂњРЅРµвЂќ,
+вЂњС‚РѕР»СЊРєРѕвЂќ;<br>
+<span style="mso-spacerun: yes">В В В В В  </span>7) РїРѕСЃС‚СЂРѕРµРЅРёРµ СЃРµРјР°РЅС‚РёС‡РµСЃРєРёС… СѓР·Р»РѕРІ
+РїРѕ Р»РµРєСЃРёС‡РµСЃРєРёРј С„СѓРЅРєС†РёСЏРј С‚РёРїР° Magn;<o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:31.5pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">      </span>8) построение семантических узлов по
-лексическим функциям типа Oper;<br>
-<span style="mso-spacerun: yes">      </span>9) объединение локативных<span
-style="mso-spacerun: yes">  </span>узлов;<br>
-<span style="mso-spacerun: yes">      </span>11)<span style="mso-spacerun:
-yes">  </span>интерпретация тезаурусных должностей и организаций;<br>
-<span style="mso-spacerun: yes">      </span>12)<span style="mso-spacerun:
-yes">  </span>интерпретация двойных союзов внутри<span style="mso-spacerun:
-yes">  </span>фрагмента;<br>
-<span style="mso-spacerun: yes">      </span>13)<span style="mso-spacerun:
-yes">  </span>процедура построения всех отношений на основе грамматических
-характеристик (ГХ);<o:p></o:p></span></p>
+style="mso-spacerun: yes">В В В В В  </span>8) РїРѕСЃС‚СЂРѕРµРЅРёРµ СЃРµРјР°РЅС‚РёС‡РµСЃРєРёС… СѓР·Р»РѕРІ РїРѕ
+Р»РµРєСЃРёС‡РµСЃРєРёРј С„СѓРЅРєС†РёСЏРј С‚РёРїР° Oper;<br>
+<span style="mso-spacerun: yes">В В В В В  </span>9) РѕР±СЉРµРґРёРЅРµРЅРёРµ Р»РѕРєР°С‚РёРІРЅС‹С…<span
+style="mso-spacerun: yes">В  </span>СѓР·Р»РѕРІ;<br>
+<span style="mso-spacerun: yes">В В В В В  </span>11)<span style="mso-spacerun:
+yes">В  </span>РёРЅС‚РµСЂРїСЂРµС‚Р°С†РёСЏ С‚РµР·Р°СѓСЂСѓСЃРЅС‹С… РґРѕР»Р¶РЅРѕСЃС‚РµР№ Рё РѕСЂРіР°РЅРёР·Р°С†РёР№;<br>
+<span style="mso-spacerun: yes">В В В В В  </span>12)<span style="mso-spacerun:
+yes">В  </span>РёРЅС‚РµСЂРїСЂРµС‚Р°С†РёСЏ РґРІРѕР№РЅС‹С… СЃРѕСЋР·РѕРІ РІРЅСѓС‚СЂРё<span style="mso-spacerun:
+yes">В  </span>С„СЂР°РіРјРµРЅС‚Р°;<br>
+<span style="mso-spacerun: yes">В В В В В  </span>13)<span style="mso-spacerun:
+yes">В  </span>РїСЂРѕС†РµРґСѓСЂР° РїРѕСЃС‚СЂРѕРµРЅРёСЏ РІСЃРµС… РѕС‚РЅРѕС€РµРЅРёР№ РЅР° РѕСЃРЅРѕРІРµ РіСЂР°РјРјР°С‚РёС‡РµСЃРєРёС…
+С…Р°СЂР°РєС‚РµСЂРёСЃС‚РёРє (Р“РҐ);<o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:31.5pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">      </span>14) построение узлов типа МНА;<span
-style="mso-spacerun: yes">  </span><br>
-<span style="mso-spacerun: yes">      </span>15) процедура построения и
-вычисления веса вариантов деревьев.<o:p></o:p></span></p>
+style="mso-spacerun: yes">В В В В В  </span>14) РїРѕСЃС‚СЂРѕРµРЅРёРµ СѓР·Р»РѕРІ С‚РёРїР° РњРќРђ;<span
+style="mso-spacerun: yes">В  </span><br>
+<span style="mso-spacerun: yes">В В В В В  </span>15) РїСЂРѕС†РµРґСѓСЂР° РїРѕСЃС‚СЂРѕРµРЅРёСЏ Рё
+РІС‹С‡РёСЃР»РµРЅРёСЏ РІРµСЃР° РІР°СЂРёР°РЅС‚РѕРІ РґРµСЂРµРІСЊРµРІ.<o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:18.0pt'><span lang=RU style='font-size:
-12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>Все
-варианты деревьев включаются в выходное множество семантических структур
-предложения, причем варианты упорядочиваются по весу, который вычисляется в
-последней процедуре.<o:p></o:p></span></p>
+12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>Р’СЃРµ
+РІР°СЂРёР°РЅС‚С‹ РґРµСЂРµРІСЊРµРІ РІРєР»СЋС‡Р°СЋС‚СЃСЏ РІ РІС‹С…РѕРґРЅРѕРµ РјРЅРѕР¶РµСЃС‚РІРѕ СЃРµРјР°РЅС‚РёС‡РµСЃРєРёС… СЃС‚СЂСѓРєС‚СѓСЂ
+РїСЂРµРґР»РѕР¶РµРЅРёСЏ, РїСЂРёС‡РµРј РІР°СЂРёР°РЅС‚С‹ СѓРїРѕСЂСЏРґРѕС‡РёРІР°СЋС‚СЃСЏ РїРѕ РІРµСЃСѓ, РєРѕС‚РѕСЂС‹Р№ РІС‹С‡РёСЃР»СЏРµС‚СЃСЏ РІ
+РїРѕСЃР»РµРґРЅРµР№ РїСЂРѕС†РµРґСѓСЂРµ.<o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:18.0pt'><span lang=RU style='font-size:
-12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>Ниже
-будут описаны некоторые из вышеперечисленных процедур.<o:p></o:p></span></p>
+12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>РќРёР¶Рµ
+Р±СѓРґСѓС‚ РѕРїРёСЃР°РЅС‹ РЅРµРєРѕС‚РѕСЂС‹Рµ РёР· РІС‹С€РµРїРµСЂРµС‡РёСЃР»РµРЅРЅС‹С… РїСЂРѕС†РµРґСѓСЂ.<o:p></o:p></span></p>
 
 <h3><a name="_Toc472517052"><span lang=RU style='mso-fareast-language:RU;
-layout-grid-mode:line'>III. В</span><span lang=RU>ычисление семантически
-главных слов в синтаксических группах</span></a></h3>
+layout-grid-mode:line'>III. Р’</span><span lang=RU>С‹С‡РёСЃР»РµРЅРёРµ СЃРµРјР°РЅС‚РёС‡РµСЃРєРё
+РіР»Р°РІРЅС‹С… СЃР»РѕРІ РІ СЃРёРЅС‚Р°РєСЃРёС‡РµСЃРєРёС… РіСЂСѓРїРїР°С…</span></a></h3>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
 
 <p class=MsoBodyText3 style='text-indent:18.0pt'><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:"Times New Roman";
-mso-ansi-language:RU'>Семантически главное слово узла – это представитель
-узла<span style="mso-spacerun: yes">  </span>в структуре, так, в текущей
-реализации программы все валентности узла берутся от семантически главного
-слова. <o:p></o:p></span></p>
+mso-ansi-language:RU'>РЎРµРјР°РЅС‚РёС‡РµСЃРєРё РіР»Р°РІРЅРѕРµ СЃР»РѕРІРѕ СѓР·Р»Р° вЂ“ СЌС‚Рѕ РїСЂРµРґСЃС‚Р°РІРёС‚РµР»СЊ
+СѓР·Р»Р°<span style="mso-spacerun: yes">В  </span>РІ СЃС‚СЂСѓРєС‚СѓСЂРµ, С‚Р°Рє, РІ С‚РµРєСѓС‰РµР№
+СЂРµР°Р»РёР·Р°С†РёРё РїСЂРѕРіСЂР°РјРјС‹ РІСЃРµ РІР°Р»РµРЅС‚РЅРѕСЃС‚Рё СѓР·Р»Р° Р±РµСЂСѓС‚СЃСЏ РѕС‚ СЃРµРјР°РЅС‚РёС‡РµСЃРєРё РіР»Р°РІРЅРѕРіРѕ
+СЃР»РѕРІР°. <o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:18.0pt'><span lang=RU style='font-size:
-12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>Семантически
-главное слово узла равно:<br>
-<span style="mso-spacerun: yes">  </span>1)<span style="mso-spacerun: yes"> 
-</span>синтаксически главному слову, если тип группы, на основе которой он
-образован ,<span style="mso-spacerun: yes">  </span>не является ПГ (предложной
-группой) или ЧИСЛ-СУЩ;<br>
-<span style="mso-spacerun: yes">  </span>2)<span style="mso-spacerun: yes"> 
-</span>если<span style="mso-spacerun: yes">  </span>тип группы, из которой
-образован узел, - ПГ,<span style="mso-spacerun: yes">  </span>то семантически
-главным словом<span style="mso-spacerun: yes">  </span>считается семантически
-главное слово узла, который является непосредственным потомком данного;<o:p></o:p></span></p>
-
-<p class=MsoNormal style='text-indent:18.0pt'><span lang=RU style='font-size:
-12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes"> </span>3)<span style="mso-spacerun: yes"> 
-</span>если<span style="mso-spacerun: yes">  </span>тип группы, из которой
-образован узел, - ЧИСЛ-СУЩ,<span style="mso-spacerun: yes">  </span>то
-семантически главным словом<span style="mso-spacerun: yes">  </span>считается
-семантически главное слово узла, который следует за первой непосредственно
-входящей в группу подгруппу. <o:p></o:p></span></p>
+12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>РЎРµРјР°РЅС‚РёС‡РµСЃРєРё
+РіР»Р°РІРЅРѕРµ СЃР»РѕРІРѕ СѓР·Р»Р° СЂР°РІРЅРѕ:<br>
+<span style="mso-spacerun: yes">В  </span>1)<span style="mso-spacerun: yes">В 
+</span>СЃРёРЅС‚Р°РєСЃРёС‡РµСЃРєРё РіР»Р°РІРЅРѕРјСѓ СЃР»РѕРІСѓ, РµСЃР»Рё С‚РёРї РіСЂСѓРїРїС‹, РЅР° РѕСЃРЅРѕРІРµ РєРѕС‚РѕСЂРѕР№ РѕРЅ
+РѕР±СЂР°Р·РѕРІР°РЅ ,<span style="mso-spacerun: yes">В  </span>РЅРµ СЏРІР»СЏРµС‚СЃСЏ РџР“ (РїСЂРµРґР»РѕР¶РЅРѕР№
+РіСЂСѓРїРїРѕР№) РёР»Рё Р§РРЎР›-РЎРЈР©;<br>
+<span style="mso-spacerun: yes">В  </span>2)<span style="mso-spacerun: yes">В 
+</span>РµСЃР»Рё<span style="mso-spacerun: yes">В  </span>С‚РёРї РіСЂСѓРїРїС‹, РёР· РєРѕС‚РѕСЂРѕР№
+РѕР±СЂР°Р·РѕРІР°РЅ СѓР·РµР», - РџР“,<span style="mso-spacerun: yes">В  </span>С‚Рѕ СЃРµРјР°РЅС‚РёС‡РµСЃРєРё
+РіР»Р°РІРЅС‹Рј СЃР»РѕРІРѕРј<span style="mso-spacerun: yes">В  </span>СЃС‡РёС‚Р°РµС‚СЃСЏ СЃРµРјР°РЅС‚РёС‡РµСЃРєРё
+РіР»Р°РІРЅРѕРµ СЃР»РѕРІРѕ СѓР·Р»Р°, РєРѕС‚РѕСЂС‹Р№ СЏРІР»СЏРµС‚СЃСЏ РЅРµРїРѕСЃСЂРµРґСЃС‚РІРµРЅРЅС‹Рј РїРѕС‚РѕРјРєРѕРј РґР°РЅРЅРѕРіРѕ;<o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">  </span>Например, главное слово узла ‘красный
-помидор’ – помидор,<span style="mso-spacerun: yes">  </span>узла ‘в лесу’ –
-лес, ‘два дома’ -<span style="mso-spacerun: yes">  </span>дома.<a
+style="mso-spacerun: yes">В </span>3)<span style="mso-spacerun: yes">В 
+</span>РµСЃР»Рё<span style="mso-spacerun: yes">В  </span>С‚РёРї РіСЂСѓРїРїС‹, РёР· РєРѕС‚РѕСЂРѕР№
+РѕР±СЂР°Р·РѕРІР°РЅ СѓР·РµР», - Р§РРЎР›-РЎРЈР©,<span style="mso-spacerun: yes">В  </span>С‚Рѕ
+СЃРµРјР°РЅС‚РёС‡РµСЃРєРё РіР»Р°РІРЅС‹Рј СЃР»РѕРІРѕРј<span style="mso-spacerun: yes">В  </span>СЃС‡РёС‚Р°РµС‚СЃСЏ
+СЃРµРјР°РЅС‚РёС‡РµСЃРєРё РіР»Р°РІРЅРѕРµ СЃР»РѕРІРѕ СѓР·Р»Р°, РєРѕС‚РѕСЂС‹Р№ СЃР»РµРґСѓРµС‚ Р·Р° РїРµСЂРІРѕР№ РЅРµРїРѕСЃСЂРµРґСЃС‚РІРµРЅРЅРѕ
+РІС…РѕРґСЏС‰РµР№ РІ РіСЂСѓРїРїСѓ РїРѕРґРіСЂСѓРїРїСѓ. <o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:18.0pt'><span lang=RU style='font-size:
+12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
+style="mso-spacerun: yes">В  </span>РќР°РїСЂРёРјРµСЂ, РіР»Р°РІРЅРѕРµ СЃР»РѕРІРѕ СѓР·Р»Р° вЂРєСЂР°СЃРЅС‹Р№
+РїРѕРјРёРґРѕСЂвЂ™ вЂ“ РїРѕРјРёРґРѕСЂ,<span style="mso-spacerun: yes">В  </span>СѓР·Р»Р° вЂРІ Р»РµСЃСѓвЂ™ вЂ“
+Р»РµСЃ, вЂРґРІР° РґРѕРјР°вЂ™ -<span style="mso-spacerun: yes">В  </span>РґРѕРјР°.<a
 name="_Toc472517062"><o:p></o:p></a></span></p>
 
 <h3><span style='mso-bookmark:_Toc472517062'><span lang=EN-US style='mso-ansi-language:
 EN-US;mso-fareast-language:RU;layout-grid-mode:line'>IV.</span></span><span
 style='mso-bookmark:_Toc472517062'><span lang=RU style='mso-fareast-language:
-RU;layout-grid-mode:line'> Процедура построения всех отношений на основе
-грамматических характеристик</span></span><span lang=RU style='mso-fareast-language:
+RU;layout-grid-mode:line'> РџСЂРѕС†РµРґСѓСЂР° РїРѕСЃС‚СЂРѕРµРЅРёСЏ РІСЃРµС… РѕС‚РЅРѕС€РµРЅРёР№ РЅР° РѕСЃРЅРѕРІРµ
+РіСЂР°РјРјР°С‚РёС‡РµСЃРєРёС… С…Р°СЂР°РєС‚РµСЂРёСЃС‚РёРє</span></span><span lang=RU style='mso-fareast-language:
 RU;layout-grid-mode:line'><o:p></o:p></span></h3>
 
 <p class=MsoNormal style='text-indent:27.0pt;tab-stops:18.0pt'><span lang=RU
@@ -1528,288 +1528,288 @@ layout-grid-mode:line'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></sp
 
 <p class=MsoNormal style='text-indent:27.0pt;tab-stops:18.0pt'><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;
-layout-grid-mode:line'>Поскольку в основной своей массе узлы<span
-style="mso-spacerun: yes">  </span>создаются по синтаксическим группам,
-некоторые узлы могут полностью (по словам)<span style="mso-spacerun: yes"> 
-</span>входить в другие. Назовем максимальным узлом<span style="mso-spacerun:
-yes">  </span>узел, который не входит ни в один другой узел.<o:p></o:p></span></p>
+layout-grid-mode:line'>РџРѕСЃРєРѕР»СЊРєСѓ РІ РѕСЃРЅРѕРІРЅРѕР№ СЃРІРѕРµР№ РјР°СЃСЃРµ СѓР·Р»С‹<span
+style="mso-spacerun: yes">В  </span>СЃРѕР·РґР°СЋС‚СЃСЏ РїРѕ СЃРёРЅС‚Р°РєСЃРёС‡РµСЃРєРёРј РіСЂСѓРїРїР°Рј,
+РЅРµРєРѕС‚РѕСЂС‹Рµ СѓР·Р»С‹ РјРѕРіСѓС‚ РїРѕР»РЅРѕСЃС‚СЊСЋ (РїРѕ СЃР»РѕРІР°Рј)<span style="mso-spacerun: yes">В 
+</span>РІС…РѕРґРёС‚СЊ РІ РґСЂСѓРіРёРµ. РќР°Р·РѕРІРµРј РјР°РєСЃРёРјР°Р»СЊРЅС‹Рј СѓР·Р»РѕРј<span style="mso-spacerun:
+yes">В  </span>СѓР·РµР», РєРѕС‚РѕСЂС‹Р№ РЅРµ РІС…РѕРґРёС‚ РЅРё РІ РѕРґРёРЅ РґСЂСѓРіРѕР№ СѓР·РµР».<o:p></o:p></span></p>
 
 <p class=MsoBodyTextIndent3 style='mso-pagination:widow-orphan;tab-stops:18.0pt'><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:"Times New Roman"'><span
-style="mso-spacerun: yes"> </span>Для каждого максимального узла проводим все
-связи, которые можно провести к другим максимальным узлам, основываясь на
-словарных статьях главных слов узлов и синтаксических характеристиках узлов.
-Учитываются только ГХi (грамматические характеристики актантов) и некоторые очевидные
-грамматические свойства семантических отношений. К последним относятся:<br>
-<span style="mso-spacerun: yes">    </span>1) Обязательное заполнение
-зависимого узла отношения ИДЕНТ узлом,<span style="mso-spacerun: yes"> 
-</span>первое слово которого обладает графематической пометой Бб, ББ, ЦК или
-ЦБК (графематические пометы: слово, начинающееся с большой буквы, состоящее из
-одних больших букв, цифровой и цифро-буквенный комплекс);<br>
-<span style="mso-spacerun: yes">   </span>2) Возможное заполнение валентности
-КОЛИЧ актантом с пометой ЦК или построенным на группе КОЛИЧ, ОДНОР_ЧИСЛ.<o:p></o:p></span></p>
+style="mso-spacerun: yes">В </span>Р”Р»СЏ РєР°Р¶РґРѕРіРѕ РјР°РєСЃРёРјР°Р»СЊРЅРѕРіРѕ СѓР·Р»Р° РїСЂРѕРІРѕРґРёРј РІСЃРµ
+СЃРІСЏР·Рё, РєРѕС‚РѕСЂС‹Рµ РјРѕР¶РЅРѕ РїСЂРѕРІРµСЃС‚Рё Рє РґСЂСѓРіРёРј РјР°РєСЃРёРјР°Р»СЊРЅС‹Рј СѓР·Р»Р°Рј, РѕСЃРЅРѕРІС‹РІР°СЏСЃСЊ РЅР°
+СЃР»РѕРІР°СЂРЅС‹С… СЃС‚Р°С‚СЊСЏС… РіР»Р°РІРЅС‹С… СЃР»РѕРІ СѓР·Р»РѕРІ Рё СЃРёРЅС‚Р°РєСЃРёС‡РµСЃРєРёС… С…Р°СЂР°РєС‚РµСЂРёСЃС‚РёРєР°С… СѓР·Р»РѕРІ.
+РЈС‡РёС‚С‹РІР°СЋС‚СЃСЏ С‚РѕР»СЊРєРѕ Р“РҐi (РіСЂР°РјРјР°С‚РёС‡РµСЃРєРёРµ С…Р°СЂР°РєС‚РµСЂРёСЃС‚РёРєРё Р°РєС‚Р°РЅС‚РѕРІ) Рё РЅРµРєРѕС‚РѕСЂС‹Рµ РѕС‡РµРІРёРґРЅС‹Рµ
+РіСЂР°РјРјР°С‚РёС‡РµСЃРєРёРµ СЃРІРѕР№СЃС‚РІР° СЃРµРјР°РЅС‚РёС‡РµСЃРєРёС… РѕС‚РЅРѕС€РµРЅРёР№. Рљ РїРѕСЃР»РµРґРЅРёРј РѕС‚РЅРѕСЃСЏС‚СЃСЏ:<br>
+<span style="mso-spacerun: yes">В В В  </span>1) РћР±СЏР·Р°С‚РµР»СЊРЅРѕРµ Р·Р°РїРѕР»РЅРµРЅРёРµ
+Р·Р°РІРёСЃРёРјРѕРіРѕ СѓР·Р»Р° РѕС‚РЅРѕС€РµРЅРёСЏ РР”Р•РќРў СѓР·Р»РѕРј,<span style="mso-spacerun: yes">В 
+</span>РїРµСЂРІРѕРµ СЃР»РѕРІРѕ РєРѕС‚РѕСЂРѕРіРѕ РѕР±Р»Р°РґР°РµС‚ РіСЂР°С„РµРјР°С‚РёС‡РµСЃРєРѕР№ РїРѕРјРµС‚РѕР№ Р‘Р±, Р‘Р‘, Р¦Рљ РёР»Рё
+Р¦Р‘Рљ (РіСЂР°С„РµРјР°С‚РёС‡РµСЃРєРёРµ РїРѕРјРµС‚С‹: СЃР»РѕРІРѕ, РЅР°С‡РёРЅР°СЋС‰РµРµСЃСЏ СЃ Р±РѕР»СЊС€РѕР№ Р±СѓРєРІС‹, СЃРѕСЃС‚РѕСЏС‰РµРµ РёР·
+РѕРґРЅРёС… Р±РѕР»СЊС€РёС… Р±СѓРєРІ, С†РёС„СЂРѕРІРѕР№ Рё С†РёС„СЂРѕ-Р±СѓРєРІРµРЅРЅС‹Р№ РєРѕРјРїР»РµРєСЃ);<br>
+<span style="mso-spacerun: yes">В В  </span>2) Р’РѕР·РјРѕР¶РЅРѕРµ Р·Р°РїРѕР»РЅРµРЅРёРµ РІР°Р»РµРЅС‚РЅРѕСЃС‚Рё
+РљРћР›РР§ Р°РєС‚Р°РЅС‚РѕРј СЃ РїРѕРјРµС‚РѕР№ Р¦Рљ РёР»Рё РїРѕСЃС‚СЂРѕРµРЅРЅС‹Рј РЅР° РіСЂСѓРїРїРµ РљРћР›РР§, РћР”РќРћР _Р§РРЎР›.<o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:27.0pt;tab-stops:18.0pt'><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;
-layout-grid-mode:line'>Для того, чтобы описать то, как сопоставляются ГХi c
-некоторым узлом нужно ввести некоторые обозначения:<o:p></o:p></span></p>
+layout-grid-mode:line'>Р”Р»СЏ С‚РѕРіРѕ, С‡С‚РѕР±С‹ РѕРїРёСЃР°С‚СЊ С‚Рѕ, РєР°Рє СЃРѕРїРѕСЃС‚Р°РІР»СЏСЋС‚СЃСЏ Р“РҐi c
+РЅРµРєРѕС‚РѕСЂС‹Рј СѓР·Р»РѕРј РЅСѓР¶РЅРѕ РІРІРµСЃС‚Рё РЅРµРєРѕС‚РѕСЂС‹Рµ РѕР±РѕР·РЅР°С‡РµРЅРёСЏ:<o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:27.0pt;tab-stops:18.0pt'><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;
-layout-grid-mode:line'>1) ЧАСТЬ_РЕЧИ(У)=Х обозначает, что семантически главному
-слову узла У приписана часть речи Х</span><span lang=EN-US style='font-size:
+layout-grid-mode:line'>1) Р§РђРЎРўР¬_Р Р•Р§Р(РЈ)=РҐ РѕР±РѕР·РЅР°С‡Р°РµС‚, С‡С‚Рѕ СЃРµРјР°РЅС‚РёС‡РµСЃРєРё РіР»Р°РІРЅРѕРјСѓ
+СЃР»РѕРІСѓ СѓР·Р»Р° РЈ РїСЂРёРїРёСЃР°РЅР° С‡Р°СЃС‚СЊ СЂРµС‡Рё РҐ</span><span lang=EN-US style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language:EN-US;mso-fareast-language:
 RU;layout-grid-mode:line'> (</span><span lang=RU style='font-size:12.0pt;
-mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>морфологическая
-информация). <br>
-<span style="mso-spacerun: yes">         </span>2) Х </span><span lang=RU
+mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>РјРѕСЂС„РѕР»РѕРіРёС‡РµСЃРєР°СЏ
+РёРЅС„РѕСЂРјР°С†РёСЏ). <br>
+<span style="mso-spacerun: yes">В В В В В В В В  </span>2) РҐ </span><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:Symbol;
 mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:"Times New Roman";
 mso-fareast-language:RU;layout-grid-mode:line;mso-char-type:symbol;mso-symbol-font-family:
 Symbol'><span style='mso-char-type:symbol;mso-symbol-font-family:Symbol'>&Icirc;</span></span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:
-RU;layout-grid-mode:line'> ГРАММЕМЫ(У) обозначает,<span style="mso-spacerun:
-yes">  </span>что семантически главному слову узла У приписаны граммема Х</span><span
+RU;layout-grid-mode:line'> Р“Р РђРњРњР•РњР«(РЈ) РѕР±РѕР·РЅР°С‡Р°РµС‚,<span style="mso-spacerun:
+yes">В  </span>С‡С‚Рѕ СЃРµРјР°РЅС‚РёС‡РµСЃРєРё РіР»Р°РІРЅРѕРјСѓ СЃР»РѕРІСѓ СѓР·Р»Р° РЈ РїСЂРёРїРёСЃР°РЅС‹ РіСЂР°РјРјРµРјР° РҐ</span><span
 lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language:
 EN-US;mso-fareast-language:RU;layout-grid-mode:line'>(</span><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;
-layout-grid-mode:line'>морфологическая информация);<br>
-<span style="mso-spacerun: yes">         </span>3) Х </span><span lang=RU
+layout-grid-mode:line'>РјРѕСЂС„РѕР»РѕРіРёС‡РµСЃРєР°СЏ РёРЅС„РѕСЂРјР°С†РёСЏ);<br>
+<span style="mso-spacerun: yes">В В В В В В В В  </span>3) РҐ </span><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:Symbol;
 mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:"Times New Roman";
 mso-fareast-language:RU;layout-grid-mode:line;mso-char-type:symbol;mso-symbol-font-family:
 Symbol'><span style='mso-char-type:symbol;mso-symbol-font-family:Symbol'>&Icirc;</span></span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:
-RU;layout-grid-mode:line'> ГР_ДЕСКР(У) обозначает, что Х – один из
-графематических дескрипторов<span style="mso-spacerun: yes"> 
-</span>семантически главного слова У </span><span lang=EN-US style='font-size:
+RU;layout-grid-mode:line'> Р“Р _Р”Р•РЎРљР (РЈ) РѕР±РѕР·РЅР°С‡Р°РµС‚, С‡С‚Рѕ РҐ вЂ“ РѕРґРёРЅ РёР·
+РіСЂР°С„РµРјР°С‚РёС‡РµСЃРєРёС… РґРµСЃРєСЂРёРїС‚РѕСЂРѕРІ<span style="mso-spacerun: yes">В 
+</span>СЃРµРјР°РЅС‚РёС‡РµСЃРєРё РіР»Р°РІРЅРѕРіРѕ СЃР»РѕРІР° РЈ </span><span lang=EN-US style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language:EN-US;mso-fareast-language:
 RU;layout-grid-mode:line'>(</span><span lang=RU style='font-size:12.0pt;
-mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>графематическая
-дескрипция).<o:p></o:p></span></p>
+mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>РіСЂР°С„РµРјР°С‚РёС‡РµСЃРєР°СЏ
+РґРµСЃРєСЂРёРїС†РёСЏ).<o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:27.0pt;tab-stops:18.0pt'><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;
-layout-grid-mode:line'>4) Х = ТИП_ГРУППЫ(У) обозначает, что узел У образован из
-синтаксической группы Х.<o:p></o:p></span></p>
+layout-grid-mode:line'>4) РҐ = РўРРџ_Р“Р РЈРџРџР«(РЈ) РѕР±РѕР·РЅР°С‡Р°РµС‚, С‡С‚Рѕ СѓР·РµР» РЈ РѕР±СЂР°Р·РѕРІР°РЅ РёР·
+СЃРёРЅС‚Р°РєСЃРёС‡РµСЃРєРѕР№ РіСЂСѓРїРїС‹ РҐ.<o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:18.0pt;tab-stops:18.0pt'><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;
-layout-grid-mode:line'>Ниже будет определен предикат P(У1, ГХi, У2), который
-равен 1, если узел У2 удовлетворяет значению поля ГХi, входящего в словарную
-статью семантически главного слова<span style="mso-spacerun: yes">  </span>узла
-У1 ( в противном случае<span style="mso-spacerun: yes">  </span>предикат равен
+layout-grid-mode:line'>РќРёР¶Рµ Р±СѓРґРµС‚ РѕРїСЂРµРґРµР»РµРЅ РїСЂРµРґРёРєР°С‚ P(РЈ1, Р“РҐi, РЈ2), РєРѕС‚РѕСЂС‹Р№
+СЂР°РІРµРЅ 1, РµСЃР»Рё СѓР·РµР» РЈ2 СѓРґРѕРІР»РµС‚РІРѕСЂСЏРµС‚ Р·РЅР°С‡РµРЅРёСЋ РїРѕР»СЏ Р“РҐi, РІС…РѕРґСЏС‰РµРіРѕ РІ СЃР»РѕРІР°СЂРЅСѓСЋ
+СЃС‚Р°С‚СЊСЋ СЃРµРјР°РЅС‚РёС‡РµСЃРєРё РіР»Р°РІРЅРѕРіРѕ СЃР»РѕРІР°<span style="mso-spacerun: yes">В  </span>СѓР·Р»Р°
+РЈ1 ( РІ РїСЂРѕС‚РёРІРЅРѕРј СЃР»СѓС‡Р°Рµ<span style="mso-spacerun: yes">В  </span>РїСЂРµРґРёРєР°С‚ СЂР°РІРµРЅ
 0). <o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:18.0pt;tab-stops:18.0pt'><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;
-layout-grid-mode:line'>Итак, P(У1,ГХi,У2) равен:<br>
-если ГХi = подл:*<span style="mso-spacerun: yes">    </span><o:p></o:p></span></p>
+layout-grid-mode:line'>РС‚Р°Рє, P(РЈ1,Р“РҐi,РЈ2) СЂР°РІРµРЅ:<br>
+РµСЃР»Рё Р“РҐi = РїРѕРґР»:*<span style="mso-spacerun: yes">В В В  </span><o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
-12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>то<span
-style="mso-spacerun: yes">  </span>если<span style="mso-spacerun: yes"> 
-</span>ЧАСТЬ_РЕЧИ(У1)=INFINITIVE<span style="mso-spacerun: yes">  </span><o:p></o:p></span></p>
-
-<p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
-12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">      </span>то 0;<o:p></o:p></span></p>
+12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>С‚Рѕ<span
+style="mso-spacerun: yes">В  </span>РµСЃР»Рё<span style="mso-spacerun: yes">В 
+</span>Р§РђРЎРўР¬_Р Р•Р§Р(РЈ1)=INFINITIVE<span style="mso-spacerun: yes">В  </span><o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">      </span>иначе если<span style="mso-spacerun:
-yes">  </span>ГХi = подл:инф<o:p></o:p></span></p>
+style="mso-spacerun: yes">В В В В В  </span>С‚Рѕ 0;<o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">                 </span>то<span style="mso-spacerun:
-yes">      </span>ЧАСТЬ_РЕЧИ(У2)=INFINITIVE;<o:p></o:p></span></p>
+style="mso-spacerun: yes">В В В В В  </span>РёРЅР°С‡Рµ РµСЃР»Рё<span style="mso-spacerun:
+yes">В  </span>Р“РҐi = РїРѕРґР»:РёРЅС„<o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">                 </span>иначе им </span><span
+style="mso-spacerun: yes">В В В В В В В В В В В В В В В В  </span>С‚Рѕ<span style="mso-spacerun:
+yes">В В В В В  </span>Р§РђРЎРўР¬_Р Р•Р§Р(РЈ2)=INFINITIVE;<o:p></o:p></span></p>
+
+<p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
+12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
+style="mso-spacerun: yes">В В В В В В В В В В В В В В В В  </span>РёРЅР°С‡Рµ РёРј </span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:Symbol;
 mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:"Times New Roman";
 mso-fareast-language:RU;layout-grid-mode:line;mso-char-type:symbol;mso-symbol-font-family:
 Symbol'><span style='mso-char-type:symbol;mso-symbol-font-family:Symbol'>&Icirc;</span></span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:
-RU;layout-grid-mode:line'> ГРАММЕМЫ(У2);<br>
-иначе<span style="mso-spacerun: yes">  </span>если<span style="mso-spacerun:
-yes">      </span>(ГХi = r:*)<span style="mso-spacerun: yes">  </span><o:p></o:p></span></p>
+RU;layout-grid-mode:line'> Р“Р РђРњРњР•РњР«(РЈ2);<br>
+РёРЅР°С‡Рµ<span style="mso-spacerun: yes">В  </span>РµСЃР»Рё<span style="mso-spacerun:
+yes">В В В В В  </span>(Р“РҐi = r:*)<span style="mso-spacerun: yes">В  </span><o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">         </span><span style="mso-spacerun:
-yes">               </span>и (r </span><span lang=RU style='font-size:12.0pt;
+style="mso-spacerun: yes">В В В В В В В В  </span><span style="mso-spacerun:
+yes">В В В В В В В В В В В В В В В </span>Рё (r </span><span lang=RU style='font-size:12.0pt;
 mso-bidi-font-size:10.0pt;font-family:Symbol;mso-ascii-font-family:"Times New Roman";
 mso-hansi-font-family:"Times New Roman";mso-fareast-language:RU;layout-grid-mode:
 line;mso-char-type:symbol;mso-symbol-font-family:Symbol'><span
 style='mso-char-type:symbol;mso-symbol-font-family:Symbol'>&Icirc;</span></span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:
-RU;layout-grid-mode:line'> {Д_СИН_О, Д_ГРУППЫ})<span style="mso-spacerun:
-yes">  </span><o:p></o:p></span></p>
+RU;layout-grid-mode:line'> {Р”_РЎРРќ_Рћ, Р”_Р“Р РЈРџРџР«})<span style="mso-spacerun:
+yes">В  </span><o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">            </span>то<span style="mso-spacerun:
-yes">  </span>если<span style="mso-spacerun: yes">     </span>(ГХi = r:с)<span
-style="mso-spacerun: yes">  </span><br>
-<span style="mso-spacerun: yes">                           </span>и (с</span><span
+style="mso-spacerun: yes">В В В В В В В В В В В  </span>С‚Рѕ<span style="mso-spacerun:
+yes">В  </span>РµСЃР»Рё<span style="mso-spacerun: yes">В В В В  </span>(Р“РҐi = r:СЃ)<span
+style="mso-spacerun: yes">В  </span><br>
+<span style="mso-spacerun: yes">В В В В В В В В В В В В В В В В В В В В В В В В В В  </span>Рё (СЃ</span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:Symbol;
 mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:"Times New Roman";
 mso-fareast-language:RU;layout-grid-mode:line;mso-char-type:symbol;mso-symbol-font-family:
 Symbol'><span style='mso-char-type:symbol;mso-symbol-font-family:Symbol'>&Icirc;</span></span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:
-RU;layout-grid-mode:line'> Д_ПАДЕЖИ)<br>
-<span style="mso-spacerun: yes">                 </span>то<span
-style="mso-spacerun: yes">     </span>с </span><span lang=RU style='font-size:
+RU;layout-grid-mode:line'> Р”_РџРђР”Р•Р–Р)<br>
+<span style="mso-spacerun: yes">В В В В В В В В В В В В В В В В  </span>С‚Рѕ<span
+style="mso-spacerun: yes">В В В В  </span>СЃ </span><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;font-family:Symbol;mso-ascii-font-family:"Times New Roman";
 mso-hansi-font-family:"Times New Roman";mso-fareast-language:RU;layout-grid-mode:
 line;mso-char-type:symbol;mso-symbol-font-family:Symbol'><span
 style='mso-char-type:symbol;mso-symbol-font-family:Symbol'>&Icirc;</span></span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:
-RU;layout-grid-mode:line'> ГРАММЕМЫ(У2)<span style="mso-spacerun: yes"> 
+RU;layout-grid-mode:line'> Р“Р РђРњРњР•РњР«(РЈ2)<span style="mso-spacerun: yes">В 
 </span><br>
-<span style="mso-spacerun: yes">                      </span>и<span
-style="mso-spacerun: yes">  </span>( ЧАСТЬ_РЕЧИ(У2) </span><span lang=RU
+<span style="mso-spacerun: yes">В В В В В В В В В В В В В В В В В В В В В  </span>Рё<span
+style="mso-spacerun: yes">В  </span>( Р§РђРЎРўР¬_Р Р•Р§Р(РЈ2) </span><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:Symbol;
 mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:"Times New Roman";
 mso-fareast-language:RU;layout-grid-mode:line;mso-char-type:symbol;mso-symbol-font-family:
 Symbol'><span style='mso-char-type:symbol;mso-symbol-font-family:Symbol'>&Icirc;</span></span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:
 RU;layout-grid-mode:line'>{NOUN, NOUN_g, NOUN_n, PRONOUN, PRONOUN_P, <br>
-<span style="mso-spacerun: yes">                   </span><span
-style='mso-tab-count:8'>                                                                                         </span>ADJ_FULL}<span
-style="mso-spacerun: yes">  </span><br>
-<span style="mso-spacerun: yes">                                </span>или ИЛЕ </span><span
+<span style="mso-spacerun: yes">В В В В В В В В В В В В В В В В В В  </span><span
+style='mso-tab-count:8'>В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В  </span>ADJ_FULL}<span
+style="mso-spacerun: yes">В  </span><br>
+<span style="mso-spacerun: yes">В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В  </span>РёР»Рё РР›Р• </span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:Symbol;
 mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:"Times New Roman";
 mso-fareast-language:RU;layout-grid-mode:line;mso-char-type:symbol;mso-symbol-font-family:
 Symbol'><span style='mso-char-type:symbol;mso-symbol-font-family:Symbol'>&Icirc;</span></span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:
-RU;layout-grid-mode:line'> ГР_ДЕСКР(У2)<o:p></o:p></span></p>
+RU;layout-grid-mode:line'> Р“Р _Р”Р•РЎРљР (РЈ2)<o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">                               </span>)<o:p></o:p></span></p>
+style="mso-spacerun: yes">В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В  </span>)<o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">                     </span>иначе если<span
-style="mso-spacerun: yes">    </span>(ГХi = r:инф)<span style="mso-spacerun:
-yes">  </span><o:p></o:p></span></p>
+style="mso-spacerun: yes">В В В В В В В В В В В В В В В В В В В В  </span>РёРЅР°С‡Рµ РµСЃР»Рё<span
+style="mso-spacerun: yes">В В В  </span>(Р“РҐi = r:РёРЅС„)<span style="mso-spacerun:
+yes">В  </span><o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">                             </span>то
-ЧАСТЬ_РЕЧИ(У2)=INFINITIVE;<o:p></o:p></span></p>
+style="mso-spacerun: yes">В В В В В В В В В В В В В В В В В В В В В В В В В В В В  </span>С‚Рѕ
+Р§РђРЎРўР¬_Р Р•Р§Р(РЈ2)=INFINITIVE;<o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">                  </span><span style="mso-spacerun:
-yes">               </span>иначе<span style="mso-spacerun: yes"> 
-</span>если<span style="mso-spacerun: yes">     </span>(ГХi = r:p+c)<span
-style="mso-spacerun: yes">  </span><br>
+style="mso-spacerun: yes">В В В В В В В В В В В В В В В В В  </span><span style="mso-spacerun:
+yes">В В В В В В В В В В В В В В В </span>РёРЅР°С‡Рµ<span style="mso-spacerun: yes">В 
+</span>РµСЃР»Рё<span style="mso-spacerun: yes">В В В В  </span>(Р“РҐi = r:p+c)<span
+style="mso-spacerun: yes">В  </span><br>
 <span style="mso-spacerun:
-yes">                                                  </span>и (r<span
-style="mso-spacerun: yes">  </span></span><span lang=RU style='font-size:12.0pt;
+yes">В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В  </span>Рё (r<span
+style="mso-spacerun: yes">В  </span></span><span lang=RU style='font-size:12.0pt;
 mso-bidi-font-size:10.0pt;font-family:Symbol;mso-ascii-font-family:"Times New Roman";
 mso-hansi-font-family:"Times New Roman";mso-fareast-language:RU;layout-grid-mode:
 line;mso-char-type:symbol;mso-symbol-font-family:Symbol'><span
 style='mso-char-type:symbol;mso-symbol-font-family:Symbol'>&Icirc;</span></span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:
-RU;layout-grid-mode:line'> {Д_СИН_О, Д_ГРУППЫ}) <br>
+RU;layout-grid-mode:line'> {Р”_РЎРРќ_Рћ, Р”_Р“Р РЈРџРџР«}) <br>
 <span style="mso-spacerun:
-yes">                                                  </span>и (p </span><span
+yes">В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В  </span>Рё (p </span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:Symbol;
 mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:"Times New Roman";
 mso-fareast-language:RU;layout-grid-mode:line;mso-char-type:symbol;mso-symbol-font-family:
 Symbol'><span style='mso-char-type:symbol;mso-symbol-font-family:Symbol'>&Icirc;</span></span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:
-RU;layout-grid-mode:line'> Д_ПРЕДЛОГИ)<o:p></o:p></span></p>
+RU;layout-grid-mode:line'> Р”_РџР Р•Р”Р›РћР“Р)<o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">                                                 
-</span>и (с </span><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
+style="mso-spacerun: yes">В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В 
+</span>Рё (СЃ </span><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt;font-family:Symbol;mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:
 "Times New Roman";mso-fareast-language:RU;layout-grid-mode:line;mso-char-type:
 symbol;mso-symbol-font-family:Symbol'><span style='mso-char-type:symbol;
 mso-symbol-font-family:Symbol'>&Icirc;</span></span><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;
-layout-grid-mode:line'> Д_ПАДЕЖИ)<br>
-<span style="mso-spacerun: yes">                                        
-</span>то<span style="mso-spacerun: yes">       </span>(У2 = х1+х2)<br>
+layout-grid-mode:line'> Р”_РџРђР”Р•Р–Р)<br>
+<span style="mso-spacerun: yes">В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В 
+</span>С‚Рѕ<span style="mso-spacerun: yes">В В В В В В  </span>(РЈ2 = С…1+С…2)<br>
 <span style="mso-spacerun:
-yes">                                                 </span>и (х1 = p)<br>
+yes">В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В  </span>Рё (С…1 = p)<br>
 <span style="mso-spacerun:
-yes">                                                 </span>и (х2 – узел)<br>
+yes">В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В  </span>Рё (С…2 вЂ“ СѓР·РµР»)<br>
 <span style="mso-spacerun:
-yes">                                                 </span>и (c </span><span
+yes">В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В  </span>Рё (c </span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:Symbol;
 mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:"Times New Roman";
 mso-fareast-language:RU;layout-grid-mode:line;mso-char-type:symbol;mso-symbol-font-family:
 Symbol'><span style='mso-char-type:symbol;mso-symbol-font-family:Symbol'>&Icirc;</span></span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:
-RU;layout-grid-mode:line'> ГРАММЕМЫ(У2))<br>
+RU;layout-grid-mode:line'> Р“Р РђРњРњР•РњР«(РЈ2))<br>
 <span style="mso-spacerun:
-yes">                                                  </span>иначе если (ГХi =
-r:ИЛЕ)<span style="mso-spacerun: yes">  </span><o:p></o:p></span></p>
+yes">В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В  </span>РёРЅР°С‡Рµ РµСЃР»Рё (Р“РҐi =
+r:РР›Р•)<span style="mso-spacerun: yes">В  </span><o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">                                                   
-</span>то<span style="mso-spacerun: yes">      </span>ИЛЕ </span><span lang=RU
+style="mso-spacerun: yes">В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В 
+</span>С‚Рѕ<span style="mso-spacerun: yes">В В В В В  </span>РР›Р• </span><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:Symbol;
 mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:"Times New Roman";
 mso-fareast-language:RU;layout-grid-mode:line;mso-char-type:symbol;mso-symbol-font-family:
 Symbol'><span style='mso-char-type:symbol;mso-symbol-font-family:Symbol'>&Icirc;</span></span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:
-RU;layout-grid-mode:line'> ГР_ДЕСКР(У2)<o:p></o:p></span></p>
+RU;layout-grid-mode:line'> Р“Р _Р”Р•РЎРљР (РЈ2)<o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
 style="mso-spacerun:
-yes">                                                              
-</span>иначе =&gt;</span><span lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:
+yes">В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В В 
+</span>РёРЅР°С‡Рµ =&gt;</span><span lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt;mso-ansi-language:EN-US;mso-fareast-language:RU;layout-grid-mode:line'><o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=EN-US style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language:EN-US;mso-fareast-language:
 RU;layout-grid-mode:line'>=&gt;</span><span lang=RU style='font-size:12.0pt;
-mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'> если
-(ГХi = прим_опр:ИГ)<span style="mso-spacerun: yes">  </span><br>
-<span style="mso-spacerun: yes">     </span>то<span style="mso-spacerun: yes"> 
-</span>У1 и У2 согласованы по числу и падежу;<br>
-<span style="mso-spacerun: yes">          </span>или ИЛЕ </span><span lang=RU
+mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'> РµСЃР»Рё
+(Р“РҐi = РїСЂРёРј_РѕРїСЂ:РР“)<span style="mso-spacerun: yes">В  </span><br>
+<span style="mso-spacerun: yes">В В В В  </span>С‚Рѕ<span style="mso-spacerun: yes">В 
+</span>РЈ1 Рё РЈ2 СЃРѕРіР»Р°СЃРѕРІР°РЅС‹ РїРѕ С‡РёСЃР»Сѓ Рё РїР°РґРµР¶Сѓ;<br>
+<span style="mso-spacerun: yes">В В В В В В В В В  </span>РёР»Рё РР›Р• </span><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:Symbol;
 mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:"Times New Roman";
 mso-fareast-language:RU;layout-grid-mode:line;mso-char-type:symbol;mso-symbol-font-family:
 Symbol'><span style='mso-char-type:symbol;mso-symbol-font-family:Symbol'>&Icirc;</span></span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:
-RU;layout-grid-mode:line'> ГР_ДЕСКР(У2)<o:p></o:p></span></p>
+RU;layout-grid-mode:line'> Р“Р _Р”Р•РЎРљР (РЈ2)<o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">      </span>иначе если (ГХi = ОБСТ_ГР:НАР)<br>
-<span style="mso-spacerun: yes">                 </span>то ЧАСТЬ_РЕЧИ(У2) = ADV<o:p></o:p></span></p>
+style="mso-spacerun: yes">В В В В В  </span>РёРЅР°С‡Рµ РµСЃР»Рё (Р“РҐi = РћР‘РЎРў_Р“Р :РќРђР )<br>
+<span style="mso-spacerun: yes">В В В В В В В В В В В В В В В В  </span>С‚Рѕ Р§РђРЎРўР¬_Р Р•Р§Р(РЈ2) = ADV<o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">                  </span>иначе<span
-style="mso-spacerun: yes">  </span>если (ГХi = ОБСТ_ГР)<o:p></o:p></span></p>
+style="mso-spacerun: yes">В В В В В В В В В В В В В В В В В  </span>РёРЅР°С‡Рµ<span
+style="mso-spacerun: yes">В  </span>РµСЃР»Рё (Р“РҐi = РћР‘РЎРў_Р“Р )<o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">   </span><span style='mso-tab-count:3'>                     </span><span
-style="mso-spacerun: yes">    </span>то<span style="mso-spacerun: yes">     
+style="mso-spacerun: yes">В В  </span><span style='mso-tab-count:3'>В В В В В В В В В В В В В В В В В В В В  </span><span
+style="mso-spacerun: yes">В В В В </span>С‚Рѕ<span style="mso-spacerun: yes">В В В В В 
 </span></span><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt'><span
-style="mso-spacerun: yes"> </span></span><span lang=RU style='font-size:12.0pt;
-mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>ТИП_ГРУППЫ(У2)
-= ПГ<br>
-<span style="mso-spacerun: yes">  </span><span style='mso-tab-count:1'>    </span><span
-style='mso-tab-count:1'>      </span><span style="mso-spacerun:
-yes">                      </span>или ЧАСТЬ_РЕЧИ(У2) = ADV<o:p></o:p></span></p>
+style="mso-spacerun: yes">В </span></span><span lang=RU style='font-size:12.0pt;
+mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>РўРРџ_Р“Р РЈРџРџР«(РЈ2)
+= РџР“<br>
+<span style="mso-spacerun: yes">В  </span><span style='mso-tab-count:1'>В В В  </span><span
+style='mso-tab-count:1'>В В В В В  </span><span style="mso-spacerun:
+yes">В В В В В В В В В В В В В В В В В В В В В В </span>РёР»Рё Р§РђРЎРўР¬_Р Р•Р§Р(РЈ2) = ADV<o:p></o:p></span></p>
 
 <p class=MsoNormal style='text-indent:27.0pt;tab-stops:18.0pt'><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;
@@ -1817,27 +1817,27 @@ layout-grid-mode:line'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></sp
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">     </span>Процедура построения всех отношений на
-основе грамматических характеристик почти всегда строит циклический граф, т.е.
-отношений в нем гораздо больше, чем на самом деле должно быть.<span
-style="mso-spacerun: yes">  </span>Например, если у узла<span
-style="mso-spacerun: yes">  </span>У1 есть валентность на именную группу в
-родительном падеже, то проводятся все связи от этого узла к именным группам в
-родительном падеже. <o:p></o:p></span></p>
+style="mso-spacerun: yes">В В В В  </span>РџСЂРѕС†РµРґСѓСЂР° РїРѕСЃС‚СЂРѕРµРЅРёСЏ РІСЃРµС… РѕС‚РЅРѕС€РµРЅРёР№ РЅР°
+РѕСЃРЅРѕРІРµ РіСЂР°РјРјР°С‚РёС‡РµСЃРєРёС… С…Р°СЂР°РєС‚РµСЂРёСЃС‚РёРє РїРѕС‡С‚Рё РІСЃРµРіРґР° СЃС‚СЂРѕРёС‚ С†РёРєР»РёС‡РµСЃРєРёР№ РіСЂР°С„, С‚.Рµ.
+РѕС‚РЅРѕС€РµРЅРёР№ РІ РЅРµРј РіРѕСЂР°Р·РґРѕ Р±РѕР»СЊС€Рµ, С‡РµРј РЅР° СЃР°РјРѕРј РґРµР»Рµ РґРѕР»Р¶РЅРѕ Р±С‹С‚СЊ.<span
+style="mso-spacerun: yes">В  </span>РќР°РїСЂРёРјРµСЂ, РµСЃР»Рё Сѓ СѓР·Р»Р°<span
+style="mso-spacerun: yes">В  </span>РЈ1 РµСЃС‚СЊ РІР°Р»РµРЅС‚РЅРѕСЃС‚СЊ РЅР° РёРјРµРЅРЅСѓСЋ РіСЂСѓРїРїСѓ РІ
+СЂРѕРґРёС‚РµР»СЊРЅРѕРј РїР°РґРµР¶Рµ, С‚Рѕ РїСЂРѕРІРѕРґСЏС‚СЃСЏ РІСЃРµ СЃРІСЏР·Рё РѕС‚ СЌС‚РѕРіРѕ СѓР·Р»Р° Рє РёРјРµРЅРЅС‹Рј РіСЂСѓРїРїР°Рј РІ
+СЂРѕРґРёС‚РµР»СЊРЅРѕРј РїР°РґРµР¶Рµ. <o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">    </span>Получается так, что<span
-style="mso-spacerun: yes">  </span>эта процедура строит все возможные
-грамматические решения. Задача дальнейших этапов - оценить и упорядочить по
-перспективности построенные гипотезы. Фактически, построенный граф<span
-style="mso-spacerun: yes">  </span>- это таблица возможного управления,<span
-style="mso-spacerun: yes">  </span>как она была введена [</span><span
+style="mso-spacerun: yes">В В В  </span>РџРѕР»СѓС‡Р°РµС‚СЃСЏ С‚Р°Рє, С‡С‚Рѕ<span
+style="mso-spacerun: yes">В  </span>СЌС‚Р° РїСЂРѕС†РµРґСѓСЂР° СЃС‚СЂРѕРёС‚ РІСЃРµ РІРѕР·РјРѕР¶РЅС‹Рµ
+РіСЂР°РјРјР°С‚РёС‡РµСЃРєРёРµ СЂРµС€РµРЅРёСЏ. Р—Р°РґР°С‡Р° РґР°Р»СЊРЅРµР№С€РёС… СЌС‚Р°РїРѕРІ - РѕС†РµРЅРёС‚СЊ Рё СѓРїРѕСЂСЏРґРѕС‡РёС‚СЊ РїРѕ
+РїРµСЂСЃРїРµРєС‚РёРІРЅРѕСЃС‚Рё РїРѕСЃС‚СЂРѕРµРЅРЅС‹Рµ РіРёРїРѕС‚РµР·С‹. Р¤Р°РєС‚РёС‡РµСЃРєРё, РїРѕСЃС‚СЂРѕРµРЅРЅС‹Р№ РіСЂР°С„<span
+style="mso-spacerun: yes">В  </span>- СЌС‚Рѕ С‚Р°Р±Р»РёС†Р° РІРѕР·РјРѕР¶РЅРѕРіРѕ СѓРїСЂР°РІР»РµРЅРёСЏ,<span
+style="mso-spacerun: yes">В  </span>РєР°Рє РѕРЅР° Р±С‹Р»Р° РІРІРµРґРµРЅР° [</span><span
 lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language:
 EN-US;mso-fareast-language:RU;layout-grid-mode:line'>5</span><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;
-layout-grid-mode:line'>]<span style="mso-spacerun: yes">  </span>в так
-называемом методе<span style="mso-spacerun: yes">  </span>фильтров.<br
+layout-grid-mode:line'>]<span style="mso-spacerun: yes">В  </span>РІ С‚Р°Рє
+РЅР°Р·С‹РІР°РµРјРѕРј РјРµС‚РѕРґРµ<span style="mso-spacerun: yes">В  </span>С„РёР»СЊС‚СЂРѕРІ.<br
 style='mso-special-character:line-break'>
 <![if !supportLineBreakNewLine]><br style='mso-special-character:line-break'>
 <![endif]><o:p></o:p></span></p>
@@ -1846,17 +1846,17 @@ style='mso-special-character:line-break'>
 tab-stops:list 36.0pt'><a name="_Toc472517063"><![if !supportLists]><span
 lang=RU>V.<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 </span></span><![endif]><span lang=RU style='mso-fareast-language:RU;
-layout-grid-mode:line'>Интерпретация однородных именных групп</span></a></h3>
+layout-grid-mode:line'>РРЅС‚РµСЂРїСЂРµС‚Р°С†РёСЏ РѕРґРЅРѕСЂРѕРґРЅС‹С… РёРјРµРЅРЅС‹С… РіСЂСѓРїРї</span></a></h3>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'>Для каждой однородной именной группы, собранной синтаксисом, создается
-узел МНА (множественный актант).<span style="mso-spacerun: yes">  </span>Пусть
-Х – последний именной узел однородного ряда, который собрал синтаксис.<span
-style="mso-spacerun: yes">  </span>Х всегда будет членом МНА, поскольку перед
-ним стоит союз (оператор МНА). Пусть <o:p></o:p></span></p>
+10.0pt'>Р”Р»СЏ РєР°Р¶РґРѕР№ РѕРґРЅРѕСЂРѕРґРЅРѕР№ РёРјРµРЅРЅРѕР№ РіСЂСѓРїРїС‹, СЃРѕР±СЂР°РЅРЅРѕР№ СЃРёРЅС‚Р°РєСЃРёСЃРѕРј, СЃРѕР·РґР°РµС‚СЃСЏ
+СѓР·РµР» РњРќРђ (РјРЅРѕР¶РµСЃС‚РІРµРЅРЅС‹Р№ Р°РєС‚Р°РЅС‚).<span style="mso-spacerun: yes">В  </span>РџСѓСЃС‚СЊ
+РҐ вЂ“ РїРѕСЃР»РµРґРЅРёР№ РёРјРµРЅРЅРѕР№ СѓР·РµР» РѕРґРЅРѕСЂРѕРґРЅРѕРіРѕ СЂСЏРґР°, РєРѕС‚РѕСЂС‹Р№ СЃРѕР±СЂР°Р» СЃРёРЅС‚Р°РєСЃРёСЃ.<span
+style="mso-spacerun: yes">В  </span>РҐ РІСЃРµРіРґР° Р±СѓРґРµС‚ С‡Р»РµРЅРѕРј РњРќРђ, РїРѕСЃРєРѕР»СЊРєСѓ РїРµСЂРµРґ
+РЅРёРј СЃС‚РѕРёС‚ СЃРѕСЋР· (РѕРїРµСЂР°С‚РѕСЂ РњРќРђ). РџСѓСЃС‚СЊ <o:p></o:p></span></p>
 
 <p class=MsoNormal><!--[if gte vml 1]><v:shape id="_x0000_s1043" type="#_x0000_t202"
  style='position:absolute;margin-left:75.6pt;margin-top:31.8pt;width:302.4pt;
@@ -1874,9 +1874,9 @@ margin-top:42px;width:405px;height:50px'>
     <td><![endif]>
     <div v:shape="_x0000_s1043" style='padding:3.6pt 7.2pt 3.6pt 7.2pt'
     class=shape>
-    <p class=MsoNormal><span lang=RU>Все<span style="mso-spacerun: yes"> 
-    </span>падежи, которыми может управлять первый предлог У, если У -
-    предложная группа</span></p>
+    <p class=MsoNormal><span lang=RU>Р’СЃРµ<span style="mso-spacerun: yes">В 
+    </span>РїР°РґРµР¶Рё, РєРѕС‚РѕСЂС‹РјРё РјРѕР¶РµС‚ СѓРїСЂР°РІР»СЏС‚СЊ РїРµСЂРІС‹Р№ РїСЂРµРґР»РѕРі РЈ, РµСЃР»Рё РЈ -
+    РїСЂРµРґР»РѕР¶РЅР°СЏ РіСЂСѓРїРїР°</span></p>
     </div>
     <![if !mso]></td>
    </tr>
@@ -1901,8 +1901,8 @@ margin-top:15px;width:501px;height:31px'>
     <td><![endif]>
     <div v:shape="_x0000_s1042" style='padding:3.6pt 7.2pt 3.6pt 7.2pt'
     class=shape>
-    <p class=MsoNormal><span lang=RU>Все падежи, которые приписаны У, если У –
-    беспредложная ИГ</span></p>
+    <p class=MsoNormal><span lang=RU>Р’СЃРµ РїР°РґРµР¶Рё, РєРѕС‚РѕСЂС‹Рµ РїСЂРёРїРёСЃР°РЅС‹ РЈ, РµСЃР»Рё РЈ вЂ“
+    Р±РµСЃРїСЂРµРґР»РѕР¶РЅР°СЏ РР“</span></p>
     </div>
     <![if !mso]></td>
    </tr>
@@ -1928,8 +1928,8 @@ margin-top:27px;width:70px;height:41px'>
     <div v:shape="_x0000_s1041" style='padding:3.6pt 7.2pt 3.6pt 7.2pt'
     class=shape>
     <p class=MsoNormal><span lang=EN-US style='mso-ansi-language:EN-US'>F(</span><span
-    lang=RU>У</span><span lang=EN-US style='mso-ansi-language:EN-US'>)<span
-    style="mso-spacerun: yes">  </span>=</span></p>
+    lang=RU>РЈ</span><span lang=EN-US style='mso-ansi-language:EN-US'>)<span
+    style="mso-spacerun: yes">В  </span>=</span></p>
     </div>
     <![if !mso]></td>
    </tr>
@@ -1939,20 +1939,20 @@ margin-top:27px;width:70px;height:41px'>
 </table>
 
 </span><![endif]><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt'><span
-style="mso-spacerun: yes">               </span><span style="mso-spacerun:
-yes">     </span></span><span lang=RU style='font-size:48.0pt;mso-bidi-font-size:
+style="mso-spacerun: yes">В В В В В В В В В В В В В В  </span><span style="mso-spacerun:
+yes">В В В В В </span></span><span lang=RU style='font-size:48.0pt;mso-bidi-font-size:
 10.0pt'>{<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt;mso-ansi-language:EN-US'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'><span style="mso-spacerun: yes">  </span>Пусть М = {У | (F(Х) </span><span
+10.0pt'><span style="mso-spacerun: yes">В  </span>РџСѓСЃС‚СЊ Рњ = {РЈ | (F(РҐ) </span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:Symbol;
 mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:"Times New Roman";
 mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style='mso-char-type:
 symbol;mso-symbol-font-family:Symbol'>&Ccedil;</span></span><span lang=RU
-style='font-size:12.0pt;mso-bidi-font-size:10.0pt'> F(У) </span><span lang=RU
+style='font-size:12.0pt;mso-bidi-font-size:10.0pt'> F(РЈ) </span><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:Symbol;
 mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:"Times New Roman";
 mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style='mso-char-type:
@@ -1963,7 +1963,7 @@ mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:"Times New Roman";
 mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style='mso-char-type:
 symbol;mso-symbol-font-family:Symbol'>&AElig;</span></span><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>)<span style="mso-spacerun:
-yes">  </span>&amp; </span><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
+yes">В  </span>&amp; </span><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt;font-family:Symbol;mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:
 "Times New Roman";mso-char-type:symbol;mso-symbol-font-family:Symbol'><span
 style='mso-char-type:symbol;mso-symbol-font-family:Symbol'>$</span></span><span
@@ -1972,7 +1972,7 @@ lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:Symbol;
 mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:"Times New Roman";
 mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style='mso-char-type:
 symbol;mso-symbol-font-family:Symbol'>&Ccedil;</span></span><span lang=RU
-style='font-size:12.0pt;mso-bidi-font-size:10.0pt'> F(У) </span><span lang=RU
+style='font-size:12.0pt;mso-bidi-font-size:10.0pt'> F(РЈ) </span><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:Symbol;
 mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:"Times New Roman";
 mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style='mso-char-type:
@@ -1983,16 +1983,16 @@ mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:"Times New Roman";
 mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style='mso-char-type:
 symbol;mso-symbol-font-family:Symbol'>&AElig;</span></span><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>)<span style="mso-spacerun:
-yes">  </span>&amp; (А </span><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
+yes">В  </span>&amp; (Рђ </span><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt;font-family:Symbol;mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:
 "Times New Roman";mso-char-type:symbol;mso-symbol-font-family:Symbol'><span
 style='mso-char-type:symbol;mso-symbol-font-family:Symbol'>&sup1;</span></span><span
-lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt'> Х) &amp; (F(Х) </span><span
+lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt'> РҐ) &amp; (F(РҐ) </span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:Symbol;
 mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:"Times New Roman";
 mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style='mso-char-type:
 symbol;mso-symbol-font-family:Symbol'>&Ccedil;</span></span><span lang=RU
-style='font-size:12.0pt;mso-bidi-font-size:10.0pt'> F(У) </span><span lang=RU
+style='font-size:12.0pt;mso-bidi-font-size:10.0pt'> F(РЈ) </span><span lang=RU
 style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:Symbol;
 mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:"Times New Roman";
 mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style='mso-char-type:
@@ -2002,26 +2002,26 @@ style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:Symbol;
 mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:"Times New Roman";
 mso-char-type:symbol;mso-symbol-font-family:Symbol'><span style='mso-char-type:
 symbol;mso-symbol-font-family:Symbol'>&AElig;</span></span><span lang=RU
-style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>) )}. М – это множество
-потенциальных членов однородного ряда. В простейшем случае множество М состоит
-из<span style="mso-spacerun: yes">  </span>согласованных с узлом Х по падежу
-узлов. <o:p></o:p></span></p>
+style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>) )}. Рњ вЂ“ СЌС‚Рѕ РјРЅРѕР¶РµСЃС‚РІРѕ
+РїРѕС‚РµРЅС†РёР°Р»СЊРЅС‹С… С‡Р»РµРЅРѕРІ РѕРґРЅРѕСЂРѕРґРЅРѕРіРѕ СЂСЏРґР°. Р’ РїСЂРѕСЃС‚РµР№С€РµРј СЃР»СѓС‡Р°Рµ РјРЅРѕР¶РµСЃС‚РІРѕ Рњ СЃРѕСЃС‚РѕРёС‚
+РёР·<span style="mso-spacerun: yes">В  </span>СЃРѕРіР»Р°СЃРѕРІР°РЅРЅС‹С… СЃ СѓР·Р»РѕРј РҐ РїРѕ РїР°РґРµР¶Сѓ
+СѓР·Р»РѕРІ. <o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'>Дальше для каждого отношения R, идущего из некоторого узла Z в
-какой-нибудь элемент М, создаем отношение из Z в только что созданный узел типа
-МНА . Характеристики нового отношения равны характеристикам отношения R <o:p></o:p></span></p>
+10.0pt'>Р”Р°Р»СЊС€Рµ РґР»СЏ РєР°Р¶РґРѕРіРѕ РѕС‚РЅРѕС€РµРЅРёСЏ R, РёРґСѓС‰РµРіРѕ РёР· РЅРµРєРѕС‚РѕСЂРѕРіРѕ СѓР·Р»Р° Z РІ
+РєР°РєРѕР№-РЅРёР±СѓРґСЊ СЌР»РµРјРµРЅС‚ Рњ, СЃРѕР·РґР°РµРј РѕС‚РЅРѕС€РµРЅРёРµ РёР· Z РІ С‚РѕР»СЊРєРѕ С‡С‚Рѕ СЃРѕР·РґР°РЅРЅС‹Р№ СѓР·РµР» С‚РёРїР°
+РњРќРђ . РҐР°СЂР°РєС‚РµСЂРёСЃС‚РёРєРё РЅРѕРІРѕРіРѕ РѕС‚РЅРѕС€РµРЅРёСЏ СЂР°РІРЅС‹ С…Р°СЂР°РєС‚РµСЂРёСЃС‚РёРєР°Рј РѕС‚РЅРѕС€РµРЅРёСЏ R <o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'>Таким образом, создаются гипотезы<span style="mso-spacerun: yes"> 
-</span>о том, какие отношения входят в<span style="mso-spacerun: yes"> 
-</span>узел МНА и что может подчинять узел МНА<o:p></o:p></span></p>
+10.0pt'>РўР°РєРёРј РѕР±СЂР°Р·РѕРј, СЃРѕР·РґР°СЋС‚СЃСЏ РіРёРїРѕС‚РµР·С‹<span style="mso-spacerun: yes">В 
+</span>Рѕ С‚РѕРј, РєР°РєРёРµ РѕС‚РЅРѕС€РµРЅРёСЏ РІС…РѕРґСЏС‚ РІ<span style="mso-spacerun: yes">В 
+</span>СѓР·РµР» РњРќРђ Рё С‡С‚Рѕ РјРѕР¶РµС‚ РїРѕРґС‡РёРЅСЏС‚СЊ СѓР·РµР» РњРќРђ<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
 
 <h3><a name="_Toc472517064"><span lang=RU style='mso-fareast-language:RU;
-layout-grid-mode:line'>VI. Процедура построения вариантов деревьев</span></a><a
+layout-grid-mode:line'>VI. РџСЂРѕС†РµРґСѓСЂР° РїРѕСЃС‚СЂРѕРµРЅРёСЏ РІР°СЂРёР°РЅС‚РѕРІ РґРµСЂРµРІСЊРµРІ</span></a><a
 style='mso-footnote-id:ftn1' href="#_ftn1" name="_ftnref1" title=""><span
 style='mso-bookmark:_Toc472517064'><span class=MsoFootnoteReference><span
 lang=RU style='mso-fareast-language:RU;layout-grid-mode:line'><span
@@ -2032,128 +2032,128 @@ RU;layout-grid-mode:line'><o:p></o:p></span></h3>
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;font-family:"Times New Roman CYR";mso-bidi-font-family:
 "Times New Roman";mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes"> </span><o:p></o:p></span></p>
+style="mso-spacerun: yes">В </span><o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">  </span>Пусть G – построенный на предыдущем этапе
-граф. Пусть T<sub>1</sub>,…, Т<sub>n</sub><span style="mso-spacerun: yes"> 
-</span>- все остовные деревья графа G<a style='mso-footnote-id:ftn2'
+style="mso-spacerun: yes">В  </span>РџСѓСЃС‚СЊ G вЂ“ РїРѕСЃС‚СЂРѕРµРЅРЅС‹Р№ РЅР° РїСЂРµРґС‹РґСѓС‰РµРј СЌС‚Р°РїРµ
+РіСЂР°С„. РџСѓСЃС‚СЊ T<sub>1</sub>,вЂ¦, Рў<sub>n</sub><span style="mso-spacerun: yes">В 
+</span>- РІСЃРµ РѕСЃС‚РѕРІРЅС‹Рµ РґРµСЂРµРІСЊСЏ РіСЂР°С„Р° G<a style='mso-footnote-id:ftn2'
 href="#_ftn2" name="_ftnref2" title=""><span class=MsoFootnoteReference><span
 style='mso-special-character:footnote'><![if !supportFootnotes]>[2]<![endif]></span></span></a>,<span
-style="mso-spacerun: yes">  </span>в котором нет двух семантических отношений с
-одинаковым непустым названием, идущих от одного узла к разным узлам. Оценим
-каждый остовный лес по следующим параметрам:<br>
-<span style="mso-spacerun: yes">   </span>1) Проективность (ProjectnessCoef =
-0, если лес не содержит непроективного дерева, 1 – в противном случае);<br>
-<span style="mso-spacerun: yes">   </span>2) Число незаполненных валентностей у
-всех узлов(ValencyMissCount);<br>
-<span style="mso-spacerun: yes">   </span>3) Число компонент связности
+style="mso-spacerun: yes">В  </span>РІ РєРѕС‚РѕСЂРѕРј РЅРµС‚ РґРІСѓС… СЃРµРјР°РЅС‚РёС‡РµСЃРєРёС… РѕС‚РЅРѕС€РµРЅРёР№ СЃ
+РѕРґРёРЅР°РєРѕРІС‹Рј РЅРµРїСѓСЃС‚С‹Рј РЅР°Р·РІР°РЅРёРµРј, РёРґСѓС‰РёС… РѕС‚ РѕРґРЅРѕРіРѕ СѓР·Р»Р° Рє СЂР°Р·РЅС‹Рј СѓР·Р»Р°Рј. РћС†РµРЅРёРј
+РєР°Р¶РґС‹Р№ РѕСЃС‚РѕРІРЅС‹Р№ Р»РµСЃ РїРѕ СЃР»РµРґСѓСЋС‰РёРј РїР°СЂР°РјРµС‚СЂР°Рј:<br>
+<span style="mso-spacerun: yes">В В  </span>1) РџСЂРѕРµРєС‚РёРІРЅРѕСЃС‚СЊ (ProjectnessCoef =
+0, РµСЃР»Рё Р»РµСЃ РЅРµ СЃРѕРґРµСЂР¶РёС‚ РЅРµРїСЂРѕРµРєС‚РёРІРЅРѕРіРѕ РґРµСЂРµРІР°, 1 вЂ“ РІ РїСЂРѕС‚РёРІРЅРѕРј СЃР»СѓС‡Р°Рµ);<br>
+<span style="mso-spacerun: yes">В В  </span>2) Р§РёСЃР»Рѕ РЅРµР·Р°РїРѕР»РЅРµРЅРЅС‹С… РІР°Р»РµРЅС‚РЅРѕСЃС‚РµР№ Сѓ
+РІСЃРµС… СѓР·Р»РѕРІ(ValencyMissCount);<br>
+<span style="mso-spacerun: yes">В В  </span>3) Р§РёСЃР»Рѕ РєРѕРјРїРѕРЅРµРЅС‚ СЃРІСЏР·РЅРѕСЃС‚Рё
 (ConnectedComponentsCount);<br>
-<span style="mso-spacerun: yes">   </span>4)<span style="mso-spacerun: yes"> 
-</span>Число отношений, которые не прошли проверку по семантическим
-характеристикам<span style="mso-spacerun: yes">  </span>(SemFetDisagreeCount);<o:p></o:p></span></p>
+<span style="mso-spacerun: yes">В В  </span>4)<span style="mso-spacerun: yes">В 
+</span>Р§РёСЃР»Рѕ РѕС‚РЅРѕС€РµРЅРёР№, РєРѕС‚РѕСЂС‹Рµ РЅРµ РїСЂРѕС€Р»Рё РїСЂРѕРІРµСЂРєСѓ РїРѕ СЃРµРјР°РЅС‚РёС‡РµСЃРєРёРј
+С…Р°СЂР°РєС‚РµСЂРёСЃС‚РёРєР°Рј<span style="mso-spacerun: yes">В  </span>(SemFetDisagreeCount);<o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">   </span>5) Число актантов, порядковый номер которых
-в тексте отличается от порядкового номера в словарной статье (ValencyDisorder);<o:p></o:p></span></p>
+style="mso-spacerun: yes">В В  </span>5) Р§РёСЃР»Рѕ Р°РєС‚Р°РЅС‚РѕРІ, РїРѕСЂСЏРґРєРѕРІС‹Р№ РЅРѕРјРµСЂ РєРѕС‚РѕСЂС‹С…
+РІ С‚РµРєСЃС‚Рµ РѕС‚Р»РёС‡Р°РµС‚СЃСЏ РѕС‚ РїРѕСЂСЏРґРєРѕРІРѕРіРѕ РЅРѕРјРµСЂР° РІ СЃР»РѕРІР°СЂРЅРѕР№ СЃС‚Р°С‚СЊРµ (ValencyDisorder);<o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">   </span>6) Число отношений, которые идут в
-противоположном предпочтительному направлении (DirectDisagree);<span
-style="mso-spacerun: yes">   </span><o:p></o:p></span></p>
+style="mso-spacerun: yes">В В  </span>6) Р§РёСЃР»Рѕ РѕС‚РЅРѕС€РµРЅРёР№, РєРѕС‚РѕСЂС‹Рµ РёРґСѓС‚ РІ
+РїСЂРѕС‚РёРІРѕРїРѕР»РѕР¶РЅРѕРј РїСЂРµРґРїРѕС‡С‚РёС‚РµР»СЊРЅРѕРјСѓ РЅР°РїСЂР°РІР»РµРЅРёРё (DirectDisagree);<span
+style="mso-spacerun: yes">В В  </span><o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">   </span>7) Общее число валентностей, которые
-заполнены<span style="mso-spacerun: yes">  </span>одним из значений стандартной
-лексической функции (поле ЛХ) (LexFetAgreeCount)<o:p></o:p></span></p>
+style="mso-spacerun: yes">В В  </span>7) РћР±С‰РµРµ С‡РёСЃР»Рѕ РІР°Р»РµРЅС‚РЅРѕСЃС‚РµР№, РєРѕС‚РѕСЂС‹Рµ
+Р·Р°РїРѕР»РЅРµРЅС‹<span style="mso-spacerun: yes">В  </span>РѕРґРЅРёРј РёР· Р·РЅР°С‡РµРЅРёР№ СЃС‚Р°РЅРґР°СЂС‚РЅРѕР№
+Р»РµРєСЃРёС‡РµСЃРєРѕР№ С„СѓРЅРєС†РёРё (РїРѕР»Рµ Р›РҐ) (LexFetAgreeCount)<o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">   </span>8) Число узлов, построенных на лексических
-функциях (LexFunctsNodesCount) <br>
-<span style="mso-spacerun: yes">  </span>9) Число узлов, нарушающих
-грамматические<span style="mso-spacerun: yes">  </span>ограничения, записанные
-в поле ОГРН (GramRestrViolationsCount);<span style="mso-spacerun: yes"> 
+style="mso-spacerun: yes">В В  </span>8) Р§РёСЃР»Рѕ СѓР·Р»РѕРІ, РїРѕСЃС‚СЂРѕРµРЅРЅС‹С… РЅР° Р»РµРєСЃРёС‡РµСЃРєРёС…
+С„СѓРЅРєС†РёСЏС… (LexFunctsNodesCount) <br>
+<span style="mso-spacerun: yes">В  </span>9) Р§РёСЃР»Рѕ СѓР·Р»РѕРІ, РЅР°СЂСѓС€Р°СЋС‰РёС…
+РіСЂР°РјРјР°С‚РёС‡РµСЃРєРёРµ<span style="mso-spacerun: yes">В  </span>РѕРіСЂР°РЅРёС‡РµРЅРёСЏ, Р·Р°РїРёСЃР°РЅРЅС‹Рµ
+РІ РїРѕР»Рµ РћР“Р Рќ (GramRestrViolationsCount);<span style="mso-spacerun: yes">В 
 </span><br>
-<span style="mso-spacerun: yes"> </span>10) Удовлетворяет ли корень дерева
-морфологическим критериям (TopAgreeWithSyntaxCriteria);<br>
-<span style="mso-spacerun: yes"> </span>11)<span style="mso-spacerun: yes"> 
-</span>Число узлов, которые, подчиняя оборот типа <i style='mso-bidi-font-style:
-normal'>друг<span style="mso-spacerun: yes">  </span>друга, </i></span><span
-lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>не имеют другого
-актанта во множественном числе</span><i style='mso-bidi-font-style:normal'><span
+<span style="mso-spacerun: yes">В </span>10) РЈРґРѕРІР»РµС‚РІРѕСЂСЏРµС‚ Р»Рё РєРѕСЂРµРЅСЊ РґРµСЂРµРІР°
+РјРѕСЂС„РѕР»РѕРіРёС‡РµСЃРєРёРј РєСЂРёС‚РµСЂРёСЏРј (TopAgreeWithSyntaxCriteria);<br>
+<span style="mso-spacerun: yes">В </span>11)<span style="mso-spacerun: yes">В 
+</span>Р§РёСЃР»Рѕ СѓР·Р»РѕРІ, РєРѕС‚РѕСЂС‹Рµ, РїРѕРґС‡РёРЅСЏСЏ РѕР±РѕСЂРѕС‚ С‚РёРїР° <i style='mso-bidi-font-style:
+normal'>РґСЂСѓРі<span style="mso-spacerun: yes">В  </span>РґСЂСѓРіР°, </i></span><span
+lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>РЅРµ РёРјРµСЋС‚ РґСЂСѓРіРѕРіРѕ
+Р°РєС‚Р°РЅС‚Р° РІРѕ РјРЅРѕР¶РµСЃС‚РІРµРЅРЅРѕРј С‡РёСЃР»Рµ</span><i style='mso-bidi-font-style:normal'><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:
 RU;layout-grid-mode:line'> </span></i><span lang=RU style='font-size:12.0pt;
 mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>(EachOtherOborotViolationCount);<br>
-<span style="mso-spacerun: yes"> </span>12) Число “плохих” узлов типа МНА.<span
-style="mso-spacerun: yes">  </span>“Хороший” узел МНА – это тот,<span
-style="mso-spacerun: yes">  </span>в который входит больше одного элемента, и
-между двумя соседними членами которого стоит запятая или союз.
+<span style="mso-spacerun: yes">В </span>12) Р§РёСЃР»Рѕ вЂњРїР»РѕС…РёС…вЂќ СѓР·Р»РѕРІ С‚РёРїР° РњРќРђ.<span
+style="mso-spacerun: yes">В  </span>вЂњРҐРѕСЂРѕС€РёР№вЂќ СѓР·РµР» РњРќРђ вЂ“ СЌС‚Рѕ С‚РѕС‚,<span
+style="mso-spacerun: yes">В  </span>РІ РєРѕС‚РѕСЂС‹Р№ РІС…РѕРґРёС‚ Р±РѕР»СЊС€Рµ РѕРґРЅРѕРіРѕ СЌР»РµРјРµРЅС‚Р°, Рё
+РјРµР¶РґСѓ РґРІСѓРјСЏ СЃРѕСЃРµРґРЅРёРјРё С‡Р»РµРЅР°РјРё РєРѕС‚РѕСЂРѕРіРѕ СЃС‚РѕРёС‚ Р·Р°РїСЏС‚Р°СЏ РёР»Рё СЃРѕСЋР·.
 (MNAViolationsCount);<br>
-<span style="mso-spacerun: yes"> </span>13) Число отношений, которые не
-согласованы с частью речи узла, в который они входят(SemRelPOSViolationsCount);<o:p></o:p></span></p>
+<span style="mso-spacerun: yes">В </span>13) Р§РёСЃР»Рѕ РѕС‚РЅРѕС€РµРЅРёР№, РєРѕС‚РѕСЂС‹Рµ РЅРµ
+СЃРѕРіР»Р°СЃРѕРІР°РЅС‹ СЃ С‡Р°СЃС‚СЊСЋ СЂРµС‡Рё СѓР·Р»Р°, РІ РєРѕС‚РѕСЂС‹Р№ РѕРЅРё РІС…РѕРґСЏС‚(SemRelPOSViolationsCount);<o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes"> </span>14) Общая длина всех
-отношений(RelationsLength). Длина одного отношения равна расстоянию между
-ближайшими словами узлов, которое оно соединяет;<br>
-<span style="mso-spacerun: yes"> </span>15) Проверка согласования подлежащего и
-сказуемого (SubjectPredicateViolationsCount);<br>
-<span style="mso-spacerun: yes"> </span>16) Число связей<span
-style="mso-spacerun: yes">  </span>в графе, которые<span style="mso-spacerun:
-yes">  </span>были получены не из словарных<span style="mso-spacerun: yes"> 
-</span>статей<span style="mso-spacerun: yes">  </span>(число слабых связей)
+style="mso-spacerun: yes">В </span>14) РћР±С‰Р°СЏ РґР»РёРЅР° РІСЃРµС…
+РѕС‚РЅРѕС€РµРЅРёР№(RelationsLength). Р”Р»РёРЅР° РѕРґРЅРѕРіРѕ РѕС‚РЅРѕС€РµРЅРёСЏ СЂР°РІРЅР° СЂР°СЃСЃС‚РѕСЏРЅРёСЋ РјРµР¶РґСѓ
+Р±Р»РёР¶Р°Р№С€РёРјРё СЃР»РѕРІР°РјРё СѓР·Р»РѕРІ, РєРѕС‚РѕСЂРѕРµ РѕРЅРѕ СЃРѕРµРґРёРЅСЏРµС‚;<br>
+<span style="mso-spacerun: yes">В </span>15) РџСЂРѕРІРµСЂРєР° СЃРѕРіР»Р°СЃРѕРІР°РЅРёСЏ РїРѕРґР»РµР¶Р°С‰РµРіРѕ Рё
+СЃРєР°Р·СѓРµРјРѕРіРѕ (SubjectPredicateViolationsCount);<br>
+<span style="mso-spacerun: yes">В </span>16) Р§РёСЃР»Рѕ СЃРІСЏР·РµР№<span
+style="mso-spacerun: yes">В  </span>РІ РіСЂР°С„Рµ, РєРѕС‚РѕСЂС‹Рµ<span style="mso-spacerun:
+yes">В  </span>Р±С‹Р»Рё РїРѕР»СѓС‡РµРЅС‹ РЅРµ РёР· СЃР»РѕРІР°СЂРЅС‹С…<span style="mso-spacerun: yes">В 
+</span>СЃС‚Р°С‚РµР№<span style="mso-spacerun: yes">В  </span>(С‡РёСЃР»Рѕ СЃР»Р°Р±С‹С… СЃРІСЏР·РµР№)
 (RelationsNotFromRossCount);<br>
-<span style="mso-spacerun: yes"> </span>17) Число ошибок, связанных с
-выражением МНА, взятого из словарной статьи (ValencyMNAViolationsCount) ;<o:p></o:p></span></p>
+<span style="mso-spacerun: yes">В </span>17) Р§РёСЃР»Рѕ РѕС€РёР±РѕРє, СЃРІСЏР·Р°РЅРЅС‹С… СЃ
+РІС‹СЂР°Р¶РµРЅРёРµРј РњРќРђ, РІР·СЏС‚РѕРіРѕ РёР· СЃР»РѕРІР°СЂРЅРѕР№ СЃС‚Р°С‚СЊРё (ValencyMNAViolationsCount) ;<o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
-12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>Вес
-остовного<span style="mso-spacerun: yes">  </span>леса вычисляется по следующей
-формуле:<o:p></o:p></span></p>
+12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>Р’РµСЃ
+РѕСЃС‚РѕРІРЅРѕРіРѕ<span style="mso-spacerun: yes">В  </span>Р»РµСЃР° РІС‹С‡РёСЃР»СЏРµС‚СЃСЏ РїРѕ СЃР»РµРґСѓСЋС‰РµР№
+С„РѕСЂРјСѓР»Рµ:<o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">   </span>WEIGHT(T<sub>i</sub>) = ValencyDisorder*10
-+ ValencyMiss*10 +<span style="mso-spacerun: yes"> 
-</span>DirectDisagree*10<span style="mso-spacerun: yes">   </span>+<span
-style="mso-spacerun: yes">  </span>SemFetDisagree*20<span style="mso-spacerun:
-yes">  </span>+<span style="mso-spacerun: yes"> 
-</span>ConnectedComponentsCount*100<span style="mso-spacerun: yes">  
-</span>+<span style="mso-spacerun: yes">  </span>ProjectnessCoef*80 –
+style="mso-spacerun: yes">В В  </span>WEIGHT(T<sub>i</sub>) = ValencyDisorder*10
++ ValencyMiss*10 +<span style="mso-spacerun: yes">В 
+</span>DirectDisagree*10<span style="mso-spacerun: yes">В В  </span>+<span
+style="mso-spacerun: yes">В  </span>SemFetDisagree*20<span style="mso-spacerun:
+yes">В  </span>+<span style="mso-spacerun: yes">В 
+</span>ConnectedComponentsCount*100<span style="mso-spacerun: yes">В В 
+</span>+<span style="mso-spacerun: yes">В  </span>ProjectnessCoef*80 вЂ“
 LexFetAgreeCount*20+LexFunctsNodesCount*30+GramRestrViolationsCount*100+
 TopAgreeWithSyntaxCriteria*10 + EachOtherOborotViolationCount*50 +<o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>MNAViolationsCount*50
-+ SemRelPOSViolationsCount*5<span style="mso-spacerun: yes">  </span>+<o:p></o:p></span></p>
++ SemRelPOSViolationsCount*5<span style="mso-spacerun: yes">В  </span>+<o:p></o:p></span></p>
 
 <p class=MsoNormal style='tab-stops:18.0pt'><span lang=RU style='font-size:
 12.0pt;mso-bidi-font-size:10.0pt;mso-fareast-language:RU;layout-grid-mode:line'>RelationsLength*2
-+<span style="mso-spacerun: yes">  </span>SubjectPredicateViolationsCount*50
-+<span style="mso-spacerun: yes">  </span>RelationsNotFromRossCount*2 +<span
-style="mso-spacerun: yes">  </span>ValencyMNAViolationsCount*30.<br>
-<span style="mso-spacerun: yes">    </span>Соответственно, чем больше вес
-остовного дерева, тем<span style="mso-spacerun: yes">  </span>перспективней
-выбор его<span style="mso-spacerun: yes">  </span>для дальнейшего
-лингвистического анализа.<br>
-<span style="mso-spacerun: yes">  </span>Ниже мы опишем процедуры получения
-некоторых параметров, использованных для вычисления веса остовного дерева.<span
-style="mso-spacerun: yes">  </span><br>
++<span style="mso-spacerun: yes">В  </span>SubjectPredicateViolationsCount*50
++<span style="mso-spacerun: yes">В  </span>RelationsNotFromRossCount*2 +<span
+style="mso-spacerun: yes">В  </span>ValencyMNAViolationsCount*30.<br>
+<span style="mso-spacerun: yes">В В В  </span>РЎРѕРѕС‚РІРµС‚СЃС‚РІРµРЅРЅРѕ, С‡РµРј Р±РѕР»СЊС€Рµ РІРµСЃ
+РѕСЃС‚РѕРІРЅРѕРіРѕ РґРµСЂРµРІР°, С‚РµРј<span style="mso-spacerun: yes">В  </span>РїРµСЂСЃРїРµРєС‚РёРІРЅРµР№
+РІС‹Р±РѕСЂ РµРіРѕ<span style="mso-spacerun: yes">В  </span>РґР»СЏ РґР°Р»СЊРЅРµР№С€РµРіРѕ
+Р»РёРЅРіРІРёСЃС‚РёС‡РµСЃРєРѕРіРѕ Р°РЅР°Р»РёР·Р°.<br>
+<span style="mso-spacerun: yes">В  </span>РќРёР¶Рµ РјС‹ РѕРїРёС€РµРј РїСЂРѕС†РµРґСѓСЂС‹ РїРѕР»СѓС‡РµРЅРёСЏ
+РЅРµРєРѕС‚РѕСЂС‹С… РїР°СЂР°РјРµС‚СЂРѕРІ, РёСЃРїРѕР»СЊР·РѕРІР°РЅРЅС‹С… РґР»СЏ РІС‹С‡РёСЃР»РµРЅРёСЏ РІРµСЃР° РѕСЃС‚РѕРІРЅРѕРіРѕ РґРµСЂРµРІР°.<span
+style="mso-spacerun: yes">В  </span><br>
 </span><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;
 font-family:"Times New Roman CYR";mso-bidi-font-family:"Times New Roman";
 mso-fareast-language:RU;layout-grid-mode:line'><span style="mso-spacerun:
-yes"> </span></span><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
+yes">В </span></span><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><o:p></o:p></span></p>
 
 <h3><a name="_Toc472517065"><span lang=RU style='mso-fareast-language:RU;
-layout-grid-mode:line'>VII. Проверка </span><span lang=RU>отношений по
-семантическим характеристикам</span></a><span style='mso-bookmark:_Toc472517065'></span><span
+layout-grid-mode:line'>VII. РџСЂРѕРІРµСЂРєР° </span><span lang=RU>РѕС‚РЅРѕС€РµРЅРёР№ РїРѕ
+СЃРµРјР°РЅС‚РёС‡РµСЃРєРёРј С…Р°СЂР°РєС‚РµСЂРёСЃС‚РёРєР°Рј</span></a><span style='mso-bookmark:_Toc472517065'></span><span
 lang=RU style='mso-fareast-language:RU;layout-grid-mode:line'><br
 style='mso-special-character:line-break'>
 <![if !supportLineBreakNewLine]><br style='mso-special-character:line-break'>
@@ -2161,44 +2161,44 @@ style='mso-special-character:line-break'>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt;mso-fareast-language:RU;layout-grid-mode:line'><span
-style="mso-spacerun: yes">  </span>Эта процедура проверяет<span
-style="mso-spacerun: yes">  </span>отношение между узлами, главные слова
-которых были найдены в словаре.<br>
+style="mso-spacerun: yes">В  </span>Р­С‚Р° РїСЂРѕС†РµРґСѓСЂР° РїСЂРѕРІРµСЂСЏРµС‚<span
+style="mso-spacerun: yes">В  </span>РѕС‚РЅРѕС€РµРЅРёРµ РјРµР¶РґСѓ СѓР·Р»Р°РјРё, РіР»Р°РІРЅС‹Рµ СЃР»РѕРІР°
+РєРѕС‚РѕСЂС‹С… Р±С‹Р»Рё РЅР°Р№РґРµРЅС‹ РІ СЃР»РѕРІР°СЂРµ.<br>
 </span><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt'><span
-style="mso-spacerun: yes">   </span>Пусть Host<span style="mso-spacerun: yes"> 
-</span>- словарная статья главного слова узла, от которого идет рассматриваемое
-семантическое отношение (далее просто отношение)).<span style="mso-spacerun:
-yes">  </span>Пусть Slave – словарная статья главного слова узла, к которому
-идет отношение. <br>
-<span style="mso-spacerun: yes">  </span>Сейчас нам понадобятся только поля СХ
-из этих двух словарных статей. Напомним, что поля СХ содержат дизъюнкцию
-конъюнкций, т.е. нормальную форму, семантических характеристик или отношений.
-Дизъюнкты нумеруются начиная с 1. Например:<o:p></o:p></span></p>
+style="mso-spacerun: yes">В В  </span>РџСѓСЃС‚СЊ Host<span style="mso-spacerun: yes">В 
+</span>- СЃР»РѕРІР°СЂРЅР°СЏ СЃС‚Р°С‚СЊСЏ РіР»Р°РІРЅРѕРіРѕ СЃР»РѕРІР° СѓР·Р»Р°, РѕС‚ РєРѕС‚РѕСЂРѕРіРѕ РёРґРµС‚ СЂР°СЃСЃРјР°С‚СЂРёРІР°РµРјРѕРµ
+СЃРµРјР°РЅС‚РёС‡РµСЃРєРѕРµ РѕС‚РЅРѕС€РµРЅРёРµ (РґР°Р»РµРµ РїСЂРѕСЃС‚Рѕ РѕС‚РЅРѕС€РµРЅРёРµ)).<span style="mso-spacerun:
+yes">В  </span>РџСѓСЃС‚СЊ Slave вЂ“ СЃР»РѕРІР°СЂРЅР°СЏ СЃС‚Р°С‚СЊСЏ РіР»Р°РІРЅРѕРіРѕ СЃР»РѕРІР° СѓР·Р»Р°, Рє РєРѕС‚РѕСЂРѕРјСѓ
+РёРґРµС‚ РѕС‚РЅРѕС€РµРЅРёРµ. <br>
+<span style="mso-spacerun: yes">В  </span>РЎРµР№С‡Р°СЃ РЅР°Рј РїРѕРЅР°РґРѕР±СЏС‚СЃСЏ С‚РѕР»СЊРєРѕ РїРѕР»СЏ РЎРҐ
+РёР· СЌС‚РёС… РґРІСѓС… СЃР»РѕРІР°СЂРЅС‹С… СЃС‚Р°С‚РµР№. РќР°РїРѕРјРЅРёРј, С‡С‚Рѕ РїРѕР»СЏ РЎРҐ СЃРѕРґРµСЂР¶Р°С‚ РґРёР·СЉСЋРЅРєС†РёСЋ
+РєРѕРЅСЉСЋРЅРєС†РёР№, С‚.Рµ. РЅРѕСЂРјР°Р»СЊРЅСѓСЋ С„РѕСЂРјСѓ, СЃРµРјР°РЅС‚РёС‡РµСЃРєРёС… С…Р°СЂР°РєС‚РµСЂРёСЃС‚РёРє РёР»Рё РѕС‚РЅРѕС€РµРЅРёР№.
+Р”РёР·СЉСЋРЅРєС‚С‹ РЅСѓРјРµСЂСѓСЋС‚СЃСЏ РЅР°С‡РёРЅР°СЏ СЃ 1. РќР°РїСЂРёРјРµСЂ:<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'><span style="mso-spacerun: yes">      </span>СХ(Host)<span
-style="mso-spacerun: yes">  </span>= 1 ФИН, ОРГ<br>
-<span style="mso-spacerun: yes">                           </span>2 ОДУШ<br>
-<span style="mso-spacerun: yes">  </span>Пусть отношение, которое мы проверяем,
-стоит i-ым по порядку в словарной статье слова Host. <o:p></o:p></span></p>
+10.0pt'><span style="mso-spacerun: yes">В В В В В  </span>РЎРҐ(Host)<span
+style="mso-spacerun: yes">В  </span>= 1 Р¤РРќ, РћР Р“<br>
+<span style="mso-spacerun: yes">В В В В В В В В В В В В В В В В В В В В В В В В В В  </span>2 РћР”РЈРЁ<br>
+<span style="mso-spacerun: yes">В  </span>РџСѓСЃС‚СЊ РѕС‚РЅРѕС€РµРЅРёРµ, РєРѕС‚РѕСЂРѕРµ РјС‹ РїСЂРѕРІРµСЂСЏРµРј,
+СЃС‚РѕРёС‚ i-С‹Рј РїРѕ РїРѕСЂСЏРґРєСѓ РІ СЃР»РѕРІР°СЂРЅРѕР№ СЃС‚Р°С‚СЊРµ СЃР»РѕРІР° Host. <o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'><span style="mso-spacerun: yes"> </span>Считается, что<span
-style="mso-spacerun: yes">  </span>отношение удовлетворяет критерию
-семантических характеристик, если какой-либо из дизъюнктов СХi(Host) полностью
-вкладывается в какой-либо дизъюнкт СХ(Slave).<o:p></o:p></span></p>
+10.0pt'><span style="mso-spacerun: yes">В </span>РЎС‡РёС‚Р°РµС‚СЃСЏ, С‡С‚Рѕ<span
+style="mso-spacerun: yes">В  </span>РѕС‚РЅРѕС€РµРЅРёРµ СѓРґРѕРІР»РµС‚РІРѕСЂСЏРµС‚ РєСЂРёС‚РµСЂРёСЋ
+СЃРµРјР°РЅС‚РёС‡РµСЃРєРёС… С…Р°СЂР°РєС‚РµСЂРёСЃС‚РёРє, РµСЃР»Рё РєР°РєРѕР№-Р»РёР±Рѕ РёР· РґРёР·СЉСЋРЅРєС‚РѕРІ РЎРҐi(Host) РїРѕР»РЅРѕСЃС‚СЊСЋ
+РІРєР»Р°РґС‹РІР°РµС‚СЃСЏ РІ РєР°РєРѕР№-Р»РёР±Рѕ РґРёР·СЉСЋРЅРєС‚ РЎРҐ(Slave).<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'><span style="mso-spacerun: yes">   </span>Например, если: <br>
-<span style="mso-spacerun: yes">         </span>СХi(Host) = ОРГ <br>
-<span style="mso-spacerun: yes">         </span>СХ(Slave) = ОРГ, ФИН.<o:p></o:p></span></p>
+10.0pt'><span style="mso-spacerun: yes">В В  </span>РќР°РїСЂРёРјРµСЂ, РµСЃР»Рё: <br>
+<span style="mso-spacerun: yes">В В В В В В В В  </span>РЎРҐi(Host) = РћР Р“ <br>
+<span style="mso-spacerun: yes">В В В В В В В В  </span>РЎРҐ(Slave) = РћР Р“, Р¤РРќ.<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'><span style="mso-spacerun: yes">     </span>Т.е., в СХ(Slave) записано,
-что Slave – финансовая организация, а в ограничениях по i-ой<span
-style="mso-spacerun: yes">  </span>валентности записано, что i-ая<span
-style="mso-spacerun: yes">  </span>валентность – просто организация, значит,
-она может быть и финансовой.<o:p></o:p></span></p>
+10.0pt'><span style="mso-spacerun: yes">В В В В  </span>Рў.Рµ., РІ РЎРҐ(Slave) Р·Р°РїРёСЃР°РЅРѕ,
+С‡С‚Рѕ Slave вЂ“ С„РёРЅР°РЅСЃРѕРІР°СЏ РѕСЂРіР°РЅРёР·Р°С†РёСЏ, Р° РІ РѕРіСЂР°РЅРёС‡РµРЅРёСЏС… РїРѕ i-РѕР№<span
+style="mso-spacerun: yes">В  </span>РІР°Р»РµРЅС‚РЅРѕСЃС‚Рё Р·Р°РїРёСЃР°РЅРѕ, С‡С‚Рѕ i-Р°СЏ<span
+style="mso-spacerun: yes">В  </span>РІР°Р»РµРЅС‚РЅРѕСЃС‚СЊ вЂ“ РїСЂРѕСЃС‚Рѕ РѕСЂРіР°РЅРёР·Р°С†РёСЏ, Р·РЅР°С‡РёС‚,
+РѕРЅР° РјРѕР¶РµС‚ Р±С‹С‚СЊ Рё С„РёРЅР°РЅСЃРѕРІРѕР№.<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt;font-family:"Arial CYR";mso-bidi-font-family:"Times New Roman";
@@ -2209,154 +2209,154 @@ tab-stops:list 36.0pt'><a name="_Toc472517068"><![if !supportLists]><span
 lang=RU style='mso-fareast-language:RU;layout-grid-mode:line'>VIII.<span
 style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 </span></span><![endif]><span lang=RU style='mso-fareast-language:RU;
-layout-grid-mode:line'>Вычисление валентной структуры для узлов, построенных на
-лексических функциях</span></a><span lang=RU style='mso-fareast-language:RU;
+layout-grid-mode:line'>Р’С‹С‡РёСЃР»РµРЅРёРµ РІР°Р»РµРЅС‚РЅРѕР№ СЃС‚СЂСѓРєС‚СѓСЂС‹ РґР»СЏ СѓР·Р»РѕРІ, РїРѕСЃС‚СЂРѕРµРЅРЅС‹С… РЅР°
+Р»РµРєСЃРёС‡РµСЃРєРёС… С„СѓРЅРєС†РёСЏС…</span></a><span lang=RU style='mso-fareast-language:RU;
 layout-grid-mode:line'><o:p></o:p></span></h3>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'><span style="mso-spacerun: yes">   </span>Рассмотрим случаи
-взаимодействия валентных структур присвязочного глагола и слова-ситуации. <o:p></o:p></span></p>
+10.0pt'><span style="mso-spacerun: yes">В В  </span>Р Р°СЃСЃРјРѕС‚СЂРёРј СЃР»СѓС‡Р°Рё
+РІР·Р°РёРјРѕРґРµР№СЃС‚РІРёСЏ РІР°Р»РµРЅС‚РЅС‹С… СЃС‚СЂСѓРєС‚СѓСЂ РїСЂРёСЃРІСЏР·РѕС‡РЅРѕРіРѕ РіР»Р°РіРѕР»Р° Рё СЃР»РѕРІР°-СЃРёС‚СѓР°С†РёРё. <o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'><span style="mso-spacerun: yes">   </span>Если присвязочный глагол не
-был найден в словаре, то валентная структура вычисляется в соответствии<span
-style="mso-spacerun: yes">  </span>с<span style="mso-spacerun: yes"> 
-</span>определением лексических функций, данным в классических работах<span
-style="mso-spacerun: yes">  </span>Московской лингвистической школы (см. [</span><span
+10.0pt'><span style="mso-spacerun: yes">В В  </span>Р•СЃР»Рё РїСЂРёСЃРІСЏР·РѕС‡РЅС‹Р№ РіР»Р°РіРѕР» РЅРµ
+Р±С‹Р» РЅР°Р№РґРµРЅ РІ СЃР»РѕРІР°СЂРµ, С‚Рѕ РІР°Р»РµРЅС‚РЅР°СЏ СЃС‚СЂСѓРєС‚СѓСЂР° РІС‹С‡РёСЃР»СЏРµС‚СЃСЏ РІ СЃРѕРѕС‚РІРµС‚СЃС‚РІРёРё<span
+style="mso-spacerun: yes">В  </span>СЃ<span style="mso-spacerun: yes">В 
+</span>РѕРїСЂРµРґРµР»РµРЅРёРµРј Р»РµРєСЃРёС‡РµСЃРєРёС… С„СѓРЅРєС†РёР№, РґР°РЅРЅС‹Рј РІ РєР»Р°СЃСЃРёС‡РµСЃРєРёС… СЂР°Р±РѕС‚Р°С…<span
+style="mso-spacerun: yes">В  </span>РњРѕСЃРєРѕРІСЃРєРѕР№ Р»РёРЅРіРІРёСЃС‚РёС‡РµСЃРєРѕР№ С€РєРѕР»С‹ (СЃРј. [</span><span
 lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language:
 EN-US'>6</span><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>]).<span
-style="mso-spacerun: yes">  </span>Например, если X – узел, построенный на
-функции Oper<sub>1</sub>, то первая валентность этого узла синтаксически
-выражается подлежащим, а семантические ограничения копируются из первой
-валентности слова-ситуации. Вторая валентность узла Х – само слово-ситуация.
-Все остальные валентности<span style="mso-spacerun: yes">  </span>узла Х
-берутся<span style="mso-spacerun: yes">  </span>опять же из слова-ситуации, в
-том порядке,<span style="mso-spacerun: yes">  </span>в котором они там
-перечислены.<o:p></o:p></span></p>
+style="mso-spacerun: yes">В  </span>РќР°РїСЂРёРјРµСЂ, РµСЃР»Рё X вЂ“ СѓР·РµР», РїРѕСЃС‚СЂРѕРµРЅРЅС‹Р№ РЅР°
+С„СѓРЅРєС†РёРё Oper<sub>1</sub>, С‚Рѕ РїРµСЂРІР°СЏ РІР°Р»РµРЅС‚РЅРѕСЃС‚СЊ СЌС‚РѕРіРѕ СѓР·Р»Р° СЃРёРЅС‚Р°РєСЃРёС‡РµСЃРєРё
+РІС‹СЂР°Р¶Р°РµС‚СЃСЏ РїРѕРґР»РµР¶Р°С‰РёРј, Р° СЃРµРјР°РЅС‚РёС‡РµСЃРєРёРµ РѕРіСЂР°РЅРёС‡РµРЅРёСЏ РєРѕРїРёСЂСѓСЋС‚СЃСЏ РёР· РїРµСЂРІРѕР№
+РІР°Р»РµРЅС‚РЅРѕСЃС‚Рё СЃР»РѕРІР°-СЃРёС‚СѓР°С†РёРё. Р’С‚РѕСЂР°СЏ РІР°Р»РµРЅС‚РЅРѕСЃС‚СЊ СѓР·Р»Р° РҐ вЂ“ СЃР°РјРѕ СЃР»РѕРІРѕ-СЃРёС‚СѓР°С†РёСЏ.
+Р’СЃРµ РѕСЃС‚Р°Р»СЊРЅС‹Рµ РІР°Р»РµРЅС‚РЅРѕСЃС‚Рё<span style="mso-spacerun: yes">В  </span>СѓР·Р»Р° РҐ
+Р±РµСЂСѓС‚СЃСЏ<span style="mso-spacerun: yes">В  </span>РѕРїСЏС‚СЊ Р¶Рµ РёР· СЃР»РѕРІР°-СЃРёС‚СѓР°С†РёРё, РІ
+С‚РѕРј РїРѕСЂСЏРґРєРµ,<span style="mso-spacerun: yes">В  </span>РІ РєРѕС‚РѕСЂРѕРј РѕРЅРё С‚Р°Рј
+РїРµСЂРµС‡РёСЃР»РµРЅС‹.<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'><span style="mso-spacerun: yes">  </span>Если присвязочный глагол есть
-в словаре, то нужно решить, как соединять валентные структуры присвязочного
-глагола и слова-ситуации. Валентности присвязочного глагола<span
-style="mso-spacerun: yes">  </span>может заполнять очень широкий (по
-семантическим критериям) класс узлов, что отражается на размере<span
-style="mso-spacerun: yes">  </span>полей СХ<sub>i</sub>. Грамматические<span
-style="mso-spacerun: yes">  </span>ограничения валентностей присвязочного
-глагола, наоборот, предельно конкретны. <br>
-<span style="mso-spacerun: yes">   </span>В каком-то смысле слова-ситуации<span
-style="mso-spacerun: yes">  </span>являются антиподами присвязочных глаголов.
-Слова-ситуации обладают слабыми грамматическими средствами управления и богатой
-семантической структурой. В предельном случае слово-ситуация вообще не имеет
-синтаксических средств выражения некоторых своих семантических
-валентностей.<span style="mso-spacerun: yes">  </span>Но почти всегда
-существует опосредованный способ – в соединении с каким-нибудь присвязочным
-глаголом, который даст грамматическое оформление валентности. Например, у слова
-<i style='mso-bidi-font-style:normal'>экзамен </i>есть семантическая
-валентность на субъекта ситуации экзамена (тот, кто принимает экзамен), но
-активной грамматической такой же валентности нет.<o:p></o:p></span></p>
+10.0pt'><span style="mso-spacerun: yes">В  </span>Р•СЃР»Рё РїСЂРёСЃРІСЏР·РѕС‡РЅС‹Р№ РіР»Р°РіРѕР» РµСЃС‚СЊ
+РІ СЃР»РѕРІР°СЂРµ, С‚Рѕ РЅСѓР¶РЅРѕ СЂРµС€РёС‚СЊ, РєР°Рє СЃРѕРµРґРёРЅСЏС‚СЊ РІР°Р»РµРЅС‚РЅС‹Рµ СЃС‚СЂСѓРєС‚СѓСЂС‹ РїСЂРёСЃРІСЏР·РѕС‡РЅРѕРіРѕ
+РіР»Р°РіРѕР»Р° Рё СЃР»РѕРІР°-СЃРёС‚СѓР°С†РёРё. Р’Р°Р»РµРЅС‚РЅРѕСЃС‚Рё РїСЂРёСЃРІСЏР·РѕС‡РЅРѕРіРѕ РіР»Р°РіРѕР»Р°<span
+style="mso-spacerun: yes">В  </span>РјРѕР¶РµС‚ Р·Р°РїРѕР»РЅСЏС‚СЊ РѕС‡РµРЅСЊ С€РёСЂРѕРєРёР№ (РїРѕ
+СЃРµРјР°РЅС‚РёС‡РµСЃРєРёРј РєСЂРёС‚РµСЂРёСЏРј) РєР»Р°СЃСЃ СѓР·Р»РѕРІ, С‡С‚Рѕ РѕС‚СЂР°Р¶Р°РµС‚СЃСЏ РЅР° СЂР°Р·РјРµСЂРµ<span
+style="mso-spacerun: yes">В  </span>РїРѕР»РµР№ РЎРҐ<sub>i</sub>. Р“СЂР°РјРјР°С‚РёС‡РµСЃРєРёРµ<span
+style="mso-spacerun: yes">В  </span>РѕРіСЂР°РЅРёС‡РµРЅРёСЏ РІР°Р»РµРЅС‚РЅРѕСЃС‚РµР№ РїСЂРёСЃРІСЏР·РѕС‡РЅРѕРіРѕ
+РіР»Р°РіРѕР»Р°, РЅР°РѕР±РѕСЂРѕС‚, РїСЂРµРґРµР»СЊРЅРѕ РєРѕРЅРєСЂРµС‚РЅС‹. <br>
+<span style="mso-spacerun: yes">В В  </span>Р’ РєР°РєРѕРј-С‚Рѕ СЃРјС‹СЃР»Рµ СЃР»РѕРІР°-СЃРёС‚СѓР°С†РёРё<span
+style="mso-spacerun: yes">В  </span>СЏРІР»СЏСЋС‚СЃСЏ Р°РЅС‚РёРїРѕРґР°РјРё РїСЂРёСЃРІСЏР·РѕС‡РЅС‹С… РіР»Р°РіРѕР»РѕРІ.
+РЎР»РѕРІР°-СЃРёС‚СѓР°С†РёРё РѕР±Р»Р°РґР°СЋС‚ СЃР»Р°Р±С‹РјРё РіСЂР°РјРјР°С‚РёС‡РµСЃРєРёРјРё СЃСЂРµРґСЃС‚РІР°РјРё СѓРїСЂР°РІР»РµРЅРёСЏ Рё Р±РѕРіР°С‚РѕР№
+СЃРµРјР°РЅС‚РёС‡РµСЃРєРѕР№ СЃС‚СЂСѓРєС‚СѓСЂРѕР№. Р’ РїСЂРµРґРµР»СЊРЅРѕРј СЃР»СѓС‡Р°Рµ СЃР»РѕРІРѕ-СЃРёС‚СѓР°С†РёСЏ РІРѕРѕР±С‰Рµ РЅРµ РёРјРµРµС‚
+СЃРёРЅС‚Р°РєСЃРёС‡РµСЃРєРёС… СЃСЂРµРґСЃС‚РІ РІС‹СЂР°Р¶РµРЅРёСЏ РЅРµРєРѕС‚РѕСЂС‹С… СЃРІРѕРёС… СЃРµРјР°РЅС‚РёС‡РµСЃРєРёС…
+РІР°Р»РµРЅС‚РЅРѕСЃС‚РµР№.<span style="mso-spacerun: yes">В  </span>РќРѕ РїРѕС‡С‚Рё РІСЃРµРіРґР°
+СЃСѓС‰РµСЃС‚РІСѓРµС‚ РѕРїРѕСЃСЂРµРґРѕРІР°РЅРЅС‹Р№ СЃРїРѕСЃРѕР± вЂ“ РІ СЃРѕРµРґРёРЅРµРЅРёРё СЃ РєР°РєРёРј-РЅРёР±СѓРґСЊ РїСЂРёСЃРІСЏР·РѕС‡РЅС‹Рј
+РіР»Р°РіРѕР»РѕРј, РєРѕС‚РѕСЂС‹Р№ РґР°СЃС‚ РіСЂР°РјРјР°С‚РёС‡РµСЃРєРѕРµ РѕС„РѕСЂРјР»РµРЅРёРµ РІР°Р»РµРЅС‚РЅРѕСЃС‚Рё. РќР°РїСЂРёРјРµСЂ, Сѓ СЃР»РѕРІР°
+<i style='mso-bidi-font-style:normal'>СЌРєР·Р°РјРµРЅ </i>РµСЃС‚СЊ СЃРµРјР°РЅС‚РёС‡РµСЃРєР°СЏ
+РІР°Р»РµРЅС‚РЅРѕСЃС‚СЊ РЅР° СЃСѓР±СЉРµРєС‚Р° СЃРёС‚СѓР°С†РёРё СЌРєР·Р°РјРµРЅР° (С‚РѕС‚, РєС‚Рѕ РїСЂРёРЅРёРјР°РµС‚ СЌРєР·Р°РјРµРЅ), РЅРѕ
+Р°РєС‚РёРІРЅРѕР№ РіСЂР°РјРјР°С‚РёС‡РµСЃРєРѕР№ С‚Р°РєРѕР№ Р¶Рµ РІР°Р»РµРЅС‚РЅРѕСЃС‚Рё РЅРµС‚.<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'><span style="mso-spacerun: yes">    </span>Таким<span
-style="mso-spacerun: yes">  </span>образом, правильно было бы дать узлу Х
-(построенному на лексической функции) семантические валентности от
-слова-ситуации, а грамматические – от присвязочного глагола.<o:p></o:p></span></p>
+10.0pt'><span style="mso-spacerun: yes">В В В  </span>РўР°РєРёРј<span
+style="mso-spacerun: yes">В  </span>РѕР±СЂР°Р·РѕРј, РїСЂР°РІРёР»СЊРЅРѕ Р±С‹Р»Рѕ Р±С‹ РґР°С‚СЊ СѓР·Р»Сѓ РҐ
+(РїРѕСЃС‚СЂРѕРµРЅРЅРѕРјСѓ РЅР° Р»РµРєСЃРёС‡РµСЃРєРѕР№ С„СѓРЅРєС†РёРё) СЃРµРјР°РЅС‚РёС‡РµСЃРєРёРµ РІР°Р»РµРЅС‚РЅРѕСЃС‚Рё РѕС‚
+СЃР»РѕРІР°-СЃРёС‚СѓР°С†РёРё, Р° РіСЂР°РјРјР°С‚РёС‡РµСЃРєРёРµ вЂ“ РѕС‚ РїСЂРёСЃРІСЏР·РѕС‡РЅРѕРіРѕ РіР»Р°РіРѕР»Р°.<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'><span style="mso-spacerun: yes">   </span>Однако в РОССе почти нет
-валентностей, для которых не существует<span style="mso-spacerun: yes"> 
-</span>грамматического выражения, поэтому все это построение неприменимо. <o:p></o:p></span></p>
+10.0pt'><span style="mso-spacerun: yes">В В  </span>РћРґРЅР°РєРѕ РІ Р РћРЎРЎРµ РїРѕС‡С‚Рё РЅРµС‚
+РІР°Р»РµРЅС‚РЅРѕСЃС‚РµР№, РґР»СЏ РєРѕС‚РѕСЂС‹С… РЅРµ СЃСѓС‰РµСЃС‚РІСѓРµС‚<span style="mso-spacerun: yes">В 
+</span>РіСЂР°РјРјР°С‚РёС‡РµСЃРєРѕРіРѕ РІС‹СЂР°Р¶РµРЅРёСЏ, РїРѕСЌС‚РѕРјСѓ РІСЃРµ СЌС‚Рѕ РїРѕСЃС‚СЂРѕРµРЅРёРµ РЅРµРїСЂРёРјРµРЅРёРјРѕ. <o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'><span style="mso-spacerun: yes">   </span>Единственное, что нам
-остается, – это расширить грамматические характеристики валентностей
-слова-ситуации грамматическими характеристиками присвязочного глагола. <o:p></o:p></span></p>
+10.0pt'><span style="mso-spacerun: yes">В В  </span>Р•РґРёРЅСЃС‚РІРµРЅРЅРѕРµ, С‡С‚Рѕ РЅР°Рј
+РѕСЃС‚Р°РµС‚СЃСЏ, вЂ“ СЌС‚Рѕ СЂР°СЃС€РёСЂРёС‚СЊ РіСЂР°РјРјР°С‚РёС‡РµСЃРєРёРµ С…Р°СЂР°РєС‚РµСЂРёСЃС‚РёРєРё РІР°Р»РµРЅС‚РЅРѕСЃС‚РµР№
+СЃР»РѕРІР°-СЃРёС‚СѓР°С†РёРё РіСЂР°РјРјР°С‚РёС‡РµСЃРєРёРјРё С…Р°СЂР°РєС‚РµСЂРёСЃС‚РёРєР°РјРё РїСЂРёСЃРІСЏР·РѕС‡РЅРѕРіРѕ РіР»Р°РіРѕР»Р°. <o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
 
-<h2><a name="_Toc472517072"><span lang=RU style='font-family:"Times New Roman"'>Литература</span></a><span
+<h2><a name="_Toc472517072"><span lang=RU style='font-family:"Times New Roman"'>Р›РёС‚РµСЂР°С‚СѓСЂР°</span></a><span
 lang=RU style='font-family:"Times New Roman"'><o:p></o:p></span></h2>
 
 <p class=MsoNormal><span lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt;mso-ansi-language:EN-US'>[1]</span><span lang=RU style='font-size:12.0pt;
-mso-bidi-font-size:10.0pt'> Н.Н.Леонтьева. Строение семантического компонента в
-информационной модели автоматического понимания текста. Автореф. и дисс. д.т.н.
-М., 1990.<o:p></o:p></span></p>
+mso-bidi-font-size:10.0pt'> Рќ.Рќ.Р›РµРѕРЅС‚СЊРµРІР°. РЎС‚СЂРѕРµРЅРёРµ СЃРµРјР°РЅС‚РёС‡РµСЃРєРѕРіРѕ РєРѕРјРїРѕРЅРµРЅС‚Р° РІ
+РёРЅС„РѕСЂРјР°С†РёРѕРЅРЅРѕР№ РјРѕРґРµР»Рё Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРѕРіРѕ РїРѕРЅРёРјР°РЅРёСЏ С‚РµРєСЃС‚Р°. РђРІС‚РѕСЂРµС„. Рё РґРёСЃСЃ. Рґ.С‚.РЅ.
+Рњ., 1990.<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'>[2] Н.Н.Леонтьева. ПОЛИТекст&quot;: информационный анализ политических
-текстов. // НТИ, сер.2, N 4, 1995. – С. 3-21.<o:p></o:p></span></p>
+10.0pt'>[2] Рќ.Рќ.Р›РµРѕРЅС‚СЊРµРІР°. РџРћР›РРўРµРєСЃС‚&quot;: РёРЅС„РѕСЂРјР°С†РёРѕРЅРЅС‹Р№ Р°РЅР°Р»РёР· РїРѕР»РёС‚РёС‡РµСЃРєРёС…
+С‚РµРєСЃС‚РѕРІ. // РќРўР, СЃРµСЂ.2, N 4, 1995. вЂ“ РЎ. 3-21.<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'>[3] Н.Н. Леонтьева. Русский общесемантический словарь (РОСС):
-структура, наполнение. // НТИ. Сер. 2. - 1997. - N 12. - С.5-20.<o:p></o:p></span></p>
+10.0pt'>[3] Рќ.Рќ. Р›РµРѕРЅС‚СЊРµРІР°. Р СѓСЃСЃРєРёР№ РѕР±С‰РµСЃРµРјР°РЅС‚РёС‡РµСЃРєРёР№ СЃР»РѕРІР°СЂСЊ (Р РћРЎРЎ):
+СЃС‚СЂСѓРєС‚СѓСЂР°, РЅР°РїРѕР»РЅРµРЅРёРµ. // РќРўР. РЎРµСЂ. 2. - 1997. - N 12. - РЎ.5-20.<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'>[4] Семенова<span style="mso-spacerun: yes">  </span>С.Ю.<span
-style="mso-spacerun: yes">  </span>Прилагательные<span style="mso-spacerun:
-yes">  </span>в<span style="mso-spacerun: yes">  </span>семантическом<span
-style="mso-spacerun: yes">  </span>словаре<o:p></o:p></span></p>
+10.0pt'>[4] РЎРµРјРµРЅРѕРІР°<span style="mso-spacerun: yes">В  </span>РЎ.Р®.<span
+style="mso-spacerun: yes">В  </span>РџСЂРёР»Р°РіР°С‚РµР»СЊРЅС‹Рµ<span style="mso-spacerun:
+yes">В  </span>РІ<span style="mso-spacerun: yes">В  </span>СЃРµРјР°РЅС‚РёС‡РµСЃРєРѕРј<span
+style="mso-spacerun: yes">В  </span>СЃР»РѕРІР°СЂРµ<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'>одной<span style="mso-spacerun: yes">   </span>прикладной<span
-style="mso-spacerun: yes">  </span>системы.<span style="mso-spacerun: yes"> 
-</span>//<span style="mso-spacerun: yes">  </span>Труды<span
-style="mso-spacerun: yes">  </span>Международного<span style="mso-spacerun:
-yes">  </span>семинара<o:p></o:p></span></p>
+10.0pt'>РѕРґРЅРѕР№<span style="mso-spacerun: yes">В В  </span>РїСЂРёРєР»Р°РґРЅРѕР№<span
+style="mso-spacerun: yes">В  </span>СЃРёСЃС‚РµРјС‹.<span style="mso-spacerun: yes">В 
+</span>//<span style="mso-spacerun: yes">В  </span>РўСЂСѓРґС‹<span
+style="mso-spacerun: yes">В  </span>РњРµР¶РґСѓРЅР°СЂРѕРґРЅРѕРіРѕ<span style="mso-spacerun:
+yes">В  </span>СЃРµРјРёРЅР°СЂР°<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'>Диалог'98<span style="mso-spacerun: yes">  </span>по<span
-style="mso-spacerun: yes">  </span>компьютерной<span style="mso-spacerun:
-yes">  </span>лингвистике<span style="mso-spacerun: yes">  </span>и<span
-style="mso-spacerun: yes">  </span>ее<span style="mso-spacerun: yes"> 
-</span>приложениям.<span style="mso-spacerun: yes">   </span>-<o:p></o:p></span></p>
+10.0pt'>Р”РёР°Р»РѕРі'98<span style="mso-spacerun: yes">В  </span>РїРѕ<span
+style="mso-spacerun: yes">В  </span>РєРѕРјРїСЊСЋС‚РµСЂРЅРѕР№<span style="mso-spacerun:
+yes">В  </span>Р»РёРЅРіРІРёСЃС‚РёРєРµ<span style="mso-spacerun: yes">В  </span>Рё<span
+style="mso-spacerun: yes">В  </span>РµРµ<span style="mso-spacerun: yes">В 
+</span>РїСЂРёР»РѕР¶РµРЅРёСЏРј.<span style="mso-spacerun: yes">В В  </span>-<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'>С.553-564.<o:p></o:p></span></p>
+10.0pt'>РЎ.553-564.<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'>[5] Кулагина<span style="mso-spacerun: yes">  </span>О.С.<span
-style="mso-spacerun: yes">  </span>Исследования<span style="mso-spacerun:
-yes">  </span>по машинному переводу.<span style="mso-spacerun: yes"> 
-</span>М., 1979.<o:p></o:p></span></p>
+10.0pt'>[5] РљСѓР»Р°РіРёРЅР°<span style="mso-spacerun: yes">В  </span>Рћ.РЎ.<span
+style="mso-spacerun: yes">В  </span>РСЃСЃР»РµРґРѕРІР°РЅРёСЏ<span style="mso-spacerun:
+yes">В  </span>РїРѕ РјР°С€РёРЅРЅРѕРјСѓ РїРµСЂРµРІРѕРґСѓ.<span style="mso-spacerun: yes">В 
+</span>Рњ., 1979.<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'>[6] Мельчук И.А.<span style="mso-spacerun: yes">  </span>Опыт
-теории<span style="mso-spacerun: yes">  </span>лингвистических моделей “Смысл</span><span
+10.0pt'>[6] РњРµР»СЊС‡СѓРє Р.Рђ.<span style="mso-spacerun: yes">В  </span>РћРїС‹С‚
+С‚РµРѕСЂРёРё<span style="mso-spacerun: yes">В  </span>Р»РёРЅРіРІРёСЃС‚РёС‡РµСЃРєРёС… РјРѕРґРµР»РµР№ вЂњРЎРјС‹СЃР»</span><span
 lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt;font-family:Wingdings;
 mso-ascii-font-family:"Times New Roman";mso-hansi-font-family:"Times New Roman";
 mso-char-type:symbol;mso-symbol-font-family:Wingdings'><span style='mso-char-type:
 symbol;mso-symbol-font-family:Wingdings'>&oacute;</span></span><span lang=RU
-style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>Текст”.Семантика, синтаксис.
-– М.:Наука, 1974.<o:p></o:p></span></p>
+style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>РўРµРєСЃС‚вЂќ.РЎРµРјР°РЅС‚РёРєР°, СЃРёРЅС‚Р°РєСЃРёСЃ.
+вЂ“ Рњ.:РќР°СѓРєР°, 1974.<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'>[7] Гладкий А.В.<span style="mso-spacerun: yes">  </span>Синтаксические
-структуры<span style="mso-spacerun: yes">  </span>естественного языка в
-автоматизированных системах общения. М.,1985 г.<span style="mso-spacerun:
-yes">  </span><o:p></o:p></span></p>
+10.0pt'>[7] Р“Р»Р°РґРєРёР№ Рђ.Р’.<span style="mso-spacerun: yes">В  </span>РЎРёРЅС‚Р°РєСЃРёС‡РµСЃРєРёРµ
+СЃС‚СЂСѓРєС‚СѓСЂС‹<span style="mso-spacerun: yes">В  </span>РµСЃС‚РµСЃС‚РІРµРЅРЅРѕРіРѕ СЏР·С‹РєР° РІ
+Р°РІС‚РѕРјР°С‚РёР·РёСЂРѕРІР°РЅРЅС‹С… СЃРёСЃС‚РµРјР°С… РѕР±С‰РµРЅРёСЏ. Рњ.,1985 Рі.<span style="mso-spacerun:
+yes">В  </span><o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'>[8] Сокирко<span style="mso-spacerun: yes">   </span>А.В.<span
-style="mso-spacerun: yes">   </span>Исследование<span style="mso-spacerun:
-yes">   </span>слов<span style="mso-spacerun: yes">  </span>с<span
-style="mso-spacerun: yes">  </span>характеристиками<o:p></o:p></span></p>
+10.0pt'>[8] РЎРѕРєРёСЂРєРѕ<span style="mso-spacerun: yes">В В  </span>Рђ.Р’.<span
+style="mso-spacerun: yes">В В  </span>РСЃСЃР»РµРґРѕРІР°РЅРёРµ<span style="mso-spacerun:
+yes">В В  </span>СЃР»РѕРІ<span style="mso-spacerun: yes">В  </span>СЃ<span
+style="mso-spacerun: yes">В  </span>С…Р°СЂР°РєС‚РµСЂРёСЃС‚РёРєР°РјРё<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'>'информация' и 'носитель информации' в русском<span
-style="mso-spacerun: yes">  </span>общесемантическом<o:p></o:p></span></p>
+10.0pt'>'РёРЅС„РѕСЂРјР°С†РёСЏ' Рё 'РЅРѕСЃРёС‚РµР»СЊ РёРЅС„РѕСЂРјР°С†РёРё' РІ СЂСѓСЃСЃРєРѕРј<span
+style="mso-spacerun: yes">В  </span>РѕР±С‰РµСЃРµРјР°РЅС‚РёС‡РµСЃРєРѕРј<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt'>словаре. // Труды<span style="mso-spacerun: yes"> 
-</span>Международного<span style="mso-spacerun: yes">  </span>семинара
-Диалог'98<span style="mso-spacerun: yes">  </span>по<span style="mso-spacerun:
-yes">  </span>компьютерной<span style="mso-spacerun: yes"> 
-</span>лингвистике<span style="mso-spacerun: yes">  </span>и<span
-style="mso-spacerun: yes">  </span>ее<span style="mso-spacerun: yes"> 
-</span>приложениям.<span style="mso-spacerun: yes">  </span></span><span
+10.0pt'>СЃР»РѕРІР°СЂРµ. // РўСЂСѓРґС‹<span style="mso-spacerun: yes">В 
+</span>РњРµР¶РґСѓРЅР°СЂРѕРґРЅРѕРіРѕ<span style="mso-spacerun: yes">В  </span>СЃРµРјРёРЅР°СЂР°
+Р”РёР°Р»РѕРі'98<span style="mso-spacerun: yes">В  </span>РїРѕ<span style="mso-spacerun:
+yes">В  </span>РєРѕРјРїСЊСЋС‚РµСЂРЅРѕР№<span style="mso-spacerun: yes">В 
+</span>Р»РёРЅРіРІРёСЃС‚РёРєРµ<span style="mso-spacerun: yes">В  </span>Рё<span
+style="mso-spacerun: yes">В  </span>РµРµ<span style="mso-spacerun: yes">В 
+</span>РїСЂРёР»РѕР¶РµРЅРёСЏРј.<span style="mso-spacerun: yes">В  </span></span><span
 lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language:
 EN-US'><o:p></o:p></span></p>
 
@@ -2364,19 +2364,19 @@ EN-US'><o:p></o:p></span></p>
 10.0pt;mso-ansi-language:EN-US'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt;mso-ansi-language:EN-US'>Данные об авторе<o:p></o:p></span></p>
+10.0pt;mso-ansi-language:EN-US'>Р”Р°РЅРЅС‹Рµ РѕР± Р°РІС‚РѕСЂРµ<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt;mso-ansi-language:EN-US'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt;mso-ansi-language:EN-US'><span style="mso-spacerun: yes">     </span></span><span
-lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>Сокирко</span><span
+10.0pt;mso-ansi-language:EN-US'><span style="mso-spacerun: yes">В В В В  </span></span><span
+lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>РЎРѕРєРёСЂРєРѕ</span><span
 lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language:
-EN-US'> Алексей Викторовича, аспирант РГГУ, Москва,<o:p></o:p></span></p>
+EN-US'> РђР»РµРєСЃРµР№ Р’РёРєС‚РѕСЂРѕРІРёС‡Р°, Р°СЃРїРёСЂР°РЅС‚ Р Р“Р“РЈ, РњРѕСЃРєРІР°,<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt;mso-ansi-language:EN-US'>109388, ул. Гурьянова, д. 43, кв. 286, дом.тел.
+10.0pt;mso-ansi-language:EN-US'>109388, СѓР». Р“СѓСЂСЊСЏРЅРѕРІР°, Рґ. 43, РєРІ. 286, РґРѕРј.С‚РµР».
 354-13-21, <br>
 E-mail: </span><span lang=RU style='font-size:12.0pt;mso-bidi-font-size:10.0pt'>(</span><span
 lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:10.0pt;mso-ansi-language:
@@ -2389,11 +2389,11 @@ name="_Hlt475086571"></a><a name="_Hlt475086581"></a><![endif]>)<o:p></o:p></spa
 10.0pt;mso-ansi-language:EN-US'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt;mso-ansi-language:EN-US'><span style="mso-spacerun: yes">       
-</span>Собираюсь участвовать в семинаре в течение всего времени<o:p></o:p></span></p>
+10.0pt;mso-ansi-language:EN-US'><span style="mso-spacerun: yes">В В В В В В В 
+</span>РЎРѕР±РёСЂР°СЋСЃСЊ СѓС‡Р°СЃС‚РІРѕРІР°С‚СЊ РІ СЃРµРјРёРЅР°СЂРµ РІ С‚РµС‡РµРЅРёРµ РІСЃРµРіРѕ РІСЂРµРјРµРЅРё<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:
-10.0pt;mso-ansi-language:EN-US'>его проведения.<o:p></o:p></span></p>
+10.0pt;mso-ansi-language:EN-US'>РµРіРѕ РїСЂРѕРІРµРґРµРЅРёСЏ.<o:p></o:p></span></p>
 
 <p class=MsoNormal><span lang=EN-US style='font-size:12.0pt;mso-bidi-font-size:
 10.0pt;mso-ansi-language:EN-US'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
@@ -2411,8 +2411,8 @@ name="_Hlt475086571"></a><a name="_Hlt475086581"></a><![endif]>)<o:p></o:p></spa
 <p class=MsoFootnoteText><a style='mso-footnote-id:ftn1' href="#_ftnref1"
 name="_ftn1" title=""><span class=MsoFootnoteReference><span lang=RU><span
 style='mso-special-character:footnote'><![if !supportFootnotes]>[1]<![endif]></span></span></span></a><span
-lang=RU> В программной реализации все несколько сложнее, поскольку полученный
-на предыдущем этапе граф может быть не связан.</span></p>
+lang=RU> Р’ РїСЂРѕРіСЂР°РјРјРЅРѕР№ СЂРµР°Р»РёР·Р°С†РёРё РІСЃРµ РЅРµСЃРєРѕР»СЊРєРѕ СЃР»РѕР¶РЅРµРµ, РїРѕСЃРєРѕР»СЊРєСѓ РїРѕР»СѓС‡РµРЅРЅС‹Р№
+РЅР° РїСЂРµРґС‹РґСѓС‰РµРј СЌС‚Р°РїРµ РіСЂР°С„ РјРѕР¶РµС‚ Р±С‹С‚СЊ РЅРµ СЃРІСЏР·Р°РЅ.</span></p>
 
 </div>
 
@@ -2421,11 +2421,11 @@ lang=RU> В программной реализации все несколько сложнее, поскольку полученный
 <p class=MsoFootnoteText><a style='mso-footnote-id:ftn2' href="#_ftnref2"
 name="_ftn2" title=""><span class=MsoFootnoteReference><span lang=RU><span
 style='mso-special-character:footnote'><![if !supportFootnotes]>[2]<![endif]></span></span></span></a><span
-lang=RU> Остовное дерево связного графа – это максимальный подграф, который
-является деревом. Очевидно, что остовных деревьев у одного связного графа может
-быть много. Мы можем сказать только, что число остовных деревьев полного графа
-с числом вершин </span><span lang=EN-US style='mso-ansi-language:EN-US'>n </span><span
-lang=RU>больше </span><span lang=EN-US style='mso-ansi-language:EN-US'>n!. <o:p></o:p></span></p>
+lang=RU> РћСЃС‚РѕРІРЅРѕРµ РґРµСЂРµРІРѕ СЃРІСЏР·РЅРѕРіРѕ РіСЂР°С„Р° вЂ“ СЌС‚Рѕ РјР°РєСЃРёРјР°Р»СЊРЅС‹Р№ РїРѕРґРіСЂР°С„, РєРѕС‚РѕСЂС‹Р№
+СЏРІР»СЏРµС‚СЃСЏ РґРµСЂРµРІРѕРј. РћС‡РµРІРёРґРЅРѕ, С‡С‚Рѕ РѕСЃС‚РѕРІРЅС‹С… РґРµСЂРµРІСЊРµРІ Сѓ РѕРґРЅРѕРіРѕ СЃРІСЏР·РЅРѕРіРѕ РіСЂР°С„Р° РјРѕР¶РµС‚
+Р±С‹С‚СЊ РјРЅРѕРіРѕ. РњС‹ РјРѕР¶РµРј СЃРєР°Р·Р°С‚СЊ С‚РѕР»СЊРєРѕ, С‡С‚Рѕ С‡РёСЃР»Рѕ РѕСЃС‚РѕРІРЅС‹С… РґРµСЂРµРІСЊРµРІ РїРѕР»РЅРѕРіРѕ РіСЂР°С„Р°
+СЃ С‡РёСЃР»РѕРј РІРµСЂС€РёРЅ </span><span lang=EN-US style='mso-ansi-language:EN-US'>n </span><span
+lang=RU>Р±РѕР»СЊС€Рµ </span><span lang=EN-US style='mso-ansi-language:EN-US'>n!. <o:p></o:p></span></p>
 
 </div>
 
