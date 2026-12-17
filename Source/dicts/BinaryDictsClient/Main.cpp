@@ -27,9 +27,8 @@ CFreqDict				FinFreq;
 void string_to_id(const CMorphanHolder& Holder, const char *str, DwordVector &ids)
 {
 	bool is_capital = FirstLetterIsUpper(str);
-	std::string s8 = convert_from_utf8(str, Holder.m_CurrentLanguage);
 	std::vector<CFormInfo> ParadigmCollection;
-	if (!Holder.m_pLemmatizer->CreateParadigmCollection(false, s8, is_capital, false, ParadigmCollection))
+	if (!Holder.CreateParadigmCollectionUtf8(false, str, is_capital, false, ParadigmCollection))
 	{
 		std::cerr << "Catch " << str<< std::endl;
 		return;
@@ -92,7 +91,7 @@ int main()
 		if (alt == "")
 			break;
 
-		if( alt[0] < 128)
+		if ((unsigned char)alt[0] < 128)  // an ASCII word is English, a utf-8 word is Russian
 			Direct = true;
 		else {
 			Direct = false;
@@ -131,11 +130,10 @@ int main()
 			CFormInfo FormInfo;
 			if (Holder.m_pLemmatizer->CreateParadigmFromID(ids[i], FormInfo))
 			{
-				code += FormInfo.GetWordForm(0);
+				// the ancodes of the Russian gramtab are cp1251
+				code += FormInfo.GetWordFormUtf8(0);
 				code += " ";
-				code += FormInfo.GetAncode(0);
-				if (!Direct) 	
-					code = convert_to_utf8(code, morphRussian);
+				code += convert_to_utf8(FormInfo.GetAncode(0), Holder.m_CurrentLanguage);
 				std::cout << code << std::endl;
 
 			}
@@ -157,9 +155,7 @@ int main()
 				CFormInfo TransFormInfo;
 				if (TransHolder.m_pLemmatizer->CreateParadigmFromID(to_id, TransFormInfo))
 				{
-					std::string code = TransFormInfo.GetAncode(0);
-					if (Direct) 	
-						code = convert_to_utf8(code.c_str(), morphRussian);
+					std::string code = convert_to_utf8(TransFormInfo.GetAncode(0), TransHolder.m_CurrentLanguage);
 					std::cout << (j+1) << ") " << to << " " << code << " ";;
 				}
 

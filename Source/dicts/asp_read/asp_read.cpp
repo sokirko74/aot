@@ -15,8 +15,7 @@ void get_id(CMorphanHolder& holder, std::string str, grammems_mask_t  grammems, 
 	
     std::vector<CFormInfo> paradugms;
 
-	std::string word_s8 = convert_from_utf8(str.c_str(), holder.m_CurrentLanguage);
-	if (!holder.m_pLemmatizer->CreateParadigmCollection(false, word_s8, false, false, paradugms))
+	if (!holder.CreateParadigmCollectionUtf8(false, str, false, false, paradugms))
 		throw CExpc("Cannot lemmatize %s by Russian lemmatizer" , str.c_str());
 
 	for(auto& p: paradugms)
@@ -28,7 +27,7 @@ void get_id(CMorphanHolder& holder, std::string str, grammems_mask_t  grammems, 
 		if ((grammems & holder.m_pGramTab->GetAllGrammems(p.GetCommonAncode().c_str())) != grammems) {
 			continue;
 		};
-		auto norm = convert_to_utf8(p.GetWordForm(0), holder.m_CurrentLanguage);
+		auto norm = p.GetWordFormUtf8(0);
 		MakeLowerUtf8(norm);
 		if (norm == str) {
 			res.push_back(p.GetParadigmId());

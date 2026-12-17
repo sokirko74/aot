@@ -195,9 +195,8 @@ DwordVector GetParadigmIdsByNormAndPos(const CMorphanHolder& holder, std::string
 {
     std::vector<CFormInfo> ParadigmCollection;
     DwordVector res;
-    std::string word_s8 = convert_from_utf8(str.c_str(), holder.m_CurrentLanguage);
-        if (!holder.m_pLemmatizer->CreateParadigmCollection(true, word_s8, true, false, ParadigmCollection))
-            throw CExpc("Cannot lemmatize %s", str.c_str());
+    if (!holder.CreateParadigmCollectionUtf8(true, str, true, false, ParadigmCollection))
+        throw CExpc("Cannot lemmatize %s", str.c_str());
 
     for (auto& p : ParadigmCollection)
     {
@@ -227,7 +226,6 @@ void make_bin(const CMorphanHolder* rus, const CMorphanHolder* eng, std::string&
 
     for (auto id1 : r_id) {
         for (auto id2 : e_id) {
-            //std::cout << convert_to_utf8(r, morphRussian) << " " << e << " " << id1 << " " << id2 << "\n";
             out.write((char*)&(id1), sizeof(uint32_t));
             out.write((char*)&(id2), sizeof(uint32_t));
             out.write((char*)d, 5);
