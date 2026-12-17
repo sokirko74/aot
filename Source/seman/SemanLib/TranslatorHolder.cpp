@@ -134,7 +134,7 @@ StringVector CTranslatorHolder::GetAspVerb(uint32_t ParadigmId, bool IsPerfectiv
         CFormInfo p;
         bool b = GetRusLemmatizer()->CreateParadigmFromID(paradigm_id, p);
         assert (b);
-        res.push_back(convert_to_utf8(p.GetWordForm(0), morphRussian));
+        res.push_back(p.GetWordFormUtf8(0));
     };
 
     return res;
@@ -145,8 +145,7 @@ StringVector CTranslatorHolder::GetAspVerb(std::string verb, bool IsPerfective) 
     try {
 
         std::vector<CFormInfo> ParadigmCollection;
-        std::string s8 = convert_from_utf8(verb.c_str(), morphRussian);
-        GetRusLemmatizer()->CreateParadigmCollection(true, s8, false, false, ParadigmCollection);
+        GetRusLemmatizer()->CreateParadigmCollectionUtf8(true, verb, false, false, ParadigmCollection);
 
         for (int i = 0; i < ParadigmCollection.size(); i++)
             if (GetRusGramTab()->GetPartOfSpeech(ParadigmCollection[i].GetSrcAncode().c_str()) == INFINITIVE) {
@@ -186,13 +185,12 @@ uint32_t CTranslatorHolder::GetFirstParadigmIdAndLemma(const MorphLanguageEnum l
     try {
 
         std::vector<CFormInfo> paradigms;
-        auto s8 = convert_from_utf8(WordForm.c_str(), langua);
-        L->CreateParadigmCollection(false, s8, false, false, paradigms);
+        L->CreateParadigmCollectionUtf8(false, WordForm, false, false, paradigms);
         for (auto& p: paradigms) {
             std::string AnCode = p.GetAncode(0);
             part_of_speech_t POS = G->GetPartOfSpeech(AnCode.c_str());
             if (((1 << POS) & Poses) == Poses) {
-                ResultLemma = convert_to_utf8(p.GetWordForm(0), morphRussian);
+                ResultLemma = p.GetWordFormUtf8(0);
                 return p.GetParadigmId();
             };
         };
@@ -213,8 +211,7 @@ uint32_t CTranslatorHolder::GetFirstParadigmId(const MorphLanguageEnum langua, s
     try {
 
         std::vector<CFormInfo> ParadigmCollection;
-        Lemma = convert_from_utf8(Lemma.c_str(), langua);
-        L->CreateParadigmCollection(true, Lemma, false, false, ParadigmCollection);
+        L->CreateParadigmCollectionUtf8(true, Lemma, false, false, ParadigmCollection);
 
 
         if (Poses == 0) {

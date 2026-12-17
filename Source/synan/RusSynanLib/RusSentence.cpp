@@ -317,14 +317,13 @@ void CRusSentence::CutPrefixEksAndVize() {
 
 
         std::vector<CFormInfo> Paradigms;
-        auto s8 = _R(word);
-        GetOpt()->GetLemmatizer()->CreateParadigmCollection(false, s8, false, false, Paradigms);
+        GetOpt()->GetLemmatizer()->CreateParadigmCollectionUtf8(false, word, false, false, Paradigms);
 
         if (Paradigms.empty()) continue;
 
         std::vector<CSynHomonym> vec_Homonyms;
         for (auto& p : Paradigms) {
-            std::string sLemma = convert_to_utf8(p.GetWordForm(0), morphRussian);
+            std::string sLemma = p.GetWordFormUtf8(0);
             if (!GetOpt()->m_Professions.has_lemma(sLemma))
                 continue;
             CSynHomonym NewHom(morphRussian);
@@ -335,7 +334,7 @@ void CRusSentence::CutPrefixEksAndVize() {
 
         if (!vec_Homonyms.empty()) {
             for (auto p: prefixes) {
-                m_Words[ii].m_UnparsedGraphemDescriptorsStr += " " + convert_to_utf8(p, morphRussian);
+                m_Words[ii].m_UnparsedGraphemDescriptorsStr += " " + p;   //-- utf-8 already
             };
 
             m_Words[ii].m_Homonyms.clear();

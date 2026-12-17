@@ -143,7 +143,7 @@ void CHierarchyHolder::ReadFromRoss(bool WithoutView)
 	std::string EntryName = GetHierarchyEntryName(m_Type);
 	uint16_t UnitNo = GetRoss()->LocateUnit(EntryName.c_str(), 1);
 	if (UnitNo == ErrUnitNo) {
-		ErrorMessage(Format("cannot read %s", convert_to_utf8(EntryName, morphRussian).c_str()));
+		ErrorMessage(Format("cannot read %s", EntryName.c_str()));
 		return;
 	}
 

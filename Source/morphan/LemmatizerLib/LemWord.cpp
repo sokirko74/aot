@@ -140,8 +140,7 @@ void CLemWord::CreateFromToken(const CGraLine& token) {
 bool CLemWord::LemmatizeFormUtf8(const std::string& s, const CLemmatizer* pLemmatizer)
 {
 	std::vector<CFormInfo> Paradigms;
-	std::string word_s8 = convert_from_utf8(s.c_str(), pLemmatizer->GetLanguage());
-	if (!pLemmatizer->CreateParadigmCollection(false, word_s8, false, false, Paradigms)) return false;
+	if (!pLemmatizer->CreateParadigmCollectionUtf8(false, s, false, false, Paradigms)) return false;
 	if (Paradigms.empty()) return false;
 	DeleteAllHomonyms();
 	for (size_t i = 0; i < Paradigms.size(); i++)

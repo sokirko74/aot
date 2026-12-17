@@ -159,8 +159,7 @@ void CRusSyntaxOpt::InitOptionsLanguageSpecific() {
     }
 
     std::vector<CFormInfo> Paradigms;
-    std::string s8 = _R("нечего");
-    GetLemmatizer()->CreateParadigmCollection(true, s8, false, false, Paradigms);
+    GetLemmatizer()->CreateParadigmCollectionUtf8(true, "нечего", false, false, Paradigms);
 
     for (auto p: Paradigms) {
         BYTE POS = GetGramTab()->GetPartOfSpeech(p.GetAncode(0).c_str());

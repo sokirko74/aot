@@ -37,7 +37,7 @@ static bool ProcessHyphenWords(const CLemmatizer* lemmatizer, CGraphmatFile* piG
                 if (lemmatizer->GetLanguage() != piGraphmatFile->GetUnits()[NextWord].GetTokenLanguage()) continue;
                 std::string HyphenWord = piGraphmatFile->GetToken(LineNo-1)+"-"+piGraphmatFile->GetToken(NextWord);
 
-                if (lemmatizer->IsInDictionary(HyphenWord, !piGraphmatFile->HasDescr(LineNo-1,OLw)))
+                if (lemmatizer->IsInDictionaryUtf8(HyphenWord, !piGraphmatFile->HasDescr(LineNo-1,OLw)))
                 {
                     // uniting words LineNo-1, LineNo,  and NextWord
                     piGraphmatFile->MakeOneWord(LineNo-1, NextWord+1);

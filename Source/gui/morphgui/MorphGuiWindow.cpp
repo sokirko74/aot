@@ -39,11 +39,6 @@ static QString fromUtf8(const std::string& s) {
     return QString::fromUtf8(s.c_str());
 }
 
-// the lemmatizer works with single-byte strings
-static QString fromSingleByte(MorphLanguageEnum langua, const std::string& s) {
-    return fromUtf8(convert_to_utf8(s, langua));
-}
-
 static QString getStrByLanguage(MorphLanguageEnum langua) {
     switch (langua) {
         case morphRussian: return "Rus";
@@ -58,7 +53,7 @@ static QString getAccentedForms(const CFormInfo& paradigm, const QString& form, 
     QString result;
     QString upperForm = form.toUpper();
     for (uint16_t i = 0; i < paradigm.GetCount(); i++) {
-        QString s = fromSingleByte(langua, paradigm.GetWordForm(i));
+        QString s = fromUtf8(paradigm.GetWordFormUtf8(i));
         if (s != upperForm) {
             continue;
         }
@@ -186,8 +181,7 @@ bool MorphGuiWindow::buildParadigmsForOneLanguage(MorphLanguageEnum langua, cons
         }
     }
     else {
-        std::string s8 = convert_from_utf8(src.toUtf8().constData(), langua);
-        lemmatizer->CreateParadigmCollection(false, s8, src[0].isUpper(), true, paradigms);
+        lemmatizer->CreateParadigmCollectionUtf8(false, src.toUtf8().constData(), src[0].isUpper(), true, paradigms);
     }
 
     bool foundSomething = false;
@@ -212,7 +206,7 @@ bool MorphGuiWindow::buildParadigmsForOneLanguage(MorphLanguageEnum langua, cons
             setText(ColumnAccents, getAccentedForms(paradigm, src, langua));
         }
         else {
-            setText(ColumnId, fromSingleByte(langua, paradigm.GetSrcNorm()));
+            setText(ColumnId, fromUtf8(paradigm.GetSrcNormUtf8()));
         }
 
         std::string typeAncode = paradigm.GetCommonAncode();
@@ -222,7 +216,7 @@ bool MorphGuiWindow::buildParadigmsForOneLanguage(MorphLanguageEnum langua, cons
             setText(ColumnType, fromUtf8(gramtab->GrammemsToStr(grammems)));
         }
 
-        setText(ColumnNorm, fromSingleByte(langua, paradigm.GetWordForm(0)));
+        setText(ColumnNorm, fromUtf8(paradigm.GetWordFormUtf8(0)));
         QString ancode;
         try {
             ancode = fromUtf8(paradigm.GetSrcAncode());
@@ -264,7 +258,7 @@ void MorphGuiWindow::onFind() {
                         continue;
                     }
                 }
-                catch (convert_exception&) {
+                catch (std::exception&) {   //-- a bad utf-8
                     continue;
                 }
             }

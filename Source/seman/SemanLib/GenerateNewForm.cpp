@@ -45,7 +45,7 @@ static void GetMaxSimilarWordForm (const CRusSemStructure& R, CRusSemWord& Word,
 		if (SizeOfIntersection > MaxSizeOfIntersection)
 		{
 			MaxSizeOfIntersection = SizeOfIntersection;
-			Word.SetWord(convert_from_utf8(Paradigm.GetWordForm(k).c_str(), morphRussian));
+			Word.SetWord(Paradigm.GetWordFormUtf8(k));
 			Word.SetFormGrammems( currGrammems );
 		}
 	};

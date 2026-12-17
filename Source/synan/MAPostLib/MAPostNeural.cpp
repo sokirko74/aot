@@ -1,7 +1,6 @@
 // The neural disambiguation after the rules of CMAPost (see NeuralTagger.h)
 
 #include "MAPostMain.h"
-#include "nlp_base/common/single_byte_encoding.h"
 
 #include <cmath>
 
@@ -80,9 +79,9 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
             continue;
         std::string form = w.m_strWord;
         MakeLowerUtf8(form);
-        form = convert_from_utf8(replace_all(form, "ё", "е").c_str(), morphRussian);
+        form = replace_all(form, "ё", "е");
         std::vector<CFormInfo> paradigms;
-        m_pRusLemmatizer->CreateParadigmCollection(false, form, false, true, paradigms);
+        m_pRusLemmatizer->CreateParadigmCollectionUtf8(false, form, false, true, paradigms);
         for (auto& f : paradigms) {
             if (!f.m_bFound)
                 continue;

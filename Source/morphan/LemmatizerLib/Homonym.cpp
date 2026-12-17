@@ -134,7 +134,7 @@ void  CHomonym::CopyFromFormInfo(const CFormInfo* F) {
 void  CHomonym::SetHomonym(const CFormInfo* F)
 {
 	CopyFromFormInfo(F);
-    m_strLemma = convert_to_utf8(F->GetWordForm(0), GetGramTab()->m_Language);
+    m_strLemma = F->GetWordFormUtf8(0);
 	m_iCmpnLen = strcspn(m_strLemma.c_str(), "-");
 	m_bCmplLem = ((BYTE)m_iCmpnLen != m_strLemma.length());
 	m_lFreqHom = F->GetHomonymWeight();

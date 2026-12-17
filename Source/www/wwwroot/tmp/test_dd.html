@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+
+</script>
+
+    <link rel="stylesheet" href="styles.css" />
+    <div id="exercise_container" onmousemove="move(event)" ontouchmove="move(event)">
+        <div id="term1" onmouseup="drop(event)" ontouchend="drop(event)">
+            <img src="boots.jpeg"  >
+        </div>
+
+         <div id="term2" onmouseup="drop(event)" ontouchend="drop(event)">
+            <img src="vacuum.jpeg" >
+        </div>
+
+        <div id="right-parent" onmouseup="drop(event)" ontouchend="drop(event)">
+            <img id="movable-element" src="vacuum.jpeg" onmousedown="pickup(event)" ontouchstart="pickup(event)" >
+        </div>
+    </div>
+</body>
+</html>

@@ -16,10 +16,9 @@ int CEngSemStructure::GetEngRelByRusRel(int iRusRel)
 
 bool CEngSemStructure::CanBeRusVerb(const std::string& Lemma)  const
 {
-	std::string l = convert_from_utf8(Lemma.c_str(), morphRussian);
 	const CLemmatizer* P = m_pData->GetRusLemmatizer(); 
 	std::vector<CFormInfo> paradigms;
-	P->CreateParadigmCollection(true, l, false, false, paradigms);
+	P->CreateParadigmCollectionUtf8(true, Lemma, false, false, paradigms);
 	for (auto& p: paradigms)
 	{
 		if (m_pData->GetRusGramTab()->GetPartOfSpeech(p.GetSrcAncode().c_str()) == INFINITIVE)

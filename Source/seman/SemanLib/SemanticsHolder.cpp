@@ -817,7 +817,7 @@ uint32_t CSemanticsHolder::GetAdverbWith_O_ByAdjective(uint32_t AdjParadigmId, s
 		GetRusGramTab()->ProcessPOSAndGrammems(AnCode.c_str(), POS, Grammems);
 
 		if ((Grammems & _QM(rNeutrum)) && POS == ADJ_SHORT) {
-			auto s = convert_to_utf8(Paradigm.GetWordForm(k), morphRussian);
+			auto s = Paradigm.GetWordFormUtf8(k);
 			return GetFirstParadigmId(morphRussian, s, (1 << ADV));
 		}
 	};

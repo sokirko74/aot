@@ -58,14 +58,14 @@ std::string translate_helper::create_form_by_id(long Id, grammems_mask_t eng_gra
 	bool bRes = GetEngLemmatizer()->CreateParadigmFromID(Id, Paradigm);
 	assert(bRes);
 	int count = Paradigm.GetCount();
-	LOGV << "lemma %s try to find a word form with grammems " << Paradigm.GetSrcNorm().c_str(), GetEngGramTab()->GrammemsToStr(eng_grammems);
+	LOGV << "lemma %s try to find a word form with grammems " << Paradigm.GetSrcNormUtf8().c_str(), GetEngGramTab()->GrammemsToStr(eng_grammems);
 	for (j = 0; j < count; j++)
 	{
 		if (GetEngGramTab()->FindGrammems(Paradigm.GetAncode(j).c_str(), eng_grammems))
 			break;
 	}
 	if (j == count) j = 0;
-	std::string res = Paradigm.GetWordForm(j); // it is English, so already in utf8
+	std::string res = Paradigm.GetWordFormUtf8(j);
 	MakeLowerUtf8(res);
 	return res;
 }
@@ -79,7 +79,7 @@ std::string translate_helper::create_norm_by_id(long EngId) const
 	CFormInfo p;
 	bool bRes = GetEngLemmatizer()->CreateParadigmFromID(EngId, p);
 	if (bRes && p.GetCount() > 0)
-		return p.GetWordForm(0);
+		return p.GetWordFormUtf8(0);
 	else
 		return "";
 }
@@ -455,14 +455,13 @@ uint32_t  translate_helper::GetParadigmIdByLemma(MorphLanguageEnum langua, std::
 	const CAgramtab* GramTab = GetGramTab(langua);
 
 	MakeUpperUtf8(lemma);
-	lemma = convert_from_utf8(lemma.c_str(), langua);
 	
-	if (!lemmatizer->CheckABC(lemma.c_str()))
+	if (!lemmatizer->CheckABCUtf8(lemma))
 		return UnknownParadigmId;
 
 	try
 	{
-		lemmatizer->CreateParadigmCollection(true, lemma, true, false, ParadigmCollection);
+		lemmatizer->CreateParadigmCollectionUtf8(true, lemma, true, false, ParadigmCollection);
 	}
 	catch (...)
 	{

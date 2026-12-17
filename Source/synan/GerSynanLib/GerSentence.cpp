@@ -4,11 +4,10 @@
 #include "GerFormatCaller.h"
 #include "GerWord.h"
 
-// the second character of a utf-8 word is a lowercase German letter (before, the second byte of the utf-8 string was
-// checked as a cp1252 byte: wrong for "Ü..." and the like)
+// the second character of a utf-8 word is a lowercase letter (it has an uppercase pair, or it is ß)
 static bool IsLowerSecondChar(const std::string& word_utf8) {
-	std::string s8;
-	return convert_from_utf8_strict(word_utf8, morphGerman, s8) && s8.length() > 1 && is_lower_alpha((BYTE)s8[1], morphGerman);
+	std::wstring w = utf8_to_wstring(word_utf8);
+	return w.length() > 1 && (toupper_utf32(w[1]) != (uint32_t)w[1] || w[1] == L'ß');
 }
 
 

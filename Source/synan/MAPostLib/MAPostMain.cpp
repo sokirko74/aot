@@ -349,8 +349,7 @@ void CMAPost::PronounP_Pronoun_Homonymy()
 bool CMAPost::HasParadigmOfFormAndPoses(std::string WordForm, part_of_speech_mask_t Poses) const
 {
 	std::vector<CFormInfo> Paradigms;
-    auto s8 =  _R(WordForm.c_str());
-	m_pRusLemmatizer->CreateParadigmCollection(false, s8, false, false, Paradigms);
+	m_pRusLemmatizer->CreateParadigmCollectionUtf8(false, WordForm, false, false, Paradigms);
 
 	for (auto& p: Paradigms)
 	{
@@ -1200,8 +1199,7 @@ void CMAPost::Rule_CHTO_ZA()
 
 
 		std::vector<CFormInfo> Kakoi;
-		std::string word_s8 = _R("какой");
-		m_pRusLemmatizer->CreateParadigmCollection(true, word_s8, false, false, Kakoi);
+		m_pRusLemmatizer->CreateParadigmCollectionUtf8(true, "какой", false, false, Kakoi);
 		if (Kakoi.empty()) return;
 
 		std::string GramCodes;
@@ -1213,7 +1211,7 @@ void CMAPost::Rule_CHTO_ZA()
 				if (m_pRusGramTab->GleicheGenderNumberCase(pNoun->m_CommonGramCode.c_str(), pNoun->GetGramCodes().c_str(), Kakoi[0].GetAncode(j).c_str()))
 				{
 					GramCodes += Kakoi[0].GetAncode(j);
-					WordForm = convert_to_utf8(Kakoi[0].GetWordForm(j), morphRussian);
+					WordForm = Kakoi[0].GetWordFormUtf8(j);
 				}
 			}
 		W.DeleteAllHomonyms();
@@ -1438,8 +1436,7 @@ void CMAPost::Rule_Abbreviation()
 uint32_t CMAPost::GetAdjectiveParadigmId(std::string WordForm, bool bLemma) const
 {
 	std::vector<CFormInfo> Paradigms;
-	auto s8 = _R(WordForm.c_str());
-	m_pRusLemmatizer->CreateParadigmCollection(bLemma, s8, false, false, Paradigms);
+	m_pRusLemmatizer->CreateParadigmCollectionUtf8(bLemma, WordForm, false, false, Paradigms);
 	for (auto& p : Paradigms)
 		if (m_pRusGramTab->GetPartOfSpeech(p.GetAncode(0).c_str()) == ADJ_FULL)
 			return p.GetParadigmId();
@@ -1557,8 +1554,7 @@ void CMAPost::Rule_PredictProperNames()
 				has_name = true;
 		if (has_name) continue;
 		std::vector<CFormInfo> paradigms;
-		std::string s8 = _R(W.m_strWord);
-		if (!m_pRusLemmatizer->PredictProperName(m_pRusGramTab, s8, paradigms)) continue;
+		if (!m_pRusLemmatizer->PredictProperNameUtf8(m_pRusGramTab, W.m_strWord, paradigms)) continue;
 		LOGV << "apply Rule_PredictProperNames to " << W.m_strWord;
 		CHomonym* pH = W.AddNewHomonym();
 		pH->SetHomonym(&paradigms[0]);
@@ -1600,8 +1596,7 @@ void CMAPost::Rule_ChangePatronymicLemmas()
 		CHomonym* pH = W.GetHomonym(HomNo);
 
 		std::vector<CFormInfo> Paradigms;
-		std::string Word = _R(W.m_strWord);
-		m_pRusLemmatizer->CreateParadigmCollection(false, Word, true, true, Paradigms);
+		m_pRusLemmatizer->CreateParadigmCollectionUtf8(false, W.m_strWord, true, true, Paradigms);
 		for (long k = 0; k < Paradigms.size(); k++)
 			if (Paradigms[k].GetSrcAncode() == pH->GetGramCodes())
 			{
@@ -1615,7 +1610,7 @@ void CMAPost::Rule_ChangePatronymicLemmas()
 						&& (rAllGenders & g & pH->m_iGrammems)
 						)
 					{
-						pH->SetLemma(convert_to_utf8(Paradigms[k].GetWordForm(j), morphRussian));
+						pH->SetLemma(Paradigms[k].GetWordFormUtf8(j));
 						break;
 					}
 				};

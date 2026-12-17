@@ -59,8 +59,7 @@ bool CRusSemStructure::VerbCanBeWithoutReflexiveSuffix(std::string lemma) const 
     if (!HasReflexiveSuffix(lemma)) return false;
     lemma.erase(lemma.length() - ReflexiveSuffixLen);
     std::vector<CFormInfo> ParadigmCollection;
-    auto s8 = convert_from_utf8(lemma.c_str(), morphRussian);
-    m_pData->GetRusLemmatizer()->CreateParadigmCollection(true, s8, false, false, ParadigmCollection);
+    m_pData->GetRusLemmatizer()->CreateParadigmCollectionUtf8(true, lemma, false, false, ParadigmCollection);
 
     for (auto& p: ParadigmCollection) {
         part_of_speech_t POS = m_pData->GetRusGramTab()->GetPartOfSpeech(p.GetAncode(0).c_str());
@@ -76,7 +75,7 @@ std::string CRusSemStructure::GetNormOfParticiple(const CRusSemWord &W) const {
         Grammems |= _QM(rActiveVoice);
     if (W.HasOneGrammem(rPassiveVoice))
         Grammems |= _QM(rPassiveVoice);
-    // строим по краткой форме_R( "обеспокоен") форму_R( "обеспокоенный")
+    // строим по краткой форме "обеспокоен" форму "обеспокоенный"
     if (W.HasOneGrammem(rPastTense) || W.HasPOS(PARTICIPLE_SHORT))
         Grammems |= _QM(rPastTense);
     else if (W.HasOneGrammem(rPresentTense))
@@ -97,7 +96,7 @@ std::string CRusSemStructure::GetNormOfParticiple(const CRusSemWord &W) const {
     };
     if (k == Paradigm.GetCount()) return "error_!";
 
-    return convert_to_utf8(Paradigm.GetWordForm(k), morphRussian);
+    return Paradigm.GetWordFormUtf8(k);
 };
 
 
@@ -413,7 +412,7 @@ CRusSemNode CRusSemStructure::CreatePrimitiveNode(size_t WordNo) {
             bool bRes = m_pData->GetRusLemmatizer()->CreateParadigmFromID(ParadigmId, Paradigm);
             assert (bRes);
             SemWord.m_ParadigmId = ParadigmId;
-            SemWord.m_Lemma = convert_to_utf8(Paradigm.GetWordForm(0), morphRussian);
+            SemWord.m_Lemma = Paradigm.GetWordFormUtf8(0);
             SemWord.m_Poses = (1 << ADV);
             SemWord.SetFormGrammems(0);
             GramCodes = "";
@@ -441,7 +440,7 @@ CRusSemNode CRusSemStructure::CreatePrimitiveNode(size_t WordNo) {
         CFormInfo P;
         if (m_pData->GetRusLemmatizer()->CreateParadigmFromID(H.m_AdjectiveParadigmId, P)) {
             SemWord.m_ParadigmId = H.m_AdjectiveParadigmId;
-            SemWord.m_Lemma = convert_to_utf8(P.GetWordForm(0), morphRussian);
+            SemWord.m_Lemma = P.GetWordFormUtf8(0);
             SemWord.m_bAdverbFromAdjective = true;
         }
     };
@@ -524,8 +523,7 @@ bool CRusSemStructure::HasAuxiliaryPOS(std::string lemma) const {
 
 
     std::vector<CFormInfo> ParadigmCollection;
-    auto s8 = convert_from_utf8(lemma.c_str(), morphRussian);
-    m_pData->GetRusLemmatizer()->CreateParadigmCollection(true, s8, true, false, ParadigmCollection);
+    m_pData->GetRusLemmatizer()->CreateParadigmCollectionUtf8(true, lemma, true, false, ParadigmCollection);
     for (auto& p: ParadigmCollection) {
         std::string ancode = p.GetSrcAncode();
         BYTE POS = m_pData->GetRusGramTab()->GetPartOfSpeech(ancode.c_str());
@@ -543,8 +541,7 @@ bool CRusSemStructure::HasAuxiliaryPOS(std::string lemma) const {
 
 void CRusSemStructure::GetMaxWordWeightByLemma(std::string lemma, CRusSemWord &SemWord) const {
     std::vector<CFormInfo> paradigms;
-    auto s8 = convert_from_utf8(lemma.c_str(), morphRussian);
-    m_pData->GetRusLemmatizer()->CreateParadigmCollection(true, s8, true, false, paradigms);
+    m_pData->GetRusLemmatizer()->CreateParadigmCollectionUtf8(true, lemma, true, false, paradigms);
     for (auto& p : paradigms) {
         if (SemWord.m_WordWeight < p.GetWordWeight())
             SemWord.m_WordWeight = p.GetWordWeight();
@@ -982,13 +979,12 @@ CRusSemNode Create_EST_Node(CRusSemStructure &R, long ClauseNo) {
     const CLemmatizer *P = R.m_pData->GetRusLemmatizer();
 
     std::vector<CFormInfo> paradigms;
-    std::string Est = _R("есть");
-    P->CreateParadigmCollection(false, Est, false, false, paradigms);
+    P->CreateParadigmCollectionUtf8(false, "есть", false, false, paradigms);
 
 
     assert (!paradigms.empty());
     for (auto& p : paradigms) {
-        if (p.GetWordForm(0) == _R("БЫТЬ")) {
+        if (p.GetWordFormUtf8(0) == "БЫТЬ") {
             std::string GramCodes = p.GetSrcAncode();
             CRusSemWord SemWord(-1, "БЫТЬ");
             uint64_t dummy = R.m_pData->GetRusGramTab()->GetAllGrammems(GramCodes.c_str());

@@ -66,8 +66,7 @@ bool EntryPage::validatePage() {
 
     m_Wizard->m_Paradigms.clear();
     if (const CLemmatizer* lemmatizer = translator()->GetRusLemmatizer()) {
-        std::string s8 = convert_from_utf8(entry_u8.c_str(), morphRussian);
-        lemmatizer->CreateParadigmCollection(true, s8, false, false, m_Wizard->m_Paradigms);
+        lemmatizer->CreateParadigmCollectionUtf8(true, entry_u8, false, false, m_Wizard->m_Paradigms);
     }
     return true;
 }
@@ -158,7 +157,7 @@ void TranslationsPage::initializePage() {
             if (!translator()->GetEngLemmatizer()->CreateParadigmFromID(pairs.GetId(k), prd)) {
                 continue;
             }
-            QString word = fromUtf8(prd.GetWordForm(0));
+            QString word = fromUtf8(prd.GetWordFormUtf8(0));
             if (m_List->findItems(word, Qt::MatchExactly).isEmpty()) {
                 m_List->addItem(word);
             }
@@ -197,7 +196,7 @@ void RefArticlesPage::initializePage() {
     for (auto id : m_Wizard->m_PerfectiveIds) {
         CFormInfo prd;
         if (translator()->GetRusLemmatizer()->CreateParadigmFromID(id, prd)) {
-            m_List->addItem(fromUtf8(convert_to_utf8(prd.GetWordForm(0), morphRussian)));
+            m_List->addItem(fromUtf8(prd.GetWordFormUtf8(0)));
         }
     }
 }

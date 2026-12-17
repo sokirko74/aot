@@ -368,7 +368,8 @@ void CEngSemStructure::RefineByNumeralMarks(int iEngNode)
 		return; // неизвестная помета
 //
 	std::vector<CFormInfo> paradigms;
-	helper.GetEngLemmatizer()->CreateParadigmCollection(true, engWord.m_Lemma, false, false, paradigms);
+	MakeUpperUtf8(engWord.m_Lemma);   //-- as before, when the lemmatizer uppercased its argument
+	helper.GetEngLemmatizer()->CreateParadigmCollectionUtf8(true, engWord.m_Lemma, false, false, paradigms);
 	
 	long pid = UnknownParadigmId;
 	for(auto& p: paradigms)
