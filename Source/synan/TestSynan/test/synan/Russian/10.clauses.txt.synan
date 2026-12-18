@@ -2225,6 +2225,47 @@
                                     }
                                 ],
                                 "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "!!!",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ТРИГРАМ",
+                                        "morph_info": "С ср,жр,мр,пр,тв,вн,дт,рд,им,ед,мн,; ",
+                                        "modified_grammems": "ср,жр,мр,пр,тв,вн,дт,рд,им,ед,мн,"
+                                    },
+                                    {
+                                        "lemma": "УДАЛИТЬ",
+                                        "morph_info": "Г дст,прш,мр,ед,; ",
+                                        "modified_grammems": "дст,прш,мр,ед,"
+                                    },
+                                    {
+                                        "lemma": "КР",
+                                        "morph_info": "С аббр,0,мр,зв,пр,тв,вн,дт,рд,им,ед,мн,; ",
+                                        "modified_grammems": "аббр,0,мр,зв,пр,тв,вн,дт,рд,им,ед,мн,"
+                                    },
+                                    {
+                                        "lemma": "ПРИЛАГАТЕЛЬНОЕ",
+                                        "morph_info": "С ср,вн,ед,; ",
+                                        "modified_grammems": "ср,вн,ед,"
+                                    },
+                                    {
+                                        "lemma": "ЗДОРОВО",
+                                        "morph_info": "МЕЖД ; ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРЯМ_ДОП",
+                                        "words": "удалил кр"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
                             }
                         ]
                     }

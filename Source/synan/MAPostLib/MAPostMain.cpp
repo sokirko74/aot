@@ -159,8 +159,7 @@ void CMAPost::Odnobuk()
 }
 
 /*
- 1. Если после слова нет знака препинания, тогда это слово не может междометием
- 2. Если перед словами "а" и "но" нет знака препиания и эти слов не начинают предложение,
+ Если перед словами "а" и "но" нет знака препиания и эти слов не начинают предложение,
 	тогда  они не могут быть союзами,
 
 
@@ -181,13 +180,6 @@ void CMAPost::Rule_Interjections()
                         W.KillHomonymOfPartOfSpeech(CONJ);
                     else
                         W.KillHomonymOfPartOfSpeech(PARTICLE);
-                }
-
-                if (W.HasPos(INTERJ))
-                {
-                    CLineIter next_it = NextNotSpace(it);
-                    if (next_it == m_Words.end() || !next_it->HasDes(OPun))
-                        W.KillHomonymOfPartOfSpeech(INTERJ);
                 }
             }
             bAfterPunctOrSentEnd = W.HasDes(OPun) || W.HasDes(OSentEnd);

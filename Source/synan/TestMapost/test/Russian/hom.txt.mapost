@@ -27,6 +27,7 @@
   конечно  81 7  RLE aa EXPR1 EXPR2 EXPR=конечно_1  + КОНЕЧНЫЙ * кач, КР_ПРИЛ но,од,ср,ед,
 ,  88 1  PUN 
 а  90 1  RLE aa EXPR1 EXPR2 EXPR=а_1  + А  СОЮЗ 
+  а  90 1  RLE aa EXPR1 EXPR2 EXPR=а_1  + А  МЕЖД 
 не  92 2  RLE aa EXPR1 EXPR2 EXPR=нет_1  + НЕ  ЧАСТ 
 плохо  95 5  RLE aa  + ПЛОХОЙ * кач, КР_ПРИЛ но,од,ср,ед,
   плохо  95 5  RLE aa  + ПЛОХО  Н 
