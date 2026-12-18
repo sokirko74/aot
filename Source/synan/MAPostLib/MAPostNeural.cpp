@@ -63,7 +63,8 @@ The model does not choose the gender of КОТОРЫЙ (котором: мр or 
 (19 of 35 right on the test split, "Перед началом, в котором"), the syntax checks it (ПРИДАТ_ОПР): the readings of
 КОТОРЫЙ that differ only by the gender are one class, their probabilities are summed and all of them are kept.
  A word is left as is if a rule chose its homonyms (m_bKeepHomonyms), if any of its gramcodes has no reading (a lemma changed by the rules: `КТО?` of a fixed
- collocation, a patronymic), if it is a part of an oborot or if it is not in the dictionary.
+ collocation, a patronymic), if it is a part of an oborot (except a word with a preposition homonym: "для" of "для+Р" or of
+"для того чтобы" is ДЛЯ or ДЛИТЬ, the model chooses it instead of StatData.txt) or if it is not in the dictionary.
 */
 void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
     const CAgramtab* gramtab = m_pRusGramTab;
@@ -128,10 +129,11 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
         std::vector<std::vector<std::vector<size_t>>> match(w.GetHomonymsCount());
         std::vector<bool> allowed(rs.size(), false);
         bool ok = true;
+        bool prep_word = w.GetHomonymByPOS(PREP) != -1;
         for (size_t h = 0; ok && h < w.GetHomonymsCount(); h++) {
             const CHomonym* pH = w.GetHomonym(h);
             const std::string& codes = pH->GetGramCodes();
-            if (codes.empty() || codes[0] == '?' || pH->IsIsOb() || pH->IsOb1() || pH->IsOb2()) {
+            if (codes.empty() || codes[0] == '?' || (!prep_word && (pH->IsIsOb() || pH->IsOb1() || pH->IsOb2()))) {
                 ok = false;
                 break;
             }
