@@ -9,17 +9,11 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
-
 #include "../SynCommonLib/Clause.h"
 #include "GerSynan.h"
 #include "GerWord.h"
 #include "GerGroup.h"
 
+#pragma warning(disable : 4786)
 
-
-#pragma warning(disable:4786) 
-
-
-
-
-#endif 
+#endif

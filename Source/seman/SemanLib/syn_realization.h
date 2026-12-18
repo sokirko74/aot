@@ -1,6 +1,7 @@
-#pragma once 
+#pragma once
 
-struct CSynRealization {
+struct CSynRealization
+{
     // предлоги
     std::vector<CRossInterp> m_Preps;
     // союзы (для отношений)
@@ -26,5 +27,4 @@ struct CSynRealization {
 
     // проверяет, приписан ли узлу предлог PrepNo
     bool HasThePrep(uint16_t UnitNo) const;
-
 };

@@ -3,13 +3,13 @@
 
 #include "synan/SynCommonLib/ThesaurusForSyntax.h"
 
-class CRusThesaurusForSyntax  : public  CThesaurusForSyntax 
+class CRusThesaurusForSyntax : public CThesaurusForSyntax
 {
 public:
-	CRusThesaurusForSyntax(const CSyntaxOpt* Opt);
-protected:
-	void AssignMainGroupsToModel(CGroups& model, const CInnerModel& piModel);
+    CRusThesaurusForSyntax(const CSyntaxOpt* Opt);
 
+protected:
+    void AssignMainGroupsToModel(CGroups& model, const CInnerModel& piModel);
 };
 
 #endif

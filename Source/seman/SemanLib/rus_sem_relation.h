@@ -1,13 +1,15 @@
-#pragma once 
+#pragma once
 
-struct COutputRelation {
+struct COutputRelation
+{
     std::string sem_rel;
     std::string syn_rel;
     std::string src;
     std::string trg;
 };
 
-class CRusSemRelation : public CSemRelation {
+class CRusSemRelation : public CSemRelation
+{
 public:
     // истина, что отношение не может проходить только над одной запятой (оно должно проходить еще над чем-то)
     bool m_CannotHaveOnlyCommaBetween;
@@ -27,6 +29,5 @@ public:
     // например, PROPERT обычно идет в прилашательное// а SUB в существительное
     bool m_bSemRelPOS;
 
-    CRusSemRelation(const CValency& v, long src_node, long trg_node,
-        std::string SyntacticRelation);
+    CRusSemRelation(const CValency& v, long src_node, long trg_node, std::string SyntacticRelation);
 };

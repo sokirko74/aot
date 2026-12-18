@@ -7,9 +7,11 @@
 
 #include <onnxruntime_cxx_api.h>
 
-namespace {
+namespace
+{
 
-std::unordered_map<std::string, int> read_list(const std::string& path) {
+std::unordered_map<std::string, int> read_list(const std::string& path)
+{
     std::ifstream inp(path);
     if (!inp)
         throw std::runtime_error("cannot open " + path);
@@ -21,7 +23,8 @@ std::unordered_map<std::string, int> read_list(const std::string& path) {
     return r;
 }
 
-std::vector<float> read_floats(const std::string& path, size_t count) {
+std::vector<float> read_floats(const std::string& path, size_t count)
+{
     std::ifstream inp(path, std::ios::binary);
     if (!inp)
         throw std::runtime_error("cannot open " + path);
@@ -32,17 +35,18 @@ std::vector<float> read_floats(const std::string& path, size_t count) {
     return r;
 }
 
-size_t json_int(const std::string& json, const std::string& key) {
+size_t json_int(const std::string& json, const std::string& key)
+{
     std::smatch m;
     if (!std::regex_search(json, m, std::regex("\"" + key + "\"\\s*:\\s*(\\d+)")))
         throw std::runtime_error("no " + key + " in model.json");
     return std::stoul(m[1]);
 }
 
-}  // namespace
+} // namespace
 
-
-struct CNeuralTagger::CImpl {
+struct CNeuralTagger::CImpl
+{
     Ort::Env m_Env{ORT_LOGGING_LEVEL_WARNING, "NeuralTagger"};
     std::unique_ptr<Ort::Session> m_Session;
 };
@@ -50,8 +54,8 @@ struct CNeuralTagger::CImpl {
 CNeuralTagger::CNeuralTagger() = default;
 CNeuralTagger::~CNeuralTagger() = default;
 
-
-void CNeuralTagger::Load(const std::string& dir, int threads) {
+void CNeuralTagger::Load(const std::string& dir, int threads)
+{
     std::ifstream js(dir + "/model.json");
     if (!js)
         throw std::runtime_error("cannot open " + dir + "/model.json");
@@ -73,9 +77,9 @@ void CNeuralTagger::Load(const std::string& dir, int threads) {
     m_pImpl->m_Session = std::make_unique<Ort::Session>(m_pImpl->m_Env, (dir + "/encoder.onnx").c_str(), opts);
 }
 
-
 std::vector<std::vector<float>> CNeuralTagger::Score(const std::vector<std::string>& words,
-                                                     const std::vector<std::vector<CCandidate>>& cands) const {
+                                                     const std::vector<std::vector<CCandidate>>& cands) const
+{
     std::vector<std::vector<float>> scores(words.size());
     if (!m_pImpl || !m_pImpl->m_Session)
         throw std::runtime_error("the neural tagger is not loaded");
@@ -93,11 +97,13 @@ std::vector<std::vector<float>> CNeuralTagger::Score(const std::vector<std::stri
     const float* wv = out[0].GetTensorData<float>();
 
     std::vector<float> c(m_Dim);
-    for (size_t i = 0; i < words.size(); i++) {
+    for (size_t i = 0; i < words.size(); i++)
+    {
         if (first[i] < 0 || i >= cands.size() || cands[i].empty())
             continue;
         const float* w = wv + first[i] * m_Dim;
-        for (auto& cand : cands[i]) {
+        for (auto& cand : cands[i])
+        {
             auto l = m_Lemmas.find(cand.m_Lemma);
             const float* le = m_LemmaEmb.data() + (l == m_Lemmas.end() ? 0 : l->second) * m_Dim;
             std::copy(le, le + m_Dim, c.begin());

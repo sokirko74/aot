@@ -39,7 +39,8 @@
 
 const int HISTORY_SIZE = 10;
 
-enum SearchTypeEnum {
+enum SearchTypeEnum
+{
     FindByLemma = 0,
     FindByGrammems,
     FindByUserName,
@@ -49,14 +50,17 @@ enum SearchTypeEnum {
     FindByParadigmNo
 };
 
-static void errorMessage(QWidget* parent, const QString& s) {
+static void errorMessage(QWidget* parent, const QString& s)
+{
     QMessageBox::critical(parent, "MorphWizard", s);
 }
 
-static std::string lemmaWithPrefixes(const MorphoWizard& wizard, const_lemma_iterator_t it, bool withAccents) {
+static std::string lemmaWithPrefixes(const MorphoWizard& wizard, const_lemma_iterator_t it, bool withAccents)
+{
     std::string lemma = withAccents ? wizard.get_lemm_string_with_accents(it) : wizard.get_lemm_string(it);
     std::string prefixSet = wizard.get_prefix_set(it);
-    if (!prefixSet.empty()) {
+    if (!prefixSet.empty())
+    {
         lemma = prefixSet + '|' + lemma;
     }
     MakeLower(lemma);
@@ -66,11 +70,13 @@ static std::string lemmaWithPrefixes(const MorphoWizard& wizard, const_lemma_ite
 //----------------------------------------------------------------------------
 // FoundParadigmsModel
 //----------------------------------------------------------------------------
-void FoundParadigmsModel::setRows(const MorphoWizard& wizard, const std::vector<lemma_iterator_t>& paradigms) {
+void FoundParadigmsModel::setRows(const MorphoWizard& wizard, const std::vector<lemma_iterator_t>& paradigms)
+{
     beginResetModel();
     m_Rows.clear();
     m_Rows.reserve(paradigms.size());
-    for (auto& it : paradigms) {
+    for (auto& it : paradigms)
+    {
         std::array<QString, ColumnsCount> row;
         row[ParadigmNoColumn] = QString("%1 (%2)").arg(it->second.m_FlexiaModelNo).arg(it->second.m_AccentModelNo);
         row[LemmaColumn] = fromUtf8(lemmaWithPrefixes(wizard, it, true));
@@ -81,45 +87,57 @@ void FoundParadigmsModel::setRows(const MorphoWizard& wizard, const std::vector<
     endResetModel();
 }
 
-void FoundParadigmsModel::clear() {
+void FoundParadigmsModel::clear()
+{
     beginResetModel();
     m_Rows.clear();
     endResetModel();
 }
 
-int FoundParadigmsModel::rowCount(const QModelIndex& parent) const {
+int FoundParadigmsModel::rowCount(const QModelIndex& parent) const
+{
     return parent.isValid() ? 0 : (int)m_Rows.size();
 }
 
-int FoundParadigmsModel::columnCount(const QModelIndex& parent) const {
+int FoundParadigmsModel::columnCount(const QModelIndex& parent) const
+{
     return parent.isValid() ? 0 : ColumnsCount;
 }
 
-QVariant FoundParadigmsModel::data(const QModelIndex& index, int role) const {
-    if (role != Qt::DisplayRole || !index.isValid() || index.row() >= (int)m_Rows.size()) {
+QVariant FoundParadigmsModel::data(const QModelIndex& index, int role) const
+{
+    if (role != Qt::DisplayRole || !index.isValid() || index.row() >= (int)m_Rows.size())
+    {
         return QVariant();
     }
     return m_Rows[index.row()][index.column()];
 }
 
-QVariant FoundParadigmsModel::headerData(int section, Qt::Orientation orientation, int role) const {
-    if (role != Qt::DisplayRole || orientation != Qt::Horizontal) {
+QVariant FoundParadigmsModel::headerData(int section, Qt::Orientation orientation, int role) const
+{
+    if (role != Qt::DisplayRole || orientation != Qt::Horizontal)
+    {
         return QVariant();
     }
-    switch (section) {
-        case ParadigmNoColumn: return "ParadigmNo";
-        case LemmaColumn: return "Lemma";
-        case GrammemsColumn: return "Grammems";
-        case TypeGrammemsColumn: return "Type";
+    switch (section)
+    {
+    case ParadigmNoColumn:
+        return "ParadigmNo";
+    case LemmaColumn:
+        return "Lemma";
+    case GrammemsColumn:
+        return "Grammems";
+    case TypeGrammemsColumn:
+        return "Type";
     }
     return QVariant();
 }
 
-
 //----------------------------------------------------------------------------
 // WizardView
 //----------------------------------------------------------------------------
-WizardView::WizardView(QMdiArea* mdiArea, const QString& mwzPath, const QString& userName, bool usePredict, QWidget* parent)
+WizardView::WizardView(QMdiArea* mdiArea, const QString& mwzPath, const QString& userName, bool usePredict,
+                       QWidget* parent)
     : QWidget(parent), m_FilePath(mwzPath), m_MdiArea(mdiArea)
 {
     m_Wizard = std::make_unique<MorphoWizard>();
@@ -127,7 +145,8 @@ WizardView::WizardView(QMdiArea* mdiArea, const QString& mwzPath, const QString&
         WizardProgressMeter meter(*m_Wizard);
         m_Wizard->load_wizard(toUtf8(mwzPath), toUtf8(userName), usePredict, false);
         // load_mrd_json ignores bCreatePrediction, the index is created only in pack()
-        if (usePredict) {
+        if (usePredict)
+        {
             meter.SetInfo("Creating prediction index...");
             m_Wizard->m_Predictor.CreateIndex();
         }
@@ -137,27 +156,34 @@ WizardView::WizardView(QMdiArea* mdiArea, const QString& mwzPath, const QString&
     updateTitle();
 }
 
-WizardView::~WizardView() {
+WizardView::~WizardView()
+{
     saveHistory();
-    for (auto& e : m_Editors) {
-        if (e) {
+    for (auto& e : m_Editors)
+    {
+        if (e)
+        {
             e->m_pParent = nullptr;
         }
     }
 }
 
-void WizardView::updateTitle() {
+void WizardView::updateTitle()
+{
     QString title = QFileInfo(m_FilePath).fileName();
-    if (m_Wizard->m_ReadOnly) {
+    if (m_Wizard->m_ReadOnly)
+    {
         title += " [read only]";
     }
-    if (m_Wizard->is_changed()) {
+    if (m_Wizard->is_changed())
+    {
         title += " *";
     }
     setWindowTitle(title);
 }
 
-void WizardView::createControls(bool readOnly) {
+void WizardView::createControls(bool readOnly)
+{
     auto mainLayout = new QVBoxLayout(this);
     auto splitter = new QSplitter(this);
 
@@ -182,15 +208,11 @@ void WizardView::createControls(bool readOnly) {
         auto line = new QHBoxLayout();
         m_SearchType = new QButtonGroup(this);
         const std::pair<const char*, int> types[] = {
-            { "lemma", FindByLemma },
-            { "pos+grammem", FindByGrammems },
-            { "user", FindByUserName },
-            { "word form", FindByWordForm },
-            { "gramcode", FindByGramCode },
-            { "accent model", FindByAccentModel },
-            { "paradigm no", FindByParadigmNo }
-        };
-        for (auto& [label, id] : types) {
+            {"lemma", FindByLemma},           {"pos+grammem", FindByGrammems}, {"user", FindByUserName},
+            {"word form", FindByWordForm},    {"gramcode", FindByGramCode},    {"accent model", FindByAccentModel},
+            {"paradigm no", FindByParadigmNo}};
+        for (auto& [label, id] : types)
+        {
             auto r = new QRadioButton(label, editBox);
             m_SearchType->addButton(r, id);
             line->addWidget(r);
@@ -244,7 +266,8 @@ void WizardView::createControls(bool readOnly) {
         m_PredictWhat->setToolTip("A new lemma; use '#' to separate a prefix, '|' to set prefixes of a new paradigm");
         line->addWidget(predictBtn);
         line->addWidget(m_PredictWhat, 1);
-        if (readOnly) {
+        if (readOnly)
+        {
             auto readOnlyLabel = new QLabel("READ ONLY", addBox);
             readOnlyLabel->setStyleSheet("QLabel { color: red; font-weight: bold; }");
             line->addWidget(readOnlyLabel);
@@ -277,7 +300,8 @@ void WizardView::createControls(bool readOnly) {
     m_PredictedList = new QTableWidget(0, 8, addBox);
     {
         // the column order is defined by TLemmPredictSortEnum
-        m_PredictedList->setHorizontalHeaderLabels({ "Grammems", "Type", "Source lemma", "Freq", "Innernumber", "ParadigmNo", "Prefix", "Forms Count" });
+        m_PredictedList->setHorizontalHeaderLabels(
+            {"Grammems", "Type", "Source lemma", "Freq", "Innernumber", "ParadigmNo", "Prefix", "Forms Count"});
         m_PredictedList->setColumnHidden((int)TLemmPredictSortEnum::Index, true);
         m_PredictedList->setSelectionBehavior(QAbstractItemView::SelectRows);
         m_PredictedList->setSelectionMode(QAbstractItemView::SingleSelection);
@@ -293,7 +317,8 @@ void WizardView::createControls(bool readOnly) {
         m_PredictedList->horizontalHeader()->setStretchLastSection(true);
         addLayout->addWidget(m_PredictedList, 1);
         connect(m_PredictedList, &QTableWidget::cellDoubleClicked, this, &WizardView::onAdd);
-        connect(m_PredictedList->horizontalHeader(), &QHeaderView::sectionClicked, this, &WizardView::onPredictedHeaderClicked);
+        connect(m_PredictedList->horizontalHeader(), &QHeaderView::sectionClicked, this,
+                &WizardView::onPredictedHeaderClicked);
     }
     {
         auto line = new QHBoxLayout();
@@ -322,33 +347,40 @@ void WizardView::createControls(bool readOnly) {
     m_FindWhat->setFocus();
 }
 
-void WizardView::echo(const QString& s) {
+void WizardView::echo(const QString& s)
+{
     m_Status->setPlainText(s);
 }
 
 //----------------------------------------------------------------------------
 // query history
 //----------------------------------------------------------------------------
-void WizardView::loadHistory() {
+void WizardView::loadHistory()
+{
     QSettings settings;
     m_LastQueries = settings.value("History").toStringList();
-    while (m_LastQueries.size() > HISTORY_SIZE) {
+    while (m_LastQueries.size() > HISTORY_SIZE)
+    {
         m_LastQueries.removeLast();
     }
 }
 
-void WizardView::saveHistory() const {
+void WizardView::saveHistory() const
+{
     QSettings settings;
     settings.setValue("History", m_LastQueries);
 }
 
-void WizardView::changeHistory(const QString& query) {
-    if (!m_LastQueries.isEmpty() && m_LastQueries.front() == query) {
+void WizardView::changeHistory(const QString& query)
+{
+    if (!m_LastQueries.isEmpty() && m_LastQueries.front() == query)
+    {
         return;
     }
     m_LastQueries.removeAll(query);
     m_LastQueries.push_front(query);
-    while (m_LastQueries.size() > HISTORY_SIZE) {
+    while (m_LastQueries.size() > HISTORY_SIZE)
+    {
         m_LastQueries.removeLast();
     }
     m_FindWhat->blockSignals(true);
@@ -361,121 +393,149 @@ void WizardView::changeHistory(const QString& query) {
 //----------------------------------------------------------------------------
 // find
 //----------------------------------------------------------------------------
-void WizardView::filterFoundParadigms() {
+void WizardView::filterFoundParadigms()
+{
     std::string flt_str = toUtf8(m_Filter->text().trimmed());
-    if (flt_str.empty()) {
+    if (flt_str.empty())
+    {
         return;
     }
-    if (isdigit((BYTE)flt_str[0])) {
-        if (strspn(flt_str.c_str(), "0123456789") != flt_str.length()) {
+    if (isdigit((BYTE)flt_str[0]))
+    {
+        if (strspn(flt_str.c_str(), "0123456789") != flt_str.length())
+        {
             errorMessage(this, "Bad format for paradigm No in filter");
             return;
         }
         size_t flexiaModel = atoi(flt_str.c_str());
-        if (flexiaModel >= m_Wizard->m_FlexiaModels.size()) {
+        if (flexiaModel >= m_Wizard->m_FlexiaModels.size())
+        {
             errorMessage(this, "Paradigm No in filter is too high ");
             return;
         }
         std::vector<lemma_iterator_t> filtered;
-        for (auto& p : m_FoundParadigms) {
-            if (p->second.m_FlexiaModelNo == flexiaModel) {
+        for (auto& p : m_FoundParadigms)
+        {
+            if (p->second.m_FlexiaModelNo == flexiaModel)
+            {
                 filtered.push_back(p);
             }
         }
         m_FoundParadigms = filtered;
     }
-    else {
-        if (!m_Wizard->Filter(flt_str, m_FoundParadigms)) {
+    else
+    {
+        if (!m_Wizard->Filter(flt_str, m_FoundParadigms))
+        {
             errorMessage(this, "Not valid filter!");
         }
     }
 }
 
-void WizardView::showFoundParadigms() {
+void WizardView::showFoundParadigms()
+{
     m_FoundModel->setRows(*m_Wizard, m_FoundParadigms);
     echo(QString("Found %1 paradigms").arg(m_FoundParadigms.size()));
 }
 
-void WizardView::onFind() {
-    try {
+void WizardView::onFind()
+{
+    try
+    {
         m_FoundModel->clear();
         m_FoundParadigms.clear();
         m_FindWhat->setFocus();
 
         QString find_what = m_FindWhat->currentText().trimmed();
-        if (find_what.isEmpty()) {
+        if (find_what.isEmpty())
+        {
             return;
         }
         changeHistory(find_what);
         std::string find_what_u8 = toUtf8(find_what);
 
         WizardProgressMeter meter(*m_Wizard);
-        switch (m_SearchType->checkedId()) {
-            case FindByLemma:
-                m_FoundParadigms = m_Wizard->find_lemm(find_what_u8, false);
-                break;
-            case FindByParadigmNo:
-                if (isdigit((BYTE)find_what_u8[0])) {
-                    m_Wizard->find_lemm_by_prdno(atoi(find_what_u8.c_str()), m_FoundParadigms);
-                }
-                break;
-            case FindByGrammems:
-                m_Wizard->find_lemm_by_grammem(find_what_u8, m_FoundParadigms);
-                break;
-            case FindByWordForm:
-                MakeUpper(find_what_u8);
-                m_FoundParadigms = m_Wizard->find_wordforms(find_what_u8);
-                break;
-            case FindByGramCode:
-                m_Wizard->find_ancodes(find_what_u8, m_FoundParadigms);
-                break;
-            case FindByUserName:
-                m_Wizard->find_lemm_by_user(find_what_u8, m_FoundParadigms);
-                break;
-            case FindByAccentModel:
-                if (isdigit((BYTE)find_what_u8[0])) {
-                    m_Wizard->find_lemm_by_accent_model(atoi(find_what_u8.c_str()), m_FoundParadigms);
-                }
-                break;
+        switch (m_SearchType->checkedId())
+        {
+        case FindByLemma:
+            m_FoundParadigms = m_Wizard->find_lemm(find_what_u8, false);
+            break;
+        case FindByParadigmNo:
+            if (isdigit((BYTE)find_what_u8[0]))
+            {
+                m_Wizard->find_lemm_by_prdno(atoi(find_what_u8.c_str()), m_FoundParadigms);
+            }
+            break;
+        case FindByGrammems:
+            m_Wizard->find_lemm_by_grammem(find_what_u8, m_FoundParadigms);
+            break;
+        case FindByWordForm:
+            MakeUpper(find_what_u8);
+            m_FoundParadigms = m_Wizard->find_wordforms(find_what_u8);
+            break;
+        case FindByGramCode:
+            m_Wizard->find_ancodes(find_what_u8, m_FoundParadigms);
+            break;
+        case FindByUserName:
+            m_Wizard->find_lemm_by_user(find_what_u8, m_FoundParadigms);
+            break;
+        case FindByAccentModel:
+            if (isdigit((BYTE)find_what_u8[0]))
+            {
+                m_Wizard->find_lemm_by_accent_model(atoi(find_what_u8.c_str()), m_FoundParadigms);
+            }
+            break;
         }
 
         filterFoundParadigms();
         showFoundParadigms();
     }
-    catch (std::exception& c) {
+    catch (std::exception& c)
+    {
         errorMessage(this, fromUtf8(c.what()));
     }
-    catch (...) {
+    catch (...)
+    {
         errorMessage(this, "Search failed");
     }
 }
 
-int WizardView::selectedFoundIndex() const {
+int WizardView::selectedFoundIndex() const
+{
     auto rows = m_FoundList->selectionModel()->selectedRows();
-    if (rows.isEmpty()) {
+    if (rows.isEmpty())
+    {
         return -1;
     }
     int index = rows.front().row();
     return index < (int)m_FoundParadigms.size() ? index : -1;
 }
 
-void WizardView::onFoundHeaderClicked(int column) {
-    if (column == FoundParadigmsModel::ParadigmNoColumn) {
+void WizardView::onFoundHeaderClicked(int column)
+{
+    if (column == FoundParadigmsModel::ParadigmNoColumn)
+    {
         std::stable_sort(m_FoundParadigms.begin(), m_FoundParadigms.end(),
-            [](const lemma_iterator_t& a, const lemma_iterator_t& b) { return a->second.m_FlexiaModelNo < b->second.m_FlexiaModelNo; });
+                         [](const lemma_iterator_t& a, const lemma_iterator_t& b) {
+                             return a->second.m_FlexiaModelNo < b->second.m_FlexiaModelNo;
+                         });
         showFoundParadigms();
     }
-    else if (column == FoundParadigmsModel::LemmaColumn) {
+    else if (column == FoundParadigmsModel::LemmaColumn)
+    {
         std::stable_sort(m_FoundParadigms.begin(), m_FoundParadigms.end(),
-            [](const lemma_iterator_t& a, const lemma_iterator_t& b) { return a->first < b->first; });
+                         [](const lemma_iterator_t& a, const lemma_iterator_t& b) { return a->first < b->first; });
         showFoundParadigms();
     }
 }
 
-void WizardView::onRemove() {
-    try {
+void WizardView::onRemove()
+{
+    try
+    {
         int index = selectedFoundIndex();
-        if (index == -1) {
+        if (index == -1)
+        {
             echo("No item selected");
             return;
         }
@@ -484,14 +544,17 @@ void WizardView::onRemove() {
         echo("Word removed");
         updateTitle();
     }
-    catch (std::exception& e) {
+    catch (std::exception& e)
+    {
         errorMessage(this, fromUtf8(e.what()));
     }
 }
 
-void WizardView::onEdit() {
+void WizardView::onEdit()
+{
     int index = selectedFoundIndex();
-    if (index == -1) {
+    if (index == -1)
+    {
         echo("No item selected");
         return;
     }
@@ -499,9 +562,11 @@ void WizardView::onEdit() {
     openExistingParadigm(m_FoundParadigms[index]);
 }
 
-void WizardView::onSetParadigmComments() {
+void WizardView::onSetParadigmComments()
+{
     int index = selectedFoundIndex();
-    if (index == -1) {
+    if (index == -1)
+    {
         errorMessage(this, "No item selected");
         echo("No item selected");
         return;
@@ -510,8 +575,9 @@ void WizardView::onSetParadigmComments() {
     std::string& comments = m_Wizard->m_FlexiaModels[modelNo].m_Comments;
     bool ok = false;
     QString s = QInputDialog::getText(this, "MorphWizard", QString("Input comments to paradigm No:%1").arg(modelNo),
-        QLineEdit::Normal, fromUtf8(comments), &ok);
-    if (ok && !m_Wizard->m_ReadOnly) {
+                                      QLineEdit::Normal, fromUtf8(comments), &ok);
+    if (ok && !m_Wizard->m_ReadOnly)
+    {
         comments = toUtf8(s);
     }
 }
@@ -519,38 +585,41 @@ void WizardView::onSetParadigmComments() {
 //----------------------------------------------------------------------------
 // predict and add
 //----------------------------------------------------------------------------
-void WizardView::onPredict() {
-    try {
+void WizardView::onPredict()
+{
+    try
+    {
         m_FoundModel->clear();
         m_PredictedList->setRowCount(0);
 
         QString predict_what = m_PredictWhat->text();
         std::string lemma = toUtf8(predict_what);
         qsizetype i = predict_what.indexOf('#');
-        if (i != -1) {
+        if (i != -1)
+        {
             QString prefix = predict_what.left(i);
             predict_what = predict_what.mid(i + 1);
             lemma = toUtf8(prefix + predict_what);
         }
 
-        if (!m_Wizard->find_lemm(lemma, false).empty()) {
+        if (!m_Wizard->find_lemm(lemma, false).empty())
+        {
             QMessageBox::information(this, "MorphWizard", "The dictionary contains already this word!");
         }
         m_LemmaToPredict = toUtf8(predict_what);
         m_PredictedParadigms = m_Wizard->m_Predictor.predict_lemm(
-            m_LemmaToPredict,
-            m_PredictSuffLength->value(),
-            m_MinimalFrequence->value(),
-            m_OnlyMainPartOfSpeeches->isChecked(),
-            (TLemmPredictSortEnum)m_SortPredictColumn);
+            m_LemmaToPredict, m_PredictSuffLength->value(), m_MinimalFrequence->value(),
+            m_OnlyMainPartOfSpeeches->isChecked(), (TLemmPredictSortEnum)m_SortPredictColumn);
 
-        if (m_PredictedParadigms.empty()) {
+        if (m_PredictedParadigms.empty())
+        {
             errorMessage(this, "No variants found");
             return;
         }
 
         m_PredictedList->setRowCount((int)m_PredictedParadigms.size());
-        for (size_t i = 0; i < m_PredictedParadigms.size(); i++) {
+        for (size_t i = 0; i < m_PredictedParadigms.size(); i++)
+        {
             const CPredictSuffix& S = m_PredictedParadigms[i];
             auto set = [this, i](TLemmPredictSortEnum column, const QString& s) {
                 m_PredictedList->setItem((int)i, (int)column, new QTableWidgetItem(s));
@@ -567,65 +636,82 @@ void WizardView::onPredict() {
         onFind();
         m_PredictWhat->setFocus();
     }
-    catch (std::exception& e) {
+    catch (std::exception& e)
+    {
         errorMessage(this, fromUtf8(e.what()));
     }
 }
 
-void WizardView::onPredictedHeaderClicked(int column) {
+void WizardView::onPredictedHeaderClicked(int column)
+{
     m_SortPredictColumn = column;
     onPredict();
 }
 
-void WizardView::openWindow(QWidget* w, QSize size) {
+void WizardView::openWindow(QWidget* w, QSize size)
+{
     QMdiSubWindow* sub = m_MdiArea->addSubWindow(w);
     sub->resize(size);
     w->show();
     m_MdiArea->setActiveSubWindow(sub);
 }
 
-SlfEditor* WizardView::newSlfEditor() {
+SlfEditor* WizardView::newSlfEditor()
+{
     return new SlfEditor(this);
 }
 
-void WizardView::registerEditor(SlfEditor* editor) {
+void WizardView::registerEditor(SlfEditor* editor)
+{
     m_Editors.push_back(editor);
 }
 
-void WizardView::unregisterEditor(SlfEditor* editor) {
+void WizardView::unregisterEditor(SlfEditor* editor)
+{
     m_Editors.erase(std::remove(m_Editors.begin(), m_Editors.end(), editor), m_Editors.end());
 }
 
-void WizardView::onAdd() {
-    try {
+void WizardView::onAdd()
+{
+    try
+    {
         auto rows = m_PredictedList->selectionModel()->selectedRows();
         QString predict_what = m_PredictWhat->text();
         auto editor = newSlfEditor();
-        if (rows.isEmpty()) {
+        if (rows.isEmpty())
+        {
             editor->m_ParadigmText = predict_what + " ";
         }
-        else {
+        else
+        {
             size_t ind = rows.front().row();
             const CPredictSuffix& predicted = m_PredictedParadigms[ind];
-            auto slf = m_Wizard->create_slf_for_lemm(m_LemmaToPredict, predicted.m_FlexiaModelNo, 50, predicted.m_NextFlexiaModels);
+            auto slf = m_Wizard->create_slf_for_lemm(m_LemmaToPredict, predicted.m_FlexiaModelNo, 50,
+                                                     predicted.m_NextFlexiaModels);
             editor->m_ParadigmText = fromUtf8(slf);
-            editor->m_CommonGrammems = fromUtf8(m_Wizard->get_grammem_string(m_PredictedParadigms[ind].m_SourceCommonAncode));
+            editor->m_CommonGrammems =
+                fromUtf8(m_Wizard->get_grammem_string(m_PredictedParadigms[ind].m_SourceCommonAncode));
             qsizetype i = predict_what.indexOf('|');
-            if (i != -1) {
+            if (i != -1)
+            {
                 editor->m_Prefixes = predict_what.left(i);
             }
         }
         editor->open();
         openWindow(editor, QSize(800, 600));
     }
-    catch (std::exception& e) {
+    catch (std::exception& e)
+    {
         echo(fromUtf8(e.what()));
     }
 }
 
-bool WizardView::openExistingParadigm(lemma_iterator_t it, bool runAccentWizard) {
-    try {
-        if (it == m_Wizard->m_LemmaToParadigm.end()) {
+bool WizardView::openExistingParadigm(lemma_iterator_t it, bool runAccentWizard)
+{
+    try
+    {
+        if (it == m_Wizard->m_LemmaToParadigm.end())
+        {
             return false;
         }
         std::string common_grammems, prefixes;
@@ -640,7 +726,8 @@ bool WizardView::openExistingParadigm(lemma_iterator_t it, bool runAccentWizard)
         openWindow(editor, QSize(800, 600));
         return true;
     }
-    catch (std::exception& e) {
+    catch (std::exception& e)
+    {
         echo(fromUtf8(e.what()));
     }
     return false;
@@ -649,14 +736,19 @@ bool WizardView::openExistingParadigm(lemma_iterator_t it, bool runAccentWizard)
 //----------------------------------------------------------------------------
 // saving and closing
 //----------------------------------------------------------------------------
-bool WizardView::isModified() const {
-    if (m_Wizard->is_changed()) {
+bool WizardView::isModified() const
+{
+    if (m_Wizard->is_changed())
+    {
         return true;
     }
-    for (auto& e : m_Editors) {
-        if (e) {
+    for (auto& e : m_Editors)
+    {
+        if (e)
+        {
             e->updateData();
-            if (e->isModified()) {
+            if (e->isModified())
+            {
                 return true;
             }
         }
@@ -664,16 +756,20 @@ bool WizardView::isModified() const {
     return false;
 }
 
-bool WizardView::save() {
-    if (m_Wizard->m_ReadOnly) {
+bool WizardView::save()
+{
+    if (m_Wizard->m_ReadOnly)
+    {
         QMessageBox::information(this, "MorphWizard", "Wizard is readonly, cannot be saved");
         return true;
     }
-    try {
+    try
+    {
         WizardProgressMeter meter(*m_Wizard);
         m_Wizard->save_mrd();
     }
-    catch (std::exception& e) {
+    catch (std::exception& e)
+    {
         errorMessage(this, fromUtf8(e.what()));
         return false;
     }
@@ -681,69 +777,91 @@ bool WizardView::save() {
     return true;
 }
 
-bool WizardView::saveModified() {
+bool WizardView::saveModified()
+{
     QStringList modifiedLemmas;
-    for (auto& e : m_Editors) {
-        if (e) {
+    for (auto& e : m_Editors)
+    {
+        if (e)
+        {
             e->updateData();
-            if (e->isModified()) {
+            if (e->isModified())
+            {
                 modifiedLemmas << fromUtf8(e->getLemma());
             }
         }
     }
     bool hasModifiedSlf = !modifiedLemmas.isEmpty();
-    if (!hasModifiedSlf && !m_Wizard->is_changed()) {
+    if (!hasModifiedSlf && !m_Wizard->is_changed())
+    {
         return true;
     }
 
     QString msg;
-    if (hasModifiedSlf) {
+    if (hasModifiedSlf)
+    {
         msg = windowTitle() + "\n\nSave all ";
-        if (m_Wizard->is_changed()) {
+        if (m_Wizard->is_changed())
+        {
             msg += "changes\nincluding ";
         }
         msg += "revised paradigms:\n\n" + modifiedLemmas.join(",\n") + "?";
     }
-    else {
+    else
+    {
         msg = windowTitle() + "\n\nSave all changes?";
     }
     auto rn = QMessageBox::question(this, "MorphWizard", msg, QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel);
-    if (rn == QMessageBox::Cancel) {
+    if (rn == QMessageBox::Cancel)
+    {
         return false;
     }
-    if (rn == QMessageBox::Yes) {
-        if (hasModifiedSlf) {
-            for (auto& e : m_Editors) {
-                if (e) {
+    if (rn == QMessageBox::Yes)
+    {
+        if (hasModifiedSlf)
+        {
+            for (auto& e : m_Editors)
+            {
+                if (e)
+                {
                     e->saveModified();
                 }
             }
         }
-        if (!save()) {
+        if (!save())
+        {
             return false;
         }
     }
     return true;
 }
 
-void WizardView::closeEvent(QCloseEvent* event) {
-    if (!saveModified()) {
+void WizardView::closeEvent(QCloseEvent* event)
+{
+    if (!saveModified())
+    {
         event->ignore();
         return;
     }
     // close all windows of this dictionary without questions
     auto editors = m_Editors;
-    for (auto& e : editors) {
-        if (e) {
+    for (auto& e : editors)
+    {
+        if (e)
+        {
             e->m_bShouldBeClosed = true;
-            if (auto sub = qobject_cast<QMdiSubWindow*>(e->parentWidget())) {
+            if (auto sub = qobject_cast<QMdiSubWindow*>(e->parentWidget()))
+            {
                 sub->close();
             }
         }
     }
-    for (auto& w : m_ChildWindows) {
-        if (w) {
-            if (auto sub = qobject_cast<QMdiSubWindow*>(w->parentWidget())) {
+    for (auto& w : m_ChildWindows)
+    {
+        if (w)
+        {
+            if (auto sub = qobject_cast<QMdiSubWindow*>(w->parentWidget()))
+            {
                 sub->close();
             }
         }
@@ -754,25 +872,33 @@ void WizardView::closeEvent(QCloseEvent* event) {
 //----------------------------------------------------------------------------
 // accent wizard
 //----------------------------------------------------------------------------
-void WizardView::onToolsAccentWizard() {
+void WizardView::onToolsAccentWizard()
+{
     AccentWizardDialog dlg(*m_Wizard, this);
-    if (dlg.exec() == QDialog::Accepted) {
+    if (dlg.exec() == QDialog::Accepted)
+    {
         m_PartialAccentedPara = !dlg.allNonaccentedPara();
         onNextNonAccentedPara();
     }
 }
 
-void WizardView::onNextNonAccentedPara() {
-    if (!openExistingParadigm(findNonAccentedPara(m_PartialAccentedPara), true)) {
+void WizardView::onNextNonAccentedPara()
+{
+    if (!openExistingParadigm(findNonAccentedPara(m_PartialAccentedPara), true))
+    {
         echo("No more paradigms without accents");
     }
 }
 
-lemma_iterator_t WizardView::findNonAccentedPara(bool partialAccentedPara) {
+lemma_iterator_t WizardView::findNonAccentedPara(bool partialAccentedPara)
+{
     auto it = m_Wizard->m_LemmaToParadigm.begin();
-    for (; it != m_Wizard->m_LemmaToParadigm.end(); it++) {
-        if (m_Wizard->HasUnknownAccents(it)) {
-            if (m_Wizard->IsPartialAccented(it) || !partialAccentedPara) {
+    for (; it != m_Wizard->m_LemmaToParadigm.end(); it++)
+    {
+        if (m_Wizard->HasUnknownAccents(it))
+        {
+            if (m_Wizard->IsPartialAccented(it) || !partialAccentedPara)
+            {
                 return it;
             }
         }
@@ -783,33 +909,44 @@ lemma_iterator_t WizardView::findNonAccentedPara(bool partialAccentedPara) {
 //----------------------------------------------------------------------------
 // tools
 //----------------------------------------------------------------------------
-void WizardView::onToolsSaveListFile() {
-    QString path = QFileDialog::getSaveFileName(this, "Save current list of words", "wordlist.txt", "Text files (*.txt);;All files (*)");
-    if (path.isEmpty()) {
+void WizardView::onToolsSaveListFile()
+{
+    QString path = QFileDialog::getSaveFileName(this, "Save current list of words", "wordlist.txt",
+                                                "Text files (*.txt);;All files (*)");
+    if (path.isEmpty())
+    {
         return;
     }
     FILE* fp = openFile(path, "wb");
-    if (!fp) {
+    if (!fp)
+    {
         errorMessage(this, "Cannot open file " + path);
         return;
     }
-    for (auto& p : m_FoundParadigms) {
+    for (auto& p : m_FoundParadigms)
+    {
         std::string lemma = lemmaWithPrefixes(*m_Wizard, p, true);
         std::string common_grams = "* " + m_Wizard->get_grammem_string(p->second.GetCommonAncodeCopy());
-        std::string s = lemma + ";" + common_grams + ";" + m_Wizard->get_pos_string(p) + " " + m_Wizard->get_grammem_string(p);
+        std::string s =
+            lemma + ";" + common_grams + ";" + m_Wizard->get_pos_string(p) + " " + m_Wizard->get_grammem_string(p);
         fprintf(fp, "%s\n", s.c_str());
     }
     fclose(fp);
 }
 
-void WizardView::onToolsExport() {
-    QString path = QFileDialog::getSaveFileName(this, "Paradigm Export", "paradigms.slf", "Slf files (*.slf);;All files (*)");
-    if (path.isEmpty()) {
+void WizardView::onToolsExport()
+{
+    QString path =
+        QFileDialog::getSaveFileName(this, "Paradigm Export", "paradigms.slf", "Slf files (*.slf);;All files (*)");
+    if (path.isEmpty())
+    {
         return;
     }
-    try {
+    try
+    {
         FILE* fp = openFile(path, "wb");
-        if (!fp) {
+        if (!fp)
+        {
             errorMessage(this, "Cannot open file " + path);
             return;
         }
@@ -819,16 +956,20 @@ void WizardView::onToolsExport() {
             meter.SetInfo(toUtf8("Exporting " + path + "...").c_str());
 
             m_Wizard->set_to_delete_false();
-            for (auto& p : m_FoundParadigms) {
+            for (auto& p : m_FoundParadigms)
+            {
                 CDumpParadigm P(m_Wizard.get());
                 P.m_SlfStr = m_Wizard->get_slf_string(p, P.m_TypeGrammemsStr, P.m_PrefixesStr, 50);
-                if (p->second.m_PrefixSetNo != UnknownPrefixSetNo) {
+                if (p->second.m_PrefixSetNo != UnknownPrefixSetNo)
+                {
                     P.m_PrefixesStr = m_Wizard->get_prefix_set(p);
                 }
-                if (!p->second.GetCommonAncodeCopy().empty()) {
+                if (!p->second.GetCommonAncodeCopy().empty())
+                {
                     P.m_TypeGrammemsStr = m_Wizard->get_grammem_string(p->second.GetCommonAncodeCopy());
                 }
-                if (p->second.m_SessionNo != UnknownSessionNo) {
+                if (p->second.m_SessionNo != UnknownSessionNo)
+                {
                     P.m_Session = m_Wizard->get_session(p->second.m_SessionNo);
                 }
                 std::string s = P.ToString();
@@ -839,20 +980,24 @@ void WizardView::onToolsExport() {
         }
         fclose(fp);
 
-        if (QMessageBox::question(this, "MorphWizard", "Delete all exported paradigms?") == QMessageBox::Yes) {
+        if (QMessageBox::question(this, "MorphWizard", "Delete all exported paradigms?") == QMessageBox::Yes)
+        {
             m_Wizard->delete_checked_lemms();
             onFind();
             updateTitle();
         }
     }
-    catch (std::exception& e) {
+    catch (std::exception& e)
+    {
         errorMessage(this, "Some error has occurred: " + fromUtf8(e.what()));
     }
 }
 
-void WizardView::onToolsImport() {
+void WizardView::onToolsImport()
+{
     QString path = QFileDialog::getOpenFileName(this, "Paradigm Import", "", "Slf files (*.slf);;All files (*)");
-    if (path.isEmpty()) {
+    if (path.isEmpty())
+    {
         return;
     }
     QMessageBox ask(QMessageBox::Question, "MorphWizard", "Test the file or import it?", QMessageBox::NoButton, this);
@@ -860,7 +1005,8 @@ void WizardView::onToolsImport() {
     auto importBtn = ask.addButton("Import", QMessageBox::AcceptRole);
     ask.addButton(QMessageBox::Cancel);
     ask.exec();
-    if (ask.clickedButton() != testBtn && ask.clickedButton() != importBtn) {
+    if (ask.clickedButton() != testBtn && ask.clickedButton() != importBtn)
+    {
         return;
     }
     bool bTestMode = ask.clickedButton() == testBtn;
@@ -868,9 +1014,11 @@ void WizardView::onToolsImport() {
     std::string pathUtf8 = toUtf8(path);
     int line_no = 0;
     m_Wizard->m_bFullTrace = false;
-    try {
+    try
+    {
         FILE* fp = openFile(path, "rb");
-        if (!fp) {
+        if (!fp)
+        {
             throw CExpc("Cannot open file");
         }
         LOGI << "import file " << pathUtf8;
@@ -884,57 +1032,77 @@ void WizardView::onToolsImport() {
 
             bool bError;
             CDumpParadigm P(m_Wizard.get());
-            while (P.ReadNextParadigmFromFile(fp, line_no, bError, errors)) {
-                if (bError) {
+            while (P.ReadNextParadigmFromFile(fp, line_no, bError, errors))
+            {
+                if (bError)
+                {
                     continue;
                 }
                 int line_no_err = 0;
                 paradigmCount++;
-                try {
-                    if (bTestMode) {
+                try
+                {
+                    if (bTestMode)
+                    {
                         m_Wizard->check_slf(P.m_SlfStr, line_no_err);
                     }
-                    else {
+                    else
+                    {
                         uint16_t SessionNo = m_Wizard->RegisterSession(P.m_Session);
-                        m_Wizard->add_lemma_to_dict(P.m_SlfStr, P.m_TypeGrammemsStr, P.m_PrefixesStr, line_no_err, SessionNo);
+                        m_Wizard->add_lemma_to_dict(P.m_SlfStr, P.m_TypeGrammemsStr, P.m_PrefixesStr, line_no_err,
+                                                    SessionNo);
                     }
                     meter.SetFilePos();
                 }
-                catch (std::exception& c) {
+                catch (std::exception& c)
+                {
                     errors += Format("%s (%s:%i) \n", c.what(), pathUtf8.c_str(), P.m_FirstSlfLineNo + line_no_err);
                 }
             }
         }
         fclose(fp);
 
-        if (!errors.empty()) {
+        if (!errors.empty())
+        {
             QString errorFile = QFileInfo(path).path() + "/" + QFileInfo(path).completeBaseName() + ".err";
             FILE* errFp = openFile(errorFile, "wb");
-            if (errFp) {
+            if (errFp)
+            {
                 fwrite(errors.data(), 1, errors.size(), errFp);
                 fclose(errFp);
                 errorMessage(this, "Errors were written to file " + errorFile);
             }
-            else {
+            else
+            {
                 errorMessage(this, "Cannot write errors to " + errorFile);
             }
         }
-        else {
-            QMessageBox::information(this, "Confirmation", QString("Successfully %1 %2 paradigms from \"%3\"")
-                .arg(bTestMode ? "tested" : "imported").arg(paradigmCount).arg(path));
+        else
+        {
+            QMessageBox::information(this, "Confirmation",
+                                     QString("Successfully %1 %2 paradigms from \"%3\"")
+                                         .arg(bTestMode ? "tested" : "imported")
+                                         .arg(paradigmCount)
+                                         .arg(path));
         }
     }
-    catch (std::exception& e) {
-        errorMessage(this, QString("Some error has occurred (file=%1, line=%2): %3").arg(path).arg(line_no).arg(fromUtf8(e.what())));
+    catch (std::exception& e)
+    {
+        errorMessage(
+            this,
+            QString("Some error has occurred (file=%1, line=%2): %3").arg(path).arg(line_no).arg(fromUtf8(e.what())));
     }
     m_Wizard->m_bFullTrace = true;
     updateTitle();
 }
 
 //  Finds words by a list in a file. Each line has the format <Lemma>;<TypeGrammems>;<MorphPattern>
-void WizardView::onToolsSelectByFile() {
-    QString path = QFileDialog::getOpenFileName(this, "Find paradigms by list of words", "", "Text files (*.txt);;All files (*)");
-    if (path.isEmpty()) {
+void WizardView::onToolsSelectByFile()
+{
+    QString path =
+        QFileDialog::getOpenFileName(this, "Find paradigms by list of words", "", "Text files (*.txt);;All files (*)");
+    if (path.isEmpty())
+    {
         return;
     }
 #ifdef _WIN32
@@ -942,21 +1110,26 @@ void WizardView::onToolsSelectByFile() {
 #else
     std::ifstream inp(QFile::encodeName(path).toStdString());
 #endif
-    if (!inp.is_open()) {
+    if (!inp.is_open())
+    {
         errorMessage(this, "Cannot open file " + path);
         return;
     }
     std::string strNotFound;
     m_FoundParadigms.clear();
     std::string line;
-    while (std::getline(inp, line)) {
+    while (std::getline(inp, line))
+    {
         Trim(line);
-        if (line.empty()) {
+        if (line.empty())
+        {
             continue;
         }
         auto items = split_string(line, ';');
-        if (items.size() != 3) {
-            errorMessage(this, "cannot get lemma from " + fromUtf8(line) + "; The format should be <Lemma>;<TypeGrammems>;<MorphPattern>");
+        if (items.size() != 3)
+        {
+            errorMessage(this, "cannot get lemma from " + fromUtf8(line) +
+                                   "; The format should be <Lemma>;<TypeGrammems>;<MorphPattern>");
             break;
         }
         std::string lemma = items[0];
@@ -966,9 +1139,11 @@ void WizardView::onToolsSelectByFile() {
 
         std::string typeAncode;
         Trim(grams);
-        if (grams != "*") {
+        if (grams != "*")
+        {
             typeAncode = m_Wizard->m_pGramTab->GetFirstAncodeByPattern(grams);
-            if (typeAncode.empty()) {
+            if (typeAncode.empty())
+            {
                 errorMessage(this, "cannot process type grammems " + fromUtf8(grams));
                 break;
             }
@@ -976,34 +1151,40 @@ void WizardView::onToolsSelectByFile() {
 
         Trim(posStr);
         std::string firstCode = m_Wizard->m_pGramTab->GetFirstAncodeByPattern(posStr);
-        if (firstCode.empty()) {
+        if (firstCode.empty())
+        {
             errorMessage(this, "cannot process morph. pattern " + fromUtf8(posStr));
             break;
         }
 
         MakeUpper(lemma);
         bool bFound = false;
-        for (auto& r : m_Wizard->find_lemm(lemma, true)) {
+        for (auto& r : m_Wizard->find_lemm(lemma, true))
+        {
             std::string str_pos = m_Wizard->m_FlexiaModels[r->second.m_FlexiaModelNo].get_first_code();
-            if (r->second.GetCommonAncodeCopy() == typeAncode && firstCode == str_pos
-                && std::find(m_FoundParadigms.begin(), m_FoundParadigms.end(), r) == m_FoundParadigms.end()) {
+            if (r->second.GetCommonAncodeCopy() == typeAncode && firstCode == str_pos &&
+                std::find(m_FoundParadigms.begin(), m_FoundParadigms.end(), r) == m_FoundParadigms.end())
+            {
                 m_FoundParadigms.push_back(r);
                 bFound = true;
             }
         }
-        if (!bFound) {
+        if (!bFound)
+        {
             strNotFound += "Not found: " + line + "\n";
         }
     }
 
     filterFoundParadigms();
     showFoundParadigms();
-    if (!strNotFound.empty()) {
+    if (!strNotFound.empty())
+    {
         echo(fromUtf8(strNotFound));
     }
 }
 
-void WizardView::onToolsPack() {
+void WizardView::onToolsPack()
+{
     {
         WizardProgressMeter meter(*m_Wizard);
         meter.SetInfo("Packing...");
@@ -1015,8 +1196,10 @@ void WizardView::onToolsPack() {
     QMessageBox::information(this, "MorphWizard", "Packing is finished!");
 }
 
-void WizardView::onToolsSetParaNo() {
-    if (m_FoundParadigms.empty()) {
+void WizardView::onToolsSetParaNo()
+{
+    if (m_FoundParadigms.empty())
+    {
         errorMessage(this, "Cannot set paradigm No to an empty found list");
         return;
     }
@@ -1024,87 +1207,112 @@ void WizardView::onToolsSetParaNo() {
     int paradigmNo = index == -1 ? 0 : m_FoundParadigms[index]->second.m_FlexiaModelNo;
     bool ok = false;
     paradigmNo = QInputDialog::getInt(this, "MorphWizard", "Input paradigm No:", paradigmNo, 0, 0xffff, 1, &ok);
-    if (!ok) {
+    if (!ok)
+    {
         return;
     }
-    if (paradigmNo >= (int)m_Wizard->m_FlexiaModels.size()) {
+    if (paradigmNo >= (int)m_Wizard->m_FlexiaModels.size())
+    {
         errorMessage(this, QString("Paradigm no %1 is not found").arg(paradigmNo));
         return;
     }
-    if (QMessageBox::question(this, "MorphWizard",
-        QString("The program ascribes all found words to paradigm %1 . Continue?").arg(paradigmNo),
-        QMessageBox::Ok | QMessageBox::Cancel) != QMessageBox::Ok) {
+    if (QMessageBox::question(
+            this, "MorphWizard",
+            QString("The program ascribes all found words to paradigm %1 . Continue?").arg(paradigmNo),
+            QMessageBox::Ok | QMessageBox::Cancel) != QMessageBox::Ok)
+    {
         return;
     }
 
     const CFlexiaModel& new_par = m_Wizard->m_FlexiaModels[paradigmNo];
     std::string new_flexia = new_par.get_first_flex();
     size_t errorsCount = 0;
-    for (auto& p : m_FoundParadigms) {
-        if (p->second.m_FlexiaModelNo == paradigmNo) {
+    for (auto& p : m_FoundParadigms)
+    {
+        if (p->second.m_FlexiaModelNo == paradigmNo)
+        {
             continue;
         }
         std::string lemma = m_Wizard->get_lemm_string(p);
-        if (lemma.length() >= new_flexia.length() && lemma.substr(lemma.length() - new_flexia.length()) == new_flexia) {
+        if (lemma.length() >= new_flexia.length() && lemma.substr(lemma.length() - new_flexia.length()) == new_flexia)
+        {
             m_Wizard->change_prd_info(p->second, lemma, (uint16_t)paradigmNo, UnknownAccentModelNo, true);
         }
-        else {
+        else
+        {
             errorsCount++;
         }
     }
-    if (errorsCount > 0) {
+    if (errorsCount > 0)
+    {
         errorMessage(this, QString("This last operation cannot change lemma in %1 cases.").arg(errorsCount));
     }
     showFoundParadigms();
     updateTitle();
 }
 
-void WizardView::onToolsSetAccentModelNo() {
-    if (m_FoundParadigms.empty()) {
+void WizardView::onToolsSetAccentModelNo()
+{
+    if (m_FoundParadigms.empty())
+    {
         errorMessage(this, "Cannot set accent model to an empty found list");
         return;
     }
     int index = selectedFoundIndex();
     int accentModelNo = index == -1 ? 0 : m_FoundParadigms[index]->second.m_AccentModelNo;
     bool ok = false;
-    accentModelNo = QInputDialog::getInt(this, "MorphWizard", "Input accent model No:", accentModelNo, 0, 0xffff, 1, &ok);
-    if (!ok) {
+    accentModelNo =
+        QInputDialog::getInt(this, "MorphWizard", "Input accent model No:", accentModelNo, 0, 0xffff, 1, &ok);
+    if (!ok)
+    {
         return;
     }
-    if (accentModelNo >= (int)m_Wizard->m_AccentModels.size()) {
+    if (accentModelNo >= (int)m_Wizard->m_AccentModels.size())
+    {
         errorMessage(this, QString("accent model no %1 is not found").arg(accentModelNo));
         return;
     }
     std::set<std::pair<uint16_t, uint16_t>> flexia_model_to_accent_model;
-    for (auto const& p : m_Wizard->m_LemmaToParadigm) {
-        flexia_model_to_accent_model.insert({ p.second.m_FlexiaModelNo, p.second.m_AccentModelNo });
+    for (auto const& p : m_Wizard->m_LemmaToParadigm)
+    {
+        flexia_model_to_accent_model.insert({p.second.m_FlexiaModelNo, p.second.m_AccentModelNo});
     }
-    for (auto const& p : m_FoundParadigms) {
+    for (auto const& p : m_FoundParadigms)
+    {
         auto flexia_model_no = p->second.m_FlexiaModelNo;
-        if (flexia_model_to_accent_model.find({ flexia_model_no, (uint16_t)accentModelNo }) == flexia_model_to_accent_model.end()) {
+        if (flexia_model_to_accent_model.find({flexia_model_no, (uint16_t)accentModelNo}) ==
+            flexia_model_to_accent_model.end())
+        {
             errorMessage(this, QString("This operation would set accent model no %1 to a word with flexia model no %2, "
-                "this association is unknown. The operation was canceled ").arg(accentModelNo).arg(flexia_model_no));
+                                       "this association is unknown. The operation was canceled ")
+                                   .arg(accentModelNo)
+                                   .arg(flexia_model_no));
             return;
         }
     }
-    if (QMessageBox::question(this, "MorphWizard",
-        QString("The program ascribes all found words to accent model %1 . Continue?").arg(accentModelNo),
-        QMessageBox::Ok | QMessageBox::Cancel) != QMessageBox::Ok) {
+    if (QMessageBox::question(
+            this, "MorphWizard",
+            QString("The program ascribes all found words to accent model %1 . Continue?").arg(accentModelNo),
+            QMessageBox::Ok | QMessageBox::Cancel) != QMessageBox::Ok)
+    {
         return;
     }
-    for (auto& p : m_FoundParadigms) {
+    for (auto& p : m_FoundParadigms)
+    {
         p->second.m_AccentModelNo = (uint16_t)accentModelNo;
     }
     showFoundParadigms();
 }
 
-void WizardView::onToolsShowParadigmDifferences() {
+void WizardView::onToolsShowParadigmDifferences()
+{
     auto w = new ParadigmDiffView(this);
     m_ChildWindows.push_back(w);
     openWindow(w, QSize(700, 450));
 }
 
-void WizardView::onToolsShowAccentDifferences() {
+void WizardView::onToolsShowAccentDifferences()
+{
     auto w = new AccentModelDiffView(this);
     m_ChildWindows.push_back(w);
     openWindow(w, QSize(700, 450));

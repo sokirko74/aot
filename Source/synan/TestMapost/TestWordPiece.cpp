@@ -8,8 +8,10 @@
 #include <iostream>
 #include <sstream>
 
-int main(int argc, const char** argv) {
-    if (argc != 4) {
+int main(int argc, const char** argv)
+{
+    if (argc != 4)
+    {
         std::cerr << "TestWordPiece vocab.txt input.txt output.txt\n";
         return 1;
     }
@@ -18,7 +20,8 @@ int main(int argc, const char** argv) {
     std::ifstream inp(argv[2]);
     std::ofstream out(argv[3]);
     std::string line;
-    while (std::getline(inp, line)) {
+    while (std::getline(inp, line))
+    {
         std::vector<std::string> words;
         std::stringstream ss(line);
         std::string w;

@@ -17,7 +17,8 @@ class RossDictionary;
 
 // a hierarchy of semantic relations or features, read from the article and checked
 // (CHierarchyHolder reads it in the semantic analysis)
-struct HierarchyGraph {
+struct HierarchyGraph
+{
     std::vector<std::string> m_Nodes;
     // (upper, lower)
     std::vector<std::pair<std::string, std::string>> m_Relations;
@@ -37,7 +38,8 @@ private:
 bool isHierarchyEntry(const RossDictionary* dict, uint16_t unitNo, CHierarchyEnum& type);
 
 // shows the hierarchy as a tree (CHierarchyDoc + CHierarchyView in the MFC version)
-class HierarchyWindow : public QWidget {
+class HierarchyWindow : public QWidget
+{
     Q_OBJECT
 public:
     HierarchyWindow(RossDictionary* dict, CHierarchyEnum type, QWidget* parent = nullptr);
@@ -54,6 +56,7 @@ private:
     QListWidget* m_Problems;
 
     uint16_t unitNo() const;
-    void addSubtree(const HierarchyGraph& graph, const std::string& node, QTreeWidgetItem* parent, std::vector<std::string>& path);
+    void addSubtree(const HierarchyGraph& graph, const std::string& node, QTreeWidgetItem* parent,
+                    std::vector<std::string>& path);
     void openArticle();
 };

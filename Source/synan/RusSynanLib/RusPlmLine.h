@@ -5,10 +5,4 @@
 #pragma once
 #include "synan/SynCommonLib/SynPlmLine.h"
 
-const std::unordered_set<std::string> g_BigNumerals  = { 
-												"МИЛЛИОН", 
-												"МИЛЛИАРД",
-												"ТРИЛЛИОН",
-												"КВАДРИЛЛИОН",
-												"ТЫСЯЧА"
-												};
+const std::unordered_set<std::string> g_BigNumerals = {"МИЛЛИОН", "МИЛЛИАРД", "ТРИЛЛИОН", "КВАДРИЛЛИОН", "ТЫСЯЧА"};

@@ -18,15 +18,15 @@
 // ChangeAllDialog
 //----------------------------------------------------------------------------
 ChangeAllDialog::ChangeAllDialog(const MorphoWizard& wizard, const std::vector<lemma_iterator_t>& found_paradigms,
-    uint16_t oldAccentModelNo, uint16_t newAccentModelNo, QWidget* parent)
-    : QDialog(parent), m_wizard(wizard), m_found_paradigms(found_paradigms),
-    m_oldAccentModelNo(oldAccentModelNo), m_newAccentModelNo(newAccentModelNo)
+                                 uint16_t oldAccentModelNo, uint16_t newAccentModelNo, QWidget* parent)
+    : QDialog(parent), m_wizard(wizard), m_found_paradigms(found_paradigms), m_oldAccentModelNo(oldAccentModelNo),
+      m_newAccentModelNo(newAccentModelNo)
 {
     setWindowTitle("Change All Paradigms");
     auto layout = new QVBoxLayout(this);
 
     m_list = new QTableWidget(0, 2, this);
-    m_list->setHorizontalHeaderLabels({ "Model No", "Paradigms" });
+    m_list->setHorizontalHeaderLabels({"Model No", "Paradigms"});
     m_list->horizontalHeader()->setStretchLastSection(true);
     m_list->verticalHeader()->hide();
     m_list->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -44,8 +44,9 @@ ChangeAllDialog::ChangeAllDialog(const MorphoWizard& wizard, const std::vector<l
     auto accentsBox = new QGroupBox("Set Accents", this);
     auto accentsLayout = new QVBoxLayout(accentsBox);
     auto accentsGroup = new QButtonGroup(this);
-    const char* accentLabels[3] = { "Keep old accents", "Fill nonaccented wordforms", "Use new accents" };
-    for (int i = 0; i < 3; ++i) {
+    const char* accentLabels[3] = {"Keep old accents", "Fill nonaccented wordforms", "Use new accents"};
+    for (int i = 0; i < 3; ++i)
+    {
         m_accentRadio[i] = new QRadioButton(accentLabels[i], accentsBox);
         accentsGroup->addButton(m_accentRadio[i], i);
         accentsLayout->addWidget(m_accentRadio[i]);
@@ -59,21 +60,26 @@ ChangeAllDialog::ChangeAllDialog(const MorphoWizard& wizard, const std::vector<l
 
     m_anyAccentModels = 0;
     size_t count = 0;
-    for (auto& p : m_found_paradigms) {
-        if (p->second.m_AccentModelNo != m_oldAccentModelNo) {
+    for (auto& p : m_found_paradigms)
+    {
+        if (p->second.m_AccentModelNo != m_oldAccentModelNo)
+        {
             m_anyAccentModels = 1;
             ++count;
         }
     }
 
-    if (m_anyAccentModels == 0 || count == m_found_paradigms.size()) {
+    if (m_anyAccentModels == 0 || count == m_found_paradigms.size())
+    {
         m_sameAccentRadio->setEnabled(false);
         m_anyAccentRadio->setEnabled(false);
     }
 
-    if (m_anyAccentModels == 0 && m_oldAccentModelNo == m_newAccentModelNo) {
+    if (m_anyAccentModels == 0 && m_oldAccentModelNo == m_newAccentModelNo)
+    {
         m_usedAccentModel = 2;
-        for (auto r : m_accentRadio) {
+        for (auto r : m_accentRadio)
+        {
             r->setEnabled(false);
         }
     }
@@ -90,29 +96,37 @@ ChangeAllDialog::ChangeAllDialog(const MorphoWizard& wizard, const std::vector<l
     resize(400, 550);
 }
 
-void ChangeAllDialog::accept() {
-    for (int i = 0; i < 3; ++i) {
-        if (m_accentRadio[i]->isChecked()) {
+void ChangeAllDialog::accept()
+{
+    for (int i = 0; i < 3; ++i)
+    {
+        if (m_accentRadio[i]->isChecked())
+        {
             m_usedAccentModel = i;
         }
     }
     QDialog::accept();
 }
 
-void ChangeAllDialog::updateParadigmList() {
+void ChangeAllDialog::updateParadigmList()
+{
     m_list->setRowCount(0);
     int count = 0;
-    for (auto& p : m_found_paradigms) {
-        if (m_anyAccentModels == 0 && p->second.m_AccentModelNo != m_oldAccentModelNo) {
+    for (auto& p : m_found_paradigms)
+    {
+        if (m_anyAccentModels == 0 && p->second.m_AccentModelNo != m_oldAccentModelNo)
+        {
             continue;
         }
         m_list->insertRow(count);
-        m_list->setItem(count, 0, new QTableWidgetItem(
-            QString("%1 (%2)").arg(p->second.m_FlexiaModelNo).arg(p->second.m_AccentModelNo)));
+        m_list->setItem(
+            count, 0,
+            new QTableWidgetItem(QString("%1 (%2)").arg(p->second.m_FlexiaModelNo).arg(p->second.m_AccentModelNo)));
 
         std::string lemma = m_wizard.get_lemm_string(p);
         std::string prefixSet = m_wizard.get_prefix_set(p);
-        if (!prefixSet.empty()) {
+        if (!prefixSet.empty())
+        {
             lemma = prefixSet + '|' + lemma;
         }
         MakeLower(lemma);
@@ -122,12 +136,10 @@ void ChangeAllDialog::updateParadigmList() {
     m_list->setHorizontalHeaderItem(1, new QTableWidgetItem(QString("Paradigms: %1").arg(count)));
 }
 
-
 //----------------------------------------------------------------------------
 // AccentWizardDialog
 //----------------------------------------------------------------------------
-AccentWizardDialog::AccentWizardDialog(MorphoWizard& wizard, QWidget* parent)
-    : QDialog(parent)
+AccentWizardDialog::AccentWizardDialog(MorphoWizard& wizard, QWidget* parent) : QDialog(parent)
 {
     setWindowTitle("Accent Wizard");
 
@@ -135,10 +147,13 @@ AccentWizardDialog::AccentWizardDialog(MorphoWizard& wizard, QWidget* parent)
     size_t partialAccParaCount = 0;
     {
         WizardProgressMeter meter(wizard);
-        for (auto it = wizard.m_LemmaToParadigm.begin(); it != wizard.m_LemmaToParadigm.end(); it++) {
-            if (wizard.HasUnknownAccents(it)) {
+        for (auto it = wizard.m_LemmaToParadigm.begin(); it != wizard.m_LemmaToParadigm.end(); it++)
+        {
+            if (wizard.HasUnknownAccents(it))
+            {
                 ++allNonaccParaCount;
-                if (wizard.IsPartialAccented(it)) {
+                if (wizard.IsPartialAccented(it))
+                {
                     ++partialAccParaCount;
                 }
             }
@@ -165,16 +180,19 @@ AccentWizardDialog::AccentWizardDialog(MorphoWizard& wizard, QWidget* parent)
     layout->addWidget(buttons);
 
     m_partialRadio->setChecked(true);
-    if (partialAccParaCount == 0) {
+    if (partialAccParaCount == 0)
+    {
         m_partialRadio->setEnabled(false);
         m_allRadio->setChecked(true);
-        if (allNonaccParaCount == 0) {
+        if (allNonaccParaCount == 0)
+        {
             m_allRadio->setEnabled(false);
             startButton->hide();
         }
     }
 }
 
-bool AccentWizardDialog::allNonaccentedPara() const {
+bool AccentWizardDialog::allNonaccentedPara() const
+{
     return m_allRadio->isChecked();
 }

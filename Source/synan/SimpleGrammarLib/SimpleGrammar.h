@@ -7,72 +7,82 @@
 
 #include "GrammarItem.h"
 
-#include  <iostream>
+#include <iostream>
 
-
-enum ParseMethodEnum {
-    GLRRestartParsing, GLRFullParse
+enum ParseMethodEnum
+{
+    GLRRestartParsing,
+    GLRFullParse
 };
 
-struct CWorkRightRulePart {
+struct CWorkRightRulePart
+{
     std::vector<TerminalSymbolType> m_RuleItems;
 
     //  calculated by CGrammarItem::m_SynMain in  CParseGrammar::EncodeGrammar
     size_t m_SynMainItemNo;
 
-
-    bool operator==(const CWorkRightRulePart &X) const {
-        return m_RuleItems == X.m_RuleItems
-               && m_SynMainItemNo == X.m_SynMainItemNo;
+    bool operator==(const CWorkRightRulePart& X) const
+    {
+        return m_RuleItems == X.m_RuleItems && m_SynMainItemNo == X.m_SynMainItemNo;
     };
 
-    bool operator<(const CWorkRightRulePart &X) const {
+    bool operator<(const CWorkRightRulePart& X) const
+    {
         if (m_RuleItems != X.m_RuleItems)
             return m_RuleItems < X.m_RuleItems;
 
         return m_SynMainItemNo < X.m_SynMainItemNo;
     };
-
 };
 
-enum FeatureOperatorEnum {
-    foeCheck, foeAssignement
+enum FeatureOperatorEnum
+{
+    foeCheck,
+    foeAssignement
 };
 
 class CAgramtab;
 
-enum FeatureFuncEnum {
-    ffeAssign0, ffeAssign1, ffeAssign2, ffeAssign3, ffeCheck1, ffeCheck3
+enum FeatureFuncEnum
+{
+    ffeAssign0,
+    ffeAssign1,
+    ffeAssign2,
+    ffeAssign3,
+    ffeCheck1,
+    ffeCheck3
 };
 
 typedef bool AssignType0();
 
-typedef std::string AssignType1(const CAgramtab *, const std::string &);
+typedef std::string AssignType1(const CAgramtab*, const std::string&);
 
-typedef std::string AssignType2(const CAgramtab *, const std::string &, const std::string &);
+typedef std::string AssignType2(const CAgramtab*, const std::string&, const std::string&);
 
-typedef std::string AssignType3(const CAgramtab *, const std::string &, const std::string &, const std::string &);
+typedef std::string AssignType3(const CAgramtab*, const std::string&, const std::string&, const std::string&);
 
 typedef bool CheckType1(const bool);
 
-typedef bool CheckType3(const CAgramtab *, const std::string &, const size_t &, const uint64_t &);
+typedef bool CheckType3(const CAgramtab*, const std::string&, const size_t&, const uint64_t&);
 
-struct CAttribAndId {
+struct CAttribAndId
+{
     CAncodePattern m_MorphPattern;
     size_t m_Id;
     std::string m_AttribName;
 
-    std::string GetStr() const {
+    std::string GetStr() const
+    {
         if (!m_MorphPattern.HasNoInfo())
             return "\"" + m_MorphPattern.ToGrammarFormat() + "\"";
         else
             return Format("$%i.%s", m_Id, m_AttribName.c_str());
     };
-
-
 };
 
-struct CRuleFeature {
+struct CRuleFeature
+{
     CAttribAndId m_LeftItem;
     std::vector<CAttribAndId> m_RightItems;
 
@@ -80,13 +90,12 @@ struct CRuleFeature {
     FeatureFuncEnum m_FuncType;
     std::string m_FuncNameStr;
 
-    CheckType1 *m_pCheck1;
-    CheckType3 *m_pCheck3;
-    AssignType0 *m_pAssign0;
-    AssignType1 *m_pAssign1;
-    AssignType2 *m_pAssign2;
-    AssignType3 *m_pAssign3;
-
+    CheckType1* m_pCheck1;
+    CheckType3* m_pCheck3;
+    AssignType0* m_pAssign0;
+    AssignType1* m_pAssign1;
+    AssignType2* m_pAssign2;
+    AssignType3* m_pAssign3;
 
     bool AddFeatureArgument(std::string s);
 
@@ -97,22 +106,22 @@ struct CRuleFeature {
     std::string InitCheck(std::string func_name);
 
     bool InitFuncName(std::string s);
-
 };
 
-struct CWorkRule {
+struct CWorkRule
+{
     size_t m_RuleId;
     size_t m_LeftPart;
     CWorkRightRulePart m_RightPart;
     size_t m_RuleFeaturesNo;
 
-    bool operator==(const CWorkRule &X) const {
-        return m_LeftPart == X.m_LeftPart
-               && m_RightPart == X.m_RightPart
-               && m_RuleFeaturesNo == X.m_RuleFeaturesNo;
+    bool operator==(const CWorkRule& X) const
+    {
+        return m_LeftPart == X.m_LeftPart && m_RightPart == X.m_RightPart && m_RuleFeaturesNo == X.m_RuleFeaturesNo;
     };
 
-    bool operator<(const CWorkRule &X) const {
+    bool operator<(const CWorkRule& X) const
+    {
         //  First we should sort by the right part in order to make Aho-Korasick work;
         // for Aho-Korasick all patterns should be sorted lexicographically
         if (!(m_RightPart == X.m_RightPart))
@@ -123,31 +132,25 @@ struct CWorkRule {
 
         return m_LeftPart < X.m_LeftPart;
     };
-
 };
 
-struct CPrecompiledWorkRule {
+struct CPrecompiledWorkRule
+{
     uint32_t m_LeftPart;
     uint32_t m_SynMainItemNo;
     void ToJsonObject(CJsonObject& b) const;
     void FromJsonObject(const rapidjson::Value& inj);
 };
 
-
-struct CTokenItem {
+struct CTokenItem
+{
     std::string m_TokenStr;
     bool m_bPunctuation;
     size_t m_UniqueRuleItemId;
 
-    bool operator==(const CTokenItem &X) const {
+    bool operator==(const CTokenItem& X) const { return m_TokenStr == X.m_TokenStr; };
 
-        return m_TokenStr == X.m_TokenStr;
-    };
-
-    bool operator<(const CTokenItem &X) const {
-        return m_TokenStr < X.m_TokenStr;
-    };
-
+    bool operator<(const CTokenItem& X) const { return m_TokenStr < X.m_TokenStr; };
 };
 
 typedef std::set<CWorkRule>::const_iterator CWRI;
@@ -156,33 +159,32 @@ typedef std::set<CWorkRule>::iterator WRI;
 typedef std::vector<TerminalSymbolType> CPrefix;
 typedef std::set<CPrefix> CPrefixSet;
 
-struct CFoundEntity {
+struct CFoundEntity
+{
     std::string name;
     size_t start;
     size_t end;
-    bool operator == (const CFoundEntity& _X) const
-    { return name == _X.name && start == _X.start && end == _X.end; };
+    bool operator==(const CFoundEntity& _X) const { return name == _X.name && start == _X.start && end == _X.end; };
 };
 
-
-class CWorkGrammar {
+class CWorkGrammar
+{
     void SavePrecompiled() const;
 
     void LoadFromPrecompiled();
-
 
 public:
     MorphLanguageEnum m_Language;
     std::vector<CGrammarItem> m_UniqueGrammarItems;
 
     std::set<CWorkRule> m_EncodedRules;
-    std::vector<std::vector<CRuleFeature> > m_RuleFeatures;
+    std::vector<std::vector<CRuleFeature>> m_RuleFeatures;
     std::vector<CPrecompiledWorkRule> m_PrecompiledEncodedRules;
 
     std::vector<CTokenItem> m_TokenList;
 
-    std::vector<std::set<size_t> > m_FirstSets;
-    std::vector<std::set<size_t> > m_FollowSets;
+    std::vector<std::set<size_t>> m_FirstSets;
+    std::vector<std::set<size_t>> m_FollowSets;
 
     //  we use here CWorkRule in order to be compatible with the functions
     //  which build Trie-Automat, though we use only CWorkRule::m_RightPart::m_Items
@@ -201,7 +203,6 @@ public:
     */
     StringSet m_SecondPassSymbols;
 
-
     std::list<CTokenListFile> m_TokenListFiles;
 
     SymbolInformationType m_AutomatSymbolInformation;
@@ -213,14 +214,13 @@ public:
     bool m_bEnableRootPrefix;
     std::string m_RootGrammarPath;
 
-
     CWorkGrammar();
 
     bool IsLoaded() const;
 
     void CreateTokenList();
 
-    size_t GetItemId(const CGrammarItem &I);
+    size_t GetItemId(const CGrammarItem& I);
 
     void AddToken(CTokenItem I);
 
@@ -238,25 +238,24 @@ public:
 
     std::string GetRuleStr(CWRI it) const;
 
-    std::string GetRuleStr(const CWorkRule &R) const;
+    std::string GetRuleStr(const CWorkRule& R) const;
 
-    std::string GetRuleStr(const CWorkRule &R, int AsteriskNo, bool bPrintFeatures = true) const;
+    std::string GetRuleStr(const CWorkRule& R, int AsteriskNo, bool bPrintFeatures = true) const;
 
     bool GetPossibleTerminalStrings(size_t NonTerminalSymbolNo,
-                                    std::map<size_t, std::vector<CWorkRightRulePart> > &MetaSymbolToTerminalRules) const;
+                                    std::map<size_t, std::vector<CWorkRightRulePart>>& MetaSymbolToTerminalRules) const;
 
     size_t GetCountOfRoots() const;
 
-    CLemmatizedText FilterHomonymsByGrammar(const CLemmatizedText &text) const;
+    CLemmatizedText FilterHomonymsByGrammar(const CLemmatizedText& text) const;
 
     std::vector<CFoundEntity> GetFoundOccurrences(const CLemmatizedText& PlmLines) const;
 
-
-    void BuildAutomat(std::set<CWorkRule> &EncodedRules);
+    void BuildAutomat(std::set<CWorkRule>& EncodedRules);
 
     void IsValid() const;
 
-    void ConvertToPrecompiled(const std::set<CWorkRule> &EncodedRules);
+    void ConvertToPrecompiled(const std::set<CWorkRule>& EncodedRules);
 
     void PrintPrecompiled() const;
 
@@ -290,14 +289,9 @@ public:
     void InitalizeGrammar(MorphLanguageEnum l, std::string path);
 
 protected:
-
-
     void CreateAutomatSymbolInformation();
 
-    void Build_MAP_Node_To_FIRST_Set_k(size_t PrefixLength, std::map<size_t, CPrefixSet> &First_k) const;
-
-
+    void Build_MAP_Node_To_FIRST_Set_k(size_t PrefixLength, std::map<size_t, CPrefixSet>& First_k) const;
 };
 
-extern void BuildWorkGrammar(CWorkGrammar &WorkGrammar);
-
+extern void BuildWorkGrammar(CWorkGrammar& WorkGrammar);

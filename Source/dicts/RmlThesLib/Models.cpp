@@ -6,12 +6,15 @@
 #include "Thesaurus.h"
 #include "nlp_base/common/utilit.h"
 
-bool CThesaurus::LoadModelRelations(std::string Buff, CInnerModel &M) {
+bool CThesaurus::LoadModelRelations(std::string Buff, CInnerModel& M)
+{
     StringTokenizer Line(Buff.c_str(), ";");
 
-    while (true) {
-        const char *q = Line();
-        if (q == 0) break;
+    while (true)
+    {
+        const char* q = Line();
+        if (q == 0)
+            break;
         std::string Rel = q;
 
         char s[200];
@@ -42,13 +45,15 @@ bool CThesaurus::LoadModelRelations(std::string Buff, CInnerModel &M) {
     return true;
 };
 
-
-bool CThesaurus::LoadAtomicGroups(std::string Buff, CInnerModel &M) {
+bool CThesaurus::LoadAtomicGroups(std::string Buff, CInnerModel& M)
+{
     StringTokenizer Line(Buff.c_str(), ";");
 
-    while (true) {
-        const char *q = Line();
-        if (q == 0) break;
+    while (true)
+    {
+        const char* q = Line();
+        if (q == 0)
+            break;
         std::string SynGroup = q;
         Trim(SynGroup);
         CAtomGroup G;
@@ -56,7 +61,7 @@ bool CThesaurus::LoadAtomicGroups(std::string Buff, CInnerModel &M) {
 
         if (SynGroup == "DSC")
             G.m_bDigCmpl = true;
-        // one model can contain patterns from different languages 
+        // one model can contain patterns from different languages
         else if (m_pEngGramTab->ProcessPOSAndGrammemsIfCan(SynGroup.c_str(), &G.m_PartOfSpeech, &dummy))
             G.m_LanguageId = morphEnglish;
         else if (m_pMainGramTab->ProcessPOSAndGrammemsIfCan(SynGroup.c_str(), &G.m_PartOfSpeech, &dummy))
@@ -72,12 +77,15 @@ bool CThesaurus::LoadAtomicGroups(std::string Buff, CInnerModel &M) {
     return true;
 };
 
-bool CThesaurus::LoadGroups(std::string Buff, CInnerModel &M) {
+bool CThesaurus::LoadGroups(std::string Buff, CInnerModel& M)
+{
     StringTokenizer Line(Buff.c_str(), ";");
-    assert (M.m_SynGroups.empty());
-    while (true) {
-        const char *q = Line();
-        if (q == 0) break;
+    assert(M.m_SynGroups.empty());
+    while (true)
+    {
+        const char* q = Line();
+        if (q == 0)
+            break;
         std::string SynGroup = q;
         Trim(SynGroup);
         CThesSynGroup G;
@@ -87,8 +95,8 @@ bool CThesaurus::LoadGroups(std::string Buff, CInnerModel &M) {
         if (sscanf(SynGroup.c_str(), "%[^(](%li,%li)", s, &G.m_First, &G.m_Last) != 3)
             return false;
 
-        assert (G.m_First >= 0  && G.m_First < 100);
-        assert (G.m_Last >= 0  && G.m_Last < 100);
+        assert(G.m_First >= 0 && G.m_First < 100);
+        assert(G.m_Last >= 0 && G.m_Last < 100);
 
         G.m_TypeStr = s;
 
@@ -98,20 +106,25 @@ bool CThesaurus::LoadGroups(std::string Buff, CInnerModel &M) {
     return true;
 };
 
-std::string& strip_quotes(std::string& s) {
-    if (!s.empty() && s[0] == '"') {
+std::string& strip_quotes(std::string& s)
+{
+    if (!s.empty() && s[0] == '"')
+    {
         s.erase(0, 1);
     }
-    if (!s.empty() && s.back() == '"') {
+    if (!s.empty() && s.back() == '"')
+    {
         s.erase(s.length() - 1, 1);
     }
     return s;
 }
 
-void CThesaurus::LoadModels(std::string FileName) {
+void CThesaurus::LoadModels(std::string FileName)
+{
     m_Models.clear();
     std::ifstream ifs(FileName);
-    if (!ifs.is_open()) {
+    if (!ifs.is_open())
+    {
         throw CExpc("cannot open %s", FileName.c_str());
     }
     std::string line;
@@ -122,30 +135,32 @@ void CThesaurus::LoadModels(std::string FileName) {
     if (Header != "FreqCollocTypeId;Length;AtomGroups;Relations;Examples;Enabled;LoadTextForm;LanguageId;Groups;")
         throw CExpc("bad header in %s", FileName.c_str());
 
-    while (getline(ifs, line)) {
+    while (getline(ifs, line))
+    {
         CInnerModel M;
         auto fields = split_string(line, FieldDelimiter[0]);
         M.m_ModelId = atoi(fields[0].c_str());
 
-        if (!LoadAtomicGroups(strip_quotes(fields[2]), M)) {
-            throw CExpc("LoadAtomicGroups failed in %s, line %s", FileName.c_str(),
-                line.c_str());
+        if (!LoadAtomicGroups(strip_quotes(fields[2]), M))
+        {
+            throw CExpc("LoadAtomicGroups failed in %s, line %s", FileName.c_str(), line.c_str());
         }
 
-        if (!LoadModelRelations(strip_quotes(fields[3]), M)) {
+        if (!LoadModelRelations(strip_quotes(fields[3]), M))
+        {
             throw CExpc("LoadModelRelations failed in %s", FileName.c_str());
         }
 
-        if (!LoadGroups(strip_quotes(fields[8]), M)) {
+        if (!LoadGroups(strip_quotes(fields[8]), M))
+        {
             throw CExpc("LoadGroups failed in %s", FileName.c_str());
         }
         m_Models.push_back(M);
     };
-
 }
 
-
-bool CInnerModel::IsRussian() const {
+bool CInnerModel::IsRussian() const
+{
     for (size_t i = 0; i < m_AtomGroups.size(); i++)
         if (m_AtomGroups[i].m_LanguageId == morphRussian)
             return true;

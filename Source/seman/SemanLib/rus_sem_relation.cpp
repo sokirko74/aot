@@ -1,7 +1,7 @@
 #include "rus_sem_relation.h"
 
-CRusSemRelation::CRusSemRelation(const CValency& v, long src, long trg,
-    std::string syn_rel) : CSemRelation(v, src, trg,syn_rel) 
+CRusSemRelation::CRusSemRelation(const CValency& v, long src, long trg, std::string syn_rel)
+    : CSemRelation(v, src, trg, syn_rel)
 {
     m_CannotHaveOnlyCommaBetween = false;
     m_bSemFetAgree = false;

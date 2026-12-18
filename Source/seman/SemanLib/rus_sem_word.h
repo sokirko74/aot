@@ -2,7 +2,8 @@
 
 #include "sem_word.h"
 
-class CRusSemWord : public CSemWord {
+class CRusSemWord : public CSemWord
+{
     void Init();
     // входное слово прописными буквами
     std::string m_WordUpper;
@@ -39,5 +40,4 @@ public:
 
     // является ли данное слово кавычкой
     bool IsQuoteMark() const;
-
 };

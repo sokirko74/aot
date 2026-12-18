@@ -2,8 +2,8 @@
 #include "nlp_base/common/argparse.h"
 #include "common/BigramsReader.h"
 
-
-void initArgParser(int argc, const char **argv, ArgumentParser& parser) {
+void initArgParser(int argc, const char** argv, ArgumentParser& parser)
+{
     parser.AddOption("--help");
     parser.AddArgument("--data-folder", "directory with  indexed files");
     parser.AddArgument("--input-word", "input file in utf8");
@@ -13,32 +13,29 @@ void initArgParser(int argc, const char **argv, ArgumentParser& parser) {
     parser.Parse(argc, argv);
 }
 
-int main(int argc, const char **argv) {
+int main(int argc, const char** argv)
+{
     ArgumentParser args;
     initArgParser(argc, argv, args);
 
     std::string path = args.Retrieve("data-folder");
-    try {
+    try
+    {
         if (!fs::exists(path))
             throw CExpc(Format("cannot find directory: %s", path.c_str()));
         InitializeBigrams(path);
 
-        MorphLanguageEnum  language = args.GetLanguage();
-        bool direct  = ! args.Exists("indirect");
+        MorphLanguageEnum language = args.GetLanguage();
+        bool direct = !args.Exists("indirect");
         std::string word = args.Retrieve("input-word");
         MakeUpper(word);
-        std::string result = GetConnectedWords(word, 0, direct, "SortByBigramsFreq", language );
+        std::string result = GetConnectedWords(word, 0, direct, "SortByBigramsFreq", language);
         args.GetOutputStream() << result << "\n";
     }
-    catch (std::exception& a) {
+    catch (std::exception& a)
+    {
         std::cerr << a.what();
         return 1;
     }
     return 0;
-
 }
-
-
-
-
-

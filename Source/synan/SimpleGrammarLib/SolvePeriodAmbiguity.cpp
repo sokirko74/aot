@@ -1,16 +1,11 @@
-#include  "SimpleGrammarLib.h"
+#include "SimpleGrammarLib.h"
 #include "AhoKorasick.h"
 
-
-
-inline int IsUnambiguous (const std::vector< COccurrence >& Occurrences, size_t PeriodNo)
+inline int IsUnambiguous(const std::vector<COccurrence>& Occurrences, size_t PeriodNo)
 {
-	return		(	(PeriodNo+1 ==	Occurrences.size())
-					||	(Occurrences[PeriodNo+1].first >= Occurrences[PeriodNo].second)
-				)
-			&&	(		(PeriodNo ==	0)
-					||	(Occurrences[PeriodNo-1].second <= Occurrences[PeriodNo].first)
-				);
+    return ((PeriodNo + 1 == Occurrences.size()) ||
+            (Occurrences[PeriodNo + 1].first >= Occurrences[PeriodNo].second)) &&
+           ((PeriodNo == 0) || (Occurrences[PeriodNo - 1].second <= Occurrences[PeriodNo].first));
 };
 
 /*
@@ -35,128 +30,111 @@ The return value is coverage of this maximal solution i.e.
 length(Solution[0]) + ... length(Solution[Solution.size() - 1])
 */
 
-size_t SolveAmbiguityRecursive (const std::vector< COccurrence >& Occurrences, size_t Start, std::vector<size_t>& Solution, size_t& MaxRightBorder)
+size_t SolveAmbiguityRecursive(const std::vector<COccurrence>& Occurrences, size_t Start, std::vector<size_t>& Solution,
+                               size_t& MaxRightBorder)
 {
-	// if this period has no, intersection  then exit
-	if (IsUnambiguous(Occurrences, Start)) 
-	{
-		return 0;
-	};
+    // if this period has no, intersection  then exit
+    if (IsUnambiguous(Occurrences, Start))
+    {
+        return 0;
+    };
 
-	// find the first period, which intersects with period Start, say First, and collect
-	// all periods which have intersecion with intersection of Start and First.
-	// Therefore we find the maximal subset which includes period Start
-	// and each two members of this subset have an intersection.
-	std::vector<size_t> InconsistentPeriods;
-	
+    // find the first period, which intersects with period Start, say First, and collect
+    // all periods which have intersecion with intersection of Start and First.
+    // Therefore we find the maximal subset which includes period Start
+    // and each two members of this subset have an intersection.
+    std::vector<size_t> InconsistentPeriods;
 
-	// "EndIntersection" is the end of the common intersecion, it is not 
-	// obligatory to check the start point of the common intersection due the order in the periods  
-	size_t EndIntersection = Occurrences[Start].second;
+    // "EndIntersection" is the end of the common intersecion, it is not
+    // obligatory to check the start point of the common intersection due the order in the periods
+    size_t EndIntersection = Occurrences[Start].second;
 
-	size_t i=Start;
-	for (; i < Occurrences.size(); i++)
-	{
-		if (Occurrences[i].first < EndIntersection)
-		{
-			InconsistentPeriods.push_back(i);
-			// initializing  EndInterection
-			EndIntersection = std::min(Occurrences[Start].second, Occurrences[i].second);
-			if (MaxRightBorder <  Occurrences[i].second)
-				MaxRightBorder = Occurrences[i].second;
+    size_t i = Start;
+    for (; i < Occurrences.size(); i++)
+    {
+        if (Occurrences[i].first < EndIntersection)
+        {
+            InconsistentPeriods.push_back(i);
+            // initializing  EndInterection
+            EndIntersection = std::min(Occurrences[Start].second, Occurrences[i].second);
+            if (MaxRightBorder < Occurrences[i].second)
+                MaxRightBorder = Occurrences[i].second;
+        }
+        else
+            break;
+    };
 
-		}
-		else
-			break;
-	};
-
-
-	/*
+    /*
 		going through all possible variants of continuing this  solution,
 		i.e. cycling through the   InconsistentPeriods.
 	*/
 
-	size_t MaxCoverage = 0;
-	std::vector<size_t> SaveSolution = Solution;
-	
-	for (i=0; i < InconsistentPeriods.size(); i++)
-	{
-		size_t  k = InconsistentPeriods[i];
-		
-		size_t Coverage = Occurrences[k].second - Occurrences[k].first;
-		std::vector<size_t> CurrSolution = SaveSolution;
+    size_t MaxCoverage = 0;
+    std::vector<size_t> SaveSolution = Solution;
 
-		// try k as a possible  variant of continuing
-		CurrSolution.push_back(k);
+    for (i = 0; i < InconsistentPeriods.size(); i++)
+    {
+        size_t k = InconsistentPeriods[i];
 
-		//  disabling all periods which have the "left" intersection
-		// with  period k, i.e. the have intersection and the start point
-		// of the  period k is less or equal than the start point of these periods.
-		size_t  j;
-		for (j=k+1; j < Occurrences.size(); j++)
-			if (	Occurrences[j].first >=  Occurrences[k].second 
-				&&	(Occurrences[j].first < MaxRightBorder)
-				)
-			{
-				// The first non-intersected period is found,
-				// we should include it to current solution and get
-				// the  coverage  of  this variant
-				Coverage += SolveAmbiguityRecursive(Occurrences, j,  CurrSolution, MaxRightBorder);
-				break;
-			};
+        size_t Coverage = Occurrences[k].second - Occurrences[k].first;
+        std::vector<size_t> CurrSolution = SaveSolution;
 
-		if	(		(Coverage >  MaxCoverage)
-				||	(		(Coverage == MaxCoverage)
-						&&	(CurrSolution.size() < Solution.size())
-					)
-			)
-		{
-			MaxCoverage = Coverage;
-			Solution = CurrSolution;
-		};
-	
-	};
+        // try k as a possible  variant of continuing
+        CurrSolution.push_back(k);
 
-	return MaxCoverage;
+        //  disabling all periods which have the "left" intersection
+        // with  period k, i.e. the have intersection and the start point
+        // of the  period k is less or equal than the start point of these periods.
+        size_t j;
+        for (j = k + 1; j < Occurrences.size(); j++)
+            if (Occurrences[j].first >= Occurrences[k].second && (Occurrences[j].first < MaxRightBorder))
+            {
+                // The first non-intersected period is found,
+                // we should include it to current solution and get
+                // the  coverage  of  this variant
+                Coverage += SolveAmbiguityRecursive(Occurrences, j, CurrSolution, MaxRightBorder);
+                break;
+            };
+
+        if ((Coverage > MaxCoverage) || ((Coverage == MaxCoverage) && (CurrSolution.size() < Solution.size())))
+        {
+            MaxCoverage = Coverage;
+            Solution = CurrSolution;
+        };
+    };
+
+    return MaxCoverage;
 };
 
-
-void SolveAmbiguity (std::vector< COccurrence >& Occurrences)
+void SolveAmbiguity(std::vector<COccurrence>& Occurrences)
 {
-	
-	sort (Occurrences.begin(), Occurrences.end());
 
-	for (size_t i=0; i+1 < Occurrences.size(); i++)
-		if	(Occurrences[i+1].first < Occurrences[i].second)
-		{
-			std::vector<size_t> Solution;
+    sort(Occurrences.begin(), Occurrences.end());
 
-			size_t MaxRightBorder = Occurrences[i].second;
-			SolveAmbiguityRecursive(Occurrences,i, Solution, MaxRightBorder);
+    for (size_t i = 0; i + 1 < Occurrences.size(); i++)
+        if (Occurrences[i + 1].first < Occurrences[i].second)
+        {
+            std::vector<size_t> Solution;
 
-			assert (!Solution.empty());
+            size_t MaxRightBorder = Occurrences[i].second;
+            SolveAmbiguityRecursive(Occurrences, i, Solution, MaxRightBorder);
 
-			int j=Solution.back()+1;
+            assert(!Solution.empty());
 
-			for (; j <Occurrences.size(); j++)
-				if (Occurrences[j].first >= Occurrences[Solution.back()].second)
-					break;
+            int j = Solution.back() + 1;
 
-			Occurrences.erase(Occurrences.begin()+Solution.back()+1, Occurrences.begin()+ j);
+            for (; j < Occurrences.size(); j++)
+                if (Occurrences[j].first >= Occurrences[Solution.back()].second)
+                    break;
 
-			
-			for (size_t  k=Solution.size() - 1; k>0 ; k--)
-			{
-				int start = Solution[k-1]+1;
-				int end = Solution[k];
-				Occurrences.erase(Occurrences.begin()+ start,Occurrences.begin()+ end);
-			};
-			Occurrences.erase(Occurrences.begin()+ i, Occurrences.begin()+ Solution[0]);
-		};
+            Occurrences.erase(Occurrences.begin() + Solution.back() + 1, Occurrences.begin() + j);
 
+            for (size_t k = Solution.size() - 1; k > 0; k--)
+            {
+                int start = Solution[k - 1] + 1;
+                int end = Solution[k];
+                Occurrences.erase(Occurrences.begin() + start, Occurrences.begin() + end);
+            };
+            Occurrences.erase(Occurrences.begin() + i, Occurrences.begin() + Solution[0]);
+        };
 };
-
-
-
-
-

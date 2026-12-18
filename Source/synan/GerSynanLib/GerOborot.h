@@ -7,17 +7,13 @@
 
 #include "../SynCommonLib/oborot.h"
 
-class CGerOborDic : public COborDic 
+class CGerOborDic : public COborDic
 {
 public:
-	
-
-	CGerOborDic(const CSyntaxOpt* Opt);
+    CGerOborDic(const CSyntaxOpt* Opt);
 
 protected:
-	bool	ReadOborDic (const CDictionary* piOborDic);
-	
-
+    bool ReadOborDic(const CDictionary* piOborDic);
 };
 
 #endif

@@ -15,10 +15,17 @@ class NewArticleWizard;
 
 // creates a new entry: its name, part of speech, English translations and
 // a reference article for the perfective verb (CNewArticleWizard in the MFC version)
-class NewArticleWizard : public QWizard {
+class NewArticleWizard : public QWizard
+{
     Q_OBJECT
 public:
-    enum { PageEntry, PagePos, PageTranslations, PageRefArticles };
+    enum
+    {
+        PageEntry,
+        PagePos,
+        PageTranslations,
+        PageRefArticles
+    };
 
     NewArticleWizard(RossDictionary* dict, QWidget* parent);
 
@@ -42,7 +49,8 @@ public:
     std::string m_RefArticle;
 };
 
-class EntryPage : public QWizardPage {
+class EntryPage : public QWizardPage
+{
     Q_OBJECT
 public:
     explicit EntryPage(NewArticleWizard* wizard);
@@ -54,7 +62,8 @@ private:
     QLineEdit* m_MeanNum;
 };
 
-class PosPage : public QWizardPage {
+class PosPage : public QWizardPage
+{
     Q_OBJECT
 public:
     explicit PosPage(NewArticleWizard* wizard);
@@ -66,7 +75,8 @@ private:
     QListWidget* m_List;
 };
 
-class TranslationsPage : public QWizardPage {
+class TranslationsPage : public QWizardPage
+{
     Q_OBJECT
 public:
     explicit TranslationsPage(NewArticleWizard* wizard);
@@ -79,7 +89,8 @@ private:
     QListWidget* m_List;
 };
 
-class RefArticlesPage : public QWizardPage {
+class RefArticlesPage : public QWizardPage
+{
     Q_OBJECT
 public:
     explicit RefArticlesPage(NewArticleWizard* wizard);

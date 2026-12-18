@@ -2,13 +2,9 @@
 // ==========  Dialing Syntax Analysis (www.aot.ru)
 // ==========  Copyright by Dmitry Pankratov, Igor Nozhov, Alexey Sokirko
 
-#pragma once 
+#pragma once
 #include "synan/SynCommonLib/stdafx.h"
 #include "RusSyntaxOpt.h"
 #include "RusPlmLine.h"
 #include "nlp_base/agramtab/RusGramTab.h"
 #include "groups/rules.h"
-
-
-
-

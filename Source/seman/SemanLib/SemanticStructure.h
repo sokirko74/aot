@@ -1,5 +1,5 @@
 #pragma once
-#pragma warning (disable : 4786)
+#pragma warning(disable : 4786)
 
 #include "nlp_base/common/utilit.h"
 #include "struct_dict_holder.h"
@@ -12,12 +12,12 @@
 
 typedef std::vector<long> VectorLong;
 
-
 // класс запросов к словарю РОСС (запоминает запросы к словарю, если попадается
 // запрос, который уже был, выдает запомненное старое значение)
 // этот класс используется  только в функции CSemanticStructure::HasItem
 
-struct CRossQuery {
+struct CRossQuery
+{
     // в какой  словарь
     DictTypeEnum m_TypeEnum;
     // из какой статьи
@@ -35,24 +35,20 @@ struct CRossQuery {
     // результат, содержится ли константа m_ItemStr в поле m_FieldStr и т.д.
     bool m_Result;
 
-    CRossQuery(DictTypeEnum TypeEnum,
-               uint16_t UnitNo,
-               std::string FieldStr,
-               std::string ItemStr,
-               std::string DomStr,
-               BYTE LeafId,
-               BYTE BracketLeafId
-    );
+    CRossQuery(DictTypeEnum TypeEnum, uint16_t UnitNo, std::string FieldStr, std::string ItemStr, std::string DomStr,
+               BYTE LeafId, BYTE BracketLeafId);
 
-    bool operator==(const CRossQuery &X) const;
-
+    bool operator==(const CRossQuery& X) const;
 };
 
-
-
-
-enum NodeTypeEnum {
-    SimpleNode, MNA, Copul, ModalCopul, SJA, Situat
+enum NodeTypeEnum
+{
+    SimpleNode,
+    MNA,
+    Copul,
+    ModalCopul,
+    SJA,
+    Situat
 };
 /*
   MNA - оператор однородности
@@ -61,9 +57,13 @@ enum NodeTypeEnum {
   SJA - 	узел, который выделяется из пассивного глагола на СЯ и  заполняет его первую валентность
 */
 
-
-enum MNATypeEnum {
-    NotMNA, SimpleMNA, RepeatMNA, CHEMOborot, KAK_MNA
+enum MNATypeEnum
+{
+    NotMNA,
+    SimpleMNA,
+    RepeatMNA,
+    CHEMOborot,
+    KAK_MNA
 };
 /*
   NotMNA - не является оператором однородности 
@@ -75,13 +75,18 @@ enum MNATypeEnum {
 /*
  информация об узле, которая приходит из словарных статей
 */
-enum SemCategoryEnum {
-    scSituation = 0, scObject = 1, scLabel = 2, scRelation = 3
+enum SemCategoryEnum
+{
+    scSituation = 0,
+    scObject = 1,
+    scLabel = 2,
+    scRelation = 3
 };
 
-extern const char *GetStrByCategory(SemCategoryEnum t);
+extern const char* GetStrByCategory(SemCategoryEnum t);
 
-struct CInterpNodeInfo {
+struct CInterpNodeInfo
+{
     // сем. категория ( LABL, LABL.OBJ, LABL.SIT, REL)
     SemCategoryEnum m_SemCategory;
     //SF узла
@@ -95,8 +100,7 @@ struct CInterpNodeInfo {
     // является ли узел именем собственным
     bool m_bProper;
 
-
-    // лексические функции для текущей словарной интерпретации узла 
+    // лексические функции для текущей словарной интерпретации узла
     std::vector<CLexicalFunctionField> m_LexFunctFields;
 
     StringVector m_HigherConcepts;
@@ -112,8 +116,8 @@ struct CInterpNodeInfo {
     std::vector<CValency> m_Vals;
 };
 
-
-class CSemNode : public CInterpNodeInfo {
+class CSemNode : public CInterpNodeInfo
+{
     // внешние граммемы группы
     grammems_mask_t m_Grammems;
 
@@ -125,7 +129,7 @@ protected:
 
 public:
     // виртуальные функции, которые переопределяются в классах CRusSemNode и CEngSemNode
-    virtual const CSemWord &GetWord(int WordNo) const = 0;
+    virtual const CSemWord& GetWord(int WordNo) const = 0;
 
     virtual int GetWordsSize() const = 0;
 
@@ -137,13 +141,12 @@ public:
 
     // аношкинские коды группы
     std::string m_GramCodes;
-    // type ancode 
+    // type ancode
     std::string m_TypeAncode;
     // номер клаузы, к которой приписан данный  узел
     long m_ClauseNo;
     // номер клаузы, к которой приписан данный  узел
     CSynRealization m_SynReal;
-
 
     //==========           технические параметры  =====================
     // Помечает узел, если до него дошли при обходе в глубину
@@ -167,20 +170,17 @@ public:
     long m_TerminId;
     long m_ThesaurusId;
 
-
     // тип узла
     NodeTypeEnum m_NodeType;
 
     // если m_NodeType == MNA, то у него могут быть  разновидности, тип которых содержится в следующем слоте
     MNATypeEnum m_MNAType;
 
-
     // операторы отношения (не, даже, бы)
     StringVector m_RelOperators;
 
     // Номер абстрактного узла
     long m_AbstractNodeId;
-
 
     CSemNode();
 
@@ -203,10 +203,10 @@ public:
     long GetMinWordNo() const;
 
     // проверяет наличие оператора среди  RelOperators
-    bool HasRelOperator(const std::string &oper) const;
+    bool HasRelOperator(const std::string& oper) const;
 
     // удаляет из оператор из  m_RelOperators
-    void DelRelOperator(const std::string &oper);
+    void DelRelOperator(const std::string& oper);
 
     // проверяет, приписан ли узлу хотя бы один предлог
     bool HasSomePrep() const;
@@ -233,24 +233,24 @@ public:
     DictTypeEnum GetType() const;
 
     // дает  текущую интерпрецию
-    CDictUnitInterp *GetInterp();
+    CDictUnitInterp* GetInterp();
 
     // дает  константную текущую интерпрецию
-    const CDictUnitInterp *GetInterp() const;
+    const CDictUnitInterp* GetInterp() const;
 
     void DelAllInterps();
 
-    void AddInterp(const CDictUnitInterp &X);
+    void AddInterp(const CDictUnitInterp& X);
 
-    void SetInterp(const CDictUnitInterp &X);
+    void SetInterp(const CDictUnitInterp& X);
 
-    void CopyInterps(const CSemNode &X);
+    void CopyInterps(const CSemNode& X);
 
     void ResetCurrInterp();
 
     const CDictUnitInterpVector GetInterps() const;
 
-    bool SetCurrInterp(const CDictUnitInterp &X);
+    bool SetCurrInterp(const CDictUnitInterp& X);
 
     void DeleteInterp(size_t i);
 
@@ -263,7 +263,7 @@ public:
 
     void SetGrammems(grammems_mask_t g);
 
-    void ModifyGramCodes(std::string GramCodes, bool andwords, const CRusGramTab *R);
+    void ModifyGramCodes(std::string GramCodes, bool andwords, const CRusGramTab* R);
 
     void AddOneGrammem(int g);
 
@@ -277,19 +277,19 @@ public:
 
     // выдает части речи, которые приписаны главному слову узла
     part_of_speech_mask_t GetNodePoses() const;
-
 };
-
-
 
 // Наклонение предложения (изъявительное, восклицательное, вопорсительное)
-enum SentenceMoodEnum {
-    Indicative, Exclamative, Interrogative
+enum SentenceMoodEnum
+{
+    Indicative,
+    Exclamative,
+    Interrogative
 };
 
-
 // ==== класс
-struct CSemClause {
+struct CSemClause
+{
     // есть ли в клаузе частица "БЫ"
     bool m_HasParticleBY;
     // предметная область клаузы
@@ -307,39 +307,37 @@ struct CSemClause {
 
     CSemClause();
 
-    void Copy(const CSemClause &C);
+    void Copy(const CSemClause& C);
 };
 
-
-class CSemanticStructure {
+class CSemanticStructure
+{
 public:
     // указатель на все словари системы
-    CSemanticsHolder *m_pData;
+    CSemanticsHolder* m_pData;
 
     // две обертки для функций из CSemanticsHolder
-    CStructDictHolder *GetRossHolder(DictTypeEnum Type) const;
+    CStructDictHolder* GetRossHolder(DictTypeEnum Type) const;
 
-    const CDictionary *GetRoss(DictTypeEnum Type) const;
+    const CDictionary* GetRoss(DictTypeEnum Type) const;
 
-    virtual const std::vector<CSynRelation> &GetSynRels() const = 0;
+    virtual const std::vector<CSynRelation>& GetSynRels() const = 0;
 
-    virtual std::vector<CSynRelation> &GetSynRels() = 0;
+    virtual std::vector<CSynRelation>& GetSynRels() = 0;
 
-    virtual const std::vector<CLexFunctRel> &GetLexFuncts() const = 0;
+    virtual const std::vector<CLexFunctRel>& GetLexFuncts() const = 0;
 
-    virtual std::vector<CLexFunctRel> &GetLexFuncts() = 0;
+    virtual std::vector<CLexFunctRel>& GetLexFuncts() = 0;
 
-    virtual const CSemClause &GetSemClause(long ClauseNo) const = 0;
+    virtual const CSemClause& GetSemClause(long ClauseNo) const = 0;
 
     virtual const long GetSemClausesCount() const = 0;
 
     // предметная область, которая задана извне
     std::string m_PO;
 
-
     // наклонение предложения
     SentenceMoodEnum m_SentenceMood;
-
 
     // всякие сообщения, о статистические семантического процесса
     // элементарная информация о клаузах
@@ -353,27 +351,24 @@ public:
     // начинается ли все предложение со слова "но"
     bool m_bHasConjBut;
 
-
-    // все запросы, которые делаллись через функцию HasItem	
+    // все запросы, которые делаллись через функцию HasItem
     std::vector<CRossQuery> Queries;
-
 
     std::vector<std::string> m_IndexedSemFets;
 
-
     //===========    работа с дополнительными семантическими отношениями
-    virtual const CSemRelation *GetDopRelation(int RelNo) const = 0;
+    virtual const CSemRelation* GetDopRelation(int RelNo) const = 0;
 
-    virtual CSemRelation *GetDopRelation(int RelNo) = 0;
+    virtual CSemRelation* GetDopRelation(int RelNo) = 0;
 
     virtual int GetDopRelationsSize() const = 0;
 
     virtual void EraseDopRelation(int RelNo) = 0;
 
-    void GetIncomingDopRelations(long NodeNo, std::vector<long> &Relations) const;
+    void GetIncomingDopRelations(long NodeNo, std::vector<long>& Relations) const;
 
     // выдает выходящие в узел NodeNo AUX-отношения.
-    void GetOutcomingDopRelations(long NodeNo, std::vector<long> &Relations) const;
+    void GetOutcomingDopRelations(long NodeNo, std::vector<long>& Relations) const;
 
     // выдает узел, на который ссылается анафорическое местоимение
     long GetAnaphoraTarget(long NodeNo) const;
@@ -381,53 +376,51 @@ public:
     // выдает узел, в который идет дополнительное отношение THESAME
     long GetEquNode(long NodeNo) const;
 
-
     //===========    работа с семантическими отношениями
     // виртуальные функции для достпу к переченю всех СемО
-    virtual const CSemRelation *GetRelation(int RelNo) const = 0;
+    virtual const CSemRelation* GetRelation(int RelNo) const = 0;
 
-    virtual CSemRelation *GetRelation(int RelNo) = 0;
+    virtual CSemRelation* GetRelation(int RelNo) = 0;
 
     virtual int GetRelationsSize() const = 0;
 
     void ReverseRelation(int iRel) { swap(GetRelation(iRel)->m_TargetNodeNo, GetRelation(iRel)->m_SourceNodeNo); }
 
-    virtual void EraseRelation(int RelNo, const char *cause) = 0;
+    virtual void EraseRelation(int RelNo, const char* cause) = 0;
 
-    virtual void GetColorAndWidthOfRelation(int RelNo, float &Width, std::string &Color) const = 0;
-
+    virtual void GetColorAndWidthOfRelation(int RelNo, float& Width, std::string& Color) const = 0;
 
     // выдает все узлы из клаузы ClauseNo, в которые не входит ни одного СемО из другого узла этой же клаузы
     //(межклаузные отношения могут входить!)
-    virtual void GetClauseRoots(size_t ClauseNo, std::vector<long> &Roots) const;
+    virtual void GetClauseRoots(size_t ClauseNo, std::vector<long>& Roots) const;
 
     // выдает входящие из узла NodeNo отношения. Если   UseUse = true, то выдает только те отношения,
     // для которых CSemRelation::m_RelUse==true
-    void GetIncomingRelations(long NodeNo, std::vector<long> &Relations, bool UseUse = false) const;
+    void GetIncomingRelations(long NodeNo, std::vector<long>& Relations, bool UseUse = false) const;
 
     // выдает входящие из узла NodeNo внутриклаущные отношения.
-    void GetIncomingInClauseRelations(long NodeNo, std::vector<long> &Relations) const;
+    void GetIncomingInClauseRelations(long NodeNo, std::vector<long>& Relations) const;
 
     // выдает входящие из узла NodeNo межклаузные отношения.
-    void GetIncomingClauseRelations(long ClauseNo, std::vector<long> &Relations) const;
+    void GetIncomingClauseRelations(long ClauseNo, std::vector<long>& Relations) const;
 
     // выдает инцидентные узлу NodeNo отношения.
-    void GetRelations(long NodeNo, std::vector<long> &Relations, bool UseUse = false) const;
+    void GetRelations(long NodeNo, std::vector<long>& Relations, bool UseUse = false) const;
 
     // выдает число входящих в узел NodeNo отношений.
     long GetIncomingRelationsCount(long NodeNo, bool UseUse = false) const;
 
     // выдает выходящие в узел NodeNo отношения.
-    void GetOutcomingRelations(long NodeNo, std::vector<long> &Relations, bool UseUse = false) const;
+    void GetOutcomingRelations(long NodeNo, std::vector<long>& Relations, bool UseUse = false) const;
 
     // выдает число выходящих в узел NodeNo отношений.
     long GetOutcomingRelationsCount(long NodeNo, bool UseUse = false) const;
 
     // выдает узлы, в которые входят выходящие в узел NodeNo отношения.
-    void GetOutcomingNodes(long NodeNo, std::vector<long> &Nodes, bool UseUse = false) const;
+    void GetOutcomingNodes(long NodeNo, std::vector<long>& Nodes, bool UseUse = false) const;
 
     // выдает узлы, в которые входят отношения из узлов, из которых идут отношения в узел NodeNo
-    void GetBrothers(long NodeNo, std::vector<long> &Nodes, bool UseUse = false) const;
+    void GetBrothers(long NodeNo, std::vector<long>& Nodes, bool UseUse = false) const;
 
     // избавляется от дублей отношений, где дубль - это отношение, которое идет из того же и туда же, что
     // некоторое другое отношение
@@ -437,12 +430,11 @@ public:
     void PrintRelations() const;
     std::string GetRelationStr(long rel_no) const;
 
-
     // проверяет, что сущетсвует хотя бы одно отношение, которое идет между ClauseNo1 и ClauseNo2
     bool AreConnectedClauses(long ClauseNo1, long ClauseNo2) const;
 
     // выдает все отношения между NodeNo1 и NodeNo2
-    void FindRelations(long NodeNo1, long NodeNo2, std::vector<long> &Rels) const;
+    void FindRelations(long NodeNo1, long NodeNo2, std::vector<long>& Rels) const;
 
     // выдает первое отношение (случайное) между NodeNo1 и NodeNo2
     long FindFirstRelation(long NodeNo1, long NodeNo2) const;
@@ -451,7 +443,7 @@ public:
     long FindDopFirstRelation(long NodeNo1, long NodeNo2) const;
 
     // удаляет отношения Rels
-    void DeleteRelations(std::vector<long> &Rels, const char *cause);
+    void DeleteRelations(std::vector<long>& Rels, const char* cause);
 
     // переносит все отношения, инцидентные узлу FromNode,  к узлу ToNode
     void MoveRelations(long FromNode, long ToNode);
@@ -466,7 +458,7 @@ public:
     void MoveAllRelations(long FromNode, long ToNode);
 
     // выдает все узлы, в которые не входит ни одного СемО
-    void GetRoots(std::vector<long> &Roots) const;
+    void GetRoots(std::vector<long>& Roots) const;
 
     //проверяет, что данное отношение - отношение между  подлежащим и сказуемым
     bool IsRusSubj(int iRel) const;
@@ -474,16 +466,15 @@ public:
     // выдает первое синтаксическое отношение, начало и конец которого совпадает с началом и концом iSemRelNo
     long GetSynRelBySemRel(long iSemRelNo) const;
 
-
     //======================    работа с семантическими  узлами (СемУ)
     // виртуальные функции для доступу к переченю всех СемУ
-    virtual const CSemNode &GetNode(int NodeNo) const = 0;
+    virtual const CSemNode& GetNode(int NodeNo) const = 0;
 
-    virtual CSemNode *GetNodePtr(int NodeNo) = 0;
+    virtual CSemNode* GetNodePtr(int NodeNo) = 0;
 
     virtual int GetNodesSize() const = 0;
 
-    virtual std::string GetInterfaceWordStr(const CSemNode *pNode, int WordNo) const = 0;
+    virtual std::string GetInterfaceWordStr(const CSemNode* pNode, int WordNo) const = 0;
 
     virtual void EraseNode(int NodeNo) = 0;
 
@@ -493,7 +484,7 @@ public:
     // выдает строковое представление СемУ
     std::string GetNodeStr(size_t NodeNo, size_t MaxLength = 65000) const;
 
-    std::string GetNodeStr(const CSemNode &N, size_t MaxLength = 65000) const;
+    std::string GetNodeStr(const CSemNode& N, size_t MaxLength = 65000) const;
 
     // выдает строковое представление СемУ, уникально нумеруя абстрактные узлы
     std::string GetNodeStr1(size_t NodeNo) const;
@@ -526,11 +517,11 @@ public:
     bool IsInfinitiveOrMNAInfinitive(int iNode) const;
 
     // проверяет часть речи узла
-    bool HasPOS(const CSemNode &N, part_of_speech_t POS) const;
+    bool HasPOS(const CSemNode& N, part_of_speech_t POS) const;
 
     bool HasPOS(size_t NodeNo, part_of_speech_t POS) const;
 
-    bool IsVerbForm(const CSemNode &Node) const;
+    bool IsVerbForm(const CSemNode& Node) const;
 
     // ставит всем узлам m_bToDelete = false
     void SetNodeToDeleteFalse();
@@ -541,71 +532,69 @@ public:
     // то же с отношениями
     void SetRelsToDeleteFalse();
 
-    void DelRelsToDelete(const char *cause);
+    void DelRelsToDelete(const char* cause);
 
     // выдает самый ближайший узел слева (который отстоит не более, чем на десять слов)
     long FindLeftClosestNode(size_t NodeNo) const;
 
-
     //======================    работа со словарными интерпретациями
     // выдает набор частей речи по GF-главному статьи UnitNo
-    part_of_speech_mask_t GetPosesFromRusArticle(CStructDictHolder &Ross, uint16_t UnitNo) const;
+    part_of_speech_mask_t GetPosesFromRusArticle(CStructDictHolder& Ross, uint16_t UnitNo) const;
 
     // проверяет согласование словарной статьи UnitNo со словом W по частям речи
-    bool GramFetAgreeWithPoses(CStructDictHolder &Ross, uint16_t UnitNo, const CSemWord &W) const;
+    bool GramFetAgreeWithPoses(CStructDictHolder& Ross, uint16_t UnitNo, const CSemWord& W) const;
 
     // проверяет, что в одном из значений поля CAT стоит константа Type		(семантическая категория)
-    bool HasSemType(const CSemNode &Node, std::string Type) const;
+    bool HasSemType(const CSemNode& Node, std::string Type) const;
 
     // проверяет, что в одном из значений поля SF-главное стоит константа SemFet (семантическая х-ка)
-    bool HasSemFet(const CSemNode &Node, const std::string &SemFet) const;
+    bool HasSemFet(const CSemNode& Node, const std::string& SemFet) const;
 
     // проверяет, принадлежит ли узлу данная SF или какая-нибудь SF ниже по иерархии
-    bool HasSemFetOrLower(const CSemNode &Node, const std::string &SemFet) const;
+    bool HasSemFetOrLower(const CSemNode& Node, const std::string& SemFet) const;
 
     // проходит по всем дизъюнктам, если в дизъюнкте отстутствует CAUS и NEG,
     // и присутствует SemFet, тогда выдает истину
-    bool HasSemFetPro(const std::vector<uint64_t> &SemFets, const std::string &SemFet) const;
+    bool HasSemFetPro(const std::vector<uint64_t>& SemFets, const std::string& SemFet) const;
 
-    bool HasSemFetPro(const CSemNode &Node, const std::string &SemFet) const;
+    bool HasSemFetPro(const CSemNode& Node, const std::string& SemFet) const;
 
     // проверяет, что в одном из значений поля FieldStr стоит константа ItemStr из домена DomStr
-    bool HasItem(DictTypeEnum DictTy, uint16_t UnitNo, const std::string &FieldStr, const std::string &ItemStr,
-                 const std::string &DomStr, BYTE LeafId, BYTE BracketLeafId) const;
+    bool HasItem(DictTypeEnum DictTy, uint16_t UnitNo, const std::string& FieldStr, const std::string& ItemStr,
+                 const std::string& DomStr, BYTE LeafId, BYTE BracketLeafId) const;
 
     // перевод  словарную интерпретацию в строковое представление
     std::string InterpToStr(const CDictUnitInterp& i) const;
 
     // перевод  интерпретацию открытого словосочетания в строковое представление
-    std::string OpenCollocInterpToStr(const COpenCollocInterp &I) const;
+    std::string OpenCollocInterpToStr(const COpenCollocInterp& I) const;
 
     //выдает граммемы, полученные из поля RESTR для текущей словарной интерпретации
-    std::vector<grammems_mask_t> GetGramRestr(const CSemNode &W);
+    std::vector<grammems_mask_t> GetGramRestr(const CSemNode& W);
 
     // проверяет согласование по SF
-    bool
-    GleicheSemFet(const std::vector<uint64_t> &SemFets1, const std::vector<uint64_t> &SemFets2, bool bInclusion) const;
+    bool GleicheSemFet(const std::vector<uint64_t>& SemFets1, const std::vector<uint64_t>& SemFets2,
+                       bool bInclusion) const;
 
     // индексирует один этаж (один дизъюнкт)
-    uint64_t GetOneIndexedSemFet(const std::vector<std::string> &SemFet, bool bInlcudeLowerHierarcy,
+    uint64_t GetOneIndexedSemFet(const std::vector<std::string>& SemFet, bool bInlcudeLowerHierarcy,
                                  bool bInlcudeHigherHierarcy = false);
 
     // индексирует SF
-    std::vector<uint64_t>
-    GetIndexedSemFets(const CSemPattern &P, bool bInlcudeLowerHierarcy, bool bInlcudeHigherHierarcy);
+    std::vector<uint64_t> GetIndexedSemFets(const CSemPattern& P, bool bInlcudeLowerHierarcy,
+                                            bool bInlcudeHigherHierarcy);
 
     // выдает представление SF как вектор строк
     std::vector<std::string> GetSemFetStr(uint64_t SemFet) const;
 
     // выдает строковое представление SF
-    std::string GetSemFetsInOneStr(const std::vector<uint64_t> &SemFets) const;
+    std::string GetSemFetsInOneStr(const std::vector<uint64_t>& SemFets) const;
 
     // проверяет, есть ли в статье AL1, если есть, то выдает его
     SEngEquiv GetAL1Value(int NodeNo) const;
 
     // по словарной статье предлога или союза выдает семантическое отношение, которое они выражает
-    CValency GetSemRelOfPrepOrConj(const CDictUnitInterp &Unit) const;
-
+    CValency GetSemRelOfPrepOrConj(const CDictUnitInterp& Unit) const;
 
     //======================    работа с узлами по их словарному составу и принадлежности клаузе
     // проверяет, что узел NodeNo принадлежит клаузе ClauseNo
@@ -616,7 +605,6 @@ public:
     virtual long GetClauseLastWordNo(long ClauseNo) const = 0;
 
     virtual std::string GetClausePO(long ClauseNo) const { return ""; };
-
 
     //======================    работа с лексическими функциями (LF)
     // выдает первую LF, начало и конец которой совпадает с началом и концом iSemRelNo
@@ -633,7 +621,7 @@ public:
 
     // ====================   общие функции инициализации
     // перевод синтаксической реализации в строку
-    std::string SynRealToStr(const CSynRealization &SynReal, std::string Delimiter) const;
+    std::string SynRealToStr(const CSynRealization& SynReal, std::string Delimiter) const;
 
     // перевод графа в текстовое представление
     std::string GetTxtGraph();
@@ -642,10 +630,10 @@ public:
     std::vector<std::string> GetNodeDictInterps(size_t nodeIndex) const;
 
     // the graph of the structure for a viewer: nodes, relations, lexical functions and additional relations
-    void GetGraph(CSemGraph &G) const;
+    void GetGraph(CSemGraph& G) const;
 
     // the graph of syntax relations for a viewer
-    void GetSyntaxGraph(CSemGraph &G) const;
+    void GetSyntaxGraph(CSemGraph& G) const;
 
     // выдает ошибку
     void ErrorMessage(std::string Mess) const { m_pData->ErrorMessage(Mess); };
@@ -653,30 +641,27 @@ public:
     // проверка валидности всех индексов
     void AssertValidGraph();
 
-
     // ====================   работа с досемантической информацией
     // проверка того, что узлу припиcан предлог
-    bool CheckGroupBeginAndCase(std::string ItemStr, size_t NodeNo, long &PrepNo) const;
+    bool CheckGroupBeginAndCase(std::string ItemStr, size_t NodeNo, long& PrepNo) const;
 
     // чтение SF из тезауруса по корневым концептам
-    void InitThesSemFet(CSemNode &OutNode, const CSemNode &InNode);
+    void InitThesSemFet(CSemNode& OutNode, const CSemNode& InNode);
 
     // добавляет SF к узлу
-    void AddSemFet(CSemNode &Node, const std::string &SemFet);
-
+    void AddSemFet(CSemNode& Node, const std::string& SemFet);
 
     // ====================   работа с валентностями
     //инициализация валентностей из текущей словарной интерпретации
-    void InitVals(CSemNode &Node);
+    void InitVals(CSemNode& Node);
 
     long FindAbstractPlugArticle(DictTypeEnum type, grammems_mask_t Grammems, part_of_speech_mask_t Poses,
                                  long ClauseType) const;
 
-    void FindAbstractAdditionArticle(DictTypeEnum type, const CSemNode &Node, std::vector<long> &Articles,
+    void FindAbstractAdditionArticle(DictTypeEnum type, const CSemNode& Node, std::vector<long>& Articles,
                                      bool IsClauseSyntaxRoot, long ClauseType);
 
-    void AddAbstractAdditionVals(DictTypeEnum type, CSemNode &Node, const std::vector<long> &Articles);
-
+    void AddAbstractAdditionVals(DictTypeEnum type, CSemNode& Node, const std::vector<long>& Articles);
 
     //============ локативы
     long GetLocPrepFromBegining(size_t NodeNo) const;
@@ -694,59 +679,58 @@ public:
     bool IsConnected();
 
     //  ставит последний знак препинания предложения  при синтезе
-    void SetLastSentencePunctuationMark(std::string &str) const;
+    void SetLastSentencePunctuationMark(std::string& str) const;
 
-    bool IsRelBetweenClauses(const CSemRelation &rel) const;
+    bool IsRelBetweenClauses(const CSemRelation& rel) const;
 };
 
-
-class IsLessByMinWordNo {
+class IsLessByMinWordNo
+{
 public:
-    const CSemanticStructure *m_SemStr;
+    const CSemanticStructure* m_SemStr;
 
-    IsLessByMinWordNo(const CSemanticStructure *SemStr) { m_SemStr = SemStr; }
+    IsLessByMinWordNo(const CSemanticStructure* SemStr) { m_SemStr = SemStr; }
 
-    bool operator()(const long &NodeNo1, const long &NodeNo2) const {
+    bool operator()(const long& NodeNo1, const long& NodeNo2) const
+    {
         return m_SemStr->GetNode(NodeNo1).GetMinWordNo() < m_SemStr->GetNode(NodeNo2).GetMinWordNo();
     }
 };
 
-
-template<class T>
-void FreeWordNo(T &Node, long WordNo) {
+template <class T> void FreeWordNo(T& Node, long WordNo)
+{
     if (Node.IsWordContainer())
-        for (auto &w: Node.m_Words)
+        for (auto& w : Node.m_Words)
             if (w.m_WordNo >= WordNo)
                 w.m_WordNo++;
-
 };
 
-template<class T>
-void ResetAllReachedFlags(T &SemStr) {
-    for (auto &n: SemStr.m_Nodes) {
+template <class T> void ResetAllReachedFlags(T& SemStr)
+{
+    for (auto& n : SemStr.m_Nodes)
+    {
         n.m_bReached = false;
     }
 }
 
-
 // функция переносит отношения, помеченные m_bDopRelation, в вектор m_DopRelations
 // (дополнительные отношения находились в векторе основных, потому что они ипользовались
 // для сопоставления валентных структур)
-template<class T>
-void MoveDopRelationsBack(T &SemStr) {
+template <class T> void MoveDopRelationsBack(T& SemStr)
+{
     SemStr.m_DopRelations.clear();
     for (size_t i = 0; i < SemStr.m_Relations.size(); i++)
-        if (SemStr.m_Relations[i].m_bDopRelation) {
+        if (SemStr.m_Relations[i].m_bDopRelation)
+        {
             SemStr.m_DopRelations.push_back(SemStr.m_Relations[i]);
             SemStr.EraseRelation(i, "MoveDopRelationsBack");
             i--;
         }
-
 }
 
-extern bool IsLocSemRel(const std::string &S);
+extern bool IsLocSemRel(const std::string& S);
 
-extern void SetSpacesAndRegisterInSentence(std::string &str);
+extern void SetSpacesAndRegisterInSentence(std::string& str);
 
 const std::string SIMILAR_NUMERALS_STR = "ОДНОР_ЧИСЛ";
 const std::string NUMERALS_STR = "КОЛИЧ";
@@ -760,5 +744,3 @@ const std::string NOUN_NUMERAL_STR = "СУЩ_ЧИСЛ";
 const std::string NUMERAL_ADVERB_STR = "НАР_ЧИСЛ_СУЩ";
 const std::string SELECTIVE_GR_STR = "ЭЛЕКТ_ИГ";
 const size_t MaxValsCount = 15;
-
-

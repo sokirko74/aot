@@ -14,34 +14,39 @@ class QListWidget;
 class WizardView;
 
 // colors parts of speech, grammems and word forms without accents (CSyntaxColorizer in the MFC version)
-class SlfHighlighter : public QSyntaxHighlighter {
+class SlfHighlighter : public QSyntaxHighlighter
+{
 public:
     SlfHighlighter(QTextDocument* doc, const MorphoWizard& wizard);
+
 protected:
     void highlightBlock(const QString& text) override;
+
 private:
     QSet<QString> m_Poses;
     QSet<QString> m_Grammems;
 };
 
-
 // the text editor of a paradigm (CColorRichEditView in the MFC version)
 //  double click puts an accent after the clicked char,
 //  F3 copies the accent of the current line to the following lines
-class ParadigmEdit : public QPlainTextEdit {
+class ParadigmEdit : public QPlainTextEdit
+{
 public:
     ParadigmEdit(QWidget* parent);
     void setAccentFromThisLineToTheEndOfParadigm();
+
 protected:
     void mouseDoubleClickEvent(QMouseEvent* e) override;
     void keyPressEvent(QKeyEvent* e) override;
+
 private:
     void setAccentByIndex(int ind);
 };
 
-
 // an editor of one paradigm (CSLFDocument + CSLFView in the MFC version)
-class SlfEditor : public QWidget {
+class SlfEditor : public QWidget
+{
     Q_OBJECT
 public:
     SlfEditor(WizardView* parent);

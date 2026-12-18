@@ -2,16 +2,16 @@
 // ==========  Dialing Syntax Analysis (www.aot.ru)
 // ==========  Copyright by Dmitry Pankratov, Igor Nozhov, Alexey Sokirko
 
-#include  "stdafx.h"
-#include  <stdio.h>
-#include  <string.h>
-#include  <stdlib.h>
-#include  <assert.h>
+#include "stdafx.h"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <assert.h>
 
-#include  "SyntaxInit.h"
+#include "SyntaxInit.h"
 
-
-CSyntaxOpt::CSyntaxOpt(MorphLanguageEnum Langua) {
+CSyntaxOpt::CSyntaxOpt(MorphLanguageEnum Langua)
+{
     m_bSilentMode = false;
     m_KillHomonymsMode = CoverageKillHomonyms;
     m_Language = Langua;
@@ -21,26 +21,29 @@ CSyntaxOpt::CSyntaxOpt(MorphLanguageEnum Langua) {
     m_bEnableLocThesaurus = true;
 }
 
-bool CSyntaxOpt::IsValid() const {
+bool CSyntaxOpt::IsValid() const
+{
     return (GetOborDictionary() != 0) && (GetGramTab() != 0);
 };
 
-
-void CSyntaxOpt::DestroyOptions() {
+void CSyntaxOpt::DestroyOptions()
+{
     m_pOborDic.reset(nullptr);
     m_pThesaurus.reset(nullptr);
-    
 };
 
-void CSyntaxOpt::ReadListFile(const std::string &FileName, StringHashSet& C) {
+void CSyntaxOpt::ReadListFile(const std::string& FileName, StringHashSet& C)
+{
 
     std::ifstream inp(FileName.c_str());
-    if (!inp.is_open() ) {
+    if (!inp.is_open())
+    {
         throw CExpc(Format("Can't open file \'%s\'.", FileName.c_str()));
     }
 
     std::string s;
-    while (std::getline(inp, s)) {
+    while (std::getline(inp, s))
+    {
         int i = s.find("//");
         if (i != std::string::npos)
             s.erase(i);
@@ -50,50 +53,56 @@ void CSyntaxOpt::ReadListFile(const std::string &FileName, StringHashSet& C) {
     };
 };
 
-void CSyntaxOpt::OutputErrorString(std::string strMsg) const {
+void CSyntaxOpt::OutputErrorString(std::string strMsg) const
+{
     if (!m_bSilentMode)
         ErrorMessage("Synan", strMsg);
 }
 
-
-std::unique_ptr<CThesaurus>& CSyntaxOpt::GetThesPointerByThesId(uint32_t ThesId) {
-    switch (ThesId) {
-        case LocThes :
-            return m_LocThes;
-        case FinThes :
-            return m_FinThes;
-        case CompThes :
-            return m_CompThes;
-        case OmniThes :
-            return m_OmniThes;
+std::unique_ptr<CThesaurus>& CSyntaxOpt::GetThesPointerByThesId(uint32_t ThesId)
+{
+    switch (ThesId)
+    {
+    case LocThes:
+        return m_LocThes;
+    case FinThes:
+        return m_FinThes;
+    case CompThes:
+        return m_CompThes;
+    case OmniThes:
+        return m_OmniThes;
     };
     return m_LocThes;
-
 };
 
-const CThesaurus *CSyntaxOpt::GetThesByThesId(uint32_t ThesId) const {
-    switch (ThesId) {
-        case LocThes :
-            return m_LocThes.get();
-        case FinThes :
-            return m_FinThes.get();
-        case CompThes :
-            return m_CompThes.get();
-        case OmniThes :
-            return m_OmniThes.get();
+const CThesaurus* CSyntaxOpt::GetThesByThesId(uint32_t ThesId) const
+{
+    switch (ThesId)
+    {
+    case LocThes:
+        return m_LocThes.get();
+    case FinThes:
+        return m_FinThes.get();
+    case CompThes:
+        return m_CompThes.get();
+    case OmniThes:
+        return m_OmniThes.get();
     };
     return m_LocThes.get();
 };
 
-void CSyntaxOpt::LoadTerminsForOneThesaurus(std::string ThesName) {
+void CSyntaxOpt::LoadTerminsForOneThesaurus(std::string ThesName)
+{
     auto& P = GetThesPointerByThesId(GetThesTypeByStr(ThesName));
 
-    if (P.get() == nullptr) {
+    if (P.get() == nullptr)
+    {
         P.reset(m_pThesaurus->LoadThesaurus(ThesName));
     }
 
-    if (!P.get()) {
-        throw CExpc ("cannot initialize thesaurus pointer");
+    if (!P.get())
+    {
+        throw CExpc("cannot initialize thesaurus pointer");
     }
 
     m_pThesaurus->ReadThesaurusForSyntax(ThesName, P.get());
@@ -111,7 +120,8 @@ StringHashSet CollectLowerTerms(const CThesaurus* Thes, std::string conceptStr, 
     return lowerTerms;
 }
 
-void CSyntaxOpt::LoadTermins(const CDictionary *piOborDic) {
+void CSyntaxOpt::LoadTermins(const CDictionary* piOborDic)
+{
     if (m_bEnableLocThesaurus)
         LoadTerminsForOneThesaurus("RML_THES_LOC");
 
@@ -121,10 +131,12 @@ void CSyntaxOpt::LoadTermins(const CDictionary *piOborDic) {
     if (m_bEnableCompThesaurus)
         LoadTerminsForOneThesaurus("RML_THES_COMP");
 
-    if (m_bEnableOmniThesaurus) {
+    if (m_bEnableOmniThesaurus)
+    {
         LoadTerminsForOneThesaurus("RML_THES_OMNI");
         auto& thes = GetThesPointerByThesId(GetThesTypeByStr("RML_THES_OMNI"));
-        for (auto a : CollectLowerTerms(thes.get(), "PROF", m_Language)) {
+        for (auto a : CollectLowerTerms(thes.get(), "PROF", m_Language))
+        {
             m_Professions.add_lemma(a);
         }
     }
@@ -132,24 +144,25 @@ void CSyntaxOpt::LoadTermins(const CDictionary *piOborDic) {
     m_pThesaurus->SortIndexes();
 }
 
-
 const char g_strRusRegOborDicPath[] = "Software\\Dialing\\Obor\\DictPath";
 const char g_strGerRegOborDicPath[] = "Software\\Dialing\\GerObor\\DictPath";
 
-void CSyntaxOpt::InitializeOptions() {
-    
-    if (GetLemmatizer() == nullptr) {
+void CSyntaxOpt::InitializeOptions()
+{
+
+    if (GetLemmatizer() == nullptr)
+    {
         auto pLem = NewLemmatizer();
         pLem->LoadDictionariesRegistry();
         m_piLemmatizer.reset(pLem);
         SetLemmatizerWeak(pLem);
     };
 
-
     //loading obor.dic
     m_pOborDic.reset(NewOborDic(this));
 
-    if (GetOborDictionary() == nullptr) {
+    if (GetOborDictionary() == nullptr)
+    {
         std::string strPath;
         auto pOborDictionary = new CDictionary;
         if (m_Language == morphRussian)
@@ -163,7 +176,8 @@ void CSyntaxOpt::InitializeOptions() {
         m_piOborDictionaryWeak = pOborDictionary;
     }
 
-    if (!m_pOborDic->ReadOborots(m_piOborDictionaryWeak)) {
+    if (!m_pOborDic->ReadOborots(m_piOborDictionaryWeak))
+    {
         throw CExpc("Failed read oborots");
     }
     m_pThesaurus.reset(NewThesaurus(this));
@@ -172,25 +186,29 @@ void CSyntaxOpt::InitializeOptions() {
     LoadTermins(GetOborDictionary());
 };
 
-const char *CSyntaxOpt::GetGroupNameByIndex(long lType) const {
+const char* CSyntaxOpt::GetGroupNameByIndex(long lType) const
+{
     return m_SyntaxGroupTypes[lType].c_str();
 }
 
+int CSyntaxOpt::GetGroupTypebyName(const char* TypeName) const
+{
 
-int CSyntaxOpt::GetGroupTypebyName(const char *TypeName) const {
+    if (!TypeName)
+        return false;
 
-    if (!TypeName) return false;
-
-    for (auto& [key, value] : m_SyntaxGroupTypes) {
-        if (value == TypeName) {
+    for (auto& [key, value] : m_SyntaxGroupTypes)
+    {
+        if (value == TypeName)
+        {
             return key;
         }
     }
     return -1;
-
 }
 
-int CSyntaxOpt::GetSyntaxGroupOrRegister(const std::string& group_str) const {
+int CSyntaxOpt::GetSyntaxGroupOrRegister(const std::string& group_str) const
+{
     int i = GetGroupTypebyName(group_str.c_str());
     if (i != -1)
         return i;
@@ -198,5 +216,4 @@ int CSyntaxOpt::GetSyntaxGroupOrRegister(const std::string& group_str) const {
     int group_id = m_SyntaxGroupTypes.size();
     m_SyntaxGroupTypes[group_id] = group_str;
     return group_id;
-
 }

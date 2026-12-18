@@ -10,11 +10,13 @@
 // defined in nlp_base/common/utilit.cpp, used by ErrorMessage
 extern void (*GlobalErrorMessage)(const std::string&);
 
-static void showErrorMessage(const std::string& s) {
+static void showErrorMessage(const std::string& s)
+{
     QMessageBox::critical(QApplication::activeWindow(), "MorphWizard", QString::fromUtf8(s.c_str()).trimmed());
 }
 
-int main(int argc, char* argv[]) {
+int main(int argc, char* argv[])
+{
     QApplication app(argc, argv);
     // QApplication sets the system locale, but dates in sessions (strftime) and numbers
     // in dictionary files must not depend on it, as in the console tools
@@ -30,18 +32,22 @@ int main(int argc, char* argv[]) {
 
     bool usePredict = true;
     QStringList files;
-    for (auto& arg : QApplication::arguments().mid(1)) {
-        if (arg == "disable-predict" || arg == "--disable-predict") {
+    for (auto& arg : QApplication::arguments().mid(1))
+    {
+        if (arg == "disable-predict" || arg == "--disable-predict")
+        {
             usePredict = false;
         }
-        else {
+        else
+        {
             files << arg;
         }
     }
 
     MainWindow w(usePredict);
     w.showMaximized();
-    for (auto& f : files) {
+    for (auto& f : files)
+    {
         w.openFile(f);
     }
     return app.exec();

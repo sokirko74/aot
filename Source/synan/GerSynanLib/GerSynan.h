@@ -4,5 +4,3 @@
 #pragma once
 #include "../SynCommonLib/stdafx.h"
 #include "GerSyntaxOpt.h"
-
-

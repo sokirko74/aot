@@ -7,12 +7,12 @@
 
 #include "synan/SynCommonLib/oborot.h"
 
-class CRusOborDic : public COborDic {
-public :
-	CRusOborDic(const CSyntaxOpt* Opt);
-	
-protected:
-	bool	ReadOborDic (const CDictionary* piOborDic);
+class CRusOborDic : public COborDic
+{
+public:
+    CRusOborDic(const CSyntaxOpt* Opt);
 
+protected:
+    bool ReadOborDic(const CDictionary* piOborDic);
 };
 #endif

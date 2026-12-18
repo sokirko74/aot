@@ -10,7 +10,8 @@ class QLineEdit;
 class QTableWidget;
 
 // the cross-platform version of windows/Demo: finds paradigms of a word in all dictionaries
-class MorphGuiWindow : public QWidget {
+class MorphGuiWindow : public QWidget
+{
     Q_OBJECT
 public:
     explicit MorphGuiWindow(QWidget* parent = nullptr);

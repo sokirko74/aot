@@ -12,16 +12,22 @@
 #include <cmath>
 #include <functional>
 
-enum ItemKind { NodeKind = 1, EdgeKind = 2 };
+enum ItemKind
+{
+    NodeKind = 1,
+    EdgeKind = 2
+};
 // keys of QGraphicsItem::data
 const int KindKey = 0;
 const int NoKey = 1;
 
 class GraphEdgeItem;
 
-class GraphNodeItem : public QGraphicsRectItem {
+class GraphNodeItem : public QGraphicsRectItem
+{
 public:
-    GraphNodeItem(int no, const CSemGraphNode& node) {
+    GraphNodeItem(int no, const CSemGraphNode& node)
+    {
         setData(KindKey, NodeKind);
         setData(NoKey, no);
         auto text = new QGraphicsSimpleTextItem(fromUtf8(node.m_Label), this);
@@ -38,21 +44,25 @@ public:
 
 protected:
     QVariant itemChange(GraphicsItemChange change, const QVariant& value) override;
-    void paint(QPainter* painter, const QStyleOptionGraphicsItem* option, QWidget* widget) override {
+    void paint(QPainter* painter, const QStyleOptionGraphicsItem* option, QWidget* widget) override
+    {
         setPen(isSelected() ? QPen(Qt::red, 2) : QPen(Qt::black, 1));
         QGraphicsRectItem::paint(painter, option, widget);
     }
 };
 
-class GraphEdgeItem : public QGraphicsPathItem {
+class GraphEdgeItem : public QGraphicsPathItem
+{
 public:
     GraphEdgeItem(int no, const CSemGraphEdge& edge, GraphNodeItem* source, GraphNodeItem* target)
-        : m_Source(source), m_Target(target) {
+        : m_Source(source), m_Target(target)
+    {
         setData(KindKey, EdgeKind);
         setData(NoKey, no);
         m_Color = edge.m_Color.empty() ? QColor(Qt::darkGreen) : QColor(QString::fromStdString(edge.m_Color));
         m_Pen = QPen(m_Color, edge.m_Width);
-        if (edge.m_bAuxiliary) {
+        if (edge.m_bAuxiliary)
+        {
             m_Pen.setStyle(Qt::DashLine);
         }
         m_Label = new QGraphicsSimpleTextItem(fromUtf8(edge.m_Label), this);
@@ -63,13 +73,15 @@ public:
         adjust();
     }
 
-    void adjust() {
+    void adjust()
+    {
         QPointF from = border(m_Source, m_Target->center());
         QPointF to = border(m_Target, m_Source->center());
         QPainterPath path(from);
         path.lineTo(to);
         QLineF line(to, from);
-        if (line.length() > 1) {
+        if (line.length() > 1)
+        {
             // an arrow head at the target
             QLineF a = line;
             a.setLength(10);
@@ -87,7 +99,8 @@ public:
         m_Label->setPos(from + (to - from) * 0.65 - QPointF(r.width() / 2, r.height() / 2));
     }
 
-    QPainterPath shape() const override {
+    QPainterPath shape() const override
+    {
         // a wider line is easier to click
         QPainterPathStroker stroker;
         stroker.setWidth(8);
@@ -95,9 +108,11 @@ public:
     }
 
 protected:
-    void paint(QPainter* painter, const QStyleOptionGraphicsItem*, QWidget*) override {
+    void paint(QPainter* painter, const QStyleOptionGraphicsItem*, QWidget*) override
+    {
         QPen pen = m_Pen;
-        if (isSelected()) {
+        if (isSelected())
+        {
             pen.setColor(Qt::red);
             pen.setWidthF(pen.widthF() + 1);
         }
@@ -113,28 +128,35 @@ private:
     QPen m_Pen;
 
     // the point of the node border on the line to the point p
-    static QPointF border(const GraphNodeItem* n, QPointF p) {
+    static QPointF border(const GraphNodeItem* n, QPointF p)
+    {
         QPointF c = n->center();
         QPointF d = p - c;
         double hw = n->rect().width() / 2, hh = n->rect().height() / 2;
-        if (std::abs(d.x()) < 1e-6 && std::abs(d.y()) < 1e-6) {
+        if (std::abs(d.x()) < 1e-6 && std::abs(d.y()) < 1e-6)
+        {
             return c;
         }
-        double t = std::min(std::abs(d.x()) > 1e-6 ? hw / std::abs(d.x()) : 1e9, std::abs(d.y()) > 1e-6 ? hh / std::abs(d.y()) : 1e9);
+        double t = std::min(std::abs(d.x()) > 1e-6 ? hw / std::abs(d.x()) : 1e9,
+                            std::abs(d.y()) > 1e-6 ? hh / std::abs(d.y()) : 1e9);
         return c + d * std::min(t, 1.0);
     }
 };
 
-QVariant GraphNodeItem::itemChange(GraphicsItemChange change, const QVariant& value) {
-    if (change == ItemPositionHasChanged) {
-        for (auto e : m_Edges) {
+QVariant GraphNodeItem::itemChange(GraphicsItemChange change, const QVariant& value)
+{
+    if (change == ItemPositionHasChanged)
+    {
+        for (auto e : m_Edges)
+        {
             e->adjust();
         }
     }
     return QGraphicsRectItem::itemChange(change, value);
 }
 
-SemGraphView::SemGraphView(QWidget* parent) : QGraphicsView(parent) {
+SemGraphView::SemGraphView(QWidget* parent) : QGraphicsView(parent)
+{
     setScene(new QGraphicsScene(this));
     setRenderHint(QPainter::Antialiasing);
     setDragMode(QGraphicsView::RubberBandDrag);
@@ -142,24 +164,29 @@ SemGraphView::SemGraphView(QWidget* parent) : QGraphicsView(parent) {
     connect(scene(), &QGraphicsScene::selectionChanged, this, &SemGraphView::onSelectionChanged);
 }
 
-void SemGraphView::clearGraph() {
+void SemGraphView::clearGraph()
+{
     setGraph({}, {});
 }
 
-void SemGraphView::setGraph(const std::vector<CSemGraphNode>& nodes, const std::vector<CSemGraphEdge>& edges) {
+void SemGraphView::setGraph(const std::vector<CSemGraphNode>& nodes, const std::vector<CSemGraphEdge>& edges)
+{
     scene()->clear();
     m_NodeItems.clear();
     m_Nodes = nodes;
     m_Edges = edges;
-    for (size_t i = 0; i < nodes.size(); i++) {
+    for (size_t i = 0; i < nodes.size(); i++)
+    {
         auto item = new GraphNodeItem(i, nodes[i]);
         scene()->addItem(item);
         m_NodeItems.push_back(item);
     }
     layoutGraph();
-    for (size_t i = 0; i < edges.size(); i++) {
+    for (size_t i = 0; i < edges.size(); i++)
+    {
         auto& e = edges[i];
-        if (e.m_SourceNodeNo < nodes.size() && e.m_TargetNodeNo < nodes.size() && e.m_SourceNodeNo != e.m_TargetNodeNo) {
+        if (e.m_SourceNodeNo < nodes.size() && e.m_TargetNodeNo < nodes.size() && e.m_SourceNodeNo != e.m_TargetNodeNo)
+        {
             scene()->addItem(new GraphEdgeItem(i, e, m_NodeItems[e.m_SourceNodeNo], m_NodeItems[e.m_TargetNodeNo]));
         }
     }
@@ -167,7 +194,8 @@ void SemGraphView::setGraph(const std::vector<CSemGraphNode>& nodes, const std::
     resetTransform();
 }
 
-void SemGraphView::layoutGraph() {
+void SemGraphView::layoutGraph()
+{
     const double HorSpace = 40;
     const double VerSpace = 70;
     size_t count = m_Nodes.size();
@@ -175,28 +203,34 @@ void SemGraphView::layoutGraph() {
     std::vector<int> parent(count, -1);
     std::vector<std::vector<int>> children(count);
     auto isAncestor = [&](int a, int n) {
-        for (int p = n; p != -1; p = parent[p]) {
-            if (p == a) {
+        for (int p = n; p != -1; p = parent[p])
+        {
+            if (p == a)
+            {
                 return true;
             }
         }
         return false;
     };
-    for (auto& e : m_Edges) {
+    for (auto& e : m_Edges)
+    {
         int s = e.m_SourceNodeNo, t = e.m_TargetNodeNo;
-        if (e.m_bAuxiliary || s == t || s >= (int)count || t >= (int)count || parent[t] != -1 || isAncestor(t, s)) {
+        if (e.m_bAuxiliary || s == t || s >= (int)count || t >= (int)count || parent[t] != -1 || isAncestor(t, s))
+        {
             continue;
         }
         parent[t] = s;
         children[s].push_back(t);
     }
-    for (auto& c : children) {
+    for (auto& c : children)
+    {
         std::sort(c.begin(), c.end());
     }
     std::vector<double> width(count);
     std::function<double(int)> subtreeWidth = [&](int n) {
         double w = 0;
-        for (int c : children[n]) {
+        for (int c : children[n])
+        {
             w += subtreeWidth(c) + (w > 0 ? HorSpace : 0);
         }
         width[n] = std::max(w, m_NodeItems[n]->rect().width());
@@ -206,18 +240,22 @@ void SemGraphView::layoutGraph() {
         auto item = m_NodeItems[n];
         item->setPos(left + (width[n] - item->rect().width()) / 2, top);
         double childrenWidth = 0;
-        for (int c : children[n]) {
+        for (int c : children[n])
+        {
             childrenWidth += width[c] + (childrenWidth > 0 ? HorSpace : 0);
         }
         double x = left + (width[n] - childrenWidth) / 2;
-        for (int c : children[n]) {
+        for (int c : children[n])
+        {
             place(c, x, top + item->rect().height() + VerSpace);
             x += width[c] + HorSpace;
         }
     };
     double left = 0;
-    for (size_t n = 0; n < count; n++) {
-        if (parent[n] == -1) {
+    for (size_t n = 0; n < count; n++)
+    {
+        if (parent[n] == -1)
+        {
             subtreeWidth(n);
             place(n, left, 0);
             left += width[n] + 2 * HorSpace;
@@ -225,23 +263,29 @@ void SemGraphView::layoutGraph() {
     }
 }
 
-void SemGraphView::onSelectionChanged() {
+void SemGraphView::onSelectionChanged()
+{
     auto items = scene()->selectedItems();
-    if (items.size() != 1) {
+    if (items.size() != 1)
+    {
         emit selectionCleared();
         return;
     }
     int no = items[0]->data(NoKey).toInt();
-    if (items[0]->data(KindKey).toInt() == NodeKind) {
+    if (items[0]->data(KindKey).toInt() == NodeKind)
+    {
         emit nodeSelected(no);
     }
-    else {
+    else
+    {
         emit edgeSelected(no);
     }
 }
 
-void SemGraphView::wheelEvent(QWheelEvent* event) {
-    if (event->modifiers() & Qt::ControlModifier) {
+void SemGraphView::wheelEvent(QWheelEvent* event)
+{
+    if (event->modifiers() & Qt::ControlModifier)
+    {
         double factor = event->angleDelta().y() > 0 ? 1.15 : 1 / 1.15;
         scale(factor, factor);
         event->accept();
@@ -250,9 +294,12 @@ void SemGraphView::wheelEvent(QWheelEvent* event) {
     QGraphicsView::wheelEvent(event);
 }
 
-void SemGraphView::mouseDoubleClickEvent(QMouseEvent* event) {
-    for (auto item = itemAt(event->pos()); item; item = item->parentItem()) {
-        if (item->data(KindKey).toInt() == NodeKind) {
+void SemGraphView::mouseDoubleClickEvent(QMouseEvent* event)
+{
+    for (auto item = itemAt(event->pos()); item; item = item->parentItem())
+    {
+        if (item->data(KindKey).toInt() == NodeKind)
+        {
             emit nodeDoubleClicked(item->data(NoKey).toInt());
             return;
         }

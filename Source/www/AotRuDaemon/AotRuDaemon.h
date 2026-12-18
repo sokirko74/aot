@@ -8,7 +8,8 @@
 // The http daemon of aot.ru: morphology, bigrams, syntax (the former SynanDaemon) and semantics, translation (the
 // former SemanDaemon) in one process. The semantics uses the Russian syntax of the syntax requests (one MAPost with
 // the neural tagger and one set of the Russian dictionaries in memory); the requests are serialized by TRMLHttpServer.
-class TAotRuHttpServer : public TRMLHttpServer {
+class TAotRuHttpServer : public TRMLHttpServer
+{
     CSyntaxHolder RussianSyntaxHolder;
     CSyntaxHolder GermanSyntaxHolder;
     CMorphanHolder EnglishMorphHolder;

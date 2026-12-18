@@ -13,7 +13,6 @@
 #include "oborot.h"
 #include <memory>
 
-
 class CFormatCaller;
 
 class COborDic;
@@ -22,9 +21,8 @@ class CAgramtab;
 
 class CSentence;
 
-
-
-class CSyntaxOpt {
+class CSyntaxOpt
+{
     std::unique_ptr<CThesaurus>& GetThesPointerByThesId(uint32_t ThesId);
 
 protected:
@@ -34,8 +32,8 @@ protected:
     std::unique_ptr<CThesaurusForSyntax> m_pThesaurus;
     std::unique_ptr<COborDic> m_pOborDic;
 
-    const CLemmatizer *m_piLemmatizerWeak = nullptr; // can be std::set from windows (external)
-    const CDictionary *m_piOborDictionaryWeak = nullptr;
+    const CLemmatizer* m_piLemmatizerWeak = nullptr; // can be std::set from windows (external)
+    const CDictionary* m_piOborDictionaryWeak = nullptr;
     std::unique_ptr<CThesaurus> m_FinThes;
     std::unique_ptr<CThesaurus> m_CompThes;
     std::unique_ptr<CThesaurus> m_LocThes;
@@ -65,7 +63,6 @@ public:
     uint64_t m_IndeclinableMask;
     int m_InfintiveClauseType;
 
-
     MorphLanguageEnum m_Language;
     bool m_bEnableCompThesaurus;
     bool m_bEnableFinThesaurus;
@@ -88,40 +85,40 @@ public:
 
     void ReadListFile(const std::string& FileName, StringHashSet& C);
 
-    const CThesaurus *GetThesByThesId(uint32_t ThesId) const;
+    const CThesaurus* GetThesByThesId(uint32_t ThesId) const;
 
     void OutputErrorString(std::string strMsg) const;
 
-    void LoadTermins(const CDictionary *piOborDic);
+    void LoadTermins(const CDictionary* piOborDic);
 
     void LoadTerminsForOneThesaurus(std::string ThesName);
 
     const CThesaurusForSyntax* GetThesaurus() const { return m_pThesaurus.get(); }
     virtual CThesaurusForSyntax* NewThesaurus(const CSyntaxOpt* opt) = 0;
 
-    const CAgramtab *GetGramTab() const { return m_piGramTab; };
+    const CAgramtab* GetGramTab() const { return m_piGramTab; };
 
-    void SetLemmatizerWeak(const CLemmatizer *L) { m_piLemmatizerWeak = L; };
-    const CLemmatizer *GetLemmatizer() const { return m_piLemmatizerWeak; };
-    virtual CLemmatizer *NewLemmatizer() const = 0;
+    void SetLemmatizerWeak(const CLemmatizer* L) { m_piLemmatizerWeak = L; };
+    const CLemmatizer* GetLemmatizer() const { return m_piLemmatizerWeak; };
+    virtual CLemmatizer* NewLemmatizer() const = 0;
 
-    void SetOborDictionary(const CDictionary *L) { m_piOborDictionaryWeak = L; };
-    const CDictionary *GetOborDictionary() const { return m_piOborDictionaryWeak; };
+    void SetOborDictionary(const CDictionary* L) { m_piOborDictionaryWeak = L; };
+    const CDictionary* GetOborDictionary() const { return m_piOborDictionaryWeak; };
 
-    const COborDic *GetOborDic() const { return m_pOborDic.get();};
-    virtual COborDic * NewOborDic(const CSyntaxOpt* opt) = 0;
+    const COborDic* GetOborDic() const { return m_pOborDic.get(); };
+    virtual COborDic* NewOborDic(const CSyntaxOpt* opt) = 0;
 
     void InitializeOptions();
 
     virtual void InitOptionsLanguageSpecific() = 0;
 
-    const char *GetGroupNameByIndex(long lType) const;
+    const char* GetGroupNameByIndex(long lType) const;
 
-    int GetGroupTypebyName(const char *TypeName) const;
+    int GetGroupTypebyName(const char* TypeName) const;
 
     virtual bool is_firm_group(int GroupType) const = 0;
 
-    virtual bool IsGroupWithoutWeight(int GroupType, const char *cause) const = 0;
+    virtual bool IsGroupWithoutWeight(int GroupType, const char* cause) const = 0;
 
     virtual bool IsSimilarGroup(int type) const = 0;
 
@@ -129,8 +126,7 @@ public:
     virtual CSentence* NewSentence() const = 0;
 };
 
-
-inline bool has_item(const StringHashSet& C, const std::string& item) {
+inline bool has_item(const StringHashSet& C, const std::string& item)
+{
     return C.find(item) != C.end();
 };
-

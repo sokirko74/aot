@@ -21,7 +21,8 @@ class CSyntaxHolder;
 #define SPACE_BETWEEN_SENTENCE 20
 
 // a rectangle with the semantics of MFC CRect (right and bottom are exclusive)
-struct Rect {
+struct Rect
+{
     int left = 0;
     int top = 0;
     int right = 0;
@@ -29,7 +30,13 @@ struct Rect {
 
     Rect() = default;
     Rect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-    void set(int l, int t, int r, int b) { left = l; top = t; right = r; bottom = b; }
+    void set(int l, int t, int r, int b)
+    {
+        left = l;
+        top = t;
+        right = r;
+        bottom = b;
+    }
     void setEmpty() { set(0, 0, 0, 0); }
     bool isEmpty() const { return right <= left || bottom <= top; }
     bool contains(const QPoint& p) const { return p.x() >= left && p.x() < right && p.y() >= top && p.y() < bottom; }
@@ -37,7 +44,8 @@ struct Rect {
 };
 
 // the fonts of the view, the words font is the default one
-struct VisualFonts {
+struct VisualFonts
+{
     QFont m_Words;
     QFont m_Bold;
     QFont m_Underline;
@@ -49,7 +57,8 @@ struct VisualFonts {
 
 extern VisualFonts g_VisualFonts;
 
-struct SFigure {
+struct SFigure
+{
     SFigure(int iNum, int iPartNum) : m_iNum(iNum), m_iPartNum(iPartNum) {}
     int m_iNum;
     int m_iPartNum;
@@ -57,9 +66,11 @@ struct SFigure {
 
 typedef std::vector<SFigure> CFigureVector;
 
-class CSentenceLine {
+class CSentenceLine
+{
 public:
-    void Reset() {
+    void Reset()
+    {
         m_vectorWordsNum.clear();
         m_vectorClauseArc.clear();
     }
@@ -71,9 +82,14 @@ public:
     Rect m_rectLine;
 };
 
-enum ETypeFigure { ArcFig, Line };
+enum ETypeFigure
+{
+    ArcFig,
+    Line
+};
 
-struct CPartOfGrArc {
+struct CPartOfGrArc
+{
     bool m_bHasDescription = false;
     int m_iLine = -1;
     bool m_bWholeArc = false;
@@ -87,7 +103,8 @@ struct CPartOfGrArc {
 class CVisualWord;
 typedef std::vector<CVisualWord*> CWordPtrVector;
 
-struct CVisualPeriod {
+struct CVisualPeriod
+{
     int m_iSpaceBetweenLines = 70;
     int m_iFirstWord = -1;
     int m_iLastWord = -1;
@@ -98,18 +115,21 @@ struct CVisualPeriod {
     void SetSpaceBetweenLines(int iVal) { m_iSpaceBetweenLines = iVal; }
 };
 
-struct CVisualGroup : public CVisualPeriod {
+struct CVisualGroup : public CVisualPeriod
+{
     QPoint m_pointLeft;
     QPoint m_pointRight;
     bool m_bClause = false;
 
     CVisualGroup();
     void Init(const CClause& clause, const CGroup& piGroup);
-    void CalculateCoordinates(const QPoint& pointLeftLeg, const QPoint& pointRightLeg, int top, int iWidth, bool bOnDifferentLines, QRgb Color, int iLine);
+    void CalculateCoordinates(const QPoint& pointLeftLeg, const QPoint& pointRightLeg, int top, int iWidth,
+                              bool bOnDifferentLines, QRgb Color, int iLine);
     void PrintGroupPart(QPainter& p, int i) const;
 };
 
-class CVisualGroups {
+class CVisualGroups
+{
 public:
     void CalculateGroupsCoordinates(const QFontMetrics& fm, int iWidth, int& iLine, int iPrevBottom);
     void SetWordsArray(CWordPtrVector* pArr) { m_pWordsArr = pArr; }
@@ -123,7 +143,8 @@ protected:
     int m_iSpaceBetweenLinesG = 70;
 };
 
-struct SUnit {
+struct SUnit
+{
     EUnitType m_Type;
     int m_iClauseNum = -1;
     int m_iWordNum = -1;
@@ -133,7 +154,8 @@ struct SUnit {
     QString m_strGrammems;
 };
 
-class CVisualSynVariant {
+class CVisualSynVariant
+{
 public:
     std::vector<SUnit> m_vectorUnits;
     std::vector<CVisualGroup> m_Groups;
@@ -146,7 +168,8 @@ public:
     bool operator==(const std::vector<SUnit>& vectorUnits) const;
 };
 
-class CClauseType {
+class CClauseType
+{
 public:
     bool Init(const CClause& clause, const SClauseType& piClauseType);
     bool HasHom(int iHom) const;
@@ -157,7 +180,8 @@ public:
     QString m_strName;
 };
 
-class CVisualClause : public CVisualGroup, public CVisualGroups {
+class CVisualClause : public CVisualGroup, public CVisualGroups
+{
     friend class CVisualSentence;
 
 public:
@@ -176,7 +200,8 @@ protected:
     int m_Weight = 0;
 };
 
-struct CVisualHomonym {
+struct CVisualHomonym
+{
     bool m_bPredk = false;
     bool m_bSubj = false;
     QString m_strLemma;
@@ -187,7 +212,8 @@ struct CVisualHomonym {
     uint32_t m_iPradigmID = 0;
 };
 
-class CVisualWord {
+class CVisualWord
+{
 public:
     bool Init(const CSynWord& piWord, const CSentence& piSentence);
     int GetWordLen(const QFontMetrics& fm) const;
@@ -216,7 +242,8 @@ protected:
     bool m_bBold = false;
 };
 
-class CVisualSentence : public CVisualGroups {
+class CVisualSentence : public CVisualGroups
+{
 public:
     ~CVisualSentence();
     bool Init(const CSentence& piSentence);
@@ -244,7 +271,8 @@ protected:
     std::vector<CSentenceLine> m_vectorSentLines;
 };
 
-class CVisualSentences {
+class CVisualSentences
+{
 public:
     ~CVisualSentences() { Reset(); }
     void Reset();

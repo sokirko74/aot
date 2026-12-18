@@ -25,11 +25,13 @@
 
 static MainWindow* g_MainWindow = nullptr;
 
-MainWindow* MainWindow::instance() {
+MainWindow* MainWindow::instance()
+{
     return g_MainWindow;
 }
 
-MainWindow::MainWindow() {
+MainWindow::MainWindow()
+{
     g_MainWindow = this;
     setWindowTitle("RossDev");
     m_MdiArea = new QMdiArea(this);
@@ -54,14 +56,17 @@ MainWindow::MainWindow() {
     connect(m_DictionaryMenu, &QMenu::aboutToShow, this, [this]() {
         m_DictionaryMenu->clear();
         WordListWindow* w = currentWordList();
-        if (!w && currentDictionary()) {
+        if (!w && currentDictionary())
+        {
             w = wordList(currentDictionary());
         }
-        if (!w) {
+        if (!w)
+        {
             m_DictionaryMenu->addAction("(no dictionary)")->setEnabled(false);
             return;
         }
-        for (auto a : w->contextMenu()->actions()) {
+        for (auto a : w->contextMenu()->actions())
+        {
             m_DictionaryMenu->addAction(a);
         }
     });
@@ -71,15 +76,15 @@ MainWindow::MainWindow() {
     hierarchyMenu->addAction("Semantic &features", this, [this]() { openHierarchy(SemFet); });
 
     auto analysisMenu = menuBar()->addMenu("&Analysis");
-    analysisMenu->addAction("&Semantic analysis and translation", QKeySequence(Qt::CTRL | Qt::Key_T), this, &MainWindow::openSemanticWindow);
+    analysisMenu->addAction("&Semantic analysis and translation", QKeySequence(Qt::CTRL | Qt::Key_T), this,
+                            &MainWindow::openSemanticWindow);
 
     auto windowMenu = menuBar()->addMenu("&Window");
     auto tabbed = windowMenu->addAction("&Tabs");
     tabbed->setCheckable(true);
     tabbed->setChecked(true);
-    connect(tabbed, &QAction::toggled, this, [this](bool on) {
-        m_MdiArea->setViewMode(on ? QMdiArea::TabbedView : QMdiArea::SubWindowView);
-    });
+    connect(tabbed, &QAction::toggled, this,
+            [this](bool on) { m_MdiArea->setViewMode(on ? QMdiArea::TabbedView : QMdiArea::SubWindowView); });
     windowMenu->addAction("&Cascade", m_MdiArea, &QMdiArea::cascadeSubWindows);
     windowMenu->addAction("T&ile", m_MdiArea, &QMdiArea::tileSubWindows);
     windowMenu->addAction("&Next", QKeySequence::NextChild, m_MdiArea, &QMdiArea::activateNextSubWindow);
@@ -91,7 +96,8 @@ MainWindow::MainWindow() {
     statusBar()->showMessage("Ready");
 }
 
-QMdiSubWindow* MainWindow::addSubWindow(QWidget* w) {
+QMdiSubWindow* MainWindow::addSubWindow(QWidget* w)
+{
     auto sub = m_MdiArea->addSubWindow(w);
     sub->setAttribute(Qt::WA_DeleteOnClose);
     sub->show();
@@ -99,81 +105,100 @@ QMdiSubWindow* MainWindow::addSubWindow(QWidget* w) {
     return sub;
 }
 
-template <class T>
-std::vector<T*> MainWindow::windows() const {
+template <class T> std::vector<T*> MainWindow::windows() const
+{
     std::vector<T*> result;
-    for (auto sub : m_MdiArea->subWindowList()) {
-        if (auto w = qobject_cast<T*>(sub->widget())) {
+    for (auto sub : m_MdiArea->subWindowList())
+    {
+        if (auto w = qobject_cast<T*>(sub->widget()))
+        {
             result.push_back(w);
         }
     }
     return result;
 }
 
-WordListWindow* MainWindow::currentWordList() const {
+WordListWindow* MainWindow::currentWordList() const
+{
     auto sub = m_MdiArea->activeSubWindow();
     return sub ? qobject_cast<WordListWindow*>(sub->widget()) : nullptr;
 }
 
-RossDictionary* MainWindow::currentDictionary() const {
+RossDictionary* MainWindow::currentDictionary() const
+{
     auto sub = m_MdiArea->activeSubWindow();
-    if (!sub) {
+    if (!sub)
+    {
         return nullptr;
     }
-    if (auto w = qobject_cast<WordListWindow*>(sub->widget())) {
+    if (auto w = qobject_cast<WordListWindow*>(sub->widget()))
+    {
         return w->dictionary();
     }
-    if (auto w = qobject_cast<ArticleWindow*>(sub->widget())) {
+    if (auto w = qobject_cast<ArticleWindow*>(sub->widget()))
+    {
         return w->dictionary();
     }
-    if (auto w = qobject_cast<HierarchyWindow*>(sub->widget())) {
+    if (auto w = qobject_cast<HierarchyWindow*>(sub->widget()))
+    {
         return w->dictionary();
     }
     return nullptr;
 }
 
-WordListWindow* MainWindow::wordList(const RossDictionary* dict) const {
-    for (auto w : windows<WordListWindow>()) {
-        if (w->dictionary() == dict) {
+WordListWindow* MainWindow::wordList(const RossDictionary* dict) const
+{
+    for (auto w : windows<WordListWindow>())
+    {
+        if (w->dictionary() == dict)
+        {
             return w;
         }
     }
     return nullptr;
 }
 
-RossDictionary* MainWindow::openDictionary(const QString& folderOrFile, bool readOnly) {
+RossDictionary* MainWindow::openDictionary(const QString& folderOrFile, bool readOnly)
+{
     QString folder = folderOrFile;
-    if (QFileInfo(folder).isFile()) {
+    if (QFileInfo(folder).isFile())
+    {
         folder = QFileInfo(folder).absolutePath();
     }
     folder = QDir(folder).absolutePath();
-    if (!QFileInfo::exists(folder + "/config.rcf")) {
+    if (!QFileInfo::exists(folder + "/config.rcf"))
+    {
         QMessageBox::critical(this, "RossDev", "Cannot find config.rcf in " + folder);
         return nullptr;
     }
     std::string folder_u8 = QFile::encodeName(folder).toStdString();
-    if (RossDictionary* dict = RossDevCore::instance().findDictionaryByFolder(folder_u8)) {
-        if (auto w = wordList(dict)) {
+    if (RossDictionary* dict = RossDevCore::instance().findDictionaryByFolder(folder_u8))
+    {
+        if (auto w = wordList(dict))
+        {
             m_MdiArea->setActiveSubWindow(qobject_cast<QMdiSubWindow*>(w->parentWidget()));
         }
         return dict;
     }
     auto dict = new RossDictionary(this);
-    try {
+    try
+    {
         QApplication::setOverrideCursor(Qt::WaitCursor);
         statusBar()->showMessage("Loading " + folder + "...");
         dict->load(folder_u8, readOnly);
         QApplication::restoreOverrideCursor();
         statusBar()->showMessage("Ready");
     }
-    catch (std::exception& e) {
+    catch (std::exception& e)
+    {
         QApplication::restoreOverrideCursor();
         statusBar()->showMessage("Ready");
         QMessageBox::critical(this, "RossDev", QString("Cannot open %1: %2").arg(folder, fromUtf8(e.what())));
         delete dict;
         return nullptr;
     }
-    if (!dict->isReadOnly()) {
+    if (!dict->isReadOnly())
+    {
         dict->setAuthor(askUserName(this, dict));
     }
     RossDevCore::instance().addDictionary(dict);
@@ -183,11 +208,14 @@ RossDictionary* MainWindow::openDictionary(const QString& folderOrFile, bool rea
     return dict;
 }
 
-void MainWindow::onOpen() {
+void MainWindow::onOpen()
+{
     QSettings settings;
     QString dir = settings.value("lastFolder", qEnvironmentVariable("RML") + "/Dicts").toString();
-    QString path = QFileDialog::getOpenFileName(this, "Open dictionary", dir, "Dictionary config (config.rcf);;All files (*)");
-    if (path.isEmpty()) {
+    QString path =
+        QFileDialog::getOpenFileName(this, "Open dictionary", dir, "Dictionary config (config.rcf);;All files (*)");
+    if (path.isEmpty())
+    {
         return;
     }
     settings.setValue("lastFolder", QFileInfo(path).absolutePath() + "/..");
@@ -195,102 +223,133 @@ void MainWindow::onOpen() {
 }
 
 // opens all dictionaries used by the semantic analysis (read only)
-void MainWindow::onOpenAllDictionaries() {
+void MainWindow::onOpenAllDictionaries()
+{
     QStringList errors;
-    for (int i = 0; i < NoneRoss; i++) {
+    for (int i = 0; i < NoneRoss; i++)
+    {
         DictTypeEnum type = (DictTypeEnum)i;
-        if (RossDevCore::instance().findDictionary(type)) {
+        if (RossDevCore::instance().findDictionary(type))
+        {
             continue;
         }
         QString folder;
-        try {
+        try
+        {
             folder = QFile::decodeName(GetRossPath(type).c_str());
         }
-        catch (std::exception& e) {
+        catch (std::exception& e)
+        {
             errors << fromUtf8(e.what());
             continue;
         }
-        if (!QFileInfo::exists(folder + "/config.rcf")) {
+        if (!QFileInfo::exists(folder + "/config.rcf"))
+        {
             errors << "Cannot find " + folder + "/config.rcf";
             continue;
         }
         openDictionary(folder, true);
     }
-    if (!errors.isEmpty()) {
+    if (!errors.isEmpty())
+    {
         QMessageBox::warning(this, "RossDev", "Some dictionaries are not opened:\n" + errors.join("\n"));
     }
 }
 
-void MainWindow::addRecentFolder(const QString& folder) {
+void MainWindow::addRecentFolder(const QString& folder)
+{
     QSettings settings;
     QStringList recent = settings.value("recentDictionaries").toStringList();
     recent.removeAll(folder);
     recent.prepend(folder);
-    while (recent.size() > 10) {
+    while (recent.size() > 10)
+    {
         recent.removeLast();
     }
     settings.setValue("recentDictionaries", recent);
     updateRecentMenu();
 }
 
-void MainWindow::updateRecentMenu() {
+void MainWindow::updateRecentMenu()
+{
     m_RecentMenu->clear();
     QStringList recent = QSettings().value("recentDictionaries").toStringList();
     int i = 1;
-    for (auto& f : recent) {
+    for (auto& f : recent)
+    {
         m_RecentMenu->addAction(QString("&%1 %2").arg(i++).arg(f), this, [this, f]() { openDictionary(f); });
     }
-    if (recent.isEmpty()) {
+    if (recent.isEmpty())
+    {
         m_RecentMenu->addAction("(empty)")->setEnabled(false);
     }
 }
 
-void MainWindow::openArticle(RossDictionary* dict, uint16_t unitNo) {
-    for (auto sub : m_MdiArea->subWindowList()) {
-        if (auto a = qobject_cast<ArticleWindow*>(sub->widget())) {
-            if (a->dictionary() == dict && a->unitNo() == unitNo) {
+void MainWindow::openArticle(RossDictionary* dict, uint16_t unitNo)
+{
+    for (auto sub : m_MdiArea->subWindowList())
+    {
+        if (auto a = qobject_cast<ArticleWindow*>(sub->widget()))
+        {
+            if (a->dictionary() == dict && a->unitNo() == unitNo)
+            {
                 m_MdiArea->setActiveSubWindow(sub);
                 return;
             }
         }
     }
-    try {
+    try
+    {
         auto a = new ArticleWindow(dict, unitNo, m_MdiArea);
         connect(a, &ArticleWindow::articleSaved, this, &MainWindow::onArticleSaved);
         addSubWindow(a);
     }
-    catch (std::exception& e) {
+    catch (std::exception& e)
+    {
         QMessageBox::critical(this, "RossDev", QString("Cannot open the article: ") + fromUtf8(e.what()));
     }
 }
 
-void MainWindow::onArticleSaved(RossDictionary* dict, uint16_t unitNo) {
-    if (auto w = wordList(dict)) {
+void MainWindow::onArticleSaved(RossDictionary* dict, uint16_t unitNo)
+{
+    if (auto w = wordList(dict))
+    {
         w->update();
     }
     CHierarchyEnum type;
-    if (isHierarchyEntry(dict, unitNo, type)) {
-        for (auto h : windows<HierarchyWindow>()) {
-            if (h->dictionary() == dict && h->hierarchyType() == type) {
+    if (isHierarchyEntry(dict, unitNo, type))
+    {
+        for (auto h : windows<HierarchyWindow>())
+        {
+            if (h->dictionary() == dict && h->hierarchyType() == type)
+            {
                 h->refresh();
             }
         }
     }
-    statusBar()->showMessage(QString("The article %1 is written to %2 (in memory, save the dictionary to write it to disk)")
-        .arg(fromUtf8(dict->GetEntryStr(unitNo)), dict->dictName()), 10000);
+    statusBar()->showMessage(
+        QString("The article %1 is written to %2 (in memory, save the dictionary to write it to disk)")
+            .arg(fromUtf8(dict->GetEntryStr(unitNo)), dict->dictName()),
+        10000);
 }
 
-void MainWindow::openHierarchy(CHierarchyEnum type) {
+void MainWindow::openHierarchy(CHierarchyEnum type)
+{
     RossDictionary* dict = RossDevCore::instance().findDictionary(Ross);
-    if (!dict) {
+    if (!dict)
+    {
         dict = openDictionary(QFile::decodeName(GetRossPath(Ross).c_str()));
-        if (!dict) {
+        if (!dict)
+        {
             return;
         }
     }
-    for (auto sub : m_MdiArea->subWindowList()) {
-        if (auto h = qobject_cast<HierarchyWindow*>(sub->widget())) {
-            if (h->dictionary() == dict && h->hierarchyType() == type) {
+    for (auto sub : m_MdiArea->subWindowList())
+    {
+        if (auto h = qobject_cast<HierarchyWindow*>(sub->widget()))
+        {
+            if (h->dictionary() == dict && h->hierarchyType() == type)
+            {
                 h->refresh();
                 m_MdiArea->setActiveSubWindow(sub);
                 return;
@@ -300,19 +359,23 @@ void MainWindow::openHierarchy(CHierarchyEnum type) {
     addSubWindow(new HierarchyWindow(dict, type, m_MdiArea));
 }
 
-void MainWindow::openSemanticWindow() {
-    if (auto w = windows<SemanticWindow>(); !w.empty()) {
+void MainWindow::openSemanticWindow()
+{
+    if (auto w = windows<SemanticWindow>(); !w.empty())
+    {
         m_MdiArea->setActiveSubWindow(qobject_cast<QMdiSubWindow*>(w[0]->parentWidget()));
         return;
     }
     addSubWindow(new SemanticWindow(m_MdiArea));
 }
 
-void MainWindow::openPocket(const std::vector<PocketItem>& items, const QString& title) {
+void MainWindow::openPocket(const std::vector<PocketItem>& items, const QString& title)
+{
     addSubWindow(new PocketWindow(items, title, m_MdiArea));
 }
 
-void MainWindow::openReport(const QString& text, const QString& title) {
+void MainWindow::openReport(const QString& text, const QString& title)
+{
     auto edit = new QPlainTextEdit(m_MdiArea);
     edit->setReadOnly(true);
     QFont f("Courier New");
@@ -324,39 +387,51 @@ void MainWindow::openReport(const QString& text, const QString& title) {
     addSubWindow(edit);
 }
 
-bool MainWindow::hasWindowsWithUnitNos(const RossDictionary* dict) const {
-    for (auto a : windows<ArticleWindow>()) {
-        if (a->dictionary() == dict) {
+bool MainWindow::hasWindowsWithUnitNos(const RossDictionary* dict) const
+{
+    for (auto a : windows<ArticleWindow>())
+    {
+        if (a->dictionary() == dict)
+        {
             return true;
         }
     }
-    for (auto p : windows<PocketWindow>()) {
-        if (p->contains(dict)) {
+    for (auto p : windows<PocketWindow>())
+    {
+        if (p->contains(dict))
+        {
             return true;
         }
     }
-    for (auto h : windows<HierarchyWindow>()) {
-        if (h->dictionary() == dict) {
+    for (auto h : windows<HierarchyWindow>())
+    {
+        if (h->dictionary() == dict)
+        {
             return true;
         }
     }
     return false;
 }
 
-void MainWindow::refreshWordLists() {
-    for (auto w : windows<WordListWindow>()) {
+void MainWindow::refreshWordLists()
+{
+    for (auto w : windows<WordListWindow>())
+    {
         w->update();
     }
 }
 
-bool MainWindow::saveDictionary(RossDictionary* dict) {
-    try {
+bool MainWindow::saveDictionary(RossDictionary* dict)
+{
+    try
+    {
         QApplication::setOverrideCursor(Qt::WaitCursor);
         dict->save();
         QApplication::restoreOverrideCursor();
         statusBar()->showMessage("Saved " + dict->dictName() + " to " + fromUtf8(dict->folder()), 10000);
     }
-    catch (std::exception& e) {
+    catch (std::exception& e)
+    {
         QApplication::restoreOverrideCursor();
         QMessageBox::critical(this, "RossDev", fromUtf8(e.what()));
         return false;
@@ -365,36 +440,48 @@ bool MainWindow::saveDictionary(RossDictionary* dict) {
 }
 
 // saves the article in the article window, otherwise the dictionary
-void MainWindow::onSave() {
+void MainWindow::onSave()
+{
     auto sub = m_MdiArea->activeSubWindow();
-    if (!sub) {
+    if (!sub)
+    {
         return;
     }
-    if (auto a = qobject_cast<ArticleWindow*>(sub->widget())) {
+    if (auto a = qobject_cast<ArticleWindow*>(sub->widget()))
+    {
         a->saveArticle();
         return;
     }
-    if (RossDictionary* dict = currentDictionary()) {
+    if (RossDictionary* dict = currentDictionary())
+    {
         saveDictionary(dict);
     }
 }
 
-bool MainWindow::closeDictionary(RossDictionary* dict, WordListWindow*) {
-    if (hasWindowsWithUnitNos(dict)) {
+bool MainWindow::closeDictionary(RossDictionary* dict, WordListWindow*)
+{
+    if (hasWindowsWithUnitNos(dict))
+    {
         QMessageBox::warning(this, "RossDev", "Close all articles, entry lists and hierarchies of this dictionary!");
         return false;
     }
-    if (dict->isModified()) {
-        if (dict->isReadOnly()) {
+    if (dict->isModified())
+    {
+        if (dict->isReadOnly())
+        {
             if (QMessageBox::question(this, "RossDev",
-                QString("The dictionary %1 is read only, its changes will be lost. Close it?").arg(dict->dictName())) != QMessageBox::Yes) {
+                                      QString("The dictionary %1 is read only, its changes will be lost. Close it?")
+                                          .arg(dict->dictName())) != QMessageBox::Yes)
+            {
                 return false;
             }
         }
-        else {
+        else
+        {
             auto answer = QMessageBox::question(this, "RossDev", QString("Save changes to %1?").arg(dict->dictName()),
-                QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel);
-            if (answer == QMessageBox::Cancel || (answer == QMessageBox::Yes && !saveDictionary(dict))) {
+                                                QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel);
+            if (answer == QMessageBox::Cancel || (answer == QMessageBox::Yes && !saveDictionary(dict)))
+            {
                 return false;
             }
         }
@@ -404,16 +491,21 @@ bool MainWindow::closeDictionary(RossDictionary* dict, WordListWindow*) {
     return true;
 }
 
-void MainWindow::closeEvent(QCloseEvent* event) {
+void MainWindow::closeEvent(QCloseEvent* event)
+{
     // articles and pockets first, then dictionaries
-    for (auto sub : m_MdiArea->subWindowList()) {
-        if (!qobject_cast<WordListWindow*>(sub->widget()) && !sub->close()) {
+    for (auto sub : m_MdiArea->subWindowList())
+    {
+        if (!qobject_cast<WordListWindow*>(sub->widget()) && !sub->close())
+        {
             event->ignore();
             return;
         }
     }
-    for (auto sub : m_MdiArea->subWindowList()) {
-        if (!sub->close()) {
+    for (auto sub : m_MdiArea->subWindowList())
+    {
+        if (!sub->close())
+        {
             event->ignore();
             return;
         }
@@ -421,8 +513,9 @@ void MainWindow::closeEvent(QCloseEvent* event) {
     event->accept();
 }
 
-void MainWindow::onAbout() {
+void MainWindow::onAbout()
+{
     QMessageBox::about(this, "About RossDev",
-        "RossDev\n\nAn editor of structural (semantic) dictionaries (aot.ru)\n"
-        "Copyright (C) Dialing 1999");
+                       "RossDev\n\nAn editor of structural (semantic) dictionaries (aot.ru)\n"
+                       "Copyright (C) Dialing 1999");
 }

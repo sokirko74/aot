@@ -14,13 +14,15 @@ class QTableWidget;
 class RossDictionary;
 
 // an entry of some dictionary in a pocket
-struct PocketItem {
+struct PocketItem
+{
     RossDictionary* m_Dict;
     uint16_t m_UnitNo;
 };
 
 // a subset of entries from different dictionaries (CPocketForm in the MFC version)
-class PocketWindow : public QWidget {
+class PocketWindow : public QWidget
+{
     Q_OBJECT
 public:
     PocketWindow(const std::vector<PocketItem>& items, const QString& title, QWidget* parent = nullptr);
@@ -38,7 +40,8 @@ private:
 };
 
 // searches entries by a substring (CFindByStrDlg in the MFC version)
-class FindByStrDialog : public QDialog {
+class FindByStrDialog : public QDialog
+{
     Q_OBJECT
 public:
     FindByStrDialog(RossDictionary* activeDict, QWidget* parent);
@@ -51,7 +54,8 @@ private:
 };
 
 // searches references to absent entries of other dictionaries (CFindWrongRefs in the MFC version)
-class FindWrongRefsDialog : public QDialog {
+class FindWrongRefsDialog : public QDialog
+{
     Q_OBJECT
 public:
     FindWrongRefsDialog(RossDictionary* activeDict, QWidget* parent);

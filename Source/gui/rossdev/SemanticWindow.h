@@ -17,7 +17,8 @@ class SemGraphView;
 
 // the semantic analysis and the translation of a sentence with the dictionaries of the editor
 // (CSemanticStrView + semstruct.tcl in the MFC version)
-class SemanticWindow : public QWidget {
+class SemanticWindow : public QWidget
+{
     Q_OBJECT
 public:
     explicit SemanticWindow(QWidget* parent = nullptr);
@@ -36,7 +37,13 @@ public slots:
 
 private:
     // the analysis steps that have been done for the current text
-    enum Stage { NoStage, SynanStage, SemanStage, TransferStage };
+    enum Stage
+    {
+        NoStage,
+        SynanStage,
+        SemanStage,
+        TransferStage
+    };
     Stage m_Stage = NoStage;
     CSemGraph m_Graph;
 

@@ -11,20 +11,18 @@
 
 #include "RusClause.h"
 
-class CSynHomonymsKiller  
+class CSynHomonymsKiller
 {
 public:
-	CSynHomonymsKiller(CWordVector* pVectorWord, const CAgramtab* piRusGramTab);
-	void AboutTwoPredic(int iFirstWord, int iLastWord);	
-	void AboutShortAdj(int iFirstWord, int iLastWord);
+    CSynHomonymsKiller(CWordVector* pVectorWord, const CAgramtab* piRusGramTab);
+    void AboutTwoPredic(int iFirstWord, int iLastWord);
+    void AboutShortAdj(int iFirstWord, int iLastWord);
 
 private:
-	void KillHomonymOfPartOfSpeech(int iWord, int iPartOfSpeech);
-	int FindWordWithOneHomonym(int iFirstWord, int iLastWord, BYTE pos);
-	CWordVector* m_pVectorWords;
-	const CAgramtab*	m_piRusGramTab;	
+    void KillHomonymOfPartOfSpeech(int iWord, int iPartOfSpeech);
+    int FindWordWithOneHomonym(int iFirstWord, int iLastWord, BYTE pos);
+    CWordVector* m_pVectorWords;
+    const CAgramtab* m_piRusGramTab;
 };
-
-
 
 #endif

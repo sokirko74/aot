@@ -7,38 +7,34 @@
 #define YYDEBUG 1
 
 #ifndef yyFlexLexerOnce
-	#include <FlexLexer.h>
+#include <FlexLexer.h>
 #endif
-
 
 #include "ChunkNode.h"
 
-
-
 class CChunkParser : // protected chunkFlexLexer
-						protected yyFlexLexer
+                     protected yyFlexLexer
 {
 public:
-	
-	CChunkGrammar			m_ChunkGrammar;	
-	MorphLanguageEnum		m_GrammarLanguage;
-	int						m_line_num;
-	int                     m_CurrentSourceLineNo;
-    std::string                  m_CurrentSourceFileName;
+    CChunkGrammar m_ChunkGrammar;
+    MorphLanguageEnum m_GrammarLanguage;
+    int m_line_num;
+    int m_CurrentSourceLineNo;
+    std::string m_CurrentSourceFileName;
 
-	void	CleanParser();
-	int yylex (void* valp);
+    void CleanParser();
+    int yylex(void* valp);
+
 protected:
-	int yylex();
-	std::list<std::string>	m_Labels;
-	
-public:
+    int yylex();
+    std::list<std::string> m_Labels;
 
-	CChunkParser();
-	bool	ParseGrammar(const char* src);
-	bool	ParseGrammarInFile(std::string FileName, std::string RefererFile="");
-	virtual ~CChunkParser();
-	void yyerror(const char *a);
+public:
+    CChunkParser();
+    bool ParseGrammar(const char* src);
+    bool ParseGrammarInFile(std::string FileName, std::string RefererFile = "");
+    virtual ~CChunkParser();
+    void yyerror(const char* a);
 };
 
 #endif

@@ -4,79 +4,66 @@
 #include "EngOborDic.h"
 
 const int eSyntaxGroupTypesCount = 13;
-const char eSyntaxGroupTypes [eSyntaxGroupTypesCount][30] = 
+const char eSyntaxGroupTypes[eSyntaxGroupTypesCount][30] = {
+    "DET_ADJ_NOUN", "ADJ_NOUN",  "PP",        "NP_left",    "DET_NP_left",   "NP_right",     "DET_NP_right",
+    "SIMIL_NP",     "SIMIL_ADJ", "MODIF_ADJ", "DIRECT_OBJ", "PARTIC_CONSTR", "FOREIGN_GROUP"};
+
+CSentence* CEngSyntaxOpt::NewSentence() const
 {
-	"DET_ADJ_NOUN", "ADJ_NOUN",  "PP",
-	"NP_left", "DET_NP_left", "NP_right", "DET_NP_right",
-	"SIMIL_NP", "SIMIL_ADJ", "MODIF_ADJ", "DIRECT_OBJ","PARTIC_CONSTR",
-	"FOREIGN_GROUP"
+    return new CEngSentence(this);
 };
 
-
-CSentence* CEngSyntaxOpt::NewSentence() const {
-	return new CEngSentence(this);
-};
-
-CLemmatizer *CEngSyntaxOpt::NewLemmatizer() const {
+CLemmatizer* CEngSyntaxOpt::NewLemmatizer() const
+{
     return new CLemmatizerEnglish();
 };
 
-COborDic * CEngSyntaxOpt::NewOborDic(const CSyntaxOpt* opt)  {
+COborDic* CEngSyntaxOpt::NewOborDic(const CSyntaxOpt* opt)
+{
     return new CEngOborDic(opt);
 };
 
-class CEngThesaurusForSyntax  : public  CThesaurusForSyntax
+class CEngThesaurusForSyntax : public CThesaurusForSyntax
 {
 public:
-	CEngThesaurusForSyntax(const CSyntaxOpt* Opt) : CThesaurusForSyntax(Opt) {};
+    CEngThesaurusForSyntax(const CSyntaxOpt* Opt) : CThesaurusForSyntax(Opt) {};
+
 protected:
-	void AssignMainGroupsToModel(CGroups& model, const CInnerModel& piModel) {return;};
+    void AssignMainGroupsToModel(CGroups& model, const CInnerModel& piModel) { return; };
 };
 
-CThesaurusForSyntax* CEngSyntaxOpt::NewThesaurus(const CSyntaxOpt* opt) {
+CThesaurusForSyntax* CEngSyntaxOpt::NewThesaurus(const CSyntaxOpt* opt)
+{
     return new CEngThesaurusForSyntax(opt);
 };
 
-
-CEngSyntaxOpt :: CEngSyntaxOpt (MorphLanguageEnum langua) : CSyntaxOpt(langua)
+CEngSyntaxOpt::CEngSyntaxOpt(MorphLanguageEnum langua) : CSyntaxOpt(langua)
 {
-	m_IndeclinableMask = 0;
-	m_SyntaxGroupTypes.clear();
-	for (size_t i=0; i < eSyntaxGroupTypesCount; i++)
-		m_SyntaxGroupTypes[i] = eSyntaxGroupTypes[i];
-	m_piGramTab = new CEngGramTab();
-	
-
+    m_IndeclinableMask = 0;
+    m_SyntaxGroupTypes.clear();
+    for (size_t i = 0; i < eSyntaxGroupTypesCount; i++)
+        m_SyntaxGroupTypes[i] = eSyntaxGroupTypes[i];
+    m_piGramTab = new CEngGramTab();
 }
 
-
-void CEngSyntaxOpt::DestroyOptions ()
+void CEngSyntaxOpt::DestroyOptions()
 {
-	CSyntaxOpt::DestroyOptions();
+    CSyntaxOpt::DestroyOptions();
 };
 
-
-void CEngSyntaxOpt :: InitOptionsLanguageSpecific()
-{
-	
-}
-
-
-
+void CEngSyntaxOpt::InitOptionsLanguageSpecific() {}
 
 bool CEngSyntaxOpt::is_firm_group(int GroupType) const
 {
-	return false;
+    return false;
 }
 
 bool CEngSyntaxOpt::IsGroupWithoutWeight(int GroupType, const char* cause) const
 {
-	return false;
-
+    return false;
 };
 
-
-bool CEngSyntaxOpt::IsSimilarGroup (int type) const
+bool CEngSyntaxOpt::IsSimilarGroup(int type) const
 {
-	return false;
+    return false;
 };

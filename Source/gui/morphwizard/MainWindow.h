@@ -10,7 +10,8 @@ class QMenu;
 class WizardView;
 
 // the MDI frame (CMainFrame + CMorphwizardApp in the MFC version)
-class MainWindow : public QMainWindow {
+class MainWindow : public QMainWindow
+{
     Q_OBJECT
 public:
     MainWindow(bool usePredict);

@@ -1,7 +1,7 @@
 #include "sem_options.h"
 
-
-CSemOptions::CSemOptions() {
+CSemOptions::CSemOptions()
+{
     m_Domain = CommonDomain;
     m_TreeVariantIndex = -1;
     m_PanicTreeVariantCount = 20000;

@@ -16,7 +16,8 @@ class RossDictionary;
 class WordListWindow;
 
 // the MDI frame (CMainFrame + CRossDevApp in the MFC version)
-class MainWindow : public QMainWindow {
+class MainWindow : public QMainWindow
+{
     Q_OBJECT
 public:
     MainWindow();
@@ -53,8 +54,7 @@ private:
     QMenu* m_DictionaryMenu;
 
     QMdiSubWindow* addSubWindow(QWidget* w);
-    template <class T>
-    std::vector<T*> windows() const;
+    template <class T> std::vector<T*> windows() const;
     WordListWindow* currentWordList() const;
     // the dictionary of the active window (word list or article)
     RossDictionary* currentDictionary() const;

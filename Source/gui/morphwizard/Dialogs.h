@@ -8,7 +8,8 @@ class QRadioButton;
 class QTableWidget;
 
 // asks how to change all paradigms with the same flexia model (CChangeAllDlg in the MFC version)
-class ChangeAllDialog : public QDialog {
+class ChangeAllDialog : public QDialog
+{
     Q_OBJECT
 public:
     // 0 - only the same accent model, 1 - any accent models
@@ -17,7 +18,7 @@ public:
     int m_usedAccentModel = 1;
 
     ChangeAllDialog(const MorphoWizard& wizard, const std::vector<lemma_iterator_t>& found_paradigms,
-        uint16_t oldAccentModelNo, uint16_t newAccentModelNo, QWidget* parent = nullptr);
+                    uint16_t oldAccentModelNo, uint16_t newAccentModelNo, QWidget* parent = nullptr);
 
     void accept() override;
 
@@ -35,13 +36,14 @@ private:
     QRadioButton* m_accentRadio[3];
 };
 
-
 // starts editing nonaccented paradigms one by one (CAccentWizardDlg in the MFC version)
-class AccentWizardDialog : public QDialog {
+class AccentWizardDialog : public QDialog
+{
     Q_OBJECT
 public:
     AccentWizardDialog(MorphoWizard& wizard, QWidget* parent = nullptr);
     bool allNonaccentedPara() const;
+
 private:
     QRadioButton* m_partialRadio;
     QRadioButton* m_allRadio;

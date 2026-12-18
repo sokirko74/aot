@@ -2,7 +2,7 @@
 // ==========  Dialing Syntax Analysis (www.aot.ru)
 // ==========  Copyright by Dmitry Pankratov, Igor Nozhov, Alexey Sokirko
 
-#pragma once 
+#pragma once
 
 #include "SyntaxInit.h"
 #include "Word.h"
@@ -11,110 +11,100 @@
 #include "morphan/LemmatizerLib/LemWord.h"
 #include "SynHomonym.h"
 
-#pragma warning(disable:4786) 
+#pragma warning(disable : 4786)
 
-
-class CSynWord  : public CLemWord
+class CSynWord : public CLemWord
 {
-	void ResetSelfMembers();
+    void ResetSelfMembers();
+
 public:
-	//  a reference to a divided prefix (for German)
-	int		m_TrennbarePraefixWordNo;
+    //  a reference to a divided prefix (for German)
+    int m_TrennbarePraefixWordNo;
 
-	// ========================  Morphology ========================
-	std::vector<CSynHomonym> m_Homonyms;
+    // ========================  Morphology ========================
+    std::vector<CSynHomonym> m_Homonyms;
 
+    // is a simple coordinating conjunction
+    bool m_bSimilarConj;
 
-	// is a simple coordinating conjunction
-	bool m_bSimilarConj;
+    // the result of the search of subordinating  conjunction list via GetOpt()->GetOborDic()->FindSubConj
+    int m_SubordinateConjNo;
 
-	// the result of the search of subordinating  conjunction list via GetOpt()->GetOborDic()->FindSubConj
-	int  m_SubordinateConjNo;
+    // =============          Thesaurus interpretation =================
+    // the type of thesaurus of the domain collocation (applicable only for the first word of the collocation)
+    EThesType m_ThesType;
 
+    // is between m_bFirstWordInTermin и m_bLastWordInTermin (inside a domain collocation)
+    bool m_bInTermin;
 
-	// =============          Thesaurus interpretation =================
-	// the type of thesaurus of the domain collocation (applicable only for the first word of the collocation)
-	EThesType m_ThesType;
+    // the first word of a domain collocation
+    bool m_bFirstWordInTermin;
 
-	// is between m_bFirstWordInTermin и m_bLastWordInTermin (inside a domain collocation)
-	bool m_bInTermin;
+    // the last word of a domain collocation
+    bool m_bLastWordInTermin;
 
-	// the first word of a domain collocation
-	bool m_bFirstWordInTermin;
+    //  номер термина, который  начинается с этого слова
+    int m_iTerminID;
 
-	// the last word of a domain collocation
-	bool m_bLastWordInTermin;
+    // ========================  Russian Language  ========================
+    // является ли слово мылым числительным  ("два", "три")
+    bool m_bSmallNumber;
 
-	//  номер термина, который  начинается с этого слова
-	int	 m_iTerminID;
+    // слово является оборотом, у которого есть  GF=ВВОДН, но не выделено в тексте знаками препинания
+    bool m_bBadParenthesis;
 
+    int m_iReduplication;
 
+    // the main verb of an auxiliary verb
+    std::vector<int> m_MainVerbs;
 
-	// ========================  Russian Language  ========================
-	// является ли слово мылым числительным  ("два", "три")
-	bool m_bSmallNumber;
+    // =============          Special slots =================
 
-	// слово является оборотом, у которого есть  GF=ВВОДН, но не выделено в тексте знаками препинания
-	bool m_bBadParenthesis;
+    // the holder of this Word
+    CSentence* m_pSent;
 
+    // m_iClauseNo is used for semantics interface
+    int m_iClauseNo;
 
-	int m_iReduplication;
+    // is created by syntax
+    bool m_bArtificialCreated;
 
-	// the main verb of an auxiliary verb
-	std::vector<int>	m_MainVerbs;
+    CSynWord(MorphLanguageEnum l);
 
-	
+    CSynWord(const CLemWord&);
 
-	// =============          Special slots =================
+    void SetSentence(CSentence* s);
 
-	// the holder of this Word
-	CSentence* m_pSent;
+    const CSyntaxOpt* GetOpt() const;
 
-	// m_iClauseNo is used for semantics interface
-	int	 m_iClauseNo;
-	
+    void Reset();
 
-	// is created by syntax
-	bool m_bArtificialCreated;
+    size_t GetHomonymsCount() const { return m_Homonyms.size(); }
 
-	CSynWord(MorphLanguageEnum l);
+    bool InitializePlmLine(CSynPlmLine& pPlmWord, int HomonymNo) const;
 
-	CSynWord(const CLemWord &);
+    CSynHomonym CloneHomonymByAnotherHomonym(const CSynHomonym* pHomonym, uint64_t iGrammems, BYTE iTagID) const;
 
-	void SetSentence(CSentence* s);
+    const CSynHomonym& GetSynHomonym(int i) const;
 
-	const	CSyntaxOpt* GetOpt() const; 
-		
-	void	Reset();
-		
-	size_t	GetHomonymsCount() const	{ return m_Homonyms.size(); }
-	
-	bool	InitializePlmLine(CSynPlmLine& pPlmWord, int HomonymNo) const;
-	
-	CSynHomonym CloneHomonymByAnotherHomonym(const CSynHomonym* pHomonym, uint64_t iGrammems, BYTE iTagID) const;
+    CSynHomonym& GetSynHomonym(int i);
 
-	const CSynHomonym& GetSynHomonym(int i) const;
+    const CHomonym* GetHomonym(int i) const override;
 
-	CSynHomonym& GetSynHomonym(int i);
+    CHomonym* GetHomonym(int i) override;
 
-	const CHomonym* GetHomonym(int i) const override;
-	
-	CHomonym* GetHomonym(int i) override;
-	
-	CHomonym* AddNewHomonym() override;
+    CHomonym* AddNewHomonym() override;
 
+    void SetGoodHomonym(int i);
+    void EraseHomonym(int iHom);
 
-	void SetGoodHomonym(int i );
-	void EraseHomonym(int iHom);
+    void CloneHomonymForOborot(int HNum = -1);
+    void TryBuildVerbLemmaWithKa();
 
-	void	CloneHomonymForOborot(int HNum = -1);
-	void	TryBuildVerbLemmaWithKa();
+    const COborotForSyntax* GetOborotPtr() const;
 
-	const COborotForSyntax*	GetOborotPtr() const;
-	
-	
-	void	UpdateConjInfo();
-    void    InitLevelSpecific(CSynHomonym& h);
+    void UpdateConjInfo();
+    void InitLevelSpecific(CSynHomonym& h);
 };
 
 typedef std::vector<CSynWord> CWordVector;

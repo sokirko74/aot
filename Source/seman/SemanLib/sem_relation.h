@@ -3,26 +3,29 @@
 #include "Valency.h"
 #include "syn_realization.h"
 
-struct CSimpleBinaryRelation {
-	// исходный узел
-	long    m_SourceNodeNo;
-	// конечный узел
-	long    m_TargetNodeNo;
+struct CSimpleBinaryRelation
+{
+    // исходный узел
+    long m_SourceNodeNo;
+    // конечный узел
+    long m_TargetNodeNo;
 
-	CSimpleBinaryRelation(long SourceNodeNo = -1, long    TargetNodeNo = -1)
-	{
-		m_SourceNodeNo = SourceNodeNo;
-		m_TargetNodeNo = TargetNodeNo;
-	};
+    CSimpleBinaryRelation(long SourceNodeNo = -1, long TargetNodeNo = -1)
+    {
+        m_SourceNodeNo = SourceNodeNo;
+        m_TargetNodeNo = TargetNodeNo;
+    };
 };
 
-enum PositionTypeEnum {
-	UnknownPosType,
-	FromArticlePosType,
-	FromAlgorithmPosType
+enum PositionTypeEnum
+{
+    UnknownPosType,
+    FromArticlePosType,
+    FromAlgorithmPosType
 };
 
-struct CSemRelation : public CSimpleBinaryRelation {
+struct CSemRelation : public CSimpleBinaryRelation
+{
     // валентность, которая приписана этому слову
     CValency m_Valency;
     // синтаксическое отношение, которое лежит в основе этого семантического отношения
@@ -57,60 +60,46 @@ struct CSemRelation : public CSimpleBinaryRelation {
 
     CSemRelation();
 
-    CSemRelation(const CValency& Valency,
-        long SourceNodeNo,
-        long TargetNodeNo,
-        std::string SyntacticRelation);
+    CSemRelation(const CValency& Valency, long SourceNodeNo, long TargetNodeNo, std::string SyntacticRelation);
 
     // истина, если отношению приписаны предлоги
     bool HasSomePrep() const;
 };
 
-
 // класс синтаксического отношения
 struct CSynRelation : public CSimpleBinaryRelation
 {
-	std::string			   m_SynRelName;
-	bool			   m_bPragmaticallyStrong;
-	CSynRelation(long SourceNodeNo, long    TargetNodeNo, std::string SynRelName) :
-		CSimpleBinaryRelation(SourceNodeNo, TargetNodeNo)
-	{
-		m_SynRelName = SynRelName;
-		m_bPragmaticallyStrong = false;
-	};
+    std::string m_SynRelName;
+    bool m_bPragmaticallyStrong;
+    CSynRelation(long SourceNodeNo, long TargetNodeNo, std::string SynRelName)
+        : CSimpleBinaryRelation(SourceNodeNo, TargetNodeNo)
+    {
+        m_SynRelName = SynRelName;
+        m_bPragmaticallyStrong = false;
+    };
 
-	CSynRelation() : CSimpleBinaryRelation()
-	{
-		m_bPragmaticallyStrong = false;
-	};
-	bool operator == (const CSynRelation X) const
-	{
-		return   (X.m_SourceNodeNo == m_SourceNodeNo)
-			&& (X.m_TargetNodeNo == m_TargetNodeNo)
-			&& (X.m_SynRelName == m_SynRelName);
-	};
-
+    CSynRelation() : CSimpleBinaryRelation() { m_bPragmaticallyStrong = false; };
+    bool operator==(const CSynRelation X) const
+    {
+        return (X.m_SourceNodeNo == m_SourceNodeNo) && (X.m_TargetNodeNo == m_TargetNodeNo) &&
+               (X.m_SynRelName == m_SynRelName);
+    };
 };
-
 
 // класс синтаксического отношения
 struct CSemThesRelation : public CSimpleBinaryRelation
 {
-	std::string			   m_SemRelName;
-	CSemThesRelation(long SourceNodeNo, long    TargetNodeNo, std::string SemRelName) :
-		CSimpleBinaryRelation(SourceNodeNo, TargetNodeNo)
-	{
-		m_SemRelName = SemRelName;
-	};
+    std::string m_SemRelName;
+    CSemThesRelation(long SourceNodeNo, long TargetNodeNo, std::string SemRelName)
+        : CSimpleBinaryRelation(SourceNodeNo, TargetNodeNo)
+    {
+        m_SemRelName = SemRelName;
+    };
 
-	CSemThesRelation() : CSimpleBinaryRelation()
-	{
-	};
-	bool operator == (const CSemThesRelation X) const
-	{
-		return   (X.m_SourceNodeNo == m_SourceNodeNo)
-			&& (X.m_TargetNodeNo == m_TargetNodeNo)
-			&& (X.m_SemRelName == m_SemRelName);
-	};
-
+    CSemThesRelation() : CSimpleBinaryRelation() {};
+    bool operator==(const CSemThesRelation X) const
+    {
+        return (X.m_SourceNodeNo == m_SourceNodeNo) && (X.m_TargetNodeNo == m_TargetNodeNo) &&
+               (X.m_SemRelName == m_SemRelName);
+    };
 };

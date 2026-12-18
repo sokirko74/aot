@@ -12,7 +12,8 @@ class QMdiArea;
 class SynanWindow;
 
 // the MDI frame (CMainFrame + CVisualSynanApp in the MFC version)
-class MainWindow : public QMainWindow {
+class MainWindow : public QMainWindow
+{
     Q_OBJECT
 public:
     explicit MainWindow(MorphLanguageEnum language, QWidget* parent = nullptr);

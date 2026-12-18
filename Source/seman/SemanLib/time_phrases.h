@@ -1,7 +1,8 @@
 #pragma once
 
 // Этот класс используется пока только для нахождения групп времени
-struct CNodeHypot {
+struct CNodeHypot
+{
     // номер узла
     long m_NodeNo;
     // этаж в поле LEXi
@@ -16,24 +17,25 @@ struct CNodeHypot {
     bool m_bShouldBeNumeral_P;
 
     CNodeHypot(long NodeNo, long LexFetNo, long GramCortegeNo, long PrepNo, long PrepNoInArticle,
-        bool bShouldBeNumeral_P);
+               bool bShouldBeNumeral_P);
     CNodeHypot(long NodeNo, long GramCortegeNo);
     CNodeHypot();
 };
 
 typedef std::vector<CNodeHypot> CNodeHypotVector;
 
+struct CTimeNodeHypot
+{
+    long m_UnitNo;
+    long m_CountOfHoles;
+    long m_LengthInText;
+    long m_LengthInTitle;
+    long m_CountOfLexFet;
+    std::vector<CNodeHypot> m_Periods;
 
-struct CTimeNodeHypot {
-	long m_UnitNo;
-	long m_CountOfHoles;
-	long m_LengthInText;
-	long m_LengthInTitle;
-	long m_CountOfLexFet;
-	std::vector <CNodeHypot> m_Periods;
-
-    CTimeNodeHypot(long UnitNo, size_t CountOfHoles, const std::vector <CNodeHypot>& Periods, long LengthInText, long LengthInTitle);
-	long GetWeightOfTimeNode() const;
-	bool operator < (const CTimeNodeHypot& X) const;
-    bool operator == (const CTimeNodeHypot& X) const;
+    CTimeNodeHypot(long UnitNo, size_t CountOfHoles, const std::vector<CNodeHypot>& Periods, long LengthInText,
+                   long LengthInTitle);
+    long GetWeightOfTimeNode() const;
+    bool operator<(const CTimeNodeHypot& X) const;
+    bool operator==(const CTimeNodeHypot& X) const;
 };

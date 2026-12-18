@@ -19,19 +19,21 @@ class CLemWord;
 */
 class CHomonymFixList
 {
-	struct CItem {
-		std::string m_Lemma;
-		part_of_speech_t m_Pos;
-		grammems_mask_t m_Grammems;
-		long m_Weight;
-		bool m_bKeep;
-	};
-	std::unordered_map<std::string, std::vector<CItem>> m_Items;
-	const CAgramtab* m_pGramTab = nullptr;
+    struct CItem
+    {
+        std::string m_Lemma;
+        part_of_speech_t m_Pos;
+        grammems_mask_t m_Grammems;
+        long m_Weight;
+        bool m_bKeep;
+    };
+    std::unordered_map<std::string, std::vector<CItem>> m_Items;
+    const CAgramtab* m_pGramTab = nullptr;
 
-	bool Match(const CItem& item, const class CHomonym& h) const;
+    bool Match(const CItem& item, const class CHomonym& h) const;
+
 public:
-	void Load(const std::string& path, const CAgramtab* gramtab);
-	void Apply(CLemWord& w) const;
-	size_t size() const { return m_Items.size(); }
+    void Load(const std::string& path, const CAgramtab* gramtab);
+    void Apply(CLemWord& w) const;
+    size_t size() const { return m_Items.size(); }
 };

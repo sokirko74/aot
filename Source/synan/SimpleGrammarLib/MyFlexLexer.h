@@ -1,9 +1,8 @@
 #ifdef WIN32
-	#include <C:/cygwin/usr/include/FlexLexer.h>
+#include <C:/cygwin/usr/include/FlexLexer.h>
 #else
-	#include <FlexLexer.h>
+#include <FlexLexer.h>
 #endif
-	
 
 /*
 // $Header: /Users/thomas/Documents/Dev/RML/Source/SimpleGrammarLib/MyFlexLexer.h,v 1.1 2009-04-23 04:27:51 sokirko Exp $

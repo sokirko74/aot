@@ -1,2 +1,2 @@
-#pragma warning  (disable : 4267)
-#include  "SimpleGrammarLib.h"
+#pragma warning(disable : 4267)
+#include "SimpleGrammarLib.h"

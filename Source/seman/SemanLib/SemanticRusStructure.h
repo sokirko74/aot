@@ -11,24 +11,22 @@
 
 #include <stack>
 
-
-
-class CRusMorphHomonym {
+class CRusMorphHomonym
+{
 public:
     long m_SynWordNo;
     uint32_t m_ParadigmId;
 
     CRusMorphHomonym();
 
-    CRusMorphHomonym(const CRusSemWord &X);
+    CRusMorphHomonym(const CRusSemWord& X);
 };
-
 
 typedef std::pair<long, long> PairOfLong;
 typedef std::vector<int> VectorInt;
 
-
-struct CRusInterpNodeInfo {
+struct CRusInterpNodeInfo
+{
     //  если в GF-главном стоит после двоеточия ВВОДН
     bool m_bSaveIsParenthesis;
     // предпочтительный порядок следования валентностей в тексте, который вычисляется по словарной статье
@@ -58,15 +56,15 @@ struct CRusInterpNodeInfo {
 */
     long m_MinActantWordNo;
     long m_MaxActantWordNo;
-
 };
 
 // ==== класс "Русский узел"
-class CRusSemNode : public CSemNode, public CRusInterpNodeInfo {
+class CRusSemNode : public CSemNode, public CRusInterpNodeInfo
+{
 public:
     std::vector<CRusSemWord> m_Words;
 
-    const CSemWord &GetWord(int WordNo) const { return m_Words[WordNo]; };
+    const CSemWord& GetWord(int WordNo) const { return m_Words[WordNo]; };
 
     int GetWordsSize() const { return m_Words.size(); };
 
@@ -93,12 +91,10 @@ public:
 
     BYTE m_IncomRelsCount;
 
-
     uint32_t m_RichPoses;
 
     bool m_bQuestionWord;
     std::string m_AntecedentStr;
-
 
     CRusSemNode();
 
@@ -124,7 +120,7 @@ public:
     bool IsMNA_ButNotCHEM() const;
 
     // сначала лежат IsWordContainer(),потом IsAbstract(), и для каждой клаузы отдельно
-    bool operator<(const CRusSemNode &Node) const;
+    bool operator<(const CRusSemNode& Node) const;
 
     bool IsAnaphoricPronoun() const;
 
@@ -134,17 +130,17 @@ public:
 
     bool IsWordForm(std::string WordForm) const;
 
-    bool IsLemmaList(const std::vector<std::string> &lemmas) const;
+    bool IsLemmaList(const std::vector<std::string>& lemmas) const;
 
-    bool IsEqualMorph(const CRusSemNode &N) const;
+    bool IsEqualMorph(const CRusSemNode& N) const;
 
     void SetMainWordNo(long WordNo);
 
-    void ModifyGramCodes(std::string GramCodes, int mode, const CRusGramTab *R);
-
+    void ModifyGramCodes(std::string GramCodes, int mode, const CRusGramTab* R);
 };
 
-class CMemNode : public CInterpNodeInfo, public CRusInterpNodeInfo {
+class CMemNode : public CInterpNodeInfo, public CRusInterpNodeInfo
+{
 public:
     std::vector<CRusMorphHomonym> m_Words;
     CDictUnitInterp m_Interp;
@@ -154,14 +150,13 @@ public:
     //случай, когда этот узел участвовал в построении отношений
     std::set<long> m_Cases;
 
-    CMemNode() {
+    CMemNode()
+    {
         m_PrepsCount = 0;
         m_FirstPrepUnitNo = ErrUnitNo;
         m_Grammems = 0;
     };
 };
-
-
 
 // истина, если между двумя узлами стоит глагол в личной форме
 const BYTE HaveFiniteVerbBetween = 1;
@@ -181,11 +176,12 @@ const BYTE HaveCommaBetween = 8;
 // см. комментарий к функции AreOldNodesOfTheSameCase
 const BYTE OldNodesOfTheSameCase = 16;
 
-
 // ==== класс "Русская клаузы"
-class CRusSemClause : public CSemClause {
+class CRusSemClause : public CSemClause
+{
     // матрица, в которой сохранены значения некоторых позиционных  оценок узлов
-    std::vector<std::vector<BYTE> > m_GrammarMatrix;
+    std::vector<std::vector<BYTE>> m_GrammarMatrix;
+
 public:
     // ======= чисто синтаксическая информация
     // синтаксический номер клаузы
@@ -196,7 +192,7 @@ public:
     long m_PredicateWordNo;
     // номер вершины клаузы
     long m_RootWordNo;
-    // тип клаузы 
+    // тип клаузы
     long m_ClauseType;
     // номер морфологического варианта клаузы
     long m_ClauseVariantNo;
@@ -234,7 +230,6 @@ public:
     // естьли в клаузе  глагол с отрицанием
     bool m_bSaveClauseHasNegationInVerb;
 
-
     // освобождает номер слова WordNo (на это место будет поставлено новое слово)
     void FreeWordNo(long WordNo);
 
@@ -252,7 +247,6 @@ public:
 
     void UpdateSizeOfGramMatrix();
 
-
     // сохраняет и восстанавливает ссылки на узлы
     void SaveNodesReferences();
 
@@ -263,20 +257,20 @@ public:
     void PopNodesReferences();
 };
 
-
-enum DirectEnum {
+enum DirectEnum
+{
     LeftToRight,
     RightToLeft,
     Indifferent
 };
-
 
 class CRusSemStructure;
 
 // одно клаузное правило, которое проводит одно клаузное отношение
 typedef bool (CRusSemStructure::*TClauseRule)(long, long, long);
 
-struct CSemanClauseRule {
+struct CSemanClauseRule
+{
     // собственно, сама функция
     TClauseRule m_Rule;
     // направление применения этого правила
@@ -284,11 +278,10 @@ struct CSemanClauseRule {
     // имя правила
     std::string m_Name;
 
-    CSemanClauseRule() {
-        m_Rule = 0;
-    }
+    CSemanClauseRule() { m_Rule = 0; }
 
-    CSemanClauseRule(TClauseRule Rule, DirectEnum Direction, std::string Name) {
+    CSemanClauseRule(TClauseRule Rule, DirectEnum Direction, std::string Name)
+    {
         m_Rule = Rule;
         m_Direction = Direction;
         m_Name = Name;
@@ -297,23 +290,23 @@ struct CSemanClauseRule {
 
 typedef std::vector<CRusSemNode> CRusSemNodeVec;
 
-
-struct CConj {
+struct CConj
+{
     std::string conj;
     std::string antecedent;
     std::string RelationStr;
 };
 
-
-enum ClauseRulesTypesEnum {
+enum ClauseRulesTypesEnum
+{
     ProminentClauseRules,
     AllPossibleClauseRules
 };
 
-
-template<class T>
-void IncrementIndexBinaryRelation(std::vector<T> &Vec, long StartNodeNo, long Delta) {
-    for (long i = 0; i < Vec.size(); i++) {
+template <class T> void IncrementIndexBinaryRelation(std::vector<T>& Vec, long StartNodeNo, long Delta)
+{
+    for (long i = 0; i < Vec.size(); i++)
+    {
         if (Vec[i].m_TargetNodeNo >= StartNodeNo)
             Vec[i].m_TargetNodeNo += Delta;
 
@@ -326,7 +319,8 @@ void IncrementIndexBinaryRelation(std::vector<T> &Vec, long StartNodeNo, long De
  в этом  классе содержится вариант и информация о лучшем
  дереве этого варианта
 */
-class CLexVariant : public CTreeOfLexVariantWeight {
+class CLexVariant : public CTreeOfLexVariantWeight
+{
 public:
     // перечень всех СемУ
     std::vector<CRusSemNode> m_Nodes;
@@ -339,10 +333,8 @@ public:
     // клаузы предложений
     std::vector<CRusSemClause> m_Clauses;
 
-
     // перечень всех СинО (как их построил синтаксис)
     std::vector<CSynRelation> m_SynRelations;
-
 
     // перечень всех LF, найденных в предложении
     std::vector<CLexFunctRel> m_LexFuncts;
@@ -353,7 +345,8 @@ public:
 
     CLexVariant() {}
 
-    void CopyLexVar(const CLexVariant &X) {
+    void CopyLexVar(const CLexVariant& X)
+    {
         m_Nodes = X.m_Nodes;
         m_Relations = X.m_Relations;
         m_DopRelations = X.m_DopRelations;
@@ -363,18 +356,18 @@ public:
         m_ThesSemRelations = X.m_ThesSemRelations;
     };
 
-    void IncrementNodeRef(long StartNodeNo, long Delta) {
+    void IncrementNodeRef(long StartNodeNo, long Delta)
+    {
         IncrementIndexBinaryRelation(m_Relations, StartNodeNo, Delta);
         IncrementIndexBinaryRelation(m_SynRelations, StartNodeNo, Delta);
         IncrementIndexBinaryRelation(m_LexFuncts, StartNodeNo, Delta);
         IncrementIndexBinaryRelation(m_ThesSemRelations, StartNodeNo, Delta);
         IncrementIndexBinaryRelation(m_DopRelations, StartNodeNo, Delta);
-
     };
-
 };
 
-struct CSemClauseVariantResult : public CSyntaxClauseVariant {
+struct CSemClauseVariantResult : public CSyntaxClauseVariant
+{
 
     // этот слот обозначает, что структура была создана,
     // но  не проинициализирована
@@ -396,39 +389,36 @@ struct CSemClauseVariantResult : public CSyntaxClauseVariant {
     */
     long m_BuiltClauseNo;
 
-
-    CSemClauseVariantResult(long SyntaxClauseNo,
-                            long ClauseVariantNo,
-                            const std::vector<CSyntaxClauseVariant> &AddedClauses
-    ) : CSyntaxClauseVariant(SyntaxClauseNo, ClauseVariantNo) {
+    CSemClauseVariantResult(long SyntaxClauseNo, long ClauseVariantNo,
+                            const std::vector<CSyntaxClauseVariant>& AddedClauses)
+        : CSyntaxClauseVariant(SyntaxClauseNo, ClauseVariantNo)
+    {
         m_AddedClauses = AddedClauses;
         m_NodesCount = 0;
         m_PanicRelationsCount = 0;
         m_bNew = true;
     };
 
-    bool operator==(const CSemClauseVariantResult &X) const {
-        return (X.m_SyntaxClauseNo == m_SyntaxClauseNo)
-               && (X.m_ClauseVariantNo == m_ClauseVariantNo)
-               && (X.m_AddedClauses == m_AddedClauses);
+    bool operator==(const CSemClauseVariantResult& X) const
+    {
+        return (X.m_SyntaxClauseNo == m_SyntaxClauseNo) && (X.m_ClauseVariantNo == m_ClauseVariantNo) &&
+               (X.m_AddedClauses == m_AddedClauses);
     };
 
     std::string GetStr();
-
-
 };
 
 const int MaxRelSet = 100;
 
-struct CRelSet {
+struct CRelSet
+{
     uint16_t m_Rels[MaxRelSet];
     BYTE m_RelsCount;
 
-    CRelSet() {
-        m_RelsCount = 0;
-    }
+    CRelSet() { m_RelsCount = 0; }
 
-    void Add(uint16_t RelNo) {
+    void Add(uint16_t RelNo)
+    {
         assert(m_RelsCount < MaxRelSet - 1);
         // в Release просто не будем добавлять отношения, если их слишком много
         if (m_RelsCount >= MaxRelSet - 1)
@@ -436,7 +426,8 @@ struct CRelSet {
         m_Rels[m_RelsCount++] = RelNo;
     };
 
-    void Insert(uint16_t No, uint16_t RelNo) {
+    void Insert(uint16_t No, uint16_t RelNo)
+    {
         //assert(m_RelsCount < MaxRelSet-1);
         // в Release просто не будем добавлять отношения, если их слишком много
         if (m_RelsCount >= MaxRelSet - 1)
@@ -448,7 +439,8 @@ struct CRelSet {
         m_Rels[No] = RelNo;
     };
 
-    void Erase(uint16_t No) {
+    void Erase(uint16_t No)
+    {
         //assert (No < m_RelsCount);
         for (long i = No; i < m_RelsCount - 1; i++)
             m_Rels[i] = m_Rels[i + 1];
@@ -456,11 +448,12 @@ struct CRelSet {
     };
 };
 
-
 typedef std::pair<long, long> PairOfLong;
 
-struct CSemCollocHyp {
-    struct CCollocItemNoAndWordNo {
+struct CSemCollocHyp
+{
+    struct CCollocItemNoAndWordNo
+    {
         // an index to a colloc item in Content field
         long m_CollocItemNo;
         // an index of a word in the input sentence
@@ -469,35 +462,29 @@ struct CSemCollocHyp {
     long m_CollocNo;
     std::vector<CCollocItemNoAndWordNo> m_Coords;
 
-    CSemCollocHyp(long CollocNo) {
-        m_CollocNo = CollocNo;
-    }
+    CSemCollocHyp(long CollocNo) { m_CollocNo = CollocNo; }
 };
 
 typedef std::vector<CSemCollocHyp> CSemCollocHypVector;
 typedef std::vector<CSemCollocHypVector> CSemCollocHypVectorVector;
 
-
-class CRusSemStructure :
-        public CSemanticStructure,
-        public CMyTimeSpanHolder,
-        public CLexVariant {
+class CRusSemStructure : public CSemanticStructure, public CMyTimeSpanHolder, public CLexVariant
+{
 
     CSemOptions m_UserOpts;
     void CreateSemNodesBySynttaxRelations();
     void CreateSimilarInfinitives();
     std::vector<CTimeNodeHypot> BuildTimeHypots(long node_no) const;
     void CreateOneTimeNode(const CTimeNodeHypot& h);
-    
+
 public:
     // входное СинП одного предложения
-    const CSentence *m_piSent;
+    const CSentence* m_piSent;
     // номер варианта комбинации клаузы
     long m_ClauseVariantsCombinationNo;
 
     // множество наденных множеств гипотез о словосочетаниях для каждой клаузы
     std::vector<CSemCollocHypVectorVector> m_ClauseSetCollocHyps;
-
 
     //все узлы и все отношения, которые были построены во всех вариантах
     std::vector<CMemNode> m_MemNodes;
@@ -524,35 +511,35 @@ public:
     std::map<std::string, std::string> m_SynthLemmaToReplace;
 
     // перечень всех СемУ
-    const CSemNode &GetNode(int NodeNo) const;
+    const CSemNode& GetNode(int NodeNo) const;
 
-    CSemNode *GetNodePtr(int NodeNo);
+    CSemNode* GetNodePtr(int NodeNo);
 
     int GetNodesSize() const;
 
-    std::string GetInterfaceWordStr(const CSemNode *pNode, int WordNo) const;
+    std::string GetInterfaceWordStr(const CSemNode* pNode, int WordNo) const;
 
     void EraseNode(int NodeNo);
 
     void SetOptions(const CSemOptions& s);
 
     // перечень всех СемО
-    const CSemRelation *GetRelation(int RelNo) const;
+    const CSemRelation* GetRelation(int RelNo) const;
 
-    CSemRelation *GetRelation(int RelNo);
+    CSemRelation* GetRelation(int RelNo);
 
     int GetRelationsSize() const;
 
-    void EraseRelation(int RelNo, const char *cause);
+    void EraseRelation(int RelNo, const char* cause);
 
-    void AddRelation(const CRusSemRelation &R);
+    void AddRelation(const CRusSemRelation& R);
 
-    void GetColorAndWidthOfRelation(int RelNo, float &Width, std::string &Color) const override;
+    void GetColorAndWidthOfRelation(int RelNo, float& Width, std::string& Color) const override;
 
     // перечень всех дополнительных отношений, найденных в предложении
-    const CSemRelation *GetDopRelation(int RelNo) const;
+    const CSemRelation* GetDopRelation(int RelNo) const;
 
-    CSemRelation *GetDopRelation(int RelNo);
+    CSemRelation* GetDopRelation(int RelNo);
 
     int GetDopRelationsSize() const;
 
@@ -560,20 +547,18 @@ public:
 
     size_t GetSynWordsCount() const;
 
-
     // проверяет, что узлы, которые связывает отношение не являются абстрактными
     bool IsWordContainerRel(int iRel) const;
 
-    const std::vector<CSynRelation> &GetSynRels() const;
+    const std::vector<CSynRelation>& GetSynRels() const;
 
-    std::vector<CSynRelation> &GetSynRels();
+    std::vector<CSynRelation>& GetSynRels();
 
-    const std::vector<CLexFunctRel> &GetLexFuncts() const;
+    const std::vector<CLexFunctRel>& GetLexFuncts() const;
 
-    std::vector<CLexFunctRel> &GetLexFuncts();
+    std::vector<CLexFunctRel>& GetLexFuncts();
 
-
-    const CSemClause &GetSemClause(long ClauseNo) const;
+    const CSemClause& GetSemClause(long ClauseNo) const;
 
     const long GetSemClausesCount() const;
 
@@ -585,14 +570,11 @@ public:
     // коэффициенты, с помощью которых взвешивают заключительную структуру
     TreeVariantValueCoefs m_SemCoefs;
 
-
     // построенные морфологические варианты клауз
     std::vector<CSemClauseVariantResult> m_AlreadyBuiltClauseVariants;
 
     //вектор всех правил для межклаузных связей
     std::vector<CSemanClauseRule> m_ClauseRules;
-
-
 
     CRusSemStructure();
 
@@ -633,11 +615,10 @@ public:
     // выдает оценку структуры
     long GetStructureWeight();
 
-
     //======================    работа с синтаксическими отношениями  (СинО)
 
     // выдает все входящие в узел NodeNo СинО
-    void GetIncomingSynRelations(long NodeNo, std::vector<long> &Relations) const;
+    void GetIncomingSynRelations(long NodeNo, std::vector<long>& Relations) const;
 
     // выдает число инцидентных узлу NodeNo СинО
     long GetSynRelationsCount(long NodeNo) const;
@@ -653,10 +634,10 @@ public:
     long GetOutcomingSynRelationsCount(long NodeNo) const;
 
     // выдает все выходящие из узла NodeNo СинО
-    void GetOutcomingSynRelations(long NodeNo, std::vector<long> &Relations) const;
+    void GetOutcomingSynRelations(long NodeNo, std::vector<long>& Relations) const;
 
     // удаляет синтаксические отношения
-    void DeleteSynRelations(std::vector<long> &Rels);
+    void DeleteSynRelations(std::vector<long>& Rels);
 
     // удаляет входящие и выходящие отношения узла, имющие название rName
     void DeleteSynRelationsByName(long NodeNo, std::string Name);
@@ -685,8 +666,6 @@ public:
 
     void DeleteSynRelationsOfClause(long ClauseNo);
 
-
-
     //=====================   Основные примитивы
 
     //выдает по узлу  его подлежащее
@@ -706,17 +685,17 @@ public:
 
     // собирает все узлы из клаузы ClauseNo, которые удовлетворяют  условию Fun2
     // и не помечены m_bToDelete
-    void FindIf(long ClauseNo, bool (CRusSemStructure::*Fun)(long) const, std::vector<long> &Nodes) const;
+    void FindIf(long ClauseNo, bool (CRusSemStructure::*Fun)(long) const, std::vector<long>& Nodes) const;
 
     // выдает омоним слова  WordNo для текущей морфологической интерпретации клаузы ClauseNo
-    bool GetHomonym(long ClauseNo, long WordNo, CSynHomonym &Homonym) const;
+    bool GetHomonym(long ClauseNo, long WordNo, CSynHomonym& Homonym) const;
 
     // проверяет часть речи узла
-    bool HasRichPOS(const CRusSemNode &N, size_t POS) const;
+    bool HasRichPOS(const CRusSemNode& N, size_t POS) const;
 
     bool HasRichPOS(size_t NodeNo, size_t POS) const;
 
-    bool IsVerbForm(const CRusSemNode &Node) const;
+    bool IsVerbForm(const CRusSemNode& Node) const;
 
     bool IsInfinitive(long NodeNo) const;
 
@@ -735,7 +714,6 @@ public:
     bool IsAdjFull(long NodeNo) const;
 
     bool IsSimpleNounGroupUnderPrep(long NodeNo) const;
-
 
     CRusSemNode CreatePronounByLemma(std::string Lemma);
 
@@ -758,15 +736,14 @@ public:
                               CDictUnitInterp Conj, long SourceNodeNo = -1);
 
     // проверяет, в начале клаузы стоит подчинительный узел и выдыает его
-    const CDictUnitInterp *GetSubordConjFromTheBegining(long ClauseNo) const;
+    const CDictUnitInterp* GetSubordConjFromTheBegining(long ClauseNo) const;
 
     // проверяет, что в начале клаузы стоит простой сочинительный узел и выдыает его
     long GetCoordSimpleConj(long ClauseNo) const;
 
     // проверяет, что у узла есть незаполненная валентность с указанными характеристиками
-    bool
-    GetFreeActantPattern(long NodeNo, CSemPattern &P, CSynRealization &SynReal, std::string SynRel, bool CheckSynRel,
-                         std::string SynFet, bool CheckSynFet);
+    bool GetFreeActantPattern(long NodeNo, CSemPattern& P, CSynRealization& SynReal, std::string SynRel,
+                              bool CheckSynRel, std::string SynFet, bool CheckSynFet);
 
     // собственно, межклаузные правила (см. примеры в конструкторе)
     bool TryClauseCHTOBY_GG(long ClauseRuleNo, long ClauseNo1, long ClauseNo2);
@@ -812,7 +789,7 @@ public:
     bool TryClauseNSO(long ClauseRuleNo, long ClauseNo1, long ClauseNo2);
 
     // применяет все межклаузные правила
-    void ApplyClauseRulesOnly(std::vector<PairOfLong> &ClausePairs);
+    void ApplyClauseRulesOnly(std::vector<PairOfLong>& ClausePairs);
 
     // устанавливает все межклаузные границы и вызывает ApplyClauseRulesOnly
     void ApplyClauseRules(long GapSize);
@@ -852,14 +829,13 @@ public:
     // выдает номер последенего  слова клаузы
     long GetClauseLastWordNo(long ClauseNo) const;
 
-
     //=====================   Словосочетания
     // находим все гипотезы словосочетаний
     void FindCollocsHyps(long ClauseNo);
 
     // проверяет лексическую возможность существования сл-ния начиная от узла StartNodeNo
-    void AddCollocHyp(long StartNodeNo, const std::unordered_map<long, long>& RefCollocItems, long ItemNo, CSemCollocHyp &Hyp,
-                      std::vector<CSemCollocHyp> &Hyps);
+    void AddCollocHyp(long StartNodeNo, const std::unordered_map<long, long>& RefCollocItems, long ItemNo,
+                      CSemCollocHyp& Hyp, std::vector<CSemCollocHyp>& Hyps);
 
     // проверяет грамматические ограничения элемента словосочетания  CollocNo для узла NodeNo
     bool CheckCollocItemGramFet(long CollocNo, long ItemNo, long NodeNo);
@@ -867,14 +843,9 @@ public:
     // создает узлы закрытых словосочетаний
     void BuildBlackBoxCollocs(long ClauseNo, size_t SetNo);
 
-
-
-
-
-
     // ===========     Локативные узлы
 
-    long GetLocInterp(std::string UnitStr, bool &NegativeForm) const;
+    long GetLocInterp(std::string UnitStr, bool& NegativeForm) const;
 
     void BuildParataxNodes(long ClauseNo);
 
@@ -882,7 +853,7 @@ public:
 
     bool ReadLocProperNames();
 
-    bool GetLocSemRel(long NodeNo, std::string &RelationStr, long &PrepNo) const;
+    bool GetLocSemRel(long NodeNo, std::string& RelationStr, long& PrepNo) const;
 
     long FindLocHost(long NodeNo, long ClauseNo);
 
@@ -898,20 +869,20 @@ public:
     // проверяет, что у каждого МНА-оператора по крайней мере по два  потомка
     long GetMNAViolationsCount(long Tag);
 
-//  выдает число операторов однородностей (MUA), у которых все члены имеют хотя бы одну	// общую  SF
+    //  выдает число операторов однородностей (MUA), у которых все члены имеют хотя бы одну	// общую  SF
     long GetSemFetAgreeMNACount(long Tag);
 
     // выдает грамматическую модель члена однородного ряда по самому правому потомку
-    void GetMNAPattern(size_t NodeNo, long &Poses, uint64_t &Grammems) const;
+    void GetMNAPattern(size_t NodeNo, long& Poses, uint64_t& Grammems) const;
 
     // выдает грамматическую модель члена однородного ряда, построенную по самому правому потомку
     long GetFirstMNAMemberIfHas(long NodeNo) const;
 
     // набор всех отношений, идущих из оператора однородности NodeNo
-    void GetMNARelations(long NodeNo, std::vector<long> &Rels, bool UseUse) const;
+    void GetMNARelations(long NodeNo, std::vector<long>& Rels, bool UseUse) const;
 
     // набор всех узлов, к которым идет отношение из оператора однородности NodeNo
-    void GetMNAMembers(long NodeNo, std::vector<long> &Nodes, bool UseUse) const;
+    void GetMNAMembers(long NodeNo, std::vector<long>& Nodes, bool UseUse) const;
 
     // интерпретирует оператор однородности, построенныы синтаксиом
     void InterpretSimilarNounGroups(long ClauseNo);
@@ -942,16 +913,16 @@ public:
     void BuildTimeNodes(long ClauseNo);
 
     // проверяет, что текущая гипотеза о группе времени согласована с полем SYNREP
-    bool TimeHypotIsSyntaxAgree(CNodeHypotVector &V, const CTimeUnit &U) const;
+    bool TimeHypotIsSyntaxAgree(CNodeHypotVector& V, const CTimeUnit& U) const;
 
     // проверяет, что узлу приписана SF = TIME
-    bool IsIntervalNode(const CSemNode &N) const;
+    bool IsIntervalNode(const CSemNode& N) const;
 
     // проверяет лексическое соответствие узла элементу поля CONTENT
-    bool CheckOneTimeWord(const CTimeUnit &TimeUnit, CNodeHypotVector &Hypots, BYTE PlaceNo, long &AbbrFunctNo) const;
+    bool CheckOneTimeWord(const CTimeUnit& TimeUnit, CNodeHypotVector& Hypots, BYTE PlaceNo, long& AbbrFunctNo) const;
 
     // проверяет грамматическое соответствие узла элементу поля CONTENT
-    bool CheckTimeGramFet(CNodeHypot &Hypot, const CTimeUnit &TimeUnit, BYTE PlaceNo, bool IsHole, long Numbers) const;
+    bool CheckTimeGramFet(CNodeHypot& Hypot, const CTimeUnit& TimeUnit, BYTE PlaceNo, bool IsHole, long Numbers) const;
 
     // проверяет семантическое  соответствие узла элементу поля CONTENT
     bool CheckTimeSemFet(long NodeNo, long UnitNo, BYTE PlaceNo) const;
@@ -960,13 +931,13 @@ public:
     long FindTimeHost(long NodeNo, long ClauseNo);
 
     // проверяет SF по ТАймроссу
-    bool HasTimeSemFet(const CSemNode &W, std::string SemFet) const;
+    bool HasTimeSemFet(const CSemNode& W, std::string SemFet) const;
 
     // проверяет лекс. совп. DictLemma со словом W (с учетом Abbr)
-    bool IsEqualTimeWord(std::string DictLemma, const CRusSemNode &N, long &AbbrFunctNo) const;
+    bool IsEqualTimeWord(std::string DictLemma, const CRusSemNode& N, long& AbbrFunctNo) const;
 
     // строит словарные интерпретации для слова Lemma
-    void GetTimeInterps(std::string Lemma, std::string WordStr, std::string PostPuncts, CRusSemNode &N) const;
+    void GetTimeInterps(std::string Lemma, std::string WordStr, std::string PostPuncts, CRusSemNode& N) const;
 
     // проверяет, что узел NodeNo может заполнять GFi = ЦК_x
     bool CheckTimeNumeral(long NodeNo, std::string GramFet) const;
@@ -975,7 +946,7 @@ public:
     CRusSemNode CreatePrimitiveNode(size_t WordNo);
 
     // создание примитивного узла по фиксированной группе
-    CRusSemNode CreateNodeByFirmGroup(const CRelationsIterator *RelIt, long GroupNo);
+    CRusSemNode CreateNodeByFirmGroup(const CRelationsIterator* RelIt, long GroupNo);
 
     // интерпретация предлогов
     void InterpretPrepNouns(long ClauseNo);
@@ -1001,20 +972,19 @@ public:
     // строит операторы отношения
     void InitRelationOperators(long ClauseNo);
 
-
     // ======= Граф гипотетических связей и построение отношений по синтаксису
     // получение всех словарных интерпретаций
-    void InitInterps(CRusSemWord &W, bool PassiveForm, long ClauseNo, CRusSemNode &N, bool UsePlugArticle = true) const;
+    void InitInterps(CRusSemWord& W, bool PassiveForm, long ClauseNo, CRusSemNode& N, bool UsePlugArticle = true) const;
 
     // получение словарных интерпретаций из тезауруса
-    void GetThesInterps(std::string UnitStr, const CRusSemWord &W, const CThesaurus *Thes, DictTypeEnum DictType,
-                        CRusSemNode &N) const;
+    void GetThesInterps(std::string UnitStr, const CRusSemWord& W, const CThesaurus* Thes, DictTypeEnum DictType,
+                        CRusSemNode& N) const;
 
     // выдает номер статьи в тезауруссном РОССе по  номеру термина
     uint16_t GetArticleByModel(long TerminId, int ThesaurusId) const;
 
     // выдает словарные интерпретации в РОССе без приставок
-    uint16_t GetInterpWithoutPrefix(CRusSemWord &W) const;
+    uint16_t GetInterpWithoutPrefix(CRusSemWord& W) const;
 
     // Инициализация валентностей в текущей слов. интерпретации
     bool InitValsRussian(long NodeNo);
@@ -1027,7 +997,7 @@ public:
 
     // уничтожение  всех аношкинских кодов у узла, в которые не входят граммемы  Grammems,
     // и соответ. модификация слота  m_Grammems у узла.
-    void DeleteAllGramCodesWithoutTheGrammems(CRusSemNode &N, uint64_t Grammems);
+    void DeleteAllGramCodesWithoutTheGrammems(CRusSemNode& N, uint64_t Grammems);
 
     // усечение морфологической информации в соотв. с полеми RESTR текущей словарной интерпретации
     bool ApplyGramRestr(size_t ClauseNo);
@@ -1042,40 +1012,39 @@ public:
     void FindActants(size_t NodeNo);
 
     // чтение из словаря модели валентности ValencyNo
-    void GetActantPattern(size_t NodeNo, BYTE ValencyNo, CSemPattern &P);
+    void GetActantPattern(size_t NodeNo, BYTE ValencyNo, CSemPattern& P);
 
     // построение всех гипот. отношений от узла NodeNo по модели P
-    void TryPatternOnNodes(size_t NodeNo, size_t ClauseNo, CSemPattern &P);
+    void TryPatternOnNodes(size_t NodeNo, size_t ClauseNo, CSemPattern& P);
 
     // проверка того, что предлог интепретируется отношением RelationStr
-    bool CheckSemanOfPrep(std::string RelationStr, bool IsAdditionValency, long NodeNo, long &PrepNo);
+    bool CheckSemanOfPrep(std::string RelationStr, bool IsAdditionValency, long NodeNo, long& PrepNo);
 
     // проверка того, что узел NodeNo соответствует одному значению поля GF
-    bool CheckPatternGramFetLine(CSemPattern &P, CSynRealization &SynRealization, size_t NodeNo);
+    bool CheckPatternGramFetLine(CSemPattern& P, CSynRealization& SynRealization, size_t NodeNo);
 
     // проверка того, что узел NodeNo соответствует одному значению поля GF, причем ГХi = X!:*
-    bool CheckPatternReverseGramFetLine(CSemPattern &P, CSynRealization &SynRealization, size_t NodeNo);
+    bool CheckPatternReverseGramFetLine(CSemPattern& P, CSynRealization& SynRealization, size_t NodeNo);
 
     // проверка того, что между двумя узлами есть хотя бы одно существительное
     bool HaveNounNodeBetweenInOneClause(size_t NodeNo1, size_t NodeNo2) const;
 
     // проходит по всем значениям GFi и запускает CheckPatternGramFetLine
-    bool IsPattern(CSemPattern &P, size_t NodeNo, std::string &SyntacticRelation, CSynRealization &SynRealization);
+    bool IsPattern(CSemPattern& P, size_t NodeNo, std::string& SyntacticRelation, CSynRealization& SynRealization);
 
     // загружаем пассивную валентность слова (с учетом только помет ("стр"))
-    bool LoadFromDictForPassive(uint16_t UnitNo, BYTE LeafId, BYTE BracketLeafId, CSemPattern &P);
+    bool LoadFromDictForPassive(uint16_t UnitNo, BYTE LeafId, BYTE BracketLeafId, CSemPattern& P);
 
     // удаление длинных связей
     void DeleteLongRelations(long ClauseNo, long MaxRelationLeapsCount, bool bOnlyNouns);
 
-
     // ========  Оценка деревьев
     // подфункция GetTreeByConnectedComponents
-    long SetBestVariant(const std::vector<TreeAndValueVector> &VarAndVals, const long HypotCount,
+    long SetBestVariant(const std::vector<TreeAndValueVector>& VarAndVals, const long HypotCount,
                         const long TopConnectedComponentsCount);
 
     // основная функция - строит лучшие деревья на графе гипотетических связей  (изначальный граф может быть не связан)
-    long GetTreeByConnectedComponents(size_t ClauseNo, TreeVariantValue &ResultValue);
+    long GetTreeByConnectedComponents(size_t ClauseNo, TreeVariantValue& ResultValue);
 
     // помечает все компоненты связности разными тагами (CSemNode::m_TagId)
     long MarkConnectedComponentsWithoutUniqueRelations(long ClauseNo);
@@ -1102,15 +1071,15 @@ public:
     bool dfs_for_cycle_search(size_t NodeNo, size_t GoalNodeNo);
 
     // строит лучше деревья для одной компоненты связностей
-    void GetTree(long Tag, TreeAndValueVector &VarAndVals);
+    void GetTree(long Tag, TreeAndValueVector& VarAndVals);
 
     // оценивает одно дерево по семантическим критериям
-    void ValueTreeVariant(TreeVariantValue &Value, long ClauseNo);
+    void ValueTreeVariant(TreeVariantValue& Value, long ClauseNo);
 
     // оценивает одно дерево по семантическим критериям, которые релевантны всей клаузе
     // т.е. считает те веса, которые равны для всех компонентов,
     // рассматриваемых функцией GetTree
-    void ValueTreeVariantAdditional(TreeVariantValue &Value, long ClauseNo);
+    void ValueTreeVariantAdditional(TreeVariantValue& Value, long ClauseNo);
 
     // проверка всех отношений по SF
     void FindSemFetDisagree(long Tag);
@@ -1152,16 +1121,14 @@ public:
     long GetMiscSemAgreeCount(long Tag) const;
 
     // удаляет запрещенные пользователем лексический интерпретации
-    void DelProhibitedInterps(CRusSemNode &N) const;
-
+    void DelProhibitedInterps(CRusSemNode& N) const;
 
     // =====    обработка узла с леммой "САМ"
-    void DeleteSAMNode(long ClauseNo, CRusSemNode &SamNode);
+    void DeleteSAMNode(long ClauseNo, CRusSemNode& SamNode);
 
     bool CheckSAMNode(long ClauseNo) const;
 
-    bool InsertSAMNode(long ClauseNo, CRusSemNode &SamNode);
-
+    bool InsertSAMNode(long ClauseNo, CRusSemNode& SamNode);
 
     // ======  обработка одного дерева клаузы
     // Идеализация
@@ -1193,7 +1160,7 @@ public:
     long FindNodeBySyntaxGroupNo(long SyntaxGroupNo) const;
 
     // выдает два ближайших слова, принадлежащих узлу NodeNo1 и NodeNo2
-    void FindClosestWords(size_t NodeNo1, size_t NodeNo2, size_t &StartWordNo, size_t &EndWordNo) const;
+    void FindClosestWords(size_t NodeNo1, size_t NodeNo2, size_t& StartWordNo, size_t& EndWordNo) const;
 
     // выдает расстояние между узлами в словах
     long GetDistance(size_t NodeNo1, size_t NodeNo2) const;
@@ -1208,28 +1175,26 @@ public:
     long FindNodeByWordNo(long WordNo, long ClauseNo) const;
 
     // выдает узлы, упорядоченные по тому, как они идут в руском тексте
-    void GetAllTextOrderedNodes(std::vector<long> &Nodes) const;
+    void GetAllTextOrderedNodes(std::vector<long>& Nodes) const;
 
     // выдает длину (в словах) тех отношений, которые выходят из узлов, помеченных Tag.
     long GetRelationsLength(long Tag) const;
 
-
-    bool CheckAllIncomingRelations(long NodeNo, const std::string &RelationStr) const;
+    bool CheckAllIncomingRelations(long NodeNo, const std::string& RelationStr) const;
 
     void FreeWordNo(long WordNo);
 
     void InitLexVariant(size_t ClauseNo);
 
-    bool SetLexVariant(size_t ClauseNo, size_t &LexVariantInCurrSetCollocNo, size_t &CurrSetCollocHypNo);
+    bool SetLexVariant(size_t ClauseNo, size_t& LexVariantInCurrSetCollocNo, size_t& CurrSetCollocHypNo);
 
     void FindParticleBY(long ClauseNo);
 
-    void ApplyTerminSemStrForOneRel(std::string SemRel, long Word1, long Word2, const CStructDictHolder *RossHolder);
+    void ApplyTerminSemStrForOneRel(std::string SemRel, long Word1, long Word2, const CStructDictHolder* RossHolder);
 
     void InitClauseVariantCombination(const std::vector<size_t>& clause_var);
 
-
-    bool ReadDopField(long ClauseNo, long NodeNo, const CStructDictHolder *Dict, long UnitNo, long CollocId);
+    bool ReadDopField(long ClauseNo, long NodeNo, const CStructDictHolder* Dict, long UnitNo, long CollocId);
 
     void ReadDopFieldForClause(long ClauseNo);
 
@@ -1241,14 +1206,14 @@ public:
 
     bool TryTestTree(std::string Graph);
 
-    long FindAlreadyBuiltClauseVariant(long ClauseNo) const {
-        std::vector<CSemClauseVariantResult>::const_iterator It = find(m_AlreadyBuiltClauseVariants.begin(),
-                                                                       m_AlreadyBuiltClauseVariants.end(),
-                                                                       CSemClauseVariantResult(
-                                                                               m_Clauses[ClauseNo].m_SyntaxClauseNo,
-                                                                               m_Clauses[ClauseNo].m_ClauseVariantNo,
-                                                                               m_Clauses[ClauseNo].m_AddedClauses));
-        if (It == m_AlreadyBuiltClauseVariants.end()) return -1;
+    long FindAlreadyBuiltClauseVariant(long ClauseNo) const
+    {
+        std::vector<CSemClauseVariantResult>::const_iterator It =
+            find(m_AlreadyBuiltClauseVariants.begin(), m_AlreadyBuiltClauseVariants.end(),
+                 CSemClauseVariantResult(m_Clauses[ClauseNo].m_SyntaxClauseNo, m_Clauses[ClauseNo].m_ClauseVariantNo,
+                                         m_Clauses[ClauseNo].m_AddedClauses));
+        if (It == m_AlreadyBuiltClauseVariants.end())
+            return -1;
         return It - m_AlreadyBuiltClauseVariants.begin();
     };
 
@@ -1276,32 +1241,32 @@ public:
 
     bool IsOptional(long RelNo) const;
 
-    bool SplitVariantWithRepeats(size_t VarNo, std::vector<CTreeVariant> &Variants);
+    bool SplitVariantWithRepeats(size_t VarNo, std::vector<CTreeVariant>& Variants);
 
-    long SetEqualFieldId(const CTreeVariant &V);
+    long SetEqualFieldId(const CTreeVariant& V);
 
-    void UncycleVariant(size_t VarNo, std::vector<CTreeVariant> &Variants, long Tag);
+    void UncycleVariant(size_t VarNo, std::vector<CTreeVariant>& Variants, long Tag);
 
     long GetCopulViolationsCount(long Tag) const;
 
     long GetInstrAgentRelsCount(long Tag) const;
 
-    void AddTreeVariant(const CTreeVariant &Variant);
+    void AddTreeVariant(const CTreeVariant& Variant);
 
-    long GetSimpleConj(long NodeNo, const CConj *Conj, long ConjCount) const;
+    long GetSimpleConj(long NodeNo, const CConj* Conj, long ConjCount) const;
 
-    void SetTreeVariant(const CTreeVariant &Variant);
+    void SetTreeVariant(const CTreeVariant& Variant);
 
     std::string GetClauseComplexitiesStr();
 
-    void GetValencyMisses(long NodeNo, std::vector<CValency> &ValencyMisses) const;
+    void GetValencyMisses(long NodeNo, std::vector<CValency>& ValencyMisses) const;
 
     // lexical varinats
     bool IsInLexVariant(long ClauseNo, long NodeNo);
 
     void UpdateBlockedRelations();
 
-    void InitPassivePattern(size_t NodeNo, BYTE ValencyNo, CSemPattern &P);
+    void InitPassivePattern(size_t NodeNo, BYTE ValencyNo, CSemPattern& P);
 
     bool IsPostSpecifAdjNode(long NodeNo) const;
 
@@ -1314,7 +1279,7 @@ public:
 
     long GetCommaBetweenBrothersExceptMNAViolationsCount(long Tag) const;
 
-    long InsertNode(CRusSemNode &N);
+    long InsertNode(CRusSemNode& N);
 
     void InsertNodeAsSubject(long RootNodeNo, CRusSemNode SubjNode);
 
@@ -1360,7 +1325,6 @@ public:
     // проверяет, что узлы NodeNo1 и NodeNo2 находятся в указанном расположении (<,<<,>>,>,^)
     bool CheckDirection(long NodeNo1, long NodeNo2, std::string Direction) const;
 
-
     bool IsProjectedNew(long Tag) const;
 
     // конвертирует все руские числительные в арабскую запись
@@ -1372,7 +1336,7 @@ public:
     void DealInvitatoryMoodAfterTree();
 
     // удаляет союз в начале клаузы, если он не вошел  в состав повторяющегося союза
-    void DeleteConjInTheBegining(long ClauseNo, CRusSemNode &FirstConjNode);
+    void DeleteConjInTheBegining(long ClauseNo, CRusSemNode& FirstConjNode);
 
     // помечает все отношения, которые соединяет две компоненты связностей, при этом
     // никакое другое отношение не соединяет эти две компоненты
@@ -1382,7 +1346,7 @@ public:
     bool dfs_to_test_unique_relation(size_t NodeNo, size_t RelNo);
 
     // the tree of clauses for a viewer
-    void GetClauseGraph(CSemGraph &G) const;
+    void GetClauseGraph(CSemGraph& G) const;
 
     // получает SF1 узла NodeNo
     std::vector<uint64_t> GetSemFetsOfFirstValency(long NodeNo);
@@ -1408,7 +1372,7 @@ public:
 
     // приписывает тез. LEX (список дается в ConceptStrs) узлам, если те являются
     // разновидностью этой LEX
-    void AscribeFindConceptFets(long ClauseNo, const StringVector &ConceptStrs);
+    void AscribeFindConceptFets(long ClauseNo, const StringVector& ConceptStrs);
 
     //  для  каждой  тез. LEX из  статей проверяет
     //  входит ли данный узел в концепт, обозначенный LEX.
@@ -1426,16 +1390,16 @@ public:
     // находит хозяина для наречий тима "вшестером"
     void NumeralAdverbRule();
 
-    bool IsTimeAdverbial(long NodeNo) const {
-        return m_Nodes[NodeNo].IsMainTimeRossNode()
-               || (HasRichPOS(NodeNo, ADV)
-                   && HasSemFet(m_Nodes[NodeNo], "TIME"));
+    bool IsTimeAdverbial(long NodeNo) const
+    {
+        return m_Nodes[NodeNo].IsMainTimeRossNode() || (HasRichPOS(NodeNo, ADV) && HasSemFet(m_Nodes[NodeNo], "TIME"));
     };
 
     // читает вспомогательные статьи _коеф и _weak_syn_rel
     bool ReadAuxiliaryArticles();
 
-    bool IsWeakSynRel(const std::string &S) const {
+    bool IsWeakSynRel(const std::string& S) const
+    {
         return binary_search(m_WeakSynRels.begin(), m_WeakSynRels.end(), S);
     };
 
@@ -1455,7 +1419,7 @@ public:
     void FindDividedTermins();
 
     // вызывает функцию GetDopFields, строит по результатпм m_ThesSemRelations
-    long AddThesSemRelations(const CStructDictHolder *Dict, long UnitNo, long StartNodeNo);
+    long AddThesSemRelations(const CStructDictHolder* Dict, long UnitNo, long StartNodeNo);
 
     // выдает номер словарной статьи по ID термина
     uint16_t GetUnitNoByTerminId(DictTypeEnum DictType, long TerminId) const;
@@ -1463,9 +1427,7 @@ public:
     // переводит тире в клаузе типа "тире" в глагол "есть"
     void ProcessDashClauses();
 
-    bool IsQuestionClause(long ClauseNo) const {
-        return m_Clauses[ClauseNo].m_bQuestion;
-    };
+    bool IsQuestionClause(long ClauseNo) const { return m_Clauses[ClauseNo].m_bQuestion; };
 
     // выдает номер валентности без учета несовместных
     long GetValencyNoWithouProhibited(long NodeNo, long ValencyNo) const;
@@ -1497,7 +1459,7 @@ public:
     void ProcessEveryIdents(long ClauseNo);
 
     // проверяет, что группа может обозначать человека (заполнитель валентности NAME)
-    bool IsHumanName(const CRusSemNode &N) const;
+    bool IsHumanName(const CRusSemNode& N) const;
 
     // проверяет, что слово может быть субъектом императива
     bool CanBeSubjectForImperative(long NodeNo, long SourceNodeNo) const;
@@ -1549,7 +1511,6 @@ public:
     */
     bool AreOldNodesOfTheSameCase(long NodeNo1, long NodeNo2) const;
 
-
     /*
      возвращает истину, если узлы согласованы по роду, числу, падежу и одушевленности
     */
@@ -1563,48 +1524,48 @@ public:
     CRelSet GetIncomingRelations(long NodeNo, bool UseUse) const;
 
     // удаляет отношения Rels
-    void DeleteRelSet(CRelSet &R, const char *cause);
+    void DeleteRelSet(CRelSet& R, const char* cause);
 
     // проверяет, что в одном из значений GF-главного после двоеточия стоит константа ItemStr (син. роль)
     bool HasGramFetAfterColon(long NodeNo, std::string ItemStr) const;
 
     //выдает узлы, которые заполнили валентности узла  NodeNo в порядке, заданном в валентной структуре
-    CRelSet GetValencyPlaces(long NodeNo, CRelSet &OutRelations) const;
+    CRelSet GetValencyPlaces(long NodeNo, CRelSet& OutRelations) const;
 
     //является ли этот узел локатинвым
     bool IsLocNode(size_t NodeNo) const;
 
     // выдает все узлы клаузы, в которые не входит ни одного отношения, за исключением тех узлов, что помечены CSemNode::m_bToDelete
-    void GetClauseRootsWithoutDeleted(size_t ClauseNo, std::vector<long> &Nodes) const;
+    void GetClauseRootsWithoutDeleted(size_t ClauseNo, std::vector<long>& Nodes) const;
 
     void DelNode(long NodeNo);
 
     // выдает нормальную форму причастия (мр, ед)
-    std::string GetNormOfParticiple(const CRusSemWord &W) const;
+    std::string GetNormOfParticiple(const CRusSemWord& W) const;
 
     // превращает причастие и все его зависимые в отдельную клаузу, если они еще являются отдельной клаузой
     void ConvertParticipleTreeToClause();
 
     // выдает все узлы,  зависимые от данного узла
-    void dfs_in_clause(size_t NodeNo, std::vector<long> &Nodes) const;
+    void dfs_in_clause(size_t NodeNo, std::vector<long>& Nodes) const;
 
     // строит отношения между лок(темпор) узлами, которые идут друг за другом
     void BuildCircumsChains(long ClauseNo);
 
     // строит       учительница -> учитель
-    bool BuildWordWithoutFemineSuffix(std::string &Word) const;
+    bool BuildWordWithoutFemineSuffix(std::string& Word) const;
 
-    bool RussianSynthesis(std::string &Result) const;
+    bool RussianSynthesis(std::string& Result) const;
 
     std::string RussianSynthesisOfNode(int NodeNo);
 
-    std::string GetPrepOrConjOfNode(const CRusSemNode &Node) const;
+    std::string GetPrepOrConjOfNode(const CRusSemNode& Node) const;
 
-    bool SemanticAnswer(std::string &Result, const std::vector<CRusSemStructure> &SavedSentences) const;
+    bool SemanticAnswer(std::string& Result, const std::vector<CRusSemStructure>& SavedSentences) const;
 
     bool ContainsSemCopul(long NodeNo) const;
 
-    void GetMaxWordWeightByLemma(std::string Lemma, CRusSemWord &SemWord) const;
+    void GetMaxWordWeightByLemma(std::string Lemma, CRusSemWord& SemWord) const;
 
     bool HasAuxiliaryPOS(std::string Lemma) const;
 
@@ -1613,23 +1574,21 @@ public:
 
     bool SetLemmasToReplace(std::string LemmasToReplace);
 
-    std::string GetPrepOrConjFromSynReal(const CSynRealization &SynReal) const;
+    std::string GetPrepOrConjFromSynReal(const CSynRealization& SynReal) const;
 
     bool CanBeDeleted(long NodeNo) const;
 
     COutputRelation GetOutputRelation(const CRusSemRelation& r) const;
 };
 
-extern bool HasReflexiveSuffix(const std::string &s);
+extern bool HasReflexiveSuffix(const std::string& s);
 
-extern bool IsPossesivePronoun(const CSemNode &N);
+extern bool IsPossesivePronoun(const CSemNode& N);
 
-extern void GetCommonVariants(const std::vector<VectorLong> &Parents,
-                              VectorLong &V,
-                              std::vector<VectorLong> &Variants,
+extern void GetCommonVariants(const std::vector<VectorLong>& Parents, VectorLong& V, std::vector<VectorLong>& Variants,
                               long Position);
 
-extern bool IsBetween(const CRusSemNode &Node, const CRusSemNode &LowerBound, const CRusSemNode &UpperBound);
+extern bool IsBetween(const CRusSemNode& Node, const CRusSemNode& LowerBound, const CRusSemNode& UpperBound);
 
 // максимально расстояние от начала клаузы, на котором может находиться  союзное слово,
 // например, "Я знаю дом, в подвале которого нет  мышей"

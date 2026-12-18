@@ -8,7 +8,8 @@
 
 // draws a semantic graph: nodes can be moved by the mouse, the layout is a tree
 // by the main relations (Graphlet in the Tcl version)
-class SemGraphView : public QGraphicsView {
+class SemGraphView : public QGraphicsView
+{
     Q_OBJECT
 public:
     explicit SemGraphView(QWidget* parent = nullptr);

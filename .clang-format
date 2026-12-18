@@ -1,0 +1,17 @@
+# The C++ style of RML: Allman braces, 4 spaces, 120 columns
+BasedOnStyle: Microsoft
+ColumnLimit: 120
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+PointerAlignment: Left
+DerivePointerAlignment: false
+SortIncludes: Never
+ReflowComments: false
+AccessModifierOffset: -4
+NamespaceIndentation: None
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+BreakStringLiterals: false

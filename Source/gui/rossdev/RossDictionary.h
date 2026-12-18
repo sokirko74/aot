@@ -15,7 +15,8 @@
 // one open structural dictionary (CRossDoc in the MFC version).
 // A registered dictionary (Ross, TimeRoss, Obor...) lives in the semantics holder, so
 // the semantic analysis sees all changes of the editor at once.
-class RossDictionary : public QObject {
+class RossDictionary : public QObject
+{
     Q_OBJECT
 public:
     explicit RossDictionary(QObject* parent = nullptr);
@@ -77,7 +78,8 @@ private:
 };
 
 // the data shared by all windows of the application
-class RossDevCore : public QObject {
+class RossDevCore : public QObject
+{
     Q_OBJECT
 public:
     static RossDevCore& instance();
@@ -104,10 +106,12 @@ private:
     std::vector<RossDictionary*> m_Dictionaries;
 };
 
-inline QString fromUtf8(const std::string& s) {
+inline QString fromUtf8(const std::string& s)
+{
     return QString::fromUtf8(s.c_str());
 }
 
-inline std::string toUtf8(const QString& s) {
+inline std::string toUtf8(const QString& s)
+{
     return s.toUtf8().toStdString();
 }

@@ -6,7 +6,6 @@
 #include "nlp_base/common/argparse.h"
 #include "../SynanLib/SyntaxHolder.h"
 
-
 #include <iostream>
 #include <fstream>
 #include <stdio.h>
@@ -16,9 +15,8 @@
 #include <sys/stat.h>
 #include <locale.h>
 
-
-
-void initArgParser(int argc, const char **argv, ArgumentParser& parser) {
+void initArgParser(int argc, const char** argv, ArgumentParser& parser)
+{
     parser.AddOption("--help");
     parser.AddArgument("--language", "language");
     parser.AddArgument("--input-file", "specify file for input text in utf-8", true);
@@ -33,41 +31,49 @@ void initArgParser(int argc, const char **argv, ArgumentParser& parser) {
     parser.Parse(argc, argv);
 }
 
-int main(int argc, const char **argv) {
+int main(int argc, const char** argv)
+{
     ArgumentParser args;
     initArgParser(argc, argv, args);
-    MorphLanguageEnum  language = args.GetLanguage();
+    MorphLanguageEnum language = args.GetLanguage();
     init_plog(args.GetLogLevel(), "mapost_test.log");
     GlobalLoadMorphHolder(language);
     CSyntaxHolder H(language);
-    try {
+    try
+    {
         // the neural tagger only from --neural-tagger, not from RML_NEURAL_TAGGER_RU of rml.ini (the references of the
         // tests without the model)
         SetNeuralTaggerFromSettings(false);
         H.LoadSyntax();
 
         H.m_pPostMorph->m_bHumanFriendlyOutput = !args.Exists("print-ancodes");
-        if (args.Exists("neural-tagger")) {
+        if (args.Exists("neural-tagger"))
+        {
             double threshold = args.Exists("neural-threshold") ? std::stod(args.Retrieve("neural-threshold")) : 0.95;
             int threads = args.Exists("neural-threads") ? std::stoi(args.Retrieve("neural-threads")) : 1;
             H.m_pPostMorph->LoadNeuralTagger(args.Retrieve("neural-tagger"), threshold, threads);
         }
-        std::vector <std::pair<std::string, std::string> > file_pairs;
+        std::vector<std::pair<std::string, std::string>> file_pairs;
 
-        if (args.Exists("input-file-mask")) {
+        if (args.Exists("input-file-mask"))
+        {
             auto file_names = list_path_by_file_mask(args.Retrieve("input-file-mask"));
-            for (auto filename : file_names) {
-                file_pairs.push_back({ filename, filename + ".mapost" });
+            for (auto filename : file_names)
+            {
+                file_pairs.push_back({filename, filename + ".mapost"});
             }
         }
-        else {
-            file_pairs.push_back({ args.Retrieve("input-file"), args.Retrieve("output-file") });
+        else
+        {
+            file_pairs.push_back({args.Retrieve("input-file"), args.Retrieve("output-file")});
         }
 
-        for (auto& p : file_pairs) {
+        for (auto& p : file_pairs)
+        {
             LOGI << "process file " << p.first;
             int dummy;
-            if (!H.BuildLemText(p.first, true, dummy)) {
+            if (!H.BuildLemText(p.first, true, dummy))
+            {
                 return 1;
             }
 
@@ -79,11 +85,13 @@ int main(int argc, const char **argv) {
             H.m_LemText.SaveToFile(p.second);
         }
     }
-    catch (CExpc e) {
+    catch (CExpc e)
+    {
         std::cerr << e.what() << "\n";
         return 1;
     }
-    catch (std::exception& e) {
+    catch (std::exception& e)
+    {
         std::cerr << e.what() << "\n";
         return 1;
     }

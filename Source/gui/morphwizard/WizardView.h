@@ -23,10 +23,18 @@ class SlfEditor;
 
 // the list of found paradigms; the strings are computed once, since lemma iterators
 // can become invalid after the dictionary is changed
-class FoundParadigmsModel : public QAbstractTableModel {
+class FoundParadigmsModel : public QAbstractTableModel
+{
     Q_OBJECT
 public:
-    enum Columns { ParadigmNoColumn = 0, LemmaColumn, GrammemsColumn, TypeGrammemsColumn, ColumnsCount };
+    enum Columns
+    {
+        ParadigmNoColumn = 0,
+        LemmaColumn,
+        GrammemsColumn,
+        TypeGrammemsColumn,
+        ColumnsCount
+    };
 
     using QAbstractTableModel::QAbstractTableModel;
     void setRows(const MorphoWizard& wizard, const std::vector<lemma_iterator_t>& paradigms);
@@ -35,17 +43,19 @@ public:
     int columnCount(const QModelIndex& parent = QModelIndex()) const override;
     QVariant data(const QModelIndex& index, int role) const override;
     QVariant headerData(int section, Qt::Orientation orientation, int role) const override;
+
 private:
     std::vector<std::array<QString, ColumnsCount>> m_Rows;
 };
 
-
 // the main window of a dictionary (CMorphwizardView + CMorphwizardDoc in the MFC version)
-class WizardView : public QWidget {
+class WizardView : public QWidget
+{
     Q_OBJECT
 public:
     // throws an exception if the dictionary cannot be loaded
-    WizardView(QMdiArea* mdiArea, const QString& mwzPath, const QString& userName, bool usePredict, QWidget* parent = nullptr);
+    WizardView(QMdiArea* mdiArea, const QString& mwzPath, const QString& userName, bool usePredict,
+               QWidget* parent = nullptr);
     ~WizardView() override;
 
     MorphoWizard* GetWizard() { return m_Wizard.get(); }

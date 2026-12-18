@@ -8,16 +8,15 @@
 class CLemTextCreator
 {
 protected:
-	MorphLanguageEnum m_Language;
-	CGraphmatFile	m_Graphan;
+    MorphLanguageEnum m_Language;
+    CGraphmatFile m_Graphan;
+
 public:
-	CLemmatizedText	m_LemText;
+    CLemmatizedText m_LemText;
 
-	CLemTextCreator(MorphLanguageEnum l);
+    CLemTextCreator(MorphLanguageEnum l);
 
-	void InitGraphan();
+    void InitGraphan();
 
-	bool BuildLemText(std::string str, bool bFile, int& CountOfWords);
+    bool BuildLemText(std::string str, bool bFile, int& CountOfWords);
 };
-
-

@@ -6,39 +6,33 @@
 #ifndef stdsynancommon_h
 #define stdsynancommon_h
 
-
-#pragma warning (disable : 4267)
+#pragma warning(disable : 4267)
 
 #include "nlp_base/common/util_classes.h"
 
-#define MAX_WORD_LEN                    100
+#define MAX_WORD_LEN 100
 
-#pragma warning (disable : 4786)
+#pragma warning(disable : 4786)
 #include "nlp_base/lemmatizer_base_lib/Lemmatizers.h"
 #include "morphan/LemmatizerLib/LemmatizedText.h"
 
 #include "nlp_base/agramtab/agramtab.h"
 #include "nlp_base/dicts/StructDictLib/Ross.h"
 
-
 #include <functional>
 #include <map>
 #include <list>
 
-
-
-
-template<class II, class Pr> inline
-	II microsoft_find_if(II F, II L, Pr P)
+template <class II, class Pr> inline II microsoft_find_if(II F, II L, Pr P)
 {
-	for (; F != L; ++F)
-		if (P(*F))
-			break;
+    for (; F != L; ++F)
+        if (P(*F))
+            break;
 
-	return (F); 
+    return (F);
 }
 
-typedef  size_t EClauseType;
+typedef size_t EClauseType;
 typedef size_t EGroupType;
 
 #endif

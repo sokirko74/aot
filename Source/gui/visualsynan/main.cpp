@@ -11,11 +11,13 @@
 // defined in nlp_base/common/utilit.cpp, used by ErrorMessage
 extern void (*GlobalErrorMessage)(const std::string&);
 
-static void showErrorMessage(const std::string& s) {
+static void showErrorMessage(const std::string& s)
+{
     QMessageBox::critical(QApplication::activeWindow(), "VisualSynan", QString::fromUtf8(s.c_str()).trimmed());
 }
 
-int main(int argc, char* argv[]) {
+int main(int argc, char* argv[])
+{
     QApplication app(argc, argv);
     // QApplication sets the system locale, the linguistic processors must not depend on it
     setlocale(LC_TIME, "C");
@@ -36,25 +38,31 @@ int main(int argc, char* argv[]) {
     // the arguments: a language (Russian, German) and text files
     MorphLanguageEnum language = morphRussian;
     QStringList files;
-    for (auto& arg : QApplication::arguments().mid(1)) {
+    for (auto& arg : QApplication::arguments().mid(1))
+    {
         MorphLanguageEnum l;
-        if (GetLanguageByString(arg.toUpper().toStdString(), l)) {
+        if (GetLanguageByString(arg.toUpper().toStdString(), l))
+        {
             language = l;
         }
-        else {
+        else
+        {
             files << arg;
         }
     }
 
     MainWindow w(language);
     w.showMaximized();
-    if (!w.getHolder(language)) {
+    if (!w.getHolder(language))
+    {
         return 1;
     }
-    if (files.isEmpty()) {
+    if (files.isEmpty())
+    {
         w.onNew();
     }
-    for (auto& f : files) {
+    for (auto& f : files)
+    {
         w.openFile(f);
     }
     return app.exec();

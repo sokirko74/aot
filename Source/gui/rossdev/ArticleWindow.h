@@ -15,7 +15,8 @@ class QScrollBar;
 class RossDictionary;
 
 // colors entries of open dictionaries and field names (CSyntaxColorizer in the MFC version)
-class ArticleHighlighter : public QSyntaxHighlighter {
+class ArticleHighlighter : public QSyntaxHighlighter
+{
 public:
     ArticleHighlighter(QTextDocument* doc, RossDictionary* dict);
 
@@ -27,7 +28,8 @@ private:
 };
 
 // the text of an article: a double click opens the article of the clicked word
-class ArticleEdit : public QPlainTextEdit {
+class ArticleEdit : public QPlainTextEdit
+{
     Q_OBJECT
 public:
     using QPlainTextEdit::QPlainTextEdit;
@@ -37,7 +39,8 @@ protected:
 };
 
 // shows possible values of the field under the cursor: its signatures and items of their domains
-class FieldHintPanel : public QWidget {
+class FieldHintPanel : public QWidget
+{
     Q_OBJECT
 public:
     FieldHintPanel(RossDictionary* dict, QWidget* parent);
@@ -63,7 +66,8 @@ private:
 };
 
 // one dictionary article (CArticleDoc + CArticleView in the MFC version)
-class ArticleWindow : public QWidget {
+class ArticleWindow : public QWidget
+{
     Q_OBJECT
 public:
     ArticleWindow(RossDictionary* dict, uint16_t unitNo, QWidget* parent = nullptr);

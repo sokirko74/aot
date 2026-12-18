@@ -4,7 +4,8 @@
 #include <QMessageBox>
 #include <clocale>
 
-int main(int argc, char* argv[]) {
+int main(int argc, char* argv[])
+{
     QApplication app(argc, argv);
     // QApplication sets the system locale, the morphology must not depend on it
     setlocale(LC_TIME, "C");
@@ -17,7 +18,8 @@ int main(int argc, char* argv[]) {
     QApplication::setOverrideCursor(Qt::WaitCursor);
     bool loaded = w.loadMorphology(error);
     QApplication::restoreOverrideCursor();
-    if (!loaded) {
+    if (!loaded)
+    {
         QMessageBox::critical(nullptr, "MorphGui", QString::fromUtf8(error.c_str()));
         return 1;
     }

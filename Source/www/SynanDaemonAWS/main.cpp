@@ -27,7 +27,8 @@ invocation_response my_handler(invocation_request const& request)
 {
     using namespace Aws::Utils::Json;
     JsonValue json(request.payload);
-    if (!json.WasParseSuccessful()) {
+    if (!json.WasParseSuccessful())
+    {
         return invocation_response::failure("Failed to parse input JSON", "InvalidJSON");
     }
     auto v = json.View();
@@ -37,11 +38,8 @@ invocation_response my_handler(invocation_request const& request)
 
 char const TAG[] = "LAMBDA_ALLOC";
 
-void download_and_save_file(
-        Aws::S3::S3Client const& client,
-        Aws::String const& bucket,
-        Aws::String const& key,
-        const char* fileName)
+void download_and_save_file(Aws::S3::S3Client const& client, Aws::String const& bucket, Aws::String const& key,
+                            const char* fileName)
 {
     using namespace Aws;
     AWS_LOGSTREAM_INFO(TAG, "try download dicts");
@@ -50,14 +48,16 @@ void download_and_save_file(
     request.WithBucket(bucket).WithKey(key);
 
     auto outcome = client.GetObject(request);
-    if (outcome.IsSuccess()) {
+    if (outcome.IsSuccess())
+    {
         AWS_LOGSTREAM_INFO(TAG, "Download completed!");
-        auto &retrieved_file = outcome.GetResultWithOwnership().GetBody();
+        auto& retrieved_file = outcome.GetResultWithOwnership().GetBody();
 
         std::ofstream output_file(fileName, std::ios::binary);
         output_file << retrieved_file.rdbuf();
     }
-    else {
+    else
+    {
         AWS_LOGSTREAM_ERROR(TAG, "Failed with error: " << outcome.GetError());
         return;
     }

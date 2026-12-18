@@ -4,46 +4,52 @@
 
 #include <cmath>
 
-namespace {
+namespace
+{
 
-std::string replace_all(std::string s, const std::string& from, const std::string& to) {
+std::string replace_all(std::string s, const std::string& from, const std::string& to)
+{
     for (size_t i = s.find(from); i != std::string::npos; i = s.find(from, i + to.size()))
         s.replace(i, from.size(), to);
     return s;
 }
 
 // the lemma as in the vocabulary of the model: upper case, Ё -> Е
-std::string norm_lemma(std::string s) {
+std::string norm_lemma(std::string s)
+{
     MakeUpper(s);
     return replace_all(s, "Ё", "Е");
 }
 
-struct CReading {
+struct CReading
+{
     std::string m_Lemma;
     part_of_speech_t m_Pos;
     grammems_mask_t m_Grammems;
 };
 
-}  // namespace
+} // namespace
 
-
-void CMAPost::LoadNeuralTagger(const std::string& dir, double threshold, int threads) {
+void CMAPost::LoadNeuralTagger(const std::string& dir, double threshold, int threads)
+{
     auto t = std::make_unique<CNeuralTagger>();
     t->Load(dir, threads);
     m_pNeuralTagger = std::move(t);
     m_NeuralThreshold = threshold;
 }
 
-
-void CMAPost::Rule_NeuralTagger() {
+void CMAPost::Rule_NeuralTagger()
+{
     if (!m_pNeuralTagger)
         return;
     std::vector<CLineIter> sent;
-    for (CLineIter it = m_Words.begin(); it != m_Words.end(); it++) {
+    for (CLineIter it = m_Words.begin(); it != m_Words.end(); it++)
+    {
         if (it->m_bDeleted || it->m_bSpace || it->m_bArtificial)
             continue;
         sent.push_back(it);
-        if (it->HasDes(OSentEnd)) {
+        if (it->HasDes(OSentEnd))
+        {
             NeuralTagSentence(sent);
             sent.clear();
         }
@@ -51,7 +57,6 @@ void CMAPost::Rule_NeuralTagger() {
     if (!sent.empty())
         NeuralTagSentence(sent);
 }
-
 
 /*
  The candidates of a word are the readings of its form in the dictionary (as in the training, `TestLem` of a lower case
@@ -67,7 +72,8 @@ The model does not choose the gender of КОТОРЫЙ (котором: мр or 
 "для того чтобы" is ДЛЯ or ДЛИТЬ, the model chooses it instead of HomonymFixList.txt; and except a single-word oborot:
 the parenthetical "наверно", "конечно", the conjunctions "что", "когда") or if it is not in the dictionary.
 */
-void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
+void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent)
+{
     const CAgramtab* gramtab = m_pRusGramTab;
     grammems_mask_t zero = 0;
     for (grammem_t g = 0; g < gramtab->GetGrammemsCount(); g++)
@@ -77,7 +83,8 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
     std::vector<std::string> words;
     std::vector<std::vector<CReading>> readings(sent.size());
     std::vector<std::vector<CNeuralTagger::CCandidate>> cands(sent.size());
-    for (size_t i = 0; i < sent.size(); i++) {
+    for (size_t i = 0; i < sent.size(); i++)
+    {
         const CLemWord& w = *sent[i];
         words.push_back(w.m_strWord);
         if (!w.m_bWord || w.GetHomonymsCount() == 0 || w.m_bKeepHomonyms)
@@ -87,13 +94,15 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
         form = replace_all(form, "ё", "е");
         std::vector<CFormInfo> paradigms;
         m_pRusLemmatizer->CreateParadigmCollection(false, form, false, true, paradigms);
-        for (auto& f : paradigms) {
+        for (auto& f : paradigms)
+        {
             if (!f.m_bFound)
                 continue;
             std::string lemma = norm_lemma(f.GetWordForm(0));
             std::string codes = f.GetSrcAncode();
             part_of_speech_t pos = gramtab->GetPartOfSpeech(codes.c_str());
-            for (size_t k = 0; k + 1 < codes.size(); k += 2) {
+            for (size_t k = 0; k + 1 < codes.size(); k += 2)
+            {
                 grammems_mask_t g = 0;
                 gramtab->GetGrammems(codes.c_str() + k, g);
                 bool dup = false;
@@ -109,7 +118,8 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
                 cands[i].push_back(c);
             }
         }
-        if (readings[i].size() < 2) {
+        if (readings[i].size() < 2)
+        {
             readings[i].clear();
             cands[i].clear();
         }
@@ -121,7 +131,8 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
         return;
     auto scores = m_pNeuralTagger->Score(words, cands);
 
-    for (size_t i = 0; i < sent.size(); i++) {
+    for (size_t i = 0; i < sent.size(); i++)
+    {
         if (scores[i].empty())
             continue;
         CLemWord& w = *sent[i];
@@ -135,15 +146,18 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
         for (size_t h = 0; h < w.GetHomonymsCount(); h++)
             single_word_oborot = single_word_oborot && w.GetHomonym(h)->IsOb1() && w.GetHomonym(h)->IsOb2();
         bool prep_word = w.GetHomonymByPOS(PREP) != -1 || single_word_oborot;
-        for (size_t h = 0; ok && h < w.GetHomonymsCount(); h++) {
+        for (size_t h = 0; ok && h < w.GetHomonymsCount(); h++)
+        {
             const CHomonym* pH = w.GetHomonym(h);
             const std::string& codes = pH->GetGramCodes();
-            if (codes.empty() || codes[0] == '?' || (!prep_word && (pH->IsIsOb() || pH->IsOb1() || pH->IsOb2()))) {
+            if (codes.empty() || codes[0] == '?' || (!prep_word && (pH->IsIsOb() || pH->IsOb1() || pH->IsOb2())))
+            {
                 ok = false;
                 break;
             }
             std::string lemma = norm_lemma(pH->GetLemma());
-            for (size_t k = 0; ok && k + 1 < codes.size(); k += 2) {
+            for (size_t k = 0; ok && k + 1 < codes.size(); k += 2)
+            {
                 grammems_mask_t g = 0;
                 gramtab->GetGrammems(codes.c_str() + k, g);
                 part_of_speech_t pos = gramtab->GetPartOfSpeech(codes.c_str() + k);
@@ -163,12 +177,14 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
             continue;
         // the class of a reading: the first reading equal to it (КОТОРЫЙ: up to the gender)
         std::vector<size_t> cls(rs.size());
-        for (size_t r = 0; r < rs.size(); r++) {
+        for (size_t r = 0; r < rs.size(); r++)
+        {
             cls[r] = r;
             if (rs[r].m_Lemma == "КОТОРЫЙ")
                 for (size_t q = 0; q < r; q++)
                     if (rs[q].m_Lemma == rs[r].m_Lemma && rs[q].m_Pos == rs[r].m_Pos &&
-                        (rs[q].m_Grammems & ~rAllGenders) == (rs[r].m_Grammems & ~rAllGenders)) {
+                        (rs[q].m_Grammems & ~rAllGenders) == (rs[r].m_Grammems & ~rAllGenders))
+                    {
                         cls[r] = cls[q];
                         break;
                     }
@@ -176,14 +192,16 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
         size_t n_allowed = 0;
         double max_s = -1e30;
         for (size_t r = 0; r < rs.size(); r++)
-            if (allowed[r]) {
+            if (allowed[r])
+            {
                 n_allowed++;
                 max_s = std::max(max_s, (double)scores[i][r]);
             }
         double z = 0;
         std::vector<double> p_cls(rs.size(), 0);
         for (size_t r = 0; r < rs.size(); r++)
-            if (allowed[r]) {
+            if (allowed[r])
+            {
                 double e = std::exp(scores[i][r] - max_s);
                 z += e;
                 p_cls[cls[r]] += e;
@@ -194,17 +212,20 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
             n_cls += (p_cls[r] > 0);
         if (n_allowed < 2 || n_cls < 2)
             continue;
-        if (p_cls[best] / z < m_NeuralThreshold) {
+        if (p_cls[best] / z < m_NeuralThreshold)
+        {
             SetNeuralHomonymWeights(w, match, scores[i], allowed, max_s);
             continue;
         }
 
-        for (size_t h = 0; h < w.GetHomonymsCount(); h++) {
+        for (size_t h = 0; h < w.GetHomonymsCount(); h++)
+        {
             CHomonym* pH = w.GetHomonym(h);
             std::string codes = pH->GetGramCodes(), kept;
             for (size_t k = 0; k < match[h].size(); k++)
                 for (size_t r : match[h][k])
-                    if (cls[r] == best) {
+                    if (cls[r] == best)
+                    {
                         kept += codes.substr(2 * k, 2);
                         break;
                     }
@@ -212,7 +233,8 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
             if (kept.empty() && pH->m_bNeuralKeep)
                 continue;
             pH->m_bDelete = kept.empty();
-            if (!kept.empty() && kept != codes) {
+            if (!kept.empty() && kept != codes)
+            {
                 pH->SetGramCodes(kept);
                 pH->InitAncodePattern();
             }
@@ -220,7 +242,6 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
         w.SafeDeleteMarkedHomonyms();
     }
 }
-
 
 /*
  The model is not sure (the best reading has the probability < m_NeuralThreshold): the probabilities of the homonyms
@@ -230,18 +251,20 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
  than 50 (the homonyms that the syntax deletes by the ratio 1000, DeleteHomOneToThousand) are kept.
 */
 void CMAPost::SetNeuralHomonymWeights(CLemWord& w, const std::vector<std::vector<std::vector<size_t>>>& match,
-                                      const std::vector<float>& scores, const std::vector<bool>& allowed,
-                                      double max_s) {
+                                      const std::vector<float>& scores, const std::vector<bool>& allowed, double max_s)
+{
     for (size_t h = 0; h < w.GetHomonymsCount(); h++)
         if (w.GetHomonym(h)->m_lFreqHom > MaxNeuralHomonymWeight)
             return;
     std::vector<double> p(w.GetHomonymsCount(), 0);
     double best = 0;
-    for (size_t h = 0; h < w.GetHomonymsCount(); h++) {
+    for (size_t h = 0; h < w.GetHomonymsCount(); h++)
+    {
         std::vector<bool> used(scores.size(), false);
         for (const auto& m : match[h])
             for (size_t r : m)
-                if (allowed[r] && !used[r]) {
+                if (allowed[r] && !used[r])
+                {
                     used[r] = true;
                     p[h] += std::exp(scores[r] - max_s);
                 }

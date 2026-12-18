@@ -14,14 +14,16 @@
 #include <QVBoxLayout>
 
 // interface languages, the ids of the radio buttons
-enum {
+enum
+{
     InLangAll = 0,
     InLangRussian = 1,
     InLangEnglish = 2,
     InLangGerman = 3
 };
 
-enum {
+enum
+{
     ColumnLanguage = 0,
     ColumnStatus,
     ColumnType,
@@ -34,30 +36,41 @@ enum {
     ColumnsCount
 };
 
-static QString fromUtf8(const std::string& s) {
+static QString fromUtf8(const std::string& s)
+{
     return QString::fromUtf8(s.c_str());
 }
 
-static QString getStrByLanguage(MorphLanguageEnum langua) {
-    switch (langua) {
-        case morphRussian: return "Rus";
-        case morphEnglish: return "Eng";
-        case morphGerman: return "Ger";
-        default: return "";
+static QString getStrByLanguage(MorphLanguageEnum langua)
+{
+    switch (langua)
+    {
+    case morphRussian:
+        return "Rus";
+    case morphEnglish:
+        return "Eng";
+    case morphGerman:
+        return "Ger";
+    default:
+        return "";
     }
 }
 
 // all forms of the paradigm equal to the input word, the accented vowel is in upper case
-static QString getAccentedForms(const CFormInfo& paradigm, const QString& form, MorphLanguageEnum langua) {
+static QString getAccentedForms(const CFormInfo& paradigm, const QString& form, MorphLanguageEnum langua)
+{
     QString result;
     QString upperForm = form.toUpper();
-    for (uint16_t i = 0; i < paradigm.GetCount(); i++) {
+    for (uint16_t i = 0; i < paradigm.GetCount(); i++)
+    {
         QString s = fromUtf8(paradigm.GetWordForm(i));
-        if (s != upperForm) {
+        if (s != upperForm)
+        {
             continue;
         }
         BYTE accentedCharNo = paradigm.GetAccentedVowel(i);
-        if (accentedCharNo != 255 && accentedCharNo < s.length()) {
+        if (accentedCharNo != 255 && accentedCharNo < s.length())
+        {
             s = s.toLower();
             s[accentedCharNo] = s[accentedCharNo].toUpper();
             result += s + ";";
@@ -66,7 +79,8 @@ static QString getAccentedForms(const CFormInfo& paradigm, const QString& form, 
     return result;
 }
 
-MorphGuiWindow::MorphGuiWindow(QWidget* parent) : QWidget(parent) {
+MorphGuiWindow::MorphGuiWindow(QWidget* parent) : QWidget(parent)
+{
     setWindowTitle("Morphology");
 
     auto top = new QHBoxLayout();
@@ -94,8 +108,8 @@ MorphGuiWindow::MorphGuiWindow(QWidget* parent) : QWidget(parent) {
     auto middle = new QHBoxLayout();
     {
         m_Results = new QTableWidget(0, ColumnsCount);
-        m_Results->setHorizontalHeaderLabels({ "Lang", "Status", "Type", "Normal form", "Information",
-            "ID / Source", "WordWeight", "Ancode", "Accents" });
+        m_Results->setHorizontalHeaderLabels(
+            {"Lang", "Status", "Type", "Normal form", "Information", "ID / Source", "WordWeight", "Ancode", "Accents"});
         m_Results->setEditTriggers(QAbstractItemView::NoEditTriggers);
         m_Results->setSelectionBehavior(QAbstractItemView::SelectRows);
         m_Results->verticalHeader()->setVisible(false);
@@ -108,7 +122,9 @@ MorphGuiWindow::MorphGuiWindow(QWidget* parent) : QWidget(parent) {
         auto subjectBox = new QGroupBox("Subject:");
         auto subjectLayout = new QVBoxLayout(subjectBox);
         m_Subjects = new QButtonGroup(this);
-        for (auto [name, subj] : { std::pair{ "Finance", subjFinance }, { "Computer", subjComputer }, { "Literature", subjLiterature } }) {
+        for (auto [name, subj] :
+             {std::pair{"Finance", subjFinance}, {"Computer", subjComputer}, {"Literature", subjLiterature}})
+        {
             auto b = new QRadioButton(name);
             m_Subjects->addButton(b, subj);
             subjectLayout->addWidget(b);
@@ -122,7 +138,11 @@ MorphGuiWindow::MorphGuiWindow(QWidget* parent) : QWidget(parent) {
     auto bottom = new QHBoxLayout();
     {
         m_Languages = new QButtonGroup(this);
-        for (auto [name, id] : { std::pair{ "All", InLangAll }, { "Russian", InLangRussian }, { "English", InLangEnglish }, { "German", InLangGerman } }) {
+        for (auto [name, id] : {std::pair{"All", InLangAll},
+                                {"Russian", InLangRussian},
+                                {"English", InLangEnglish},
+                                {"German", InLangGerman}})
+        {
             auto b = new QRadioButton(name);
             m_Languages->addButton(b, id);
             bottom->addWidget(b);
@@ -138,52 +158,68 @@ MorphGuiWindow::MorphGuiWindow(QWidget* parent) : QWidget(parent) {
     resize(1100, 500);
 }
 
-bool MorphGuiWindow::loadMorphology(std::string& error) {
-    if (!IsRmlRegistered(error)) {
+bool MorphGuiWindow::loadMorphology(std::string& error)
+{
+    if (!IsRmlRegistered(error))
+    {
         return false;
     }
-    try {
+    try
+    {
         m_Russian.LoadMorphology(morphRussian);
         m_Russian.m_pLemmatizer->LoadStatisticRegistry(subjFinance);
         m_English.LoadMorphology(morphEnglish);
         m_German.LoadMorphology(morphGerman);
     }
-    catch (std::exception& e) {
+    catch (std::exception& e)
+    {
         error = e.what();
         return false;
     }
     return true;
 }
 
-CMorphanHolder& MorphGuiWindow::getHolder(MorphLanguageEnum langua) {
-    switch (langua) {
-        case morphRussian: return m_Russian;
-        case morphEnglish: return m_English;
-        case morphGerman: return m_German;
-        default: throw CExpc("Unknown language");
+CMorphanHolder& MorphGuiWindow::getHolder(MorphLanguageEnum langua)
+{
+    switch (langua)
+    {
+    case morphRussian:
+        return m_Russian;
+    case morphEnglish:
+        return m_English;
+    case morphGerman:
+        return m_German;
+    default:
+        throw CExpc("Unknown language");
     }
 }
 
-bool MorphGuiWindow::buildParadigmsForOneLanguage(MorphLanguageEnum langua, const QString& src, bool onlyDigits) {
+bool MorphGuiWindow::buildParadigmsForOneLanguage(MorphLanguageEnum langua, const QString& src, bool onlyDigits)
+{
     const CAgramtab* gramtab = getHolder(langua).m_pGramTab;
     const CLemmatizer* lemmatizer = getHolder(langua).m_pLemmatizer;
-    if (lemmatizer == nullptr) {
+    if (lemmatizer == nullptr)
+    {
         return false;
     }
 
     std::vector<CFormInfo> paradigms;
-    if (onlyDigits) {
+    if (onlyDigits)
+    {
         CFormInfo p;
-        if (lemmatizer->CreateParadigmFromID(src.toUInt(), p)) {
+        if (lemmatizer->CreateParadigmFromID(src.toUInt(), p))
+        {
             paradigms.push_back(p);
         }
     }
-    else {
+    else
+    {
         lemmatizer->CreateParadigmCollection(false, src.toUtf8().constData(), src[0].isUpper(), true, paradigms);
     }
 
     bool foundSomething = false;
-    for (auto& paradigm : paradigms) {
+    for (auto& paradigm : paradigms)
+    {
         int row = m_Results->rowCount();
         m_Results->insertRow(row);
         auto setText = [&](int column, const QString& text) {
@@ -192,17 +228,20 @@ bool MorphGuiWindow::buildParadigmsForOneLanguage(MorphLanguageEnum langua, cons
         setText(ColumnLanguage, getStrByLanguage(langua));
         setText(ColumnStatus, paradigm.m_bFound ? "Found" : "Predicted");
         foundSomething |= paradigm.m_bFound;
-        if (paradigm.m_bFound) {
+        if (paradigm.m_bFound)
+        {
             setText(ColumnId, QString::number(paradigm.GetParadigmId()));
             setText(ColumnWord, QString::number(paradigm.GetWordWeight()));
             setText(ColumnAccents, getAccentedForms(paradigm, src, langua));
         }
-        else {
+        else
+        {
             setText(ColumnId, fromUtf8(paradigm.GetSrcNorm()));
         }
 
         std::string typeAncode = paradigm.GetCommonAncode();
-        if (!typeAncode.empty()) {
+        if (!typeAncode.empty())
+        {
             grammems_mask_t grammems;
             gramtab->GetGrammems(typeAncode.c_str(), grammems);
             setText(ColumnType, fromUtf8(gramtab->GrammemsToStr(grammems)));
@@ -210,10 +249,12 @@ bool MorphGuiWindow::buildParadigmsForOneLanguage(MorphLanguageEnum langua, cons
 
         setText(ColumnNorm, fromUtf8(paradigm.GetWordForm(0)));
         QString ancode;
-        try {
+        try
+        {
             ancode = fromUtf8(paradigm.GetSrcAncode());
         }
-        catch (...) {
+        catch (...)
+        {
             ancode = fromUtf8(paradigm.GetAncode(0));
         }
         setText(ColumnAncode, ancode);
@@ -222,19 +263,30 @@ bool MorphGuiWindow::buildParadigmsForOneLanguage(MorphLanguageEnum langua, cons
     return foundSomething;
 }
 
-void MorphGuiWindow::onFind() {
+void MorphGuiWindow::onFind()
+{
     QString src = m_Source->text().trimmed();
-    if (src.isEmpty()) {
+    if (src.isEmpty())
+    {
         return;
     }
     m_Results->setRowCount(0);
 
     std::vector<MorphLanguageEnum> languages;
-    switch (m_Languages->checkedId()) {
-        case InLangRussian: languages = { morphRussian }; break;
-        case InLangEnglish: languages = { morphEnglish }; break;
-        case InLangGerman: languages = { morphGerman }; break;
-        default: languages = { morphRussian, morphGerman, morphEnglish }; break;
+    switch (m_Languages->checkedId())
+    {
+    case InLangRussian:
+        languages = {morphRussian};
+        break;
+    case InLangEnglish:
+        languages = {morphEnglish};
+        break;
+    case InLangGerman:
+        languages = {morphGerman};
+        break;
+    default:
+        languages = {morphRussian, morphGerman, morphEnglish};
+        break;
     }
 
     // if the input consists only of digits, it is a paradigm id
@@ -242,30 +294,41 @@ void MorphGuiWindow::onFind() {
 
     bool foundSomething = false;
     QApplication::setOverrideCursor(Qt::WaitCursor);
-    for (auto langua : languages) {
-        try {
-            if (!onlyDigits) {
-                try {
-                    if (!CheckLanguage(src.toUtf8().toStdString(), langua)) {
+    for (auto langua : languages)
+    {
+        try
+        {
+            if (!onlyDigits)
+            {
+                try
+                {
+                    if (!CheckLanguage(src.toUtf8().toStdString(), langua))
+                    {
                         continue;
                     }
                 }
-                catch (std::exception&) {   //-- a bad utf-8
+                catch (std::exception&)
+                { //-- a bad utf-8
                     continue;
                 }
             }
-            if (buildParadigmsForOneLanguage(langua, src, onlyDigits)) {
+            if (buildParadigmsForOneLanguage(langua, src, onlyDigits))
+            {
                 foundSomething = true;
             }
         }
-        catch (...) {
+        catch (...)
+        {
         }
     }
 
     // predicted paradigms are shown only if nothing was found in dictionaries
-    if (foundSomething) {
-        for (int i = m_Results->rowCount() - 1; i >= 0; --i) {
-            if (m_Results->item(i, ColumnStatus)->text() == "Predicted") {
+    if (foundSomething)
+    {
+        for (int i = m_Results->rowCount() - 1; i >= 0; --i)
+        {
+            if (m_Results->item(i, ColumnStatus)->text() == "Predicted")
+            {
                 m_Results->removeRow(i);
             }
         }
@@ -274,7 +337,8 @@ void MorphGuiWindow::onFind() {
     QApplication::restoreOverrideCursor();
 }
 
-void MorphGuiWindow::onSubjectChanged(int subject) {
+void MorphGuiWindow::onSubjectChanged(int subject)
+{
     m_Russian.m_pLemmatizer->LoadStatisticRegistry((SubjectEnum)subject);
     m_English.m_pLemmatizer->LoadStatisticRegistry((SubjectEnum)subject);
 }

@@ -5,22 +5,20 @@
 #include "SentencesCollection.h"
 #include "synan/MAPostLib/PostMorphInterface.h"
 
-
-class CSyntaxHolder : public  CLemTextCreator
+class CSyntaxHolder : public CLemTextCreator
 {
 public:
-	CSentencesCollection			m_Synan;
-	CPostMorphInteface*				m_pPostMorph;
+    CSentencesCollection m_Synan;
+    CPostMorphInteface* m_pPostMorph;
 
+    CSyntaxHolder(MorphLanguageEnum l);
+    ~CSyntaxHolder();
 
-	CSyntaxHolder(MorphLanguageEnum l);
-	~CSyntaxHolder();
+    void LoadSyntax();
+    void ClearHolder();
+    bool GetSentencesFromSynAn(std::string str, bool bFile);
 
-	void LoadSyntax();
-	void ClearHolder();
-	bool GetSentencesFromSynAn(std::string str, bool bFile);
-	
-	std::string  GetClauseTypeDescr(const CClause& C, int ClauseTypeNo) const;
+    std::string GetClauseTypeDescr(const CClause& C, int ClauseTypeNo) const;
 };
 
 // false: LoadSyntax does not load the neural tagger of RML_NEURAL_TAGGER_RU (rml.ini or the environment); the tests whose

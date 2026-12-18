@@ -6,8 +6,8 @@ class CSemanticsHolder;
 class CStructDictHolder;
 class CDictionary;
 
-
-class CSemWord {
+class CSemWord
+{
 
     // граммемы, которые приписаны слову
     grammems_mask_t m_FormGrammems;
@@ -48,7 +48,6 @@ public:
     const CStructDictHolder* GetRossHolder(DictTypeEnum Type) const;
 
     const CDictionary* GetRoss(DictTypeEnum Type) const;
-
 
     CSemWord();
 

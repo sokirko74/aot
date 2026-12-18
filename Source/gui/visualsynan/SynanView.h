@@ -9,7 +9,8 @@ class CSyntaxHolder;
 class QPlainTextEdit;
 
 // draws the sentences (CVisualSynanView in the MFC version)
-class SynanView : public QAbstractScrollArea {
+class SynanView : public QAbstractScrollArea
+{
     Q_OBJECT
 public:
     explicit SynanView(QWidget* parent = nullptr);
@@ -33,7 +34,8 @@ private:
 };
 
 // one document: the text editor and the view of syntax results (CChildFrame + CVisualSynanDoc)
-class SynanWindow : public QWidget {
+class SynanWindow : public QWidget
+{
     Q_OBJECT
 public:
     // a new document with a text editor, or a document built from a text file (without editor)

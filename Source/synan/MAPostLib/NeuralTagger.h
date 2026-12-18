@@ -10,10 +10,12 @@
 // The neural disambiguation (nn/ of the RNC corpus alignment, exported by nn/export_onnx.py): a BERT encoder gives a
 // vector of every word (its first subtoken), a candidate reading of aot (lemma, part of speech, grammems of the form)
 // is the sum of the embeddings of its lemma and its features, the score is the dot product.
-class CNeuralTagger {
+class CNeuralTagger
+{
 public:
-    struct CCandidate {
-        std::string m_Lemma;  // upper case, Ё -> Е
+    struct CCandidate
+    {
+        std::string m_Lemma; // upper case, Ё -> Е
         std::string m_Pos;
         std::vector<std::string> m_Grammems;
     };

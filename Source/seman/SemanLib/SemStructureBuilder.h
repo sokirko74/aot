@@ -3,7 +3,8 @@
 #include "SemanticRusStructure.h"
 #include "seman/Transfer/EngSemStructure.h"
 
-class CSemStructureBuilder {
+class CSemStructureBuilder
+{
 public:
     CEngSemStructure m_EngStr;
     CRusSemStructure m_RusStr;
@@ -19,13 +20,13 @@ public:
 
     bool FindSituationsForNextSentence();
 
-    void FindSituations(std::string text, CSemOptions options=CSemOptions());
+    void FindSituations(std::string text, CSemOptions options = CSemOptions());
 
     void TranslateToEnglish(CSemOptions options = CSemOptions());
 
-    bool BuildSentence(std::string &Sentence);
+    bool BuildSentence(std::string& Sentence);
 
-    bool SyntRusSentence(std::string &Sentence);
+    bool SyntRusSentence(std::string& Sentence);
 
     void SaveThisSentence(void);
 
@@ -35,8 +36,7 @@ public:
 
     long GetScrollCurrent() const;
 
-    std::string TranslateRussianText(const std::string &russian, const std::string &po);
-
+    std::string TranslateRussianText(const std::string& russian, const std::string& po);
 };
 
 extern void init_plog_seman(plog::Severity severity, std::string filename);

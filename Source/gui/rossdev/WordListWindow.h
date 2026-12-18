@@ -14,7 +14,8 @@ class QTableView;
 class RossDictionary;
 
 // the list of entries of a dictionary, rows are given by the index of unit numbers
-class WordListModel : public QAbstractTableModel {
+class WordListModel : public QAbstractTableModel
+{
     Q_OBJECT
 public:
     WordListModel(RossDictionary* dict, QObject* parent);
@@ -32,7 +33,8 @@ private:
 };
 
 // the main window of a dictionary (CWordList in the MFC version)
-class WordListWindow : public QWidget {
+class WordListWindow : public QWidget
+{
     Q_OBJECT
 public:
     explicit WordListWindow(RossDictionary* dict, QWidget* parent = nullptr);
@@ -61,7 +63,11 @@ protected:
     void closeEvent(QCloseEvent* event) override;
 
 private:
-    enum SortType { SortByLemma, SortByDateAndTime };
+    enum SortType
+    {
+        SortByLemma,
+        SortByDateAndTime
+    };
 
     RossDictionary* m_Dict;
     WordListModel* m_Model;

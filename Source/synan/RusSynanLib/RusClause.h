@@ -9,16 +9,11 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
-
 #include "StdSynan.h"
 #include "RusWord.h"
 #include "RusGroup.h"
 #include "synan/SynCommonLib/Clause.h"
 
+#pragma warning(disable : 4786)
 
-#pragma warning(disable:4786) 
-
-
-
-
-#endif 
+#endif
