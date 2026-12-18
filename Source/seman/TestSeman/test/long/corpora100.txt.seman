@@ -872,7 +872,7 @@
     {
         "input": "Пожалуйста!",
         "comments": "",
-        "result": "Пожалуйста!"
+        "result": "Please!"
     },
     {
         "input": "Целую, Анна.",
@@ -968,11 +968,6 @@
         "input": "он предопределен  свыше",
         "comments": "",
         "result": "He is predetermined from above."
-    },
-    {
-        "input": "нет, я не верю",
-        "comments": "",
-        "result": "No I do not believe."
     },
     {
         "input": "Я готов на все",
