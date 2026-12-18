@@ -205,22 +205,6 @@
                                         "modified_grammems": "рд,мн,"
                                     },
                                     {
-                                        "lemma": "МАЛЫЙ",
-                                        "morph_info": "КР_ПРИЛ но,од,ср,ед,; ",
-                                        "modified_grammems": "но,од,ср,ед,"
-                                    }
-                                ],
-                                "groups": [],
-                                "clause_type": "КР_ПРИЛ"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": "ДЕНЬГИ",
-                                        "morph_info": "С рд,мн,; ",
-                                        "modified_grammems": "рд,мн,"
-                                    },
-                                    {
                                         "lemma": "МАЛО",
                                         "morph_info": "ПРЕДК нст,; ",
                                         "modified_grammems": "нст,"

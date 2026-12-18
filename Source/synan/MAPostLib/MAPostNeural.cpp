@@ -67,10 +67,10 @@ void CMAPost::Rule_NeuralTagger()
 The model does not choose the gender of КОТОРЫЙ (котором: мр or ср), it hardly learns the agreement with the antecedent
 (19 of 35 right on the test split, "Перед началом, в котором"), the syntax checks it (ПРИДАТ_ОПР): the readings of
 КОТОРЫЙ that differ only by the gender are one class, their probabilities are summed and all of them are kept.
- A word is left as is if a rule chose its homonyms (m_bKeepHomonyms), if any of its gramcodes has no reading (a lemma changed by the rules: `КТО?` of a fixed
- collocation, a patronymic), if it is a part of an oborot (except a word with a preposition homonym: "для" of "для+Р" or of
-"для того чтобы" is ДЛЯ or ДЛИТЬ, the model chooses it instead of HomonymFixList.txt; and except a single-word oborot:
-the parenthetical "наверно", "конечно", the conjunctions "что", "когда") or if it is not in the dictionary.
+ A word is left as is if a rule chose its homonyms (m_bKeepHomonyms), if any of its gramcodes has no reading (a lemma
+changed by the rules: `КТО?` of a fixed collocation, a patronymic) or if it is not in the dictionary. The words of the
+oborots are disambiguated as the others ("для" of "для того чтобы": ДЛЯ, not ДЛИТЬ; "на этот раз": РАЗ вн; "а потом":
+ПОТОМ, not ПОТ); the syntax builds the oborots by the word forms.
 */
 void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent)
 {
@@ -141,16 +141,11 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent)
         std::vector<std::vector<std::vector<size_t>>> match(w.GetHomonymsCount());
         std::vector<bool> allowed(rs.size(), false);
         bool ok = true;
-        // all the homonyms are the first and the last word of an oborot: a single-word oborot
-        bool single_word_oborot = true;
-        for (size_t h = 0; h < w.GetHomonymsCount(); h++)
-            single_word_oborot = single_word_oborot && w.GetHomonym(h)->IsOb1() && w.GetHomonym(h)->IsOb2();
-        bool prep_word = w.GetHomonymByPOS(PREP) != -1 || single_word_oborot;
         for (size_t h = 0; ok && h < w.GetHomonymsCount(); h++)
         {
             const CHomonym* pH = w.GetHomonym(h);
             const std::string& codes = pH->GetGramCodes();
-            if (codes.empty() || codes[0] == '?' || (!prep_word && (pH->IsIsOb() || pH->IsOb1() || pH->IsOb2())))
+            if (codes.empty() || codes[0] == '?')
             {
                 ok = false;
                 break;
@@ -247,8 +242,9 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent)
  The model is not sure (the best reading has the probability < m_NeuralThreshold): the probabilities of the homonyms
  (the sum over the readings of a homonym) become their weights m_lFreqHom from 1 to 50, the best homonym gets 50.
  The syntax prefers a clause variant whose homonym is 50 times more frequent (CClause::AddVariantWeightWithHomOneToFifty),
- so a homonym with less than 1/50 of the probability of the best one loses to it. The weights of HomonymFixList.txt greater
- than 50 (the homonyms that the syntax deletes by the ratio 1000, DeleteHomOneToThousand) are kept.
+ so a homonym with less than 1/50 of the probability of the best one loses to it. A homonym with less than 1/1000 of it
+ (NeuralDeleteRatio) is deleted ("то ли": the measure ЛИ С). The weights of HomonymFixList.txt greater than 50 (the
+ homonyms that the syntax deletes by the ratio 1000, DeleteHomOneToThousand) are kept.
 */
 void CMAPost::SetNeuralHomonymWeights(CLemWord& w, const std::vector<std::vector<std::vector<size_t>>>& match,
                                       const std::vector<float>& scores, const std::vector<bool>& allowed, double max_s)
@@ -273,6 +269,14 @@ void CMAPost::SetNeuralHomonymWeights(CLemWord& w, const std::vector<std::vector
     if (best <= 0)
         return;
     for (size_t h = 0; h < w.GetHomonymsCount(); h++)
-        w.GetHomonym(h)->m_lFreqHom = std::max(1L, std::lround(MaxNeuralHomonymWeight * p[h] / best));
+    {
+        CHomonym* pH = w.GetHomonym(h);
+        pH->m_lFreqHom = std::max(1L, std::lround(MaxNeuralHomonymWeight * p[h] / best));
+        // a homonym 1000 times less probable than the best one is deleted, as the syntax deletes a homonym 1000 times
+        // less frequent (DeleteHomOneToThousand): "то ли": ЛИ ЧАСТ 0.84, ЛИ СОЮЗ 0.16, the measure ЛИ С 0.00001
+        if (p[h] * NeuralDeleteRatio < best && !pH->m_bNeuralKeep)
+            pH->m_bDelete = true;
+    }
+    w.SafeDeleteMarkedHomonyms();
     w.m_bNeuralWeights = true;
 }

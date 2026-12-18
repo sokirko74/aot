@@ -12,3 +12,5 @@ at the threshold 0.95 20.1% of the ambiguous words unresolved, 0.84% errors (flo
 (v4: int8 96.10% / 93.37%, 20.6% unresolved, 0.80% errors.)
 
 MAPost does not let the model choose the gender of КОТОРЫЙ (the syntax checks the agreement with the antecedent).
+The model disambiguates the words of the oborots too; if it is not sure (< 0.95), it still deletes a homonym 1000 times
+less probable than the best one ("то ли": the measure ЛИ С).
