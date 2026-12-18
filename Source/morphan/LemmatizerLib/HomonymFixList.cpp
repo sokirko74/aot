@@ -21,11 +21,12 @@ void CHomonymFixList::Load(const std::string& path, const CAgramtab* gramtab)
 		if (line.empty()) continue;
 		auto elems = split_string(line, ' ');
 		if (elems.size() != 4 && elems.size() != 5)
-			throw CExpc("%s:%i: a line must be FORM LEMMA POS [GRAMMEMS] WEIGHT", path.c_str(), line_no);
+			throw CExpc("%s:%i: a line must be FORM LEMMA POS [GRAMMEMS] WEIGHT|KEEP", path.c_str(), line_no);
 		CItem item;
 		item.m_Lemma = elems[1];
-		item.m_Weight = atol(elems.back().c_str());
-		if (item.m_Weight <= 0)
+		item.m_bKeep = elems.back() == "KEEP";
+		item.m_Weight = item.m_bKeep ? 0 : atol(elems.back().c_str());
+		if (!item.m_bKeep && item.m_Weight <= 0)
 			throw CExpc("%s:%i: bad weight", path.c_str(), line_no);
 		item.m_Grammems = 0;
 		if (elems.size() == 5)
@@ -82,7 +83,10 @@ void CHomonymFixList::Apply(CLemWord& w) const
 		for (const auto& item : it->second)
 			if (Match(item, *h))
 			{
-				h->m_lFreqHom = item.m_Weight;
+				if (item.m_bKeep)
+					h->m_bNeuralKeep = true;
+				else
+					h->m_lFreqHom = item.m_Weight;
 				break;
 			}
 	}

@@ -43,6 +43,9 @@ public:
 	// function CSynWord::DeleteMarkedHomonymsWithClauses
 	bool m_bDelete;
 
+	// the neural tagger of the postmorphology must not delete this homonym (KEEP of HomonymFixList.txt)
+	bool m_bNeuralKeep = false;
+
 	//  all possible interpretation in the format grammar (SimpleGrammar, GLR)
 	std::set<CInputSymbol> m_AutomatSymbolInterpetation;
 

@@ -203,6 +203,9 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
                         kept += codes.substr(2 * k, 2);
                         break;
                     }
+            // a homonym with KEEP of HomonymFixList.txt stays as is
+            if (kept.empty() && pH->m_bNeuralKeep)
+                continue;
             pH->m_bDelete = kept.empty();
             if (!kept.empty() && kept != codes) {
                 pH->SetGramCodes(kept);
