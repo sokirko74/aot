@@ -12,6 +12,6 @@ target_link_libraries(${PROJECT_NAME}
 add_test(
         NAME SynanTest 
         COMMAND test_synan
-        WORKING_DIRECTORY ${PROJECT_SOURCE_DIR}
+        WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
 )
 

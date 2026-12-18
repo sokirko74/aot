@@ -347,7 +347,6 @@ std::vector<CFoundEntity> CInputSentenceGLR::ProcessFull(const CWorkGrammar& G)
 
 CLemmatizedText CWorkGrammar::FilterHomonymsByGrammar(const CLemmatizedText& text) const
 {
-    text.SaveToFile("input.lem");
     CLemmatizedText result(text.GetDictLanguage());
 
     CInputSentenceGLR Sentence(text.GetDictLanguage());

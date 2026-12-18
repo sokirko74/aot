@@ -12,9 +12,11 @@ TEST_CASE("test_binary")
     rus.LoadMorphology(morphRussian);
     eng.LoadMorphology(morphEnglish);
 
-    BuildBinaryDict(&rus, &eng, "dict2809.txt", "dict.bin");
+    // the input from the sources, dict.bin in the current (build) folder
+    auto data = fs::path(__FILE__).parent_path();
+    BuildBinaryDict(&rus, &eng, (data / "dict2809.txt").string(), "dict.bin");
     CBinaryDictionary d;
-    d.Load("dict.bin", "dict_labels.json");
+    d.Load("dict.bin", (data / "dict_labels.json").string());
     DwordVector r = rus.GetLemmaIds("БОЛЬШОЙ");
     CHECK(!r.empty() > 0);
     size_t all_count = 0;
