@@ -12,6 +12,7 @@
 
 
 #include "morphan/LemmatizerLib/LemmatizedText.h"
+#include "morphan/LemmatizerLib/HomonymFixList.h"
 #include "nlp_base/lemmatizer_base_lib/Lemmatizers.h"
 #include "nlp_base/agramtab/RusGramTab.h"
 #include "list"
@@ -93,6 +94,7 @@ protected:
 	const CLemmatizer*			m_pRusLemmatizer;
 	const CRusGramTab*			m_pRusGramTab;
 	std::vector<CFixedColloc>        m_FixedCollocs;
+	CHomonymFixList                  m_HomonymFixList;
 	void RunRules();
 	int Count() const	{ return m_Words.size(); };
 
@@ -149,6 +151,7 @@ protected:
 	uint32_t GetAdjectiveParadigmId(std::string WordForm, bool bLemma) const;
 	CLineIter AddCollocation(CLineIter start_it, CLineIter end_it, CLineIter main_it, bool HasEndtSent,  int CollocNo);
 	void Rule_FilterProperName();
+	void Rule_HomonymFixList();
 	void Rule_DeleteRareHomonyms();
 	void Rule_ChangePatronymicLemmas();
 	void Rule_Interjections();

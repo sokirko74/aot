@@ -11,6 +11,8 @@ add_library(LemmatizerLib
         LemWord.h
         Homonym.cpp
         Homonym.h
+        HomonymFixList.cpp
+        HomonymFixList.h
 )
 
 target_link_libraries(LemmatizerLib

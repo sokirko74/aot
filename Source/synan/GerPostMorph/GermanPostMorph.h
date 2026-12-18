@@ -5,11 +5,13 @@
 
 #include "../MAPostLib/PostMorphInterface.h" 
 #include "../SimpleGrammarLib/SimpleGrammar.h" 
+#include "morphan/LemmatizerLib/HomonymFixList.h"
 
 class CGermanPostMorph : public CPostMorphInteface
 {
 	CWorkGrammar		m_PersonGrammar;
 	const CAgramtab*	m_GerGramTab;
+	CHomonymFixList		m_HomonymFixList;
 
 public:
 	CGermanPostMorph();

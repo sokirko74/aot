@@ -28,7 +28,6 @@ enum {
     ColumnNorm,
     ColumnForm,
     ColumnId,
-    ColumnHomo,
     ColumnWord,
     ColumnAncode,
     ColumnAccents,
@@ -96,7 +95,7 @@ MorphGuiWindow::MorphGuiWindow(QWidget* parent) : QWidget(parent) {
     {
         m_Results = new QTableWidget(0, ColumnsCount);
         m_Results->setHorizontalHeaderLabels({ "Lang", "Status", "Type", "Normal form", "Information",
-            "ID / Source", "HomoWeight", "WordWeight", "Ancode", "Accents" });
+            "ID / Source", "WordWeight", "Ancode", "Accents" });
         m_Results->setEditTriggers(QAbstractItemView::NoEditTriggers);
         m_Results->setSelectionBehavior(QAbstractItemView::SelectRows);
         m_Results->verticalHeader()->setVisible(false);
@@ -146,7 +145,6 @@ bool MorphGuiWindow::loadMorphology(std::string& error) {
     try {
         m_Russian.LoadMorphology(morphRussian);
         m_Russian.m_pLemmatizer->LoadStatisticRegistry(subjFinance);
-        m_Russian.m_pLemmatizer->m_bUseStatistic = true;
         m_English.LoadMorphology(morphEnglish);
         m_German.LoadMorphology(morphGerman);
     }
@@ -196,12 +194,6 @@ bool MorphGuiWindow::buildParadigmsForOneLanguage(MorphLanguageEnum langua, cons
         foundSomething |= paradigm.m_bFound;
         if (paradigm.m_bFound) {
             setText(ColumnId, QString::number(paradigm.GetParadigmId()));
-            try {
-                setText(ColumnHomo, QString::number(paradigm.GetHomonymWeight()));
-            }
-            catch (...) {
-                setText(ColumnHomo, "not found");
-            }
             setText(ColumnWord, QString::number(paradigm.GetWordWeight()));
             setText(ColumnAccents, getAccentedForms(paradigm, src, langua));
         }

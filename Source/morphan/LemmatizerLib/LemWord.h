@@ -69,7 +69,7 @@ public:
 	// the homonyms are chosen by a rule of MAPost, the neural tagger does not change them
 	bool    m_bKeepHomonyms = false;
 
-	// m_lFreqHom of the homonyms is given by the neural tagger (it was not sure), not by StatData.txt
+	// m_lFreqHom of the homonyms is given by the neural tagger (it was not sure), not by HomonymFixList.txt
 	bool    m_bNeuralWeights = false;
 
 

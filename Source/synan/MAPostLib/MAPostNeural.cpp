@@ -64,7 +64,7 @@ The model does not choose the gender of КОТОРЫЙ (котором: мр or 
 КОТОРЫЙ that differ only by the gender are one class, their probabilities are summed and all of them are kept.
  A word is left as is if a rule chose its homonyms (m_bKeepHomonyms), if any of its gramcodes has no reading (a lemma changed by the rules: `КТО?` of a fixed
  collocation, a patronymic), if it is a part of an oborot (except a word with a preposition homonym: "для" of "для+Р" or of
-"для того чтобы" is ДЛЯ or ДЛИТЬ, the model chooses it instead of StatData.txt) or if it is not in the dictionary.
+"для того чтобы" is ДЛЯ or ДЛИТЬ, the model chooses it instead of HomonymFixList.txt) or if it is not in the dictionary.
 */
 void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
     const CAgramtab* gramtab = m_pRusGramTab;
@@ -218,7 +218,7 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
  The model is not sure (the best reading has the probability < m_NeuralThreshold): the probabilities of the homonyms
  (the sum over the readings of a homonym) become their weights m_lFreqHom from 1 to 50, the best homonym gets 50.
  The syntax prefers a clause variant whose homonym is 50 times more frequent (CClause::AddVariantWeightWithHomOneToFifty),
- so a homonym with less than 1/50 of the probability of the best one loses to it. The weights of StatData.txt greater
+ so a homonym with less than 1/50 of the probability of the best one loses to it. The weights of HomonymFixList.txt greater
  than 50 (the homonyms that the syntax deletes by the ratio 1000, DeleteHomOneToThousand) are kept.
 */
 void CMAPost::SetNeuralHomonymWeights(CLemWord& w, const std::vector<std::vector<std::vector<size_t>>>& match,

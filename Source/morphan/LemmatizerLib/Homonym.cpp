@@ -137,9 +137,8 @@ void  CHomonym::SetHomonym(const CFormInfo* F)
     m_strLemma = F->GetWordForm(0);
 	m_iCmpnLen = strcspn(m_strLemma.c_str(), "-");
 	m_bCmplLem = ((BYTE)m_iCmpnLen != m_strLemma.length());
-	m_lFreqHom = F->GetHomonymWeight();
-	if (0 == m_lFreqHom)
-		m_lFreqHom = 1;
+	// the postmorphology sets the weights of HomonymFixList.txt
+	m_lFreqHom = 1;
 }
 
 std::string CHomonym::GetDebugString() const {

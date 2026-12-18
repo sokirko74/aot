@@ -35,11 +35,15 @@ bool	CGermanPostMorph::Init(const CAgramtab* GerGramTab)
 	m_PersonGrammar.InitalizeGrammar(morphGerman, path);
 	m_PersonGrammar.LoadGrammarForGLR( true);
 	m_GerGramTab = GerGramTab;
+	m_HomonymFixList.Load(MakePath(GetRegistryString("Software\\Dialing\\Lemmatizer\\German\\DictPath"),
+		"HomonymFixList.txt"), GerGramTab);
 	return true;
 };
 
 void CGermanPostMorph::ProcessData(CLemmatizedText& text)
 {
+	for (auto& w : text.m_LemWords)
+		m_HomonymFixList.Apply(w);
 	m_PersonGrammar.CreateTokenList();
 	text = m_PersonGrammar.FilterHomonymsByGrammar(text);
 };

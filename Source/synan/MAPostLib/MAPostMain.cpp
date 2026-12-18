@@ -11,6 +11,8 @@ void CMAPost::RunRules()
 {
 	try
 	{
+		Rule_HomonymFixList();
+
 		Rule_DeleteRareHomonyms();
 
 		Rule_TwoPredicates();
@@ -1486,9 +1488,19 @@ void CMAPost::Rule_AdverbFromAdjectives()
 };
 
 /*
-	A homonym whose weight (StatData.txt, homoweight.bin) is 100000 times less than the weight of another homonym of
+	The weights of the homonyms from Dicts/Morph/Russian/HomonymFixList.txt (see CHomonymFixList), the other homonyms
+	have the weight 1.
+*/
+void CMAPost::Rule_HomonymFixList()
+{
+	for (CLineIter it = m_Words.begin(); it != m_Words.end(); it++)
+		m_HomonymFixList.Apply(*it);
+}
+
+/*
+	A homonym whose weight (HomonymFixList.txt) is 100000 times less than the weight of another homonym of
 	the word is removed always: a rare word of Wiktionary that is a homonym of a frequent word ("По" in "Эдгар По" and
-	the preposition "по"). The homonyms not listed in StatData.txt have the weight 1, so the line of the frequent
+	the preposition "по"). The homonyms not listed in HomonymFixList.txt have the weight 1, so the line of the frequent
 	homonym with the weight 100000 is enough. This is a crutch until a contextual disambiguation.
 */
 const long RareHomonymRatio = 100000;

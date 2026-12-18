@@ -91,6 +91,8 @@ void CMAPost::Init(const CLemmatizer *RusLemmatizer, const CAgramtab *RusGramTab
 
     m_pRusLemmatizer = RusLemmatizer;
     ReadCollocs();
+    m_HomonymFixList.Load(MakePath(GetRegistryString("Software\\Dialing\\Lemmatizer\\Russian\\DictPath"),
+                                   "HomonymFixList.txt"), RusGramTab);
 
     m_DURNOVOGramCode = m_pRusGramTab->GetPlugNouInfo().m_GramCode;
     auto codes = m_pRusGramTab->GetAllGramCodes(NOUN, _QM(rIndeclinable) | _QM(rInitialism), GrammemsInclusion);
