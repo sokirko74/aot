@@ -83931,6 +83931,20 @@ VAL     =  CONTEN , A1 , C
 GF1     = 1  к_доп : Р_ПРИЛ
 ENG     =  what 1
 ============
+TITLE        = что
+SENSE       = 3
+AUTHOR       = user
+TIME_CREATE       = 18/12/26 10:0:0
+EXM     =  Что ты кричишь?
+           Что же ты молчишь?
+CAT     = 1  OPER
+GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  CAUSE
+VAL     =  CAUSE , C , A1
+GF1     = 1  X! : ГГ
+ENG     =  why 1
+DOMAIN  =  разг
+============
 TITLE        = что-нибудь
 SENSE       = 1
 AUTHOR       = user

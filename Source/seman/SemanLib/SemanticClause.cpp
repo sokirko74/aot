@@ -993,6 +993,9 @@ bool CRusSemStructure::TryClauseAnaphoricSubordWithoutAntecedent(long ClauseRule
 		CSynRealization SynReal;
 
 		if ((Nodes2.size() == 1) // союзное слово (является членом предложения в подч. клаузе)
+			// союзное слово - только то, у которого в РОССе GF = *:ВОПР
+			// (наречие "что" = "почему" (GF = НАР:ОБСТ_ГР) косвенный вопрос не вводит)
+			&& IsConjWord(AnaphoricNodeNo)
 			&& (!GetFreeActantPattern(NodeNo, P, SynReal, "ПРИД_ПР_без_что", true, "", false))
 			&& (GetFreeActantPattern(NodeNo, P, SynReal, "п_доп", true, "", false)
 				|| GetFreeActantPattern(NodeNo, P, SynReal, "ПРИД_ПР", true, "", true)
@@ -1061,6 +1064,7 @@ bool CRusSemStructure::TryClauseAnaphoricSubordWithoutAntecedent(long ClauseRule
 		&& (m_Nodes[AnaphoricNodeNo].GetType() != OborRoss)
 		&& m_Nodes[AnaphoricNodeNo].IsPrimitive()
 		&& (m_Nodes[AnaphoricNodeNo].m_Words[0].m_Lemma == "ЧТО")
+		&& IsConjWord(AnaphoricNodeNo)
 		)
 	{
 
