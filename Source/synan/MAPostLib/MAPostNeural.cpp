@@ -59,6 +59,9 @@ void CMAPost::Rule_NeuralTagger() {
  corresponds to a reading with the same lemma, part of speech and grammems (an indeclinable reading `0` covers all the
  gramcodes the rules expanded it to). The softmax goes over the readings of the kept homonyms only; if the best one
  has the probability >= m_NeuralThreshold, the homonyms and gramcodes of the other readings are deleted.
+The model does not choose the gender of КОТОРЫЙ (котором: мр or ср), it hardly learns the agreement with the antecedent
+(19 of 35 right on the test split, "Перед началом, в котором"), the syntax checks it (ПРИДАТ_ОПР): the readings of
+КОТОРЫЙ that differ only by the gender are one class, their probabilities are summed and all of them are kept.
  A word is left as is if a rule chose its homonyms (m_bKeepHomonyms), if any of its gramcodes has no reading (a lemma changed by the rules: `КТО?` of a fixed
  collocation, a patronymic), if it is a part of an oborot or if it is not in the dictionary.
 */
@@ -151,23 +154,40 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
         }
         if (!ok)
             continue;
-        size_t n_allowed = 0, best = 0;
+        // the class of a reading: the first reading equal to it (КОТОРЫЙ: up to the gender)
+        std::vector<size_t> cls(rs.size());
+        for (size_t r = 0; r < rs.size(); r++) {
+            cls[r] = r;
+            if (rs[r].m_Lemma == "КОТОРЫЙ")
+                for (size_t q = 0; q < r; q++)
+                    if (rs[q].m_Lemma == rs[r].m_Lemma && rs[q].m_Pos == rs[r].m_Pos &&
+                        (rs[q].m_Grammems & ~rAllGenders) == (rs[r].m_Grammems & ~rAllGenders)) {
+                        cls[r] = cls[q];
+                        break;
+                    }
+        }
+        size_t n_allowed = 0;
         double max_s = -1e30;
         for (size_t r = 0; r < rs.size(); r++)
             if (allowed[r]) {
                 n_allowed++;
-                if (scores[i][r] > max_s) {
-                    max_s = scores[i][r];
-                    best = r;
-                }
+                max_s = std::max(max_s, (double)scores[i][r]);
             }
-        if (n_allowed < 2)
-            continue;
         double z = 0;
+        std::vector<double> p_cls(rs.size(), 0);
         for (size_t r = 0; r < rs.size(); r++)
-            if (allowed[r])
-                z += std::exp(scores[i][r] - max_s);
-        if (1.0 / z < m_NeuralThreshold) {
+            if (allowed[r]) {
+                double e = std::exp(scores[i][r] - max_s);
+                z += e;
+                p_cls[cls[r]] += e;
+            }
+        size_t best = std::max_element(p_cls.begin(), p_cls.end()) - p_cls.begin();
+        size_t n_cls = 0;
+        for (size_t r = 0; r < rs.size(); r++)
+            n_cls += (p_cls[r] > 0);
+        if (n_allowed < 2 || n_cls < 2)
+            continue;
+        if (p_cls[best] / z < m_NeuralThreshold) {
             SetNeuralHomonymWeights(w, match, scores[i], allowed, max_s);
             continue;
         }
@@ -177,7 +197,7 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
             std::string codes = pH->GetGramCodes(), kept;
             for (size_t k = 0; k < match[h].size(); k++)
                 for (size_t r : match[h][k])
-                    if (r == best) {
+                    if (cls[r] == best) {
                         kept += codes.substr(2 * k, 2);
                         break;
                     }

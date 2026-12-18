@@ -702,7 +702,7 @@
     {
         "input": "Там были лица, не заинтересованные в нормализации обстановки.",
         "comments": "",
-        "result": "There were not interested in the normalization of situation people."
+        "result": "There were people which were not interested in the normalization of situation."
     },
     {
         "input": "Фирма готова уволить кассира.",
@@ -857,7 +857,7 @@
     {
         "input": "Спасибо!",
         "comments": "",
-        "result": "Спасибо!"
+        "result": "Thank you!"
     },
     {
         "input": "Спасибо тебе!",

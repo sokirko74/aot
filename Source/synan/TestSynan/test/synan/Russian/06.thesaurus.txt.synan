@@ -25,8 +25,8 @@
                                     },
                                     {
                                         "lemma": "ДАННЫЕ",
-                                        "morph_info": "С рд,мн,; пр,мн,; ",
-                                        "modified_grammems": "пр,рд,мн,"
+                                        "morph_info": "С рд,мн,; ",
+                                        "modified_grammems": "рд,мн,"
                                     }
                                 ],
                                 "groups": [
@@ -63,7 +63,7 @@
                         "src_lemma": "БАНК",
                         "src_grm": "но,мр,рд,мн,",
                         "trg_lemma": "ДАННЫЕ",
-                        "trg_grm": "но,пр,рд,мн,"
+                        "trg_grm": "но,рд,мн,"
                     }
                 ],
                 "terms": [

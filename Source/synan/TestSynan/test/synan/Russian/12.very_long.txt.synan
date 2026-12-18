@@ -2314,12 +2314,12 @@
                                     },
                                     {
                                         "lemma": "ВЕСЕННИЙ",
-                                        "morph_info": "П но,од,мр,им,ед,; ",
+                                        "morph_info": "П но,од,мр,им,ед,; но,мр,вн,ед,; ",
                                         "modified_grammems": "но,од,мр,им,ед,"
                                     },
                                     {
                                         "lemma": "ДЕНЬ",
-                                        "morph_info": "С мр,им,ед,; ",
+                                        "morph_info": "С мр,им,ед,; мр,вн,ед,; ",
                                         "modified_grammems": "мр,им,ед,"
                                     },
                                     {
@@ -2815,7 +2815,7 @@
                                     },
                                     {
                                         "lemma": "ВАЖНЫЙ",
-                                        "morph_info": "П но,од,мр,тв,ед,; ",
+                                        "morph_info": "П но,од,мр,тв,ед,; но,од,ср,тв,ед,; но,од,дт,мн,; ",
                                         "modified_grammems": "но,од,мр,тв,ед,"
                                     },
                                     {
@@ -4321,7 +4321,7 @@
                                     },
                                     {
                                         "lemma": "КОТОРЫЙ",
-                                        "morph_info": "МС-П но,од,мр,им,ед,; ",
+                                        "morph_info": "МС-П но,од,мр,им,ед,; но,мр,вн,ед,; ",
                                         "modified_grammems": "но,од,мр,им,ед,"
                                     },
                                     {
@@ -4376,7 +4376,7 @@
                                     },
                                     {
                                         "lemma": "НЕБЕСНЫЙ",
-                                        "morph_info": "П но,од,мр,дт,ед,; но,од,ср,дт,ед,; ",
+                                        "morph_info": "П но,од,мр,дт,ед,; ",
                                         "modified_grammems": "но,од,мр,дт,ед,"
                                     },
                                     {
@@ -4422,7 +4422,7 @@
                                     },
                                     {
                                         "lemma": "КОТОРЫЙ",
-                                        "morph_info": "МС-П но,од,мр,им,ед,; ",
+                                        "morph_info": "МС-П но,од,мр,им,ед,; но,мр,вн,ед,; ",
                                         "modified_grammems": "но,од,мр,им,ед,"
                                     },
                                     {
@@ -4477,7 +4477,7 @@
                                     },
                                     {
                                         "lemma": "НЕБЕСНЫЙ",
-                                        "morph_info": "П но,од,мр,дт,ед,; но,од,ср,дт,ед,; ",
+                                        "morph_info": "П но,од,мр,дт,ед,; ",
                                         "modified_grammems": "но,од,мр,дт,ед,"
                                     },
                                     {
@@ -6511,274 +6511,8 @@
                                     },
                                     {
                                         "lemma": "БЕЛЫЙ",
-                                        "morph_info": "П но,од,рд,мн,; од,вн,мн,; но,од,пр,мн,; ",
-                                        "modified_grammems": "но,од,пр,вн,мн,"
-                                    },
-                                    {
-                                        "lemma": ",",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "А",
-                                        "morph_info": "СОЮЗ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "В",
-                                        "morph_info": "ПРЕДЛ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ЧЕРНЫЙ",
                                         "morph_info": "П но,од,пр,мн,; ",
                                         "modified_grammems": "но,од,пр,мн,"
-                                    },
-                                    {
-                                        "lemma": "ХАЛАТ",
-                                        "morph_info": "С мр,пр,мн,; ",
-                                        "modified_grammems": "мр,пр,мн,"
-                                    },
-                                    {
-                                        "lemma": ",",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "КОЛДОВАТЬ",
-                                        "morph_info": "Г дст,прш,мн,; ",
-                                        "modified_grammems": "дст,прш,мн,"
-                                    },
-                                    {
-                                        "lemma": "НАД",
-                                        "morph_info": "ПРЕДЛ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ДВА",
-                                        "morph_info": "ЧИСЛ мр,тв,; жр,тв,; ср,тв,; ",
-                                        "modified_grammems": "ср,жр,мр,тв,"
-                                    },
-                                    {
-                                        "lemma": "ЖЕНСКИЙ",
-                                        "morph_info": "П но,од,тв,мн,; ",
-                                        "modified_grammems": "но,од,тв,мн,"
-                                    },
-                                    {
-                                        "lemma": "ГОЛОВА",
-                                        "morph_info": "С жр,тв,мн,; ",
-                                        "modified_grammems": "жр,тв,мн,"
-                                    }
-                                ],
-                                "groups": [
-                                    {
-                                        "type": "ЧИСЛ_СУЩ",
-                                        "words": "Два мастера"
-                                    },
-                                    {
-                                        "type": "ПГ",
-                                        "words": "в белых"
-                                    },
-                                    {
-                                        "type": "ПРИЛ_СУЩ",
-                                        "words": "черных халатах"
-                                    },
-                                    {
-                                        "type": "ПГ",
-                                        "words": "в черных халатах"
-                                    },
-                                    {
-                                        "type": "РАЗРЫВ_СОЮЗ",
-                                        "words": "не в белых , а в черных халатах"
-                                    },
-                                    {
-                                        "type": "ПРИЛ_СУЩ",
-                                        "words": "женскими головами"
-                                    },
-                                    {
-                                        "type": "ПРИЧ_СУЩ",
-                                        "words": "женскими головами , откинутыми назад"
-                                    },
-                                    {
-                                        "type": "ЧИСЛ_СУЩ",
-                                        "words": "двумя женскими головами , откинутыми назад"
-                                    },
-                                    {
-                                        "type": "ПГ",
-                                        "words": "над двумя женскими головами , откинутыми назад"
-                                    }
-                                ],
-                                "clause_type": "ГЛ_ЛИЧН"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": "ДВА",
-                                        "morph_info": "ЧИСЛ мр,им,; мр,вн,; ср,им,; ср,вн,; ",
-                                        "modified_grammems": "ср,мр,вн,им,"
-                                    },
-                                    {
-                                        "lemma": "МАСТЕР",
-                                        "morph_info": "С мр,рд,ед,; ",
-                                        "modified_grammems": "мр,рд,ед,"
-                                    },
-                                    {
-                                        "lemma": ",",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "УЖЕ",
-                                        "morph_info": "Н ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "НЕ",
-                                        "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "В",
-                                        "morph_info": "ПРЕДЛ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "БЕЛЫЕ",
-                                        "morph_info": "С рд,мн,; пр,мн,; ",
-                                        "modified_grammems": "пр,мн,"
-                                    },
-                                    {
-                                        "lemma": ",",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "А",
-                                        "morph_info": "СОЮЗ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "В",
-                                        "morph_info": "ПРЕДЛ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ЧЕРНЫЙ",
-                                        "morph_info": "П но,од,пр,мн,; ",
-                                        "modified_grammems": "но,од,пр,мн,"
-                                    },
-                                    {
-                                        "lemma": "ХАЛАТ",
-                                        "morph_info": "С мр,пр,мн,; ",
-                                        "modified_grammems": "мр,пр,мн,"
-                                    },
-                                    {
-                                        "lemma": ",",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "КОЛДОВАТЬ",
-                                        "morph_info": "Г дст,прш,мн,; ",
-                                        "modified_grammems": "дст,прш,мн,"
-                                    },
-                                    {
-                                        "lemma": "НАД",
-                                        "morph_info": "ПРЕДЛ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ДВА",
-                                        "morph_info": "ЧИСЛ мр,тв,; жр,тв,; ср,тв,; ",
-                                        "modified_grammems": "ср,жр,мр,тв,"
-                                    },
-                                    {
-                                        "lemma": "ЖЕНСКИЙ",
-                                        "morph_info": "П но,од,тв,мн,; ",
-                                        "modified_grammems": "но,од,тв,мн,"
-                                    },
-                                    {
-                                        "lemma": "ГОЛОВА",
-                                        "morph_info": "С жр,тв,мн,; ",
-                                        "modified_grammems": "жр,тв,мн,"
-                                    }
-                                ],
-                                "groups": [
-                                    {
-                                        "type": "ЧИСЛ_СУЩ",
-                                        "words": "Два мастера"
-                                    },
-                                    {
-                                        "type": "ПГ",
-                                        "words": "в белых"
-                                    },
-                                    {
-                                        "type": "ПРИЛ_СУЩ",
-                                        "words": "черных халатах"
-                                    },
-                                    {
-                                        "type": "ПГ",
-                                        "words": "в черных халатах"
-                                    },
-                                    {
-                                        "type": "РАЗРЫВ_СОЮЗ",
-                                        "words": "не в белых , а в черных халатах"
-                                    },
-                                    {
-                                        "type": "ПРИЛ_СУЩ",
-                                        "words": "женскими головами"
-                                    },
-                                    {
-                                        "type": "ПРИЧ_СУЩ",
-                                        "words": "женскими головами , откинутыми назад"
-                                    },
-                                    {
-                                        "type": "ЧИСЛ_СУЩ",
-                                        "words": "двумя женскими головами , откинутыми назад"
-                                    },
-                                    {
-                                        "type": "ПГ",
-                                        "words": "над двумя женскими головами , откинутыми назад"
-                                    }
-                                ],
-                                "clause_type": "ГЛ_ЛИЧН"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": "ДВА",
-                                        "morph_info": "ЧИСЛ мр,им,; мр,вн,; ср,им,; ср,вн,; ",
-                                        "modified_grammems": "ср,мр,вн,им,"
-                                    },
-                                    {
-                                        "lemma": "МАСТЕР",
-                                        "morph_info": "С мр,рд,ед,; ",
-                                        "modified_grammems": "мр,рд,ед,"
-                                    },
-                                    {
-                                        "lemma": ",",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "УЖЕ",
-                                        "morph_info": "Н ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "НЕ",
-                                        "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "В",
-                                        "morph_info": "ПРЕДЛ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "БЕЛЫЕ",
-                                        "morph_info": "С рд,мн,; вн,мн,; пр,мн,; ",
-                                        "modified_grammems": "пр,вн,мн,"
                                     },
                                     {
                                         "lemma": ",",
@@ -6896,8 +6630,53 @@
                                         "modified_grammems": ""
                                     },
                                     {
-                                        "lemma": "ПОМЯТЫЙ",
+                                        "lemma": "ПОМЯТЬ",
+                                        "morph_info": "ПРИЧАСТИЕ стр,но,од,прш,им,мн,; стр,но,прш,вн,мн,; ",
+                                        "modified_grammems": "стр,но,прш,вн,мн,"
+                                    },
+                                    {
+                                        "lemma": "ЖЕСТЯНОЙ",
                                         "morph_info": "П но,вн,мн,; ",
+                                        "modified_grammems": "но,вн,мн,"
+                                    },
+                                    {
+                                        "lemma": "ТАЗ",
+                                        "morph_info": "С мр,им,мн,; мр,вн,мн,; ",
+                                        "modified_grammems": "мр,вн,мн,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРИЛ_СУЩ",
+                                        "words": "помятые жестяные тазы"
+                                    },
+                                    {
+                                        "type": "ПГ",
+                                        "words": "в помятые жестяные тазы"
+                                    }
+                                ],
+                                "clause_type": "EMPTY"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "В",
+                                        "morph_info": "ПРЕДЛ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ПОМЯТЫЙ",
+                                        "morph_info": "П но,од,им,мн,; но,вн,мн,; ",
                                         "modified_grammems": "но,вн,мн,"
                                     },
                                     {
@@ -6953,36 +6732,6 @@
                         "trg_grm": "кач,но,од,пр,мн,"
                     },
                     {
-                        "src": "в",
-                        "trg": "белых",
-                        "name": "ПГ",
-                        "gramrel": "пр,вн,",
-                        "src_lemma": "В",
-                        "src_grm": "",
-                        "trg_lemma": "БЕЛЫЙ",
-                        "trg_grm": "кач,но,од,пр,вн,мн,"
-                    },
-                    {
-                        "src": "в",
-                        "trg": "халатах",
-                        "name": "ПГ",
-                        "gramrel": "пр,",
-                        "src_lemma": "В",
-                        "src_grm": "",
-                        "trg_lemma": "ХАЛАТ",
-                        "trg_grm": "но,мр,пр,мн,"
-                    },
-                    {
-                        "src": "головами",
-                        "trg": "двумя",
-                        "name": "ЧИСЛ_СУЩ",
-                        "gramrel": "тв,мн,",
-                        "src_lemma": "ГОЛОВА",
-                        "src_grm": "но,жр,тв,мн,",
-                        "trg_lemma": "ДВА",
-                        "trg_grm": "ср,жр,мр,тв,"
-                    },
-                    {
                         "src": "не",
                         "trg": "в",
                         "name": "РАЗРЫВ_СОЮЗ",
@@ -7011,6 +6760,36 @@
                         "src_grm": "",
                         "trg_lemma": "А",
                         "trg_grm": ""
+                    },
+                    {
+                        "src": "в",
+                        "trg": "белых",
+                        "name": "ПГ",
+                        "gramrel": "пр,",
+                        "src_lemma": "В",
+                        "src_grm": "",
+                        "trg_lemma": "БЕЛЫЙ",
+                        "trg_grm": "кач,но,од,пр,мн,"
+                    },
+                    {
+                        "src": "в",
+                        "trg": "халатах",
+                        "name": "ПГ",
+                        "gramrel": "пр,",
+                        "src_lemma": "В",
+                        "src_grm": "",
+                        "trg_lemma": "ХАЛАТ",
+                        "trg_grm": "но,мр,пр,мн,"
+                    },
+                    {
+                        "src": "головами",
+                        "trg": "двумя",
+                        "name": "ЧИСЛ_СУЩ",
+                        "gramrel": "тв,мн,",
+                        "src_lemma": "ГОЛОВА",
+                        "src_grm": "но,жр,тв,мн,",
+                        "trg_lemma": "ДВА",
+                        "trg_grm": "ср,жр,мр,тв,"
                     },
                     {
                         "src": "головами",
@@ -7049,8 +6828,8 @@
                         "gramrel": "вн,мн,",
                         "src_lemma": "ТАЗ",
                         "src_grm": "но,мр,вн,мн,",
-                        "trg_lemma": "ПОМЯТЫЙ",
-                        "trg_grm": "кач,но,вн,мн,"
+                        "trg_lemma": "ПОМЯТЬ",
+                        "trg_grm": "стр,пе,св,но,прш,вн,мн,"
                     },
                     {
                         "src": "тазы",
@@ -11383,12 +11162,12 @@
                                     {
                                         "lemma": "ДРУГОЙ",
                                         "morph_info": "МС-П но,од,им,мн,; но,вн,мн,; ",
-                                        "modified_grammems": "но,вн,мн,"
+                                        "modified_grammems": "но,од,вн,им,мн,"
                                     },
                                     {
                                         "lemma": "РЕЛИГИЯ",
-                                        "morph_info": "С жр,вн,мн,; ",
-                                        "modified_grammems": "жр,вн,мн,"
+                                        "morph_info": "С жр,рд,ед,; жр,дт,ед,; жр,пр,ед,; жр,им,мн,; жр,вн,мн,; ",
+                                        "modified_grammems": "жр,вн,им,мн,"
                                     },
                                     {
                                         "lemma": ".",
@@ -11448,12 +11227,12 @@
                                     {
                                         "lemma": "ДРУГОЙ",
                                         "morph_info": "МС-П но,од,им,мн,; но,вн,мн,; ",
-                                        "modified_grammems": "но,вн,мн,"
+                                        "modified_grammems": "но,од,вн,им,мн,"
                                     },
                                     {
                                         "lemma": "РЕЛИГИЯ",
-                                        "morph_info": "С жр,вн,мн,; ",
-                                        "modified_grammems": "жр,вн,мн,"
+                                        "morph_info": "С жр,рд,ед,; жр,дт,ед,; жр,пр,ед,; жр,им,мн,; жр,вн,мн,; ",
+                                        "modified_grammems": "жр,вн,им,мн,"
                                     },
                                     {
                                         "lemma": ".",
@@ -11561,11 +11340,11 @@
                         "src": "религии",
                         "trg": "другие",
                         "name": "ПРИЛ_СУЩ",
-                        "gramrel": "вн,мн,",
+                        "gramrel": "вн,им,мн,",
                         "src_lemma": "РЕЛИГИЯ",
-                        "src_grm": "но,жр,вн,мн,",
+                        "src_grm": "но,жр,вн,им,мн,",
                         "trg_lemma": "ДРУГОЙ",
-                        "trg_grm": "но,вн,мн,"
+                        "trg_grm": "но,од,вн,им,мн,"
                     },
                     {
                         "src": "исповедующим",
@@ -11575,7 +11354,7 @@
                         "src_lemma": "ИСПОВЕДОВАТЬ",
                         "src_grm": "дст,пе,нс,св,но,од,нст,ср,мр,тв,дт,ед,мн,",
                         "trg_lemma": "РЕЛИГИЯ",
-                        "trg_grm": "но,жр,вн,мн,"
+                        "trg_grm": "но,жр,вн,им,мн,"
                     },
                     {
                         "src": "будет",

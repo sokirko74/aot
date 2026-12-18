@@ -5762,11 +5762,16 @@
                                     },
                                     {
                                         "lemma": "ЮНОША",
-                                        "morph_info": "С мр,тв,ед,; мр,рд,мн,; мр,вн,мн,; ",
-                                        "modified_grammems": "мр,тв,вн,рд,ед,мн,"
+                                        "morph_info": "С мр,тв,ед,; ",
+                                        "modified_grammems": "мр,тв,ед,"
                                     }
                                 ],
-                                "groups": [],
+                                "groups": [
+                                    {
+                                        "type": "ИНСТР_ДОП",
+                                        "words": "сказанное юношей"
+                                    }
+                                ],
                                 "clause_type": "ПРЧ"
                             }
                         ]
@@ -6026,6 +6031,16 @@
                     }
                 ],
                 "relations": [
+                    {
+                        "src": "сказанное",
+                        "trg": "юношей",
+                        "name": "ИНСТР_ДОП",
+                        "gramrel": "стр,пе,св,но,од,прш,ср,им,ед,",
+                        "src_lemma": "СКАЗАТЬ",
+                        "src_grm": "стр,пе,св,но,од,прш,ср,им,ед,",
+                        "trg_lemma": "ЮНОША",
+                        "trg_grm": "од,мр,тв,ед,"
+                    },
                     {
                         "src": "правда",
                         "trg": "абсолютная",
@@ -6376,7 +6391,7 @@
                                     },
                                     {
                                         "lemma": "ЭТОТ",
-                                        "morph_info": "МС-П но,од,ср,им,ед,; но,од,ср,вн,ед,; ",
+                                        "morph_info": "МС-П но,од,ср,вн,ед,; ",
                                         "modified_grammems": "но,од,ср,вн,ед,"
                                     },
                                     {
@@ -6435,7 +6450,7 @@
                                     },
                                     {
                                         "lemma": "ЭТОТ",
-                                        "morph_info": "МС-П но,од,ср,им,ед,; но,од,ср,вн,ед,; ",
+                                        "morph_info": "МС-П но,од,ср,вн,ед,; ",
                                         "modified_grammems": "но,од,ср,вн,ед,"
                                     },
                                     {
@@ -10084,8 +10099,8 @@
                                     },
                                     {
                                         "lemma": "ДОЛГ",
-                                        "morph_info": "С мр,им,ед,; ",
-                                        "modified_grammems": "мр,им,ед,"
+                                        "morph_info": "С мр,им,ед,; мр,вн,ед,; ",
+                                        "modified_grammems": "мр,вн,им,ед,"
                                     },
                                     {
                                         "lemma": "-",
@@ -10151,7 +10166,7 @@
                         "src_lemma": "ЖИТЬ",
                         "src_grm": "дст,нп,нс,",
                         "trg_lemma": "ДОЛГ",
-                        "trg_grm": "но,мр,им,ед,"
+                        "trg_grm": "но,мр,вн,им,ед,"
                     },
                     {
                         "src": "умирая",
@@ -12557,8 +12572,8 @@
                                     },
                                     {
                                         "lemma": "КОТОРЫЙ",
-                                        "morph_info": "МС-П но,од,мр,им,ед,; но,мр,вн,ед,; ",
-                                        "modified_grammems": "но,од,мр,вн,им,ед,"
+                                        "morph_info": "МС-П но,мр,вн,ед,; ",
+                                        "modified_grammems": "но,мр,вн,ед,"
                                     },
                                     {
                                         "lemma": "ОН",
@@ -16947,8 +16962,8 @@
                                     },
                                     {
                                         "lemma": "КУПИТЬ",
-                                        "morph_info": "ПРИЧАСТИЕ стр,но,од,прш,мр,им,ед,; ",
-                                        "modified_grammems": "стр,но,од,прш,мр,им,ед,"
+                                        "morph_info": "ПРИЧАСТИЕ стр,но,од,прш,мр,им,ед,; стр,но,прш,мр,вн,ед,; ",
+                                        "modified_grammems": "стр,но,од,прш,мр,вн,им,ед,"
                                     },
                                     {
                                         "lemma": "ВЧЕРА",
@@ -16968,8 +16983,8 @@
                                     },
                                     {
                                         "lemma": "КУПИТЬ",
-                                        "morph_info": "ПРИЧАСТИЕ стр,но,од,прш,мр,им,ед,; ",
-                                        "modified_grammems": "стр,но,од,прш,мр,им,ед,"
+                                        "morph_info": "ПРИЧАСТИЕ стр,но,од,прш,мр,им,ед,; стр,но,прш,мр,вн,ед,; ",
+                                        "modified_grammems": "стр,но,од,прш,мр,вн,им,ед,"
                                     },
                                     {
                                         "lemma": "ВЧЕРА",
@@ -17036,7 +17051,7 @@
                         "src_lemma": "СТОЛ",
                         "src_grm": "но,мр,им,ед,",
                         "trg_lemma": "КУПИТЬ",
-                        "trg_grm": "стр,пе,св,но,од,прш,мр,им,ед,"
+                        "trg_grm": "стр,пе,св,но,од,прш,мр,вн,им,ед,"
                     },
                     {
                         "src": "Сломался",
@@ -17054,7 +17069,7 @@
                         "name": "ПОДКЛАУЗА",
                         "gramrel": "",
                         "src_lemma": "КУПИТЬ",
-                        "src_grm": "стр,пе,св,но,од,прш,мр,им,ед,",
+                        "src_grm": "стр,пе,св,но,од,прш,мр,вн,им,ед,",
                         "trg_lemma": "РАЗОБРАТЬ",
                         "trg_grm": "стр,пе,св,но,од,прш,мр,вн,им,ед,"
                     }
@@ -22855,6 +22870,136 @@
                                     },
                                     {
                                         "lemma": "И",
+                                        "morph_info": "СОЮЗ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЕЩЕ",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НА",
+                                        "morph_info": "ПРЕДЛ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ДОБРЫЙ",
+                                        "morph_info": "П но,од,рд,мн,; од,вн,мн,; но,од,пр,мн,; ",
+                                        "modified_grammems": "но,од,пр,вн,мн,"
+                                    },
+                                    {
+                                        "lemma": "ДВА",
+                                        "morph_info": "ЧИСЛ жр,вн,; ",
+                                        "modified_grammems": "жр,вн,"
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПГ",
+                                        "words": "до горизонта"
+                                    },
+                                    {
+                                        "type": "ПГ",
+                                        "words": "на добрых"
+                                    }
+                                ],
+                                "clause_type": "ПРЧ"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ТЯНУТЬСЯ",
+                                        "morph_info": "ПРИЧАСТИЕ дст,но,од,прш,жр,им,ед,; ",
+                                        "modified_grammems": "дст,но,од,прш,жр,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "ДО",
+                                        "morph_info": "ПРЕДЛ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ГОРИЗОНТ",
+                                        "morph_info": "С мр,рд,ед,; ",
+                                        "modified_grammems": "мр,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": "И",
+                                        "morph_info": "СОЮЗ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЕЩЕ",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НА",
+                                        "morph_info": "ПРЕДЛ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ДОБРЫЙ",
+                                        "morph_info": "П но,од,рд,мн,; од,вн,мн,; но,од,пр,мн,; ",
+                                        "modified_grammems": "но,од,пр,вн,мн,"
+                                    },
+                                    {
+                                        "lemma": "ДВА",
+                                        "morph_info": "ЧИСЛ жр,вн,; ",
+                                        "modified_grammems": "жр,вн,"
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПГ",
+                                        "words": "до горизонта"
+                                    },
+                                    {
+                                        "type": "ПГ",
+                                        "words": "на добрых"
+                                    }
+                                ],
+                                "clause_type": "ПРЧ"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ТЯНУТЬСЯ",
+                                        "morph_info": "ПРИЧАСТИЕ дст,но,од,прш,жр,им,ед,; ",
+                                        "modified_grammems": "дст,но,од,прш,жр,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "ДО",
+                                        "morph_info": "ПРЕДЛ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ГОРИЗОНТ",
+                                        "morph_info": "С мр,рд,ед,; ",
+                                        "modified_grammems": "мр,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": "И",
                                         "morph_info": "МЕЖД ; ",
                                         "modified_grammems": ""
                                     },
@@ -22931,6 +23076,136 @@
                                     {
                                         "lemma": "ЕЩЕ",
                                         "morph_info": "Н ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НА",
+                                        "morph_info": "ПРЕДЛ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ДОБРЫЙ",
+                                        "morph_info": "П но,од,рд,мн,; од,вн,мн,; но,од,пр,мн,; ",
+                                        "modified_grammems": "но,од,пр,вн,мн,"
+                                    },
+                                    {
+                                        "lemma": "ДВА",
+                                        "morph_info": "ЧИСЛ жр,вн,; ",
+                                        "modified_grammems": "жр,вн,"
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПГ",
+                                        "words": "до горизонта"
+                                    },
+                                    {
+                                        "type": "ПГ",
+                                        "words": "на добрых"
+                                    }
+                                ],
+                                "clause_type": "ПРЧ"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ТЯНУТЬСЯ",
+                                        "morph_info": "ПРИЧАСТИЕ дст,но,од,прш,жр,им,ед,; ",
+                                        "modified_grammems": "дст,но,од,прш,жр,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "ДО",
+                                        "morph_info": "ПРЕДЛ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ГОРИЗОНТ",
+                                        "morph_info": "С мр,рд,ед,; ",
+                                        "modified_grammems": "мр,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": "И",
+                                        "morph_info": "МЕЖД ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЕЩЕ",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НА",
+                                        "morph_info": "ПРЕДЛ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ДОБРЫЙ",
+                                        "morph_info": "П но,од,рд,мн,; од,вн,мн,; но,од,пр,мн,; ",
+                                        "modified_grammems": "но,од,пр,вн,мн,"
+                                    },
+                                    {
+                                        "lemma": "ДВА",
+                                        "morph_info": "ЧИСЛ жр,вн,; ",
+                                        "modified_grammems": "жр,вн,"
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПГ",
+                                        "words": "до горизонта"
+                                    },
+                                    {
+                                        "type": "ПГ",
+                                        "words": "на добрых"
+                                    }
+                                ],
+                                "clause_type": "ПРЧ"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ТЯНУТЬСЯ",
+                                        "morph_info": "ПРИЧАСТИЕ дст,но,од,прш,жр,им,ед,; ",
+                                        "modified_grammems": "дст,но,од,прш,жр,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "ДО",
+                                        "morph_info": "ПРЕДЛ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ГОРИЗОНТ",
+                                        "morph_info": "С мр,рд,ед,; ",
+                                        "modified_grammems": "мр,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": "И",
+                                        "morph_info": "МЕЖД ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЕЩЕ",
+                                        "morph_info": "ЧАСТ ; ",
                                         "modified_grammems": ""
                                     },
                                     {
@@ -28411,8 +28686,8 @@
                                     },
                                     {
                                         "lemma": "РЕФЛЕКСИЯ",
-                                        "morph_info": "С жр,рд,ед,; жр,дт,ед,; жр,пр,ед,; жр,им,мн,; жр,вн,мн,; ",
-                                        "modified_grammems": "жр,пр,вн,дт,рд,им,ед,мн,"
+                                        "morph_info": "С жр,вн,мн,; ",
+                                        "modified_grammems": "жр,вн,мн,"
                                     },
                                     {
                                         "lemma": ".",
@@ -28456,8 +28731,8 @@
                                     },
                                     {
                                         "lemma": "РЕФЛЕКСИЯ",
-                                        "morph_info": "С жр,рд,ед,; жр,дт,ед,; жр,пр,ед,; жр,им,мн,; жр,вн,мн,; ",
-                                        "modified_grammems": "жр,пр,вн,дт,рд,им,ед,мн,"
+                                        "morph_info": "С жр,вн,мн,; ",
+                                        "modified_grammems": "жр,вн,мн,"
                                     },
                                     {
                                         "lemma": ".",
@@ -28501,8 +28776,8 @@
                                     },
                                     {
                                         "lemma": "РЕФЛЕКСИЯ",
-                                        "morph_info": "С жр,рд,ед,; жр,дт,ед,; жр,пр,ед,; жр,им,мн,; жр,вн,мн,; ",
-                                        "modified_grammems": "жр,пр,вн,дт,рд,им,ед,мн,"
+                                        "morph_info": "С жр,вн,мн,; ",
+                                        "modified_grammems": "жр,вн,мн,"
                                     },
                                     {
                                         "lemma": ".",
@@ -28544,7 +28819,7 @@
                         "src_lemma": "МУЧИТЬ",
                         "src_grm": "дст,пе,нс,",
                         "trg_lemma": "РЕФЛЕКСИЯ",
-                        "trg_grm": "но,жр,пр,вн,дт,рд,им,ед,мн,"
+                        "trg_grm": "но,жр,вн,мн,"
                     }
                 ],
                 "terms": []

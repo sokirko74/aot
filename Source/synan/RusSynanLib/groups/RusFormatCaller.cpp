@@ -161,6 +161,8 @@ void CRusFormatCaller::AddAllRules()
 	m_vectorRulesNumbers.push_back(rule_for_dir_obj_rev);
 	m_vectorRulesNumbers.push_back(rule_for_similar_infs);
 	m_vectorRulesNumbers.push_back(rule_for_verb_inf);
+	// "не в белых, а в черных халатах": the group "в белых" is needed by the disruptive conjunction
+	m_vectorRulesNumbers.push_back(rule_for_preps_adj); 
 	m_vectorRulesNumbers.push_back(rule_for_disrupt_conj); 
 	m_vectorRulesNumbers.push_back(rule_for_preps_adj); 
 

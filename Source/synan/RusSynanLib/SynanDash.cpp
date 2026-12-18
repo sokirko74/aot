@@ -111,7 +111,8 @@ void CRusSentence::BuildDash(int iClauseNum, int iWrdAfter, bool bCopul)
 /*
 	"это" before a neuter singular noun: "это твое право" (ЭТО МС, a subject) or "это облако" (ЭТОТ МС-П). The corpus has
 	both nearly equally, so "это" is a subject only if ЭТОТ is deleted (by the neural tagger or a rule) or if the neural
-	tagger was not sure but gave ЭТО МС a weight not less than ЭТОТ.
+	tagger was not sure (kept both). Its weights do not help here: "это твое право" 44:50, "Это окно." 49:50,
+	"Это новое здание." 5:50 (ЭТО:ЭТОТ, v5), but a clause without a predicate "это + a noun" is mostly a copula.
 */
 bool CRusSentence::IsEtoSubject(const CSynWord& Eto) const
 {
@@ -125,7 +126,7 @@ bool CRusSentence::IsEtoSubject(const CSynWord& Eto) const
 	}
 	if (eto == -1) return false;
 	if (etot == -1) return true;
-	return Eto.m_bNeuralWeights && eto >= etot;
+	return Eto.m_bNeuralWeights;
 }
 
 void CRusSentence::TryToRebuildDashInClause()
