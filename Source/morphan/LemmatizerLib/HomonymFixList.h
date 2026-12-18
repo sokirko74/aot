@@ -15,7 +15,8 @@ class CLemWord;
 	speech, so are the adjectives) and all the grammems; the homonyms not listed keep the weight 1. KEEP instead of
 	a weight: the neural tagger must not delete the homonym (m_bNeuralKeep), the rules and the syntax decide
 	("ноту до": the model removes the rare note ДО even where it is the note).
-	The weights are compared by the postmorphology (the ratio 100000 removes a homonym) and the syntax (1000, 50).
+	The weights are compared by the syntax (the ratio 1000 deletes a homonym, 50 prefers a clause variant); in the Russian
+	postmorphology a weight > 50 switches off the weights of the neural tagger for the word.
 */
 class CHomonymFixList
 {

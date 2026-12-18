@@ -101,6 +101,7 @@
 как  307 3  RLE aa EXPR1 EXPR2 EXPR=как_1  + КАК  СОЮЗ 
   как  307 3  RLE aa EXPR1 EXPR2 EXPR=как_1  + КАК  Н вопр,
   как  307 3  RLE aa EXPR1 EXPR2 EXPR=как_1  + КАК  ЧАСТ 
+  как  307 3  RLE aa EXPR1 EXPR2 EXPR=как_1  + КАКА * но, С жр,рд,мн,
 никто  311 5  RLE aa  + НИКТО  МС мр,им,ед,
 .  316 1  PUN SENT_END 
 Знаешь  318 6  RLE Aa  + ЗНАТЬ * пе,нс, Г дст,2л,нст,ед,

@@ -13,8 +13,6 @@ void CMAPost::RunRules()
     {
         Rule_HomonymFixList();
 
-        Rule_DeleteRareHomonyms();
-
         Rule_TwoPredicates();
 
         Rule_FilterProperName();
@@ -28,13 +26,9 @@ void CMAPost::RunRules()
         if (m_bCanChangeInputText)
         {
             Cifrdef();
-
-            ILeDefLe();
         }
 
         ParticipleAndVerbInOneForm();
-
-        PronounP_Pronoun_Homonymy();
 
         if (m_bCanChangeInputText)
         {
@@ -49,11 +43,7 @@ void CMAPost::RunRules()
 
         SemiNouns();
 
-        Rule_UZHE();
-
         Rule_DO();
-
-        Rule_KAK();
 
         Rule_Ideclinable();
 
@@ -82,8 +72,6 @@ void CMAPost::RunRules()
         };
 
         Rule_UnknownNames();
-
-        Rule_SOROK();
 
         Rule_ExpandIndeclinableGramcodes();
 
@@ -187,54 +175,6 @@ void CMAPost::Rule_Interjections()
         };
 };
 
-//
-/*
-  процедура  ищет  последовательность  LLE HYP Х, где Х - это ЛЕ, у которой
-  есть омонимы на прилагательное или существительно, если нашлось. тогда LLE и HYP
-  ставятся в начало леммы и словоформы Х, а строки  LLE и HYP уничтожаются.
-  Работает на примерах:
-	 ftp-сервер
-	 ftp-серверный
-*/
-void CMAPost::ILeDefLe()
-{
-    for (CLineIter it = m_Words.begin(); it != m_Words.end(); it++)
-    {
-        CLemWord& W = *it;
-        if (W.m_LettersCount < 3)
-            continue;
-        if (W.IsInOborot())
-            continue;
-
-        int hyp = W.m_strWord.find("-");
-        if (hyp == std::string::npos)
-            continue;
-        // `I-го`, `XX-го` are numerals already (Cifrdef): `го` (the interjection, the particle) is not the ending
-        if (W.HasPos(NUMERAL) || W.HasPos(NUMERAL_P))
-            continue;
-        // первая часть - латиница, второая - русская
-        if (!IsEnglishWord(W.m_strWord.substr(0, hyp)))
-        {
-            continue;
-        }
-
-        std::string after_hyp = W.m_strWord.substr(hyp + 1);
-        if (!IsRussianWord(after_hyp))
-        {
-            continue;
-        }
-
-        if (W.LemmatizeForm(after_hyp, m_pRusLemmatizer))
-            for (int i = 0; i < W.GetHomonymsCount(); i++)
-            {
-                CHomonym* pH = W.GetHomonym(i);
-                pH->SetPredictedWord(pH->GetGramCodes(), pH->m_CommonGramCode);
-                auto l = pH->GetLemma();
-                pH->SetLemma(l.insert(0, W.m_strUpperWord.substr(0, hyp + 1)));
-            }
-    }
-}
-
 // идем по всем словам
 // если найдена словоформа, которой одновременно приписано личная форма глагола
 // и причастие, то разделяем эту словоформу на два омонома
@@ -282,55 +222,6 @@ void CMAPost::ParticipleAndVerbInOneForm()
             pNewHom->SetGramCodes(PartGramCodes);
             pNewHom->InitAncodePattern();
         }
-    };
-};
-
-/*
- идем по всем словам, пусть Х - текущая  русская словоформа =/= "это", "то", "их", "его", "ее"
- Пусть Х одновременно приписано два омонима МС-П
- и МС (например, "свое", "каждый"). Проверяем, стоит ли после этой словоформы
- неомонимичное существительное,  причастие, прилагательное, или местоим. прил, согласованное с этим по роду числу и падежу.
- Если стоит, тогда удаляем омоноим МС.
- Например,
-   +свои люди
-   +всякий  человек
-   -если я найду, то облако взлетит.
-   -Это облако.
-   -я считал его/ее великим учителем
-   -я считал их идиотами.
-*/
-void CMAPost::PronounP_Pronoun_Homonymy()
-{
-    for (CLineIter it = m_Words.begin(); it != m_Words.end(); it++)
-    {
-        CLemWord& W = *it;
-        if (!W.HasPos(PRONOUN_P) || !W.HasPos(PRONOUN))
-            continue;
-
-        if ((W.m_strUpperWord == "ЭТО") || (W.m_strUpperWord == "ТО") || (W.m_strUpperWord == "ИХ") ||
-            (W.m_strUpperWord == "ЕГО") || (W.m_strUpperWord == "ЕЕ") || (W.m_strUpperWord == "ЕЁ"))
-            continue;
-
-        int HomNo = W.GetHomonymByPOS(PRONOUN_P);
-        if (HomNo == -1)
-            continue;
-
-        CLineIter next_it = NextNotSpace(it);
-        if (next_it == m_Words.end())
-            continue;
-        if (next_it->GetHomonymsCount() == 0)
-            continue;
-
-        bool bAgreed = true;
-        for (int i = 0; i < next_it->GetHomonymsCount(); i++)
-        {
-            const CHomonym* pNoun = next_it->GetHomonym(i);
-            bAgreed = bAgreed && m_pRusGramTab->GleicheGenderNumberCase(pNoun->m_CommonGramCode.c_str(),
-                                                                        pNoun->GetGramCodes().c_str(),
-                                                                        W.GetHomonym(HomNo)->GetGramCodes().c_str());
-        }
-        if (bAgreed)
-            W.KillHomonymOfPartOfSpeech(PRONOUN);
     };
 };
 
@@ -664,35 +555,6 @@ void CMAPost::SemiNouns()
 };
 
 /*
-  правило идет  по файлу и ищет словоформу УЖЕ. Если после него нет запятой или слова
-  с родительным падежом, тогда из этой словоформы удаляется омоним прилагательного
-  сравнительной степени
-  Например:
-   + сказка о белом уже
-   + уже ушел
-   - Эта кровать уже, чем диван.
-   - Эта кровать уже дивана.
-*/
-void CMAPost::Rule_UZHE()
-{
-    for (CLineIter it = m_Words.begin(); it != m_Words.end(); it++)
-    {
-        CLemWord& W = *it;
-        if (!W.HasDes(ORLE))
-            continue;
-        if (W.m_strUpperWord != "УЖЕ")
-            continue;
-
-        CLineIter next_it = NextNotSpace(it);
-
-        if ((next_it != m_Words.end()) && !next_it->m_bComma && (next_it->GetHomonymByGrammem(rGenitiv) == -1))
-        {
-            W.KillHomonymOfPartOfSpeech(ADJ_FULL);
-        }
-    };
-};
-
-/*
 	"самого", "самому", "самом" are forms of САМ and of САМЫЙ. If both are left (no neural tagger or it is not sure,
 	so the rule goes after it) and the next word is a noun, an animate noun keeps САМ ("самому Пете", "самого
 	президента"), an inanimate one keeps САМЫЙ ("в самом центре", "до самого горизонта"; САМ of "в самом тексте" is
@@ -755,46 +617,6 @@ void CMAPost::Rule_DO()
         if (next_it == m_Words.end())
             continue;
         if (next_it->HasDes(ODigits) || next_it->GetHomonymByGrammem(rGenitiv) != -1)
-        {
-            W.KillHomonymOfPartOfSpeech(NOUN);
-        }
-    };
-};
-
-/*
-	"как" and "какой" are also the genitive plural and the instrumental singular of the childish noun "кака". The noun
-	is removed from "какой" always and from "как" unless a number or a word of quantity is before it ("много как").
-*/
-void CMAPost::Rule_KAK()
-{
-    static const std::set<std::string> quantity = {"МНОГО",     "МАЛО",    "НЕМНОГО", "НЕМАЛО",
-                                                   "НЕСКОЛЬКО", "СКОЛЬКО", "СТОЛЬКО", "СКОЛЬКО-НИБУДЬ",
-                                                   "МНОЖЕСТВО", "МАССА",   "КУЧА"};
-    for (CLineIter it = m_Words.begin(); it != m_Words.end(); it++)
-    {
-        CLemWord& W = *it;
-        if (!W.HasDes(ORLE))
-            continue;
-        if (W.m_strUpperWord != "КАК" && W.m_strUpperWord != "КАКОЙ")
-            continue;
-        if (!W.HasPos(NOUN))
-            continue;
-        if (W.m_strUpperWord == "КАКОЙ")
-        {
-            W.KillHomonymOfPartOfSpeech(NOUN);
-            continue;
-        }
-
-        bool quantity_before = false;
-        if (it != m_Words.begin())
-        {
-            CLineIter prev_it = it;
-            prev_it--;
-            prev_it = BackSpaces(prev_it);
-            quantity_before = prev_it->HasDes(ODigits) || prev_it->GetHomonymByPOS(NUMERAL) != -1 ||
-                              quantity.find(prev_it->m_strUpperWord) != quantity.end();
-        }
-        if (!quantity_before)
         {
             W.KillHomonymOfPartOfSpeech(NOUN);
         }
@@ -1335,48 +1157,6 @@ void CMAPost::Rule_UnknownNames()
 };
 
 /*
-	программа ищет словоформу "сорок", если после нее идет
-	числительное, тогда  программа уничтожает омоним "сорока" у этой словоформы
-	+ триста сорок пятый
-	+ сорок один
-	? триста сорок пятого убили (триста сорок(птиц) убили пятого)
-
-	так же для "семью": "иметь семью" - здесь не наречие
-*/
-
-void CMAPost::Rule_SOROK()
-{
-    for (CLineIter it = m_Words.begin(); it != m_Words.end(); it++)
-    {
-        CLemWord& W = *it;
-        if (!W.HasDes(ORLE))
-            continue;
-        if (!W.HasPos(NUMERAL))
-            continue;
-        W.SetHomonymsDel(false);
-        for (int i = 0; i < W.GetHomonymsCount(); i++)
-        {
-            CHomonym* pH = W.GetHomonym(i);
-            if (pH->GetLemma() == "СОРОКА")
-            {
-                CLineIter next_it = NextNotSpace(it);
-                if (next_it == m_Words.end())
-                    return;
-                if (next_it->GetPoses() & ((1 << NUMERAL) | (1 << NUMERAL_P)))
-                    pH->m_bDelete = true;
-            }
-            if (pH->GetLemma() == "СЕМЬЮ")
-            {
-                CLineIter next_it = NextNotSpace(it);
-                if (next_it == m_Words.end() || !(next_it->GetPoses() & ((1 << NUMERAL) | (1 << NUMERAL_P))))
-                    pH->m_bDelete = true;
-            }
-        }
-        W.SafeDeleteMarkedHomonyms();
-    }
-};
-
-/*
 * правило  заменяет анкод неизменяемого существительного на все анкоды всех падежей, чисел и родов
 */
 void CMAPost::Rule_ExpandIndeclinableGramcodes()
@@ -1523,36 +1303,6 @@ void CMAPost::Rule_HomonymFixList()
 {
     for (CLineIter it = m_Words.begin(); it != m_Words.end(); it++)
         m_HomonymFixList.Apply(*it);
-}
-
-/*
-	A homonym whose weight (HomonymFixList.txt) is 100000 times less than the weight of another homonym of
-	the word is removed always: a rare word of Wiktionary that is a homonym of a frequent word ("По" in "Эдгар По" and
-	the preposition "по"). The homonyms not listed in HomonymFixList.txt have the weight 1, so the line of the frequent
-	homonym with the weight 100000 is enough. This is a crutch until a contextual disambiguation.
-*/
-const long RareHomonymRatio = 100000;
-
-void CMAPost::Rule_DeleteRareHomonyms()
-{
-    for (CLineIter it = m_Words.begin(); it != m_Words.end(); it++)
-    {
-        CLemWord& W = *it;
-        if (W.GetHomonymsCount() < 2)
-            continue;
-        long max_weight = 0;
-        for (int i = 0; i < W.GetHomonymsCount(); i++)
-            max_weight = std::max(max_weight, W.GetHomonym(i)->m_lFreqHom);
-        bool found = false;
-        for (int i = 0; i < W.GetHomonymsCount(); i++)
-        {
-            long weight = W.GetHomonym(i)->m_lFreqHom;
-            W.GetHomonym(i)->m_bDelete = weight > 0 && max_weight / weight >= RareHomonymRatio;
-            found = found || W.GetHomonym(i)->m_bDelete;
-        }
-        if (found)
-            W.SafeDeleteMarkedHomonyms();
-    }
 }
 
 /*

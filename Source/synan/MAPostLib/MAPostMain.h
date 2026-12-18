@@ -100,19 +100,15 @@ protected:
     //rules
     void Odnobuk();
     void Cifrdef();
-    void ILeDefLe();
     void Memlem();
     void ParticipleAndVerbInOneForm();
-    void PronounP_Pronoun_Homonymy();
     void FixedCollocations();
     void ReadCollocs();
     void CorrectOborots();
     void SemiAdjectives();
     void SemiNouns();
-    void Rule_UZHE();
     void Rule_SAM();
     void Rule_DO();
-    void Rule_KAK();
     void Rule_Ideclinable();
     void Rule_DeadPlurals();
     void Rule_RelationalAdjective();
@@ -135,7 +131,6 @@ protected:
     void Rule_UnknownNames();
     void Rule_PredictProperNames();
     bool IsSentenceStart(CLineIter it) const;
-    void Rule_SOROK();
     void Rule_Abbreviation();
     // по-восточному
     void Rule_AdverbFromAdjectives();
@@ -143,7 +138,6 @@ protected:
     CLineIter AddCollocation(CLineIter start_it, CLineIter end_it, CLineIter main_it, bool HasEndtSent, int CollocNo);
     void Rule_FilterProperName();
     void Rule_HomonymFixList();
-    void Rule_DeleteRareHomonyms();
     void Rule_ChangePatronymicLemmas();
     void Rule_Interjections();
     bool FilterPostMorphWords();
