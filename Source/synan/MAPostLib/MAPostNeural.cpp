@@ -64,7 +64,8 @@ The model does not choose the gender of КОТОРЫЙ (котором: мр or 
 КОТОРЫЙ that differ only by the gender are one class, their probabilities are summed and all of them are kept.
  A word is left as is if a rule chose its homonyms (m_bKeepHomonyms), if any of its gramcodes has no reading (a lemma changed by the rules: `КТО?` of a fixed
  collocation, a patronymic), if it is a part of an oborot (except a word with a preposition homonym: "для" of "для+Р" or of
-"для того чтобы" is ДЛЯ or ДЛИТЬ, the model chooses it instead of HomonymFixList.txt) or if it is not in the dictionary.
+"для того чтобы" is ДЛЯ or ДЛИТЬ, the model chooses it instead of HomonymFixList.txt; and except a single-word oborot:
+the parenthetical "наверно", "конечно", the conjunctions "что", "когда") or if it is not in the dictionary.
 */
 void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
     const CAgramtab* gramtab = m_pRusGramTab;
@@ -129,7 +130,11 @@ void CMAPost::NeuralTagSentence(const std::vector<CLineIter>& sent) {
         std::vector<std::vector<std::vector<size_t>>> match(w.GetHomonymsCount());
         std::vector<bool> allowed(rs.size(), false);
         bool ok = true;
-        bool prep_word = w.GetHomonymByPOS(PREP) != -1;
+        // all the homonyms are the first and the last word of an oborot: a single-word oborot
+        bool single_word_oborot = true;
+        for (size_t h = 0; h < w.GetHomonymsCount(); h++)
+            single_word_oborot = single_word_oborot && w.GetHomonym(h)->IsOb1() && w.GetHomonym(h)->IsOb2();
+        bool prep_word = w.GetHomonymByPOS(PREP) != -1 || single_word_oborot;
         for (size_t h = 0; ok && h < w.GetHomonymsCount(); h++) {
             const CHomonym* pH = w.GetHomonym(h);
             const std::string& codes = pH->GetGramCodes();

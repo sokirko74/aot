@@ -933,8 +933,8 @@
                 "groups": [
                     {
                         "start": 0,
-                        "last": 5,
-                        "words": "Завтра надо еще успеть уложить вещи",
+                        "last": 11,
+                        "words": "Завтра надо еще успеть уложить вещи , да еще стекла заклеить .",
                         "good_synvars": [
                             {
                                 "syn_units": [
@@ -967,41 +967,7 @@
                                         "lemma": "ВЕЩЬ",
                                         "morph_info": "С жр,вн,мн,; ",
                                         "modified_grammems": "жр,вн,мн,"
-                                    }
-                                ],
-                                "groups": [
-                                    {
-                                        "type": "НАР_ПРЕДИК",
-                                        "words": "Завтра надо"
                                     },
-                                    {
-                                        "type": "НАРЕЧ_ГЛАГОЛ",
-                                        "words": "еще успеть"
-                                    },
-                                    {
-                                        "type": "ПЕР_ГЛАГ_ИНФ",
-                                        "words": "Завтра надо еще успеть"
-                                    },
-                                    {
-                                        "type": "ПРЯМ_ДОП",
-                                        "words": "уложить вещи"
-                                    },
-                                    {
-                                        "type": "ПЕР_ГЛАГ_ИНФ",
-                                        "words": "Завтра надо еще успеть уложить вещи"
-                                    }
-                                ],
-                                "clause_type": "ПРЕДК"
-                            }
-                        ]
-                    },
-                    {
-                        "start": 6,
-                        "last": 11,
-                        "words": ", да еще стекла заклеить .",
-                        "good_synvars": [
-                            {
-                                "syn_units": [
                                     {
                                         "lemma": ",",
                                         "morph_info": " ",
@@ -1033,79 +999,28 @@
                                         "modified_grammems": ""
                                     }
                                 ],
-                                "groups": [],
-                                "clause_type": "ИНФ"
-                            },
-                            {
-                                "syn_units": [
+                                "groups": [
                                     {
-                                        "lemma": ",",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
+                                        "type": "НАР_ПРЕДИК",
+                                        "words": "Завтра надо"
                                     },
                                     {
-                                        "lemma": "ДА",
-                                        "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
+                                        "type": "НАРЕЧ_ГЛАГОЛ",
+                                        "words": "еще успеть"
                                     },
                                     {
-                                        "lemma": "ЕЩЕ",
-                                        "morph_info": "Н ; ",
-                                        "modified_grammems": ""
+                                        "type": "ПЕР_ГЛАГ_ИНФ",
+                                        "words": "Завтра надо еще успеть"
                                     },
                                     {
-                                        "lemma": "СТЕКЛО",
-                                        "morph_info": "С ср,вн,мн,; ",
-                                        "modified_grammems": "ср,вн,мн,"
+                                        "type": "ПРЯМ_ДОП",
+                                        "words": "уложить вещи"
                                     },
                                     {
-                                        "lemma": "ЗАКЛЕИТЬ",
-                                        "morph_info": "ИНФИНИТИВ дст,; ",
-                                        "modified_grammems": "дст,"
-                                    },
-                                    {
-                                        "lemma": ".",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
+                                        "type": "ПЕР_ГЛАГ_ИНФ",
+                                        "words": "Завтра надо еще успеть уложить вещи"
                                     }
                                 ],
-                                "groups": [],
-                                "clause_type": "ИНФ"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": ",",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ДА",
-                                        "morph_info": "ПРЕДК 0,; ",
-                                        "modified_grammems": "0,"
-                                    },
-                                    {
-                                        "lemma": "ЕЩЕ",
-                                        "morph_info": "Н ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "СТЕКЛО",
-                                        "morph_info": "С ср,вн,мн,; ",
-                                        "modified_grammems": "ср,вн,мн,"
-                                    },
-                                    {
-                                        "lemma": "ЗАКЛЕИТЬ",
-                                        "morph_info": "ИНФИНИТИВ дст,; ",
-                                        "modified_grammems": "дст,"
-                                    },
-                                    {
-                                        "lemma": ".",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    }
-                                ],
-                                "groups": [],
                                 "clause_type": "ПРЕДК"
                             }
                         ]

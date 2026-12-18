@@ -1453,8 +1453,8 @@
                                     },
                                     {
                                         "lemma": "ТАК",
-                                        "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
+                                        "morph_info": "Н указат,; ",
+                                        "modified_grammems": "указат,"
                                     },
                                     {
                                         "lemma": "ЧИТАТЬ",
@@ -1481,94 +1481,12 @@
                                         "words": "не писать"
                                     },
                                     {
-                                        "type": "РАЗРЫВ_СОЮЗ",
-                                        "words": "если не писать , так читать"
-                                    },
-                                    {
-                                        "type": "ПЕР_ГЛАГ_ИНФ",
-                                        "words": "очень хотел научиться если не писать , так читать"
-                                    }
-                                ],
-                                "clause_type": "ГЛ_ЛИЧН"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": "ОН",
-                                        "morph_info": "МС 3л,мр,им,ед,; ",
-                                        "modified_grammems": "3л,мр,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "ОЧЕНЬ",
-                                        "morph_info": "Н ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ХОТЕТЬ",
-                                        "morph_info": "Г дст,прш,мр,ед,; ",
-                                        "modified_grammems": "дст,прш,мр,ед,"
-                                    },
-                                    {
-                                        "lemma": "НАУЧИТЬСЯ",
-                                        "morph_info": "ИНФИНИТИВ дст,; ",
-                                        "modified_grammems": "дст,"
-                                    },
-                                    {
-                                        "lemma": "ЕСЛИ",
-                                        "morph_info": "СОЮЗ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "НЕ",
-                                        "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ПИСАТЬ",
-                                        "morph_info": "ИНФИНИТИВ дст,; ",
-                                        "modified_grammems": "дст,"
-                                    },
-                                    {
-                                        "lemma": ",",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ТАК",
-                                        "morph_info": "СОЮЗ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ЧИТАТЬ",
-                                        "morph_info": "ИНФИНИТИВ дст,; ",
-                                        "modified_grammems": "дст,"
-                                    },
-                                    {
-                                        "lemma": ".",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    }
-                                ],
-                                "groups": [
-                                    {
                                         "type": "НАРЕЧ_ГЛАГОЛ",
-                                        "words": "очень хотел"
+                                        "words": "так читать"
                                     },
                                     {
-                                        "type": "ПЕР_ГЛАГ_ИНФ",
-                                        "words": "очень хотел научиться"
-                                    },
-                                    {
-                                        "type": "ОТР_ФОРМА",
-                                        "words": "не писать"
-                                    },
-                                    {
-                                        "type": "РАЗРЫВ_СОЮЗ",
-                                        "words": "если не писать , так читать"
-                                    },
-                                    {
-                                        "type": "ПЕР_ГЛАГ_ИНФ",
-                                        "words": "очень хотел научиться если не писать , так читать"
+                                        "type": "ОДНОР_ИНФ",
+                                        "words": "не писать , так читать"
                                     }
                                 ],
                                 "clause_type": "ГЛ_ЛИЧН"
@@ -1586,6 +1504,16 @@
                         "src_grm": "дст,пе,нс,прш,мр,ед,",
                         "trg_lemma": "ОЧЕНЬ",
                         "trg_grm": ""
+                    },
+                    {
+                        "src": "читать",
+                        "trg": "так",
+                        "name": "НАРЕЧ_ГЛАГОЛ",
+                        "gramrel": "дст,пе,нс,",
+                        "src_lemma": "ЧИТАТЬ",
+                        "src_grm": "дст,пе,нс,",
+                        "trg_lemma": "ТАК",
+                        "trg_grm": "указат,"
                     },
                     {
                         "src": "писать",
@@ -1608,43 +1536,23 @@
                         "trg_grm": "дст,нп,св,"
                     },
                     {
-                        "src": "если не",
+                        "src": ",",
+                        "trg": "писать",
+                        "name": "ОДНОР_ИНФ",
+                        "gramrel": "",
+                        "src_lemma": ",",
+                        "src_grm": "",
+                        "trg_lemma": "ПИСАТЬ",
+                        "trg_grm": "дст,пе,нс,"
+                    },
+                    {
+                        "src": ",",
                         "trg": "читать",
-                        "name": "РАЗРЫВ_СОЮЗ",
-                        "gramrel": "дст,пе,нс,",
-                        "src_lemma": "",
+                        "name": "ОДНОР_ИНФ",
+                        "gramrel": "",
+                        "src_lemma": ",",
                         "src_grm": "",
                         "trg_lemma": "ЧИТАТЬ",
-                        "trg_grm": "дст,пе,нс,"
-                    },
-                    {
-                        "src": "если не",
-                        "trg": "писать",
-                        "name": "РАЗРЫВ_СОЮЗ",
-                        "gramrel": "дст,пе,нс,",
-                        "src_lemma": "",
-                        "src_grm": "",
-                        "trg_lemma": "ПИСАТЬ",
-                        "trg_grm": "дст,пе,нс,"
-                    },
-                    {
-                        "src": "если не",
-                        "trg": "так",
-                        "name": "ОТСОЮЗ",
-                        "gramrel": "дст,пе,нс,",
-                        "src_lemma": "",
-                        "src_grm": "",
-                        "trg_lemma": "ТАК",
-                        "trg_grm": ""
-                    },
-                    {
-                        "src": "хотел",
-                        "trg": "писать",
-                        "name": "ПЕР_ГЛАГ_ИНФ",
-                        "gramrel": "дст,пе,нс,прш,мр,ед,",
-                        "src_lemma": "ХОТЕТЬ",
-                        "src_grm": "дст,пе,нс,прш,мр,ед,",
-                        "trg_lemma": "ПИСАТЬ",
                         "trg_grm": "дст,пе,нс,"
                     },
                     {

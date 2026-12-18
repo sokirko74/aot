@@ -1083,68 +1083,6 @@
                                     }
                                 ],
                                 "clause_type": "EMPTY"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": "КАК",
-                                        "morph_info": "Н вопр,; ",
-                                        "modified_grammems": "вопр,"
-                                    },
-                                    {
-                                        "lemma": "ВЕСЬ",
-                                        "morph_info": "МС-П но,од,им,мн,; ",
-                                        "modified_grammems": "но,од,им,мн,"
-                                    },
-                                    {
-                                        "lemma": "ЖЕЛЕЗНОДОРОЖНЫЙ",
-                                        "morph_info": "П но,од,им,мн,; ",
-                                        "modified_grammems": "но,од,им,мн,"
-                                    },
-                                    {
-                                        "lemma": "ПОДРЯДЧИК",
-                                        "morph_info": "С мр,им,мн,; ",
-                                        "modified_grammems": "мр,им,мн,"
-                                    }
-                                ],
-                                "groups": [
-                                    {
-                                        "type": "ПРИЛ_СУЩ",
-                                        "words": "все железнодорожные подрядчики"
-                                    }
-                                ],
-                                "clause_type": "EMPTY"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": "КАК",
-                                        "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ВЕСЬ",
-                                        "morph_info": "МС-П но,од,им,мн,; ",
-                                        "modified_grammems": "но,од,им,мн,"
-                                    },
-                                    {
-                                        "lemma": "ЖЕЛЕЗНОДОРОЖНЫЙ",
-                                        "morph_info": "П но,од,им,мн,; ",
-                                        "modified_grammems": "но,од,им,мн,"
-                                    },
-                                    {
-                                        "lemma": "ПОДРЯДЧИК",
-                                        "morph_info": "С мр,им,мн,; ",
-                                        "modified_grammems": "мр,им,мн,"
-                                    }
-                                ],
-                                "groups": [
-                                    {
-                                        "type": "ПРИЛ_СУЩ",
-                                        "words": "все железнодорожные подрядчики"
-                                    }
-                                ],
-                                "clause_type": "EMPTY"
                             }
                         ]
                     }

@@ -872,7 +872,7 @@
     {
         "input": "Пожалуйста!",
         "comments": "",
-        "result": "Please!"
+        "result": "Пожалуйста!"
     },
     {
         "input": "Целую, Анна.",
@@ -972,7 +972,7 @@
     {
         "input": "нет, я не верю",
         "comments": "",
-        "result": "No, I do not believe."
+        "result": "No I do not believe."
     },
     {
         "input": "Я готов на все",
