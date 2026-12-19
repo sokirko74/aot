@@ -24,9 +24,6 @@ void initArgParser(int argc, const char** argv, ArgumentParser& parser)
     parser.AddArgument("--input-file-mask", "c:/*.txt", true);
     parser.AddOption("--print-ancodes");
     parser.AddArgument("--log-level", "log level", true);
-    parser.AddArgument("--neural-tagger", "the directory of the neural tagger (nn/export_onnx.py)", true);
-    parser.AddArgument("--neural-threshold", "the probability of the neural tagger to disambiguate (0.95)", true);
-    parser.AddArgument("--neural-threads", "the threads of the neural tagger (1)", true);
 
     parser.Parse(argc, argv);
 }
@@ -41,18 +38,9 @@ int main(int argc, const char** argv)
     CSyntaxHolder H(language);
     try
     {
-        // the neural tagger only from --neural-tagger, not from RML_NEURAL_TAGGER_RU of rml.ini (the references of the
-        // tests without the model)
-        SetNeuralTaggerFromSettings(false);
         H.LoadSyntax();
 
         H.m_pPostMorph->m_bHumanFriendlyOutput = !args.Exists("print-ancodes");
-        if (args.Exists("neural-tagger"))
-        {
-            double threshold = args.Exists("neural-threshold") ? std::stod(args.Retrieve("neural-threshold")) : 0.95;
-            int threads = args.Exists("neural-threads") ? std::stoi(args.Retrieve("neural-threads")) : 1;
-            H.m_pPostMorph->LoadNeuralTagger(args.Retrieve("neural-tagger"), threshold, threads);
-        }
         std::vector<std::pair<std::string, std::string>> file_pairs;
 
         if (args.Exists("input-file-mask"))
