@@ -38,24 +38,8 @@ include_directories(nlp_base/contrib/plog)
 include_directories(nlp_base/contrib/libzip/lib)
 
 
-if(CMAKE_BUILD_TYPE MATCHES "Debug")
-    message ("compile debug")
-    if (NOT CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
-        set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -O0 -g -D_DEBUG")
-    endif()
-
-    enable_testing()
-elseif (CMAKE_BUILD_TYPE MATCHES "RelWithDebInfo")
-    message ("compile RelWithDebInfo")
-    if (NOT CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
-        set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_RELEASE} -O0")
-    endif()
-else()
-    message ("compile release")
-    if (NOT CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
-        set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_RELEASE} -O2")
-    endif()
-endif()
+# the optimization flags come from CMAKE_BUILD_TYPE (Release by default, see the root CMakeLists.txt)
+add_compile_definitions($<$<CONFIG:Debug>:_DEBUG>)
 
 
 add_subdirectory (common)

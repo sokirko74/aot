@@ -1,3 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+
 project(aot)
 
 set(CMAKE_LEGACY_CYGWIN_WIN32 0)
@@ -6,7 +8,12 @@ macro (declare_cmake_min_version)
     cmake_minimum_required(VERSION 3.16)
 endmacro(declare_cmake_min_version)
 
-declare_cmake_min_version()
+# the build type: Release (-O3 -DNDEBUG) by default; -DCMAKE_BUILD_TYPE=Debug (-O0 -g -D_DEBUG) or
+# -DCMAKE_BUILD_TYPE=RelWithDebInfo (-O2 -g -DNDEBUG, for perf)
+if (NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Release, Debug or RelWithDebInfo" FORCE)
+endif()
+message ("build type: " ${CMAKE_BUILD_TYPE})
 
 set(BUILD_DICTS 1)  # build dicts by default, disable it in CMakeLists.my if you want
 set(BUILD_HTTP_SERVERS 0) # do not build http-servers by default  (aot_ru_daemon; cpp-httplib is in nlp_base/contrib/httplib)

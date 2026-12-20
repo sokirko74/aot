@@ -64,8 +64,10 @@ More detail about Morphology dicts is here: Docs/Morph_UNIX.txt
   mkdir build
   cd build
   cmake ..
-   // or with debug 
-   // cmake .. -DCMAKE_BUILD_TYPE=Debug 
+   // Release (-O3) by default; or with debug (-O0 -g):
+   // cmake .. -DCMAKE_BUILD_TYPE=Debug
+   // or optimized with the debug info (-O2 -g, for perf):
+   // cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo
   make
   make DESTDIR=$RML install
 
