@@ -1048,8 +1048,18 @@ long CRusSemStructure::FindSituations(size_t SentNo)
 #endif
     };
 
+    if (best_clause_var.empty())
+    {
+        // every variant weighs min_weight or more (or no variant was run): take the last one or the first one
+        // ("...Америки Armenian Engineers and Scientists of America (AESA)." crashed on the empty vector)
+        best_clause_var = last_clause_var;
+        if (best_clause_var.empty())
+            best_clause_var.resize(m_piSent->GetPrimitiveClausesCount(), 0);
+        best_clause_var_no = m_ClauseVariantsCombinationNo;
+        last_clause_var.clear();
+    }
     m_ClauseVariantsCombinationNo = best_clause_var_no;
-    if (best_clause_var.empty() || last_clause_var != best_clause_var)
+    if (last_clause_var != best_clause_var)
     {
         m_bLastTry = true;
         min_weight = FindSituationsForClauseVariantCombination(best_clause_var);

@@ -24,6 +24,9 @@ std::string GetGramInfo(const CRusSemStructure& semStr, part_of_speech_mask_t Po
     return Result;
 }
 
+// --word-numbers: the numbers of the syntax words and the nodes of the relations (to compare with a treebank)
+static bool g_bWordNumbers = false;
+
 void getNodeInfo(const CRusSemStructure& semStr, int nodeIndex, CJsonObject& o)
 {
     const CRusSemNode& Node = semStr.m_Nodes[nodeIndex];
@@ -34,6 +37,8 @@ void getNodeInfo(const CRusSemStructure& semStr, int nodeIndex, CJsonObject& o)
         j.add_string_copy("word", w.GetWord());
         j.add_string_copy("lemma", w.m_Lemma);
         j.add_string_copy("inner_morph", GetGramInfo(semStr, w.m_Poses, w.GetAllGrammems()));
+        if (g_bWordNumbers)
+            j.add_int("syn_word_no", w.m_SynWordNo);
         words.push_back(j);
     }
     o.move_to_member("words", words.get_value());
@@ -87,6 +92,11 @@ void getRelations(const CRusSemStructure& semStr, const std::vector<CRusSemRelat
         j.add_string_copy("source", r.src);
         j.add_string_copy("target", r.trg);
         j.add_string_copy("syntax_rel", r.syn_rel);
+        if (g_bWordNumbers)
+        {
+            j.add_int("source_node", i.m_SourceNodeNo);
+            j.add_int("target_node", i.m_TargetNodeNo);
+        }
         o.push_back(j.get_value());
     }
 }
@@ -114,6 +124,18 @@ void SemStructureForText(const CRusSemStructure& semStr, CJsonObject& o)
     CJsonObject aux_rels(o.get_doc(), rapidjson::kArrayType);
     getRelations(semStr, semStr.m_DopRelations, aux_rels);
     o.move_to_member("aux_relations", aux_rels.get_value());
+
+    if (g_bWordNumbers)
+    {
+        CJsonObject words(o.get_doc(), rapidjson::kArrayType);
+        for (auto& w : semStr.m_piSent->m_Words)
+        {
+            rapidjson::Value v;
+            v.SetString(w.m_strWord.c_str(), w.m_strWord.length(), o.get_allocator());
+            words.push_back(v);
+        }
+        o.move_to_member("syn_words", words.get_value());
+    }
 }
 
 std::string PrintRelationsAsToJavascript(const CSemStructureBuilder& SemBuilder)
@@ -133,6 +155,7 @@ void initArgParser(int argc, const char** argv, ArgumentParser& parser)
     parser.AddArgument("--output-file", "output file", true);
     parser.AddArgument("--input-file-mask", "c:/*.txt", true);
     parser.AddOption("--visual", "print visual graph (for javascript)");
+    parser.AddOption("--word-numbers", "print the numbers of the syntax words and the nodes of the relations");
     parser.AddOption("--translate", "print English translation");
     parser.Parse(argc, argv);
 }
@@ -162,15 +185,16 @@ void processText(CSemStructureBuilder& SemBuilder, bool printVisual, bool printT
             }
         }
     }
+    // an error of one sentence goes to its "error" and does not stop the file
     catch (std::exception& e)
     {
-        PLOGE << "an exception occurred: " << e.what();
-        throw;
+        PLOGE << "an exception occurred: " << e.what() << ", sentence " << inputText;
+        o.add_string_copy("error", e.what());
     }
     catch (...)
     {
         PLOGE << "an exception occurred, sentence " << inputText;
-        throw;
+        o.add_string_copy("error", "unknown exception");
     };
 }
 
@@ -220,6 +244,7 @@ int main(int argc, const char* argv[])
     try
     {
         GlobalErrorMessage = MyGlobalErrorMessage;
+        g_bWordNumbers = args.Exists("word-numbers");
         PLOGI << "init dicts ... ";
         SemBuilder.InitDicts();
 
