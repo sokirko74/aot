@@ -308,7 +308,14 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "lex_functs": [
+                {
+                    "name": "AntiBon",
+                    "source": "ПОГОДА",
+                    "target": "ПЛОХАЯ"
+                }
+            ]
         }
     },
     {
@@ -538,6 +545,106 @@
                     "source": "ПОПЫТАТЬ СЧАСТЬЯ",
                     "target": "ОН",
                     "syntax_rel": ""
+                }
+            ]
+        }
+    },
+    {
+        "input": "Большую роль играют организации.",
+        "comments": "// Oper1(роль) = играть при порядке дополнение-глагол: РОЛЬ только вн, а у ИГРАТЬ 1 нет п_доп",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "БОЛЬШУЮ",
+                            "lemma": "БОЛЬШОЙ",
+                            "inner_morph": "П кач,но,од,жр,вн,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "П кач,но,жр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: большой 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РОЛЬ",
+                            "lemma": "РОЛЬ",
+                            "inner_morph": "С но,жр,вн,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,жр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: роль 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ИГРАЮТ",
+                            "lemma": "ИГРАТЬ",
+                            "inner_morph": "Г дст,пе,нс,3л,нст,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "Г дст,пе,нс,3л,нст,мн,",
+                    "interps": [
+                        " +  ROSS: играть 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОРГАНИЗАЦИИ",
+                            "lemma": "ОРГАНИЗАЦИЯ",
+                            "inner_morph": "С но,жр,им,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,жр,им,мн,",
+                    "interps": [
+                        " -  ROSS: организация 1",
+                        " +  RML_THES_OMNI: 178237 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "PROPERT",
+                    "source": "РОЛЬ",
+                    "target": "БОЛЬШУЮ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "ACT",
+                    "source": "ИГРАЮТ",
+                    "target": "ОРГАНИЗАЦИИ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "BELNG",
+                    "source": "ОРГАНИЗАЦИИ",
+                    "target": "РОЛЬ",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": [
+                {
+                    "name": "BELNG",
+                    "source": "ОРГАНИЗАЦИИ",
+                    "target": "РОЛЬ",
+                    "syntax_rel": ""
+                }
+            ],
+            "lex_functs": [
+                {
+                    "name": "Oper1",
+                    "source": "РОЛЬ",
+                    "target": "ИГРАЮТ"
                 }
             ]
         }

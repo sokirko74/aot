@@ -125,6 +125,28 @@ void SemStructureForText(const CRusSemStructure& semStr, CJsonObject& o)
     getRelations(semStr, semStr.m_DopRelations, aux_rels);
     o.move_to_member("aux_relations", aux_rels.get_value());
 
+    // the lexical functions (Oper1 "играть" of "роль"): a relation of the structure that is not in m_Relations
+    if (!semStr.m_LexFuncts.empty())
+    {
+        CJsonObject lfs(o.get_doc(), rapidjson::kArrayType);
+        for (auto& l : semStr.m_LexFuncts)
+        {
+            if (l.m_SourceNodeNo >= semStr.m_Nodes.size() || l.m_TargetNodeNo >= semStr.m_Nodes.size())
+                continue;
+            CJsonObject j(o.get_doc());
+            j.add_string_copy("name", l.m_LexFunctName);
+            j.add_string_copy("source", semStr.GetNodeStr1(l.m_SourceNodeNo));
+            j.add_string_copy("target", semStr.GetNodeStr1(l.m_TargetNodeNo));
+            if (g_bWordNumbers)
+            {
+                j.add_int("source_node", l.m_SourceNodeNo);
+                j.add_int("target_node", l.m_TargetNodeNo);
+            }
+            lfs.push_back(j.get_value());
+        }
+        o.move_to_member("lex_functs", lfs.get_value());
+    }
+
     if (g_bWordNumbers)
     {
         CJsonObject words(o.get_doc(), rapidjson::kArrayType);

@@ -263,7 +263,16 @@ void CRusSemStructure::BuildVerbLexFunctParameterForTheNodes(long SitNodeNo, lon
                     if (IsPattern(P, SitNodeNo, SyntacticRelation, SyntacticRealization))
                         break;
                 };
-                if (j == ParamNode.m_NotProhibitedValSets.size())
+                /*
+                 Oper_i(X) is a verb with X as the direct object ("играть роль", "оказывать помощь"), even if the
+                 article of the verb has no valency п_доп: "играть 1" has only "подл : И" as the second valency, so
+                 "Большую роль играют организации" (РОЛЬ is accusative only) built no Oper1, while "Организации
+                 играют большую роль" built it only because РОЛЬ can be nominative.
+                */
+                int OperNum;
+                bool bDirectObject = IsOper(It->m_LexFunct, OperNum) && SitNode.HasOneGrammem(rAccusativ) &&
+                                     SitNode.m_SynReal.m_Preps.empty() && SitNode.m_PrepWordNo == -1;
+                if (j == ParamNode.m_NotProhibitedValSets.size() && !bDirectObject)
                 {
                     if ((It->m_Prep.m_UnitNo == ErrUnitNo) || !SitNode.HasThePrep(It->m_Prep.m_UnitNo))
                         return;
