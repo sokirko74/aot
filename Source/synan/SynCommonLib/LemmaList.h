@@ -5,7 +5,9 @@
 class CLemmaList
 {
     part_of_speech_mask_t m_Poses; // ignored in  CLemmaList::has_lemma
-    StringHashSet m_WordDict;      // lowercased lemmas
+    StringHashSet m_WordDict;      // uppercased lemmas
+
+    bool find_upper(const std::string& lemma) const;
 
 public:
     CLemmaList();
