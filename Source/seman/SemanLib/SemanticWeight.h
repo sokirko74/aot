@@ -73,6 +73,9 @@ enum SemantiWeightComponentEnum : long
     SAMNodeViolation,
     //
     PanicMode,
+    // the syntax attached a word to the noun on its left (ГЕНИТ_ИГ), but the tree makes it the direct object (п_доп)
+    // of a word on its right: "Распад СССР привел к ..." is not "привел СССР"
+    GenitGroupBrokenByObject,
     //
     SemantiWeightComponentSize
 };

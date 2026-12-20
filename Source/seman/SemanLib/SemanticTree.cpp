@@ -924,6 +924,7 @@ void CRusSemStructure::ValueTreeVariant(TreeVariantValue& Value, long Tag)
     Value.SetWeight(MiscSemAgree, GetMiscSemAgreeCount(Tag));
     Value.SetWeight(PrichastieWithoutActantsCount, GetPrichastieWithoutActants(Tag));
     Value.SetWeight(PassiveValencyPenalty, GetPassiveValencyCount(Tag));
+    Value.SetWeight(GenitGroupBrokenByObject, GetGenitGroupBrokenByObjectCount(Tag));
     EndTimer("Tree estimation_2");
 };
 

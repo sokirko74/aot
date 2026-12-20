@@ -213,5 +213,92 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Развал СССР привел к войне.",
+        "comments": "// СССР при РАЗВАЛ, а не прямое дополнение ПРИВЕЛ (GenitGroupBrokenByObject)",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "РАЗВАЛ",
+                            "lemma": "РАЗВАЛ",
+                            "inner_morph": "С но,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СССР",
+                            "lemma": "СССР",
+                            "inner_morph": "С дфст,лок,аббр,0,но,мр,зв,пр,тв,вн,дт,рд,им,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С дфст,лок,аббр,0,но,мр,им,ед,",
+                    "interps": [
+                        " +  RML_THES_LOC: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРИВЕЛ",
+                            "lemma": "ПРИВЕСТИ",
+                            "inner_morph": "Г дст,пе,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "Г дст,пе,св,прш,мр,ед,",
+                    "interps": [
+                        " -  ROSS: приводить 1",
+                        " +  ROSS: приводить 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВОЙНЕ",
+                            "lemma": "ВОЙНА",
+                            "inner_morph": "С но,жр,дт,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,жр,дт,ед,",
+                    "interps": [
+                        " +  ROSS: война 1"
+                    ],
+                    "preposition": "к"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "IDENT",
+                    "source": "РАЗВАЛ",
+                    "target": "СССР",
+                    "syntax_rel": "прим_опр"
+                },
+                {
+                    "name": "ACT",
+                    "source": "ПРИВЕЛ",
+                    "target": "РАЗВАЛ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "TRG-PNT",
+                    "source": "ПРИВЕЛ",
+                    "target": "ВОЙНЕ",
+                    "syntax_rel": "к_доп"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

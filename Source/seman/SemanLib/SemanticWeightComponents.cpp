@@ -995,3 +995,32 @@ long CRusSemStructure::GetPrichastieWithoutActants(long Tag) const
 
     return Result;
 };
+
+// "Распад СССР в 1991 году привел к ...": the syntax builds ГЕНИТ_ИГ РАСПАД -> СССР, but an indeclinable noun can be
+// accusative too, and the tree "привел СССР" fills the valency OBJ of ПРИВОДИТЬ from the dictionary, while the
+// genitive relation comes from an additional article (OptionalValencyPenalty). A word right of a noun is almost
+// never the direct object of a word further to the right.
+long CRusSemStructure::GetGenitGroupBrokenByObjectCount(long Tag) const
+{
+    long Result = 0;
+    for (const auto& s : m_SynRelations)
+    {
+        if (s.m_SynRelName != "ГЕНИТ_ИГ" || !HasTag(s.m_TargetNodeNo, Tag) || !HasTag(s.m_SourceNodeNo, Tag))
+            continue;
+        long trg = s.m_TargetNodeNo;
+        if (!m_Nodes[trg].IsWordContainer() || !m_Nodes[s.m_SourceNodeNo].IsWordContainer())
+            continue;
+        long trg_word = m_Nodes[trg].GetMinWordNo();
+        if (m_Nodes[s.m_SourceNodeNo].GetMinWordNo() > trg_word)
+            continue;
+        CRelSet rels = GetIncomingRelations(trg, true);
+        for (long j = 0; j < rels.m_RelsCount; j++)
+        {
+            const auto& R = m_Relations[rels.m_Rels[j]];
+            if (R.m_SourceNodeNo != s.m_SourceNodeNo && R.m_SyntacticRelation.rfind("п_доп", 0) == 0 &&
+                m_Nodes[R.m_SourceNodeNo].IsWordContainer() && m_Nodes[R.m_SourceNodeNo].GetMinWordNo() > trg_word)
+                Result++;
+        }
+    }
+    return Result;
+}

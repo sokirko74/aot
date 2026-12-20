@@ -38,6 +38,8 @@ void TreeVariantValueCoefs::InitAllComponents()
         {PrichastieWithoutActantsCount, "PrichastieWithoutActantsCount", 10, WeightType::Weight1},
         {SAMNodeViolation, "SAMNodeViolation", 1000, WeightType::Weight1},
         {PanicMode, "PanicMode", 1000, WeightType::Weight1},
+        // more than OptionalValencyPenalty: the genitive relation (BELNG) comes from an additional article
+        {GenitGroupBrokenByObject, "GenitGroupBrokenByObject", 100, WeightType::Weight1},
     };
 };
 

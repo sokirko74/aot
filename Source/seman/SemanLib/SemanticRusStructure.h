@@ -1116,6 +1116,7 @@ public:
 
     // выдает число причастий у которых нет актантов
     long GetPrichastieWithoutActants(long Tag) const;
+    long GetGenitGroupBrokenByObjectCount(long Tag) const;
 
     // проверяет некоторое семантическое согласование
     long GetMiscSemAgreeCount(long Tag) const;
