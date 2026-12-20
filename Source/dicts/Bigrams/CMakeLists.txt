@@ -40,3 +40,8 @@ add_test(
 add_subdirectory (Text2Bigrams)
 add_subdirectory (BigramsIndex)
 add_subdirectory (BigramsTest)
+
+# the steps use the files of the previous ones (ctest -j)
+set_tests_properties(Bigrams.2.Index PROPERTIES DEPENDS Bigrams.1.Builder)
+set_tests_properties(Bigrams.3.Test PROPERTIES DEPENDS Bigrams.2.Index)
+set_tests_properties(Bigrams.4.Compare PROPERTIES DEPENDS Bigrams.3.Test)
