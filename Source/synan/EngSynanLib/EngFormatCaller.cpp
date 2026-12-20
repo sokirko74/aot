@@ -3,11 +3,8 @@
 
 CEngFormatCaller::CEngFormatCaller(const CSyntaxOpt* Opt) : CFormatCaller(Opt)
 {
-#define InsertRule(_rule, _member, _group_name, _direction)                                                            \
-    FormatCalls.insert(CFormatCallMap::value_type(                                                                     \
-        _rule, CFormatCall((CFormatFunc) & CEngFormatCaller::_member, _group_name, _direction)));
-
-#undef InsertRule
+    static const CFormatCallMap calls; // no rules yet
+    m_pFormatCalls = &calls;
 };
 
 int CEngFormatCaller::GetRuleByGroupTypeForThesaurus(int GroupType) const

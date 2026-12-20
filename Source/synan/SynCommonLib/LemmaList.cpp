@@ -38,13 +38,49 @@ static bool is_surely_upper(const std::string& s)
     return true;
 }
 
+// ASCII and the Russian letters (а-я, ё and the other D1 80..9F) without the conversion to UTF-32; false for the
+// other letters
+static bool fast_upper(const std::string& s, std::string& out)
+{
+    out.resize(s.size());
+    for (size_t i = 0; i < s.size(); ++i)
+    {
+        unsigned char c = s[i];
+        if (c < 0x80)
+        {
+            out[i] = (c >= 'a' && c <= 'z') ? c - 'a' + 'A' : c;
+            continue;
+        }
+        if (i + 1 == s.size())
+            return false;
+        unsigned char d = s[i + 1];
+        if (c == 0xD0 && d >= 0x80 && d <= 0xAF) // А-Я, Ѐ-Џ
+            ;
+        else if (c == 0xD0 && d >= 0xB0 && d <= 0xBF) // а-п
+            d -= 0x20;
+        else if (c == 0xD1 && d >= 0x80 && d <= 0x8F) // р-я
+            c = 0xD0, d += 0x20;
+        else if (c == 0xD1 && d >= 0x90 && d <= 0x9F) // ѐ-џ, ё
+            c = 0xD0, d -= 0x10;
+        else
+            return false;
+        out[i] = c;
+        out[++i] = d;
+    }
+    return true;
+}
+
 // the lemmas of the morphology are uppercase, so the usual lookup does not convert anything
 bool CLemmaList::find_upper(const std::string& lemma) const
 {
     if (is_surely_upper(lemma))
         return m_WordDict.find(lemma) != m_WordDict.end();
-    std::string upperLemma = lemma;
-    MakeUpper(upperLemma);
+    std::string upperLemma;
+    if (!fast_upper(lemma, upperLemma))
+    {
+        upperLemma = lemma;
+        MakeUpper(upperLemma);
+    }
     return m_WordDict.find(upperLemma) != m_WordDict.end();
 }
 

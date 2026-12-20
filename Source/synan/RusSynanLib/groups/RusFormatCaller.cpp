@@ -7,7 +7,7 @@
 
 CRusFormatCaller::CRusFormatCaller(const CSyntaxOpt* Opt) : CFormatCaller(Opt)
 {
-    FormatCalls = {
+    static const CFormatCallMap calls = {
         {rule_for_numbers, {(CFormatFunc)&CRusFormatCaller::format_for_numbers, "КОЛИЧ", FROM_LEFT}},
         {rule_for_numbers, {(CFormatFunc)&CRusFormatCaller::format_for_numbers, "КОЛИЧ", FROM_LEFT}},
         {rule_for_num_complex, {(CFormatFunc)&CRusFormatCaller::format_for_num_complex, "СЛОЖ_ЧИСЛ", FROM_LEFT}},
@@ -68,6 +68,7 @@ CRusFormatCaller::CRusFormatCaller(const CSyntaxOpt* Opt) : CFormatCaller(Opt)
         {rule_for_preps_adj,
          {(CFormatFunc)&CRusFormatCaller::format_for_preps_adj, "ПГ (для прилагательных)", FROM_LEFT}},
         {rule_for_oborots, {(CFormatFunc)&CRusFormatCaller::format_for_oborots, "ОБОРОТ", FROM_LEFT}}};
+    m_pFormatCalls = &calls;
 };
 
 int CRusFormatCaller::GetRuleByGroupTypeForThesaurus(int GroupType) const

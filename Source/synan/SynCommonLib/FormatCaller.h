@@ -34,7 +34,9 @@ class CFormatCaller : public CGroups
     bool format_for_gra_fork(CGroup& G, int GroupType, Descriptors fl_start, Descriptors fl_end, bool bFirstWordIsMain);
 
 public:
-    CFormatCallMap FormatCalls;
+    // the rules of the language, a static table shared by all callers (the caller is created for every clause)
+    const CFormatCallMap* m_pFormatCalls = nullptr;
+    const CFormatCall& GetFormatCall(int rule) const { return m_pFormatCalls->find(rule)->second; }
     CIntVector m_vectorRulesNumbers;
 
     CFormatCaller(const CSyntaxOpt* Opt) : CGroups(Opt) {};
@@ -46,7 +48,7 @@ public:
     virtual void AddAllRules() = 0;
     virtual void BuildOborotGroups() = 0;
 
-    bool try_and_step_forward(CFormatCall* FormatCall, CGroup& G, int rule);
+    bool try_and_step_forward(const CFormatCall* FormatCall, CGroup& G, int rule);
     int main_analyse();
     bool create_groups_from_termin(const SFoundTermin& FoundTermin);
 

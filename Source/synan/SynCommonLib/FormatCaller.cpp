@@ -29,7 +29,7 @@ void CFormatCaller::ChangeGroupType(CGroup& G, int NewGroupType)
     G.m_GroupType = NewGroupType;
 };
 
-bool CFormatCaller::try_and_step_forward(CFormatCall* FC, CGroup& G, int rule)
+bool CFormatCaller::try_and_step_forward(const CFormatCall* FC, CGroup& G, int rule)
 {
     int save_rebuild_groups_size = m_GroupsToRebuild.size();
 
@@ -91,13 +91,12 @@ int CFormatCaller::main_analyse()
     int WordNo;
     size_t i;
 
-    CFormatCall FormatCall;
     CGroup Group;
     try
     {
         for (i = 0; i < m_vectorRulesNumbers.size(); i++)
         {
-            FormatCall = FormatCalls.find(m_vectorRulesNumbers[i])->second;
+            const CFormatCall& FormatCall = GetFormatCall(m_vectorRulesNumbers[i]);
             for ((FormatCall.m_direction == FROM_LEFT) ? WordNo = 0 : WordNo = sent.size() - 1;
                  (FormatCall.m_direction == FROM_LEFT) ? (WordNo < sent.size()) : (WordNo >= 0);)
 
@@ -140,7 +139,7 @@ int CFormatCaller::main_analyse()
                 {
                     const CGroup& G = m_GroupsToRebuild.back();
                     char rule = G.m_RuleNo;
-                    CFormatCall& FormatCall = FormatCalls.find(rule)->second;
+                    const CFormatCall& FormatCall = GetFormatCall(rule);
                     /*
 				   если начало перестраиваемой группы указывает 
 				   в середину другой группы Х, тогда начало надо сдвинуть на начало
@@ -193,7 +192,8 @@ int CFormatCaller::main_analyse()
         get_full_sentence(strMsg1);
         strMsg += strMsg1;
         strMsg += "\n Syntax rule ";
-        strMsg += FormatCall.m_name;
+        if (i < m_vectorRulesNumbers.size())
+            strMsg += GetFormatCall(m_vectorRulesNumbers[i]).m_name;
         GetOpt()->OutputErrorString(strMsg);
     }
 
@@ -231,8 +231,7 @@ bool CFormatCaller::create_groups_from_termin(const SFoundTermin& FoundTermin)
         int RuleNo = GetRuleByGroupTypeForThesaurus(group.m_GroupType);
         if (RuleNo != -1)
         {
-            CFormatCall& FormatCall = (*FormatCalls.find(RuleNo)).second;
-            CFormatCall* pFormatCall = &FormatCall;
+            const CFormatCall* pFormatCall = &GetFormatCall(RuleNo);
             CGroup Gr;
             Gr.m_iFirstWord = save_first_word;
             bGoodGroup = try_and_step_forward(pFormatCall, Gr, -1);
