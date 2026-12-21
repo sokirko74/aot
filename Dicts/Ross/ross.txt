@@ -82342,6 +82342,48 @@ SF3     = 1  ANIM
           2  COLLEC
 ENG     =  show_off 1
 ============
+TITLE        = хватать
+SENSE       = 1
+AUTHOR       = user
+TIME_CREATE       = 21/12/26 12:0:0
+EXM     =  мне не хватает денег
+           средств на приобретение техники не хватает
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ_безл
+VAL     =  SUB , A1 , C
+           CONTEN , A2 , C
+           RESTR , A3 , C
+GF1     = 1  к_доп : Д
+          2  к_доп : у+Р
+SF1     = 1  ANIM
+GF2     = 1  к_доп : Р
+SF2     = 1  THINGN
+          2  ANIM
+GF3     = 1  к_доп : для+Р
+          2  ПРИД_ПР : чтобы+инф
+ENG     =  have_enough 1
+============
+TITLE        = хватить
+SENSE       = 1
+AUTHOR       = user
+TIME_CREATE       = 21/12/26 12:0:0
+EXM     =  денег хватило на месяц
+           у него не хватило сил
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ_безл
+VAL     =  SUB , A1 , C
+           CONTEN , A2 , C
+           RESTR , A3 , C
+GF1     = 1  к_доп : Д
+          2  к_доп : у+Р
+SF1     = 1  ANIM
+GF2     = 1  к_доп : Р
+SF2     = 1  THINGN
+          2  ANIM
+GF3     = 1  к_доп : для+Р
+          2  ПРИД_ПР : чтобы+инф
+ENG     =  have_enough 1
+============
 TITLE        = хитрый
 SENSE       = 1
 REDACT       = af

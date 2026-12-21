@@ -2212,5 +2212,154 @@
                 }
             ]
         }
+    },
+    {
+        "input": "Мне не хватает денег.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "МНЕ",
+                            "lemma": "Я",
+                            "inner_morph": "МС 1л,дт,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС 1л,дт,ед,",
+                    "interps": [
+                        " +  ROSS: я 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ХВАТАЕТ",
+                            "lemma": "ХВАТАТЬ",
+                            "inner_morph": "Г безл,нс,нст,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г безл,нс,нст,",
+                    "interps": [
+                        " +  ROSS: хватать 1"
+                    ],
+                    "node_str": "ХВАТАЕТ (НЕ)"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДЕНЕГ",
+                            "lemma": "ДЕНЬГИ",
+                            "inner_morph": "С но,рд,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,рд,мн,",
+                    "interps": [
+                        " +  RML_THES_FIN: 103021 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ХВАТАЕТ (НЕ)",
+                    "target": "МНЕ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ХВАТАЕТ (НЕ)",
+                    "target": "ДЕНЕГ",
+                    "syntax_rel": "к_доп"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Цена достигает 42 рублей.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ЦЕНА",
+                            "lemma": "ЦЕНА",
+                            "inner_morph": "С но,жр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,жр,им,ед,",
+                    "interps": [
+                        " +  ROSS: цена 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДОСТИГАЕТ",
+                            "lemma": "ДОСТИГАТЬ",
+                            "inner_morph": "Г дст,пе,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,нс,3л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: достигать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "42",
+                            "lemma": "42",
+                            "inner_morph": "ЧИСЛ мр,рд,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "ЧИСЛ мр,рд,",
+                    "interps": []
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РУБЛЕЙ",
+                            "lemma": "РУБЛЬ",
+                            "inner_morph": "С но,мр,рд,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С мр,рд,мн,",
+                    "interps": [
+                        " +  RML_THES_FIN: @ModelId16 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ДОСТИГАЕТ",
+                    "target": "ЦЕНА",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "TRG-PNT",
+                    "source": "ДОСТИГАЕТ",
+                    "target": "РУБЛЕЙ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "QUANTIT",
+                    "source": "РУБЛЕЙ",
+                    "target": "42",
+                    "syntax_rel": "ЧИСЛ_СУЩ"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

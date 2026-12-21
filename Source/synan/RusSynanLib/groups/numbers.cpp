@@ -550,11 +550,14 @@ bool CRusFormatCaller::gleiche_for_plural_numbers(int i_noun, int i_number, uint
 
         if (word.back() == '2' || word.back() == '3' || word.back() == '4')
         {
-            // "2 мальчика"
+            // "2 мальчика" (рд,ед: им,вн); "42 долларов" (рд,мн) is "сорока двух долларов": рд (вн for animates)
             uint64_t cases = 0;
             if (noun_grammems & _QM(rGenitiv))
             {
-                cases |= _QM(rAccusativ) | _QM(rNominativ);
+                if (noun_grammems & _QM(rSingular))
+                    cases |= _QM(rAccusativ) | _QM(rNominativ);
+                if (noun_grammems & _QM(rPlural))
+                    cases |= noun_grammems & (_QM(rGenitiv) | _QM(rAccusativ));
             }
             else
             {
