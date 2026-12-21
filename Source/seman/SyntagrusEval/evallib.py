@@ -25,6 +25,19 @@ def align(sys_tokens, gold_tokens):
     m = {}
     for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
         for k in range(blk.size): m[blk.a + k] = blk.b + k
+    # several system tokens for one gold token: "1", ",", "3" of AOT for "1,3" of SynTagRus
+    used = set(m.values())
+    for i in range(len(a)):
+        if i in m: continue
+        for j in range(len(b)):
+            if j in used or not b[j].startswith(a[i]): continue
+            k, cat = i, ""
+            while k < len(a) and k not in m and len(cat) < len(b[j]):
+                cat += a[k]; k += 1
+            if cat == b[j] and k - i > 1:
+                for x in range(i, k): m[x] = j
+                used.add(j)
+                break
     return m
 
 def gold_edges(g):
