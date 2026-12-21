@@ -65623,6 +65623,19 @@ LF      =  Magn : тесный
            LiquOper1 : разрывать
 ENG     =  communication 2
 ============
+TITLE        = связь
+SENSE       = 2
+AUTHOR       = user
+TIME_CREATE       = 21/12/26 12:0:0
+EXM     =  министерство транспорта и связи
+           сотовая связь
+           качество связи остается низким
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  EMPL
+          2  DEV
+ENG     =  communication 2
+============
 TITLE        = сглаживать
 SENSE       = 1
 TIME_CREATE       = 26/1/1 13:11:6

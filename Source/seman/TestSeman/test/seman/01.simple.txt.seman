@@ -1832,5 +1832,135 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Министерство транспорта и связи России работает.",
+        "comments": "// связь 2 (отрасль) без валентностей: \"России\" берет BELNG министерства, а не факультативный BELNG заглушки у \"связи\"",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "МИНИСТЕРСТВО",
+                            "lemma": "МИНИСТЕРСТВО",
+                            "inner_morph": "С но,ср,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,ср,им,ед,",
+                    "interps": [
+                        " +  ROSS: министерство 1",
+                        " -  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ТРАНСПОРТА",
+                            "lemma": "ТРАНСПОРТ",
+                            "inner_morph": "С но,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,мр,рд,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "И",
+                            "lemma": "И",
+                            "inner_morph": "СОЮЗ "
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "СОЮЗ но,рд,ед,",
+                    "interps": [
+                        " +  RusOborots: и 1"
+                    ],
+                    "node_str": "MUA: И"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СВЯЗИ",
+                            "lemma": "СВЯЗЬ",
+                            "inner_morph": "С но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,жр,рд,ед,",
+                    "interps": [
+                        " -  ROSS: связь 1",
+                        " +  ROSS: связь 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РОССИИ",
+                            "lemma": "РОССИЯ",
+                            "inner_morph": "С дфст,лок,но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С дфст,лок,но,жр,рд,ед,",
+                    "interps": [
+                        " +  RML_THES_LOC: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РАБОТАЕТ",
+                            "lemma": "РАБОТАТЬ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "Г дст,нп,нс,3л,нст,ед,",
+                    "interps": [
+                        " -  ROSS: работать 1",
+                        " +  ROSS: работать 2",
+                        " -  ROSS: работать 3"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "",
+                    "source": "MUA: И",
+                    "target": "ТРАНСПОРТА",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "",
+                    "source": "MUA: И",
+                    "target": "СВЯЗИ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "BELNG",
+                    "source": "РОССИИ",
+                    "target": "МИНИСТЕРСТВО",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "AGENT",
+                    "source": "РАБОТАЕТ",
+                    "target": "МИНИСТЕРСТВО",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "SPHERE",
+                    "source": "МИНИСТЕРСТВО",
+                    "target": "MUA: И",
+                    "syntax_rel": "к_доп"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]
