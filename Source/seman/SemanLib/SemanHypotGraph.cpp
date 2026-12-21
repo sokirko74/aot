@@ -204,6 +204,25 @@ bool CRusSemStructure::InitValsRussian(long NodeNo)
     FindAbstractAdditionArticle(Ross, m_Nodes[NodeNo], Articles, IsClauseSyntaxRoot,
                                 m_Clauses[m_Nodes[NodeNo].m_ClauseNo].m_ClauseType);
 
+    // a time node ("в 1926 году", "в 90-х годах") does not take a place from an addition article (+СУЩ: "недвижимость
+    // в Москве"): "В 1926 году в Ереване начались радиопередачи" was LOK ГОДУ -> ЕРЕВАНЕ
+    if (m_Nodes[NodeNo].IsTimeRossNode() || HasSemFet(m_Nodes[NodeNo], "TIME"))
+    {
+        const std::vector<CAbstractArticle>& AbstractArticles = *m_pData->GetAbstractArticles(Ross);
+        for (size_t k = 0; k < Articles.size();)
+        {
+            const CAbstractArticle& A = AbstractArticles[Articles[k]];
+            bool bOnlyLok = !A.m_Vals.empty();
+            for (const auto& V : A.m_Vals)
+                if (V.m_RelationStr != "LOK")
+                    bOnlyLok = false;
+            if (bOnlyLok)
+                Articles.erase(Articles.begin() + k);
+            else
+                k++;
+        }
+    }
+
     // a noun whose article has no valencies (most of the thesaurus articles: "книги брата", "доллары США")
     // takes the valencies of the plug article (+СУЩЕСТВ_одуш, +СУЩЕСТВ_неодуш), as a word without any article
     if (m_Nodes[NodeNo].m_Vals.empty() && m_Nodes[NodeNo].m_MainWordNo != -1 && HasRichPOS(NodeNo, NOUN) &&

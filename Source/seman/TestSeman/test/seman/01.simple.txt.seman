@@ -1544,5 +1544,113 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "В 1926 году в Ереване начались радиопередачи.",
+        "comments": "// узел времени не берет LOK из дополнительной статьи +СУЩ",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "1926",
+                            "lemma": "1926",
+                            "inner_morph": "ЧИСЛ-П но,од,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "ЧИСЛ-П но,од,мр,пр,ед,",
+                    "interps": [
+                        " + TimeRoss: 1999_год1 (ItemNo=2)"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ГОДУ",
+                            "lemma": "ГОД",
+                            "inner_morph": "С 2,но,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С 2,но,мр,пр,ед,",
+                    "interps": [
+                        " + TimeRoss: 1999_год1 (ItemNo=3) (m_PrepNoInArticle=6)",
+                        " +  TimeRoss: год 1"
+                    ],
+                    "preposition": "В"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЕРЕВАНЕ",
+                            "lemma": "ЕРЕВАН",
+                            "inner_morph": "С дфст,лок,но,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С дфст,лок,но,мр,пр,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ],
+                    "preposition": "в"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "НАЧАЛИСЬ",
+                            "lemma": "НАЧАТЬСЯ",
+                            "inner_morph": "Г дст,нп,св,прш,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "Г дст,нп,св,прш,мн,",
+                    "interps": [
+                        " +  ROSS: начинаться 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РАДИОПЕРЕДАЧИ",
+                            "lemma": "РАДИОПЕРЕДАЧА",
+                            "inner_morph": "С но,жр,им,мн,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,жр,им,мн,",
+                    "interps": [
+                        " +  ROSS: радиопередача 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "НАЧАЛИСЬ",
+                    "target": "РАДИОПЕРЕДАЧИ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "LOK",
+                    "source": "НАЧАЛИСЬ",
+                    "target": "ЕРЕВАНЕ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "TIME",
+                    "source": "НАЧАЛИСЬ",
+                    "target": "ГОДУ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ГОДУ",
+                    "target": "1926",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]
