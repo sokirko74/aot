@@ -505,6 +505,8 @@ public:
        по словарным статьям
     */
     bool m_bLastTry;
+    // the nodes of the clause whose grammems contradict RESTR of their dictionary interpretation
+    long m_GramRestrViolations = 0;
     // сингнал о том, что пользователь хочет остановить весь процесс
     bool m_bShouldBeStopped;
 

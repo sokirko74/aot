@@ -1274,5 +1274,70 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Заслуга диаспоры велика.",
+        "comments": "// нарушение RESTR (у \"заслуга\" RESTR = мн) - штраф GramRestrViolationsCount, а не пустая клауза",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ЗАСЛУГА",
+                            "lemma": "ЗАСЛУГА",
+                            "inner_morph": "С но,жр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,жр,им,ед,",
+                    "interps": [
+                        " +  ROSS: заслуга 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДИАСПОРЫ",
+                            "lemma": "ДИАСПОРА",
+                            "inner_morph": "С но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,жр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВЕЛИКА",
+                            "lemma": "БОЛЬШОЙ",
+                            "inner_morph": "КР_ПРИЛ кач,но,од,нст,жр,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "КР_ПРИЛ кач,но,од,нст,жр,ед,",
+                    "interps": [
+                        " +  ROSS: большой 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "BELNG",
+                    "source": "ЗАСЛУГА",
+                    "target": "ДИАСПОРЫ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ЗАСЛУГА",
+                    "target": "ВЕЛИКА",
+                    "syntax_rel": "подл"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

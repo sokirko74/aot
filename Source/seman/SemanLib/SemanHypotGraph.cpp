@@ -404,18 +404,19 @@ bool CRusSemStructure::ApplyGramRestr(size_t ClauseNo)
 
                     if ((m_Nodes[i].m_Words[m_Nodes[i].m_MainWordNo].GetTypeGrammems() & GrammemsSet[0]) ==
                         GrammemsSet[0])
-                        return true;
+                        continue;
+
+                    // ни один анкод не подходит к текущей словарной интерпретации; the gramcodes are not deleted, the
+                    // last try (m_bLastTry) analyses the clause with them ("Это заслуга диаспоры" with заслуга RESTR=мн
+                    // had no gramcodes and no relations at all)
+                    if (OldGrammems > 0) // у союзов нет граммем
+                        if ((OldGrammems & GrammemsSet[0]) == 0)
+                            return false;
 
                     // если внешние граммемы и внутренние различаются, тогда в грамкодах  хранятся внутренние граммемы,
                     // которые менять бессмысленно, поскольку везде в программе используются внешние
                     if (m_Nodes[i].m_Words[m_Nodes[i].m_MainWordNo].GetAllGrammems() == m_Nodes[i].GetGrammems())
                         DeleteAllGramCodesWithoutTheGrammems(m_Nodes[i], GrammemsSet[0]);
-
-                    // ни один анкод не подходит к текущей словарной интерпретации
-
-                    if (OldGrammems > 0) // у союзов нет граммем
-                        if ((m_Nodes[i].GetGrammems() & GrammemsSet[0]) == 0)
-                            return false;
                 };
 
     return true;
@@ -756,13 +757,11 @@ bool CRusSemStructure::BuildHypotRelationsGraph(size_t ClauseNo)
         try
         {
 
-            bool Result = ApplyGramRestr(ClauseNo);
+            // a violation of RESTR is a penalty, not a failure: "заслуга" has only RESTR=мн, "Это заслуга диаспоры" had
+            // no relations at all; with two senses (власть 1 ед, власть 2 мн) the penalty chooses the sense
+            m_GramRestrViolations = ApplyGramRestr(ClauseNo) ? 0 : 1;
             if (!m_bLastTry)
             {
-                if (!Result)
-                {
-                    return false;
-                }
                 if (!FindComparWithNoActantAndCheck(ClauseNo))
                 {
                     return false;

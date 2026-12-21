@@ -413,7 +413,7 @@ CLexVariant CRusSemStructure::BuildTheVariant(long ClauseNo)
                                     V.m_BestValue.GetSingleWeight(ConnectedComponentsCount) + 1);
 
         V.m_BestValue.SetWeight(LexFunctsCount, CountLexFunctsInOneClause(ClauseNo));
-        V.m_BestValue.SetWeight(GramRestrViolationsCount, 0);
+        V.m_BestValue.SetWeight(GramRestrViolationsCount, m_GramRestrViolations);
         return V;
     }
     catch (...)
