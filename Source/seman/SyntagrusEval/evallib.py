@@ -92,18 +92,19 @@ def score(pairs_per_sent, golds):
     return {"relations": n_sys, "gold": n_gold, "P": p, "R": r, "F1": 2 * p * r / (p + r), "directed_P": tp_d / n_sys}
 
 def node_token_set(nd, syn_words, m, spans):
-    # an analytical form is one word of seman ("БЫЛИ-НАМЕЧЕНЫ") with the number of the first syntax word
+    # an analytical form is one word of seman ("БЫЛИ-НАМЕЧЕНЫ", "БЫЛ-ДОЛЖЕН") with the number of one of its syntax
+    # words; the parts can go in any order in the text ("должен был"), each part is the nearest syntax word
     out = set()
     for w in nd["words"]:
         no = w["syn_word_no"]
         parts = w["word"].split("-")
         nos = [no]
         if len(parts) > 1 and 0 <= no < len(syn_words) and syn_words[no].upper() != w["word"]:
-            k = no + 1
-            while k < len(syn_words) and len(nos) < len(parts):
-                if syn_words[k].upper() == parts[len(nos)]:
-                    nos.append(k)
-                k += 1
+            for part in parts:
+                cands = [k for k in range(max(0, no - 4), min(len(syn_words), no + 5))
+                         if syn_words[k].upper().replace("Ё", "Е") == part.replace("Ё", "Е") and k not in nos]
+                if cands:
+                    nos.append(min(cands, key=lambda k: abs(k - no)))
         out |= token_sets(nos, m, spans)
     return out
 

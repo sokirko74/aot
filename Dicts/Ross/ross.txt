@@ -77745,6 +77745,22 @@ LF      =  Oper2 : подвергаться
            LiquFunc0 : отвести
 ENG     =  threat 1
 ============
+TITLE        = удаваться
+SENSE       = 1
+AUTHOR       = user
+TIME_CREATE       = 21/12/26 12:0:0
+EXM     =  армянскому народу удавалось поддерживать культуру
+           нам удается работать
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ_безл
+VAL     =  SUB , A1 , C
+           CONTEN , A2 , C
+GF1     = 1  к_доп : Д
+SF1     = 1  ANIM
+GF2     = 1  подл : инф
+          2  подл : И
+ENG     =  manage 2
+============
 TITLE        = удаление
 SENSE       = 1
 TIME_CREATE       = 26/1/1 13:11:11
@@ -77820,6 +77836,22 @@ SF3     = 1  LOK
           2  THINGN
 SF4     = 1  THINGN
 ENG     =  strike 2
+============
+TITLE        = удаться
+SENSE       = 1
+AUTHOR       = user
+TIME_CREATE       = 21/12/26 12:0:0
+EXM     =  ему удалось уйти
+           ему удалось многое
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ_безл
+VAL     =  SUB , A1 , C
+           CONTEN , A2 , C
+GF1     = 1  к_доп : Д
+SF1     = 1  ANIM
+GF2     = 1  подл : инф
+          2  подл : И
+ENG     =  manage 2
 ============
 TITLE        = удачно
 SENSE       = 1

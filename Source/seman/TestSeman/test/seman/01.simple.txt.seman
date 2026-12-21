@@ -2134,5 +2134,83 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Ему удалось уйти.",
+        "comments": "// статья РОСС удаться: SUB на дательный, CONTEN на подл : инф",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ЕМУ",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,дт,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС од,3л,мр,дт,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УДАЛОСЬ",
+                            "lemma": "УДАТЬСЯ",
+                            "inner_morph": "Г дст,нп,св,прш,ср,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,св,прш,ср,ед,",
+                    "interps": [
+                        " +  ROSS: удаться 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УЙТИ",
+                            "lemma": "УЙТИ",
+                            "inner_morph": "ИНФИНИТИВ дст,нп,св,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "ИНФИНИТИВ дст,нп,св,",
+                    "interps": [
+                        " +  ROSS: уходить 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "УДАЛОСЬ",
+                    "target": "ЕМУ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "УДАЛОСЬ",
+                    "target": "УЙТИ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "SUB",
+                    "source": "УЙТИ",
+                    "target": "ЕМУ",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": [
+                {
+                    "name": "SUB",
+                    "source": "УЙТИ",
+                    "target": "ЕМУ",
+                    "syntax_rel": ""
+                }
+            ]
+        }
     }
 ]
