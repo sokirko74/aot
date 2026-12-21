@@ -795,6 +795,7 @@
                     "index": 2,
                     "morph": "С но,жр,вн,мн,",
                     "interps": [
+                        " -  ROSS: книга 1",
                         " +  RML_THES_OMNI: @ModelId3 1"
                     ]
                 },
@@ -1478,7 +1479,8 @@
                     "index": 3,
                     "morph": "С но,жр,им,ед,",
                     "interps": [
-                        " +  RML_THES_OMNI: @ModelId3 1"
+                        " +  ROSS: книга 1",
+                        " -  RML_THES_OMNI: @ModelId3 1"
                     ]
                 },
                 {
@@ -2357,6 +2359,114 @@
                     "source": "РУБЛЕЙ",
                     "target": "42",
                     "syntax_rel": "ЧИСЛ_СУЩ"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Он читал книги на армянском языке.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЧИТАЛ",
+                            "lemma": "ЧИТАТЬ",
+                            "inner_morph": "Г дст,пе,нс,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,нс,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: читать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КНИГИ",
+                            "lemma": "КНИГА",
+                            "inner_morph": "С но,жр,вн,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,жр,вн,мн,",
+                    "interps": [
+                        " +  ROSS: книга 1",
+                        " -  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "АРМЯНСКОМ",
+                            "lemma": "АРМЯНСКИЙ",
+                            "inner_morph": "П но,од,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "П но,мр,пр,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId4 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЯЗЫКЕ",
+                            "lemma": "ЯЗЫК",
+                            "inner_morph": "С но,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,мр,пр,ед,",
+                    "interps": [
+                        " -  ROSS: язык 1",
+                        " +  ROSS: язык 2"
+                    ],
+                    "preposition": "на"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "AGENT",
+                    "source": "ЧИТАЛ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "ЧИТАЛ",
+                    "target": "КНИГИ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "RESTR",
+                    "source": "КНИГИ",
+                    "target": "ЯЗЫКЕ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ЯЗЫКЕ",
+                    "target": "АРМЯНСКОМ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
                 }
             ],
             "aux_relations": []

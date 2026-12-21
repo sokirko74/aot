@@ -24349,6 +24349,19 @@ SF1     = 1  ABSTR
           2  INTEL
 ENG     =  key 2
 ============
+TITLE        = книга
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 21/12/26 12:0:0
+EXM     =  книги на армянском языке
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  RESTR , A1 , C
+GF1     = 1  к_доп : на+П
+LEX1    =  язык
+ENG     =  book
+============
 TITLE        = кодекс
 SENSE       = 1
 REDACT       = alex
@@ -52615,6 +52628,7 @@ GF      = 1  СУЩ:ИГ
 SF      = 1  LEGISL
 VAL     =  BELNG , C , A1
            CONTEN , A2 , C
+           SPHERE , A3 , C
 GF1     = 1  к_доп : Р
           2  с_опр : ПРИТ_МЕСТМ
 SF1     = 1  ANIM
@@ -52622,6 +52636,9 @@ GF2     = 1  к_доп : на+В
           2  к_доп : Р
           3  п_доп : инф
 SF2     = 1  SITUAT
+GF3     = 1  к_доп : в+П
+LEX3    =  область
+           сфера
 LF      =  Oper1 : иметь
 ENG     =  right 2
 ============
@@ -53502,6 +53519,21 @@ GF2     = 1  п_доп : В
 SF2     = 1  SITUAT
 AUX     =  SUB ( A1 , A2 )
 ENG     =  undertake 1
+============
+TITLE        = предприятие
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 21/12/26 12:0:0
+EXM     =  предприятия в сфере ИТ
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  ORG
+VAL     =  SPHERE , A1 , C
+GF1     = 1  к_доп : в+П
+LEX1    =  сфера
+           область
+           отрасль
+ENG     =  enterprise
 ============
 TITLE        = председательство
 SENSE       = 1
