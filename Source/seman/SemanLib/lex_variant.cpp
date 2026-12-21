@@ -1255,6 +1255,22 @@ void CRusSemStructure::CreateSemNodesBySynttaxRelations()
     };
 }
 
+// "красивые и умные дети": synan links the noun to the first conjoined adjective (the main word of ОДНОР_ПРИЛ),
+// so this adjective has two incoming relations (ПРИЛ_СУЩ and ОДНОР_ПРИЛ), and ApplySynStr deletes both;
+// the relations of the whole coordination go to its coordination node
+void CRusSemStructure::MoveSynRelationsToAdjCoordination()
+{
+    for (const auto& coord : std::vector<CSynRelation>(m_SynRelations))
+    {
+        if (coord.m_SynRelName != "ОДНОР_ПРИЛ")
+            continue;
+        for (auto& r : m_SynRelations)
+            if (r.m_TargetNodeNo == coord.m_TargetNodeNo && r.m_SourceNodeNo != coord.m_SourceNodeNo &&
+                r.m_SynRelName != "ОДНОР_ПРИЛ")
+                r.m_TargetNodeNo = coord.m_SourceNodeNo;
+    }
+}
+
 void CRusSemStructure::CreateSimilarInfinitives()
 {
     for (size_t i = 0; i < m_Nodes.size(); i++)
@@ -1298,6 +1314,7 @@ void CRusSemStructure::BuildSemNodesBySyntax()
     m_DopRelations.clear();
 
     CreateSemNodesBySynttaxRelations();
+    MoveSynRelationsToAdjCoordination();
 
     for (size_t i = 0; i < m_Nodes.size(); i++)
         CreateVerbAnalyticalForm(i);

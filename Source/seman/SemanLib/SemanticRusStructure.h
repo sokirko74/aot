@@ -473,6 +473,7 @@ class CRusSemStructure : public CSemanticStructure, public CMyTimeSpanHolder, pu
 
     CSemOptions m_UserOpts;
     void CreateSemNodesBySynttaxRelations();
+    void MoveSynRelationsToAdjCoordination();
     void CreateSimilarInfinitives();
     std::vector<CTimeNodeHypot> BuildTimeHypots(long node_no) const;
     void CreateOneTimeNode(const CTimeNodeHypot& h);

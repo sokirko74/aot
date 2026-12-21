@@ -407,5 +407,111 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Красивые и умные дети играют.",
+        "comments": "// ДЕТИ -> MUA однородных прилагательных (ПРИЛ_СУЩ к первому из них)",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "КРАСИВЫЕ",
+                            "lemma": "КРАСИВЫЙ",
+                            "inner_morph": "П кач,но,од,им,мн,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "П кач,но,од,им,мн,",
+                    "interps": [
+                        " +  ROSS: красивый 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "И",
+                            "lemma": "И",
+                            "inner_morph": "СОЮЗ "
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "СОЮЗ кач,но,од,им,мн,",
+                    "interps": [
+                        " +  RusOborots: и 1"
+                    ],
+                    "node_str": "MUA: И"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УМНЫЕ",
+                            "lemma": "УМНЫЙ",
+                            "inner_morph": "П кач,но,од,им,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "П кач,но,од,им,мн,",
+                    "interps": [
+                        " +  ROSS: умный 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДЕТИ",
+                            "lemma": "РЕБЕНОК",
+                            "inner_morph": "С од,мр,им,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С од,мр,им,мн,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ИГРАЮТ",
+                            "lemma": "ИГРАТЬ",
+                            "inner_morph": "Г дст,пе,нс,3л,нст,мн,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "Г дст,пе,нс,3л,нст,мн,",
+                    "interps": [
+                        " +  ROSS: играть 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "ACT",
+                    "source": "ИГРАЮТ",
+                    "target": "ДЕТИ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "",
+                    "source": "MUA: И",
+                    "target": "КРАСИВЫЕ",
+                    "syntax_rel": "ОДНОР_ПРИЛ"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ДЕТИ",
+                    "target": "MUA: И",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "",
+                    "source": "MUA: И",
+                    "target": "УМНЫЕ",
+                    "syntax_rel": "ОДНОР_ПРИЛ"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]
