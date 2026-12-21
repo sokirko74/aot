@@ -250,11 +250,11 @@ void CEngSemStructure::ApplyModalVerbTenseRule()
             //
             std::vector<long> outRels;
             GetOutcomingRelations(iEngNode, outRels);
-            for (int i = 0; i < outRels.size(); i++)
+            for (const auto& outRel : outRels)
             {
-                if (IsSubj(m_Relations[outRels[i]]))
+                if (IsSubj(m_Relations[outRel]))
                 {
-                    int iSubj = outRels[i];
+                    int iSubj = outRel;
                     m_Relations[iSubj].m_SourceNodeNo = iBeNode; // be->subj
                     m_Relations[iSubj].m_bInterpreted = true;
 
@@ -290,16 +290,16 @@ void CEngSemStructure::ApplyModalVerbTenseRule()
 
             std::vector<long> outRels;
             GetOutcomingRelations(iEngNode, outRels);
-            for (int i = 0; i < outRels.size(); i++)
+            for (const auto& outRel : outRels)
             {
-                if (m_Relations[outRels[i]].m_Valency.m_LeafId != 2)
+                if (m_Relations[outRel].m_Valency.m_LeafId != 2)
                     continue;
-                m_Relations[outRels[i]].m_bInterpreted = true;
-                m_Relations[outRels[i]].m_Valency.m_RossHolder = GetRossHolder(newNode.GetType());
-                m_Relations[outRels[i]].m_Valency.m_UnitNo = newNode.GetUnitNo();
-                m_Relations[outRels[i]].m_Valency.m_LeafId = 2;
-                m_Relations[outRels[i]].m_Pattern = newNode.m_Patterns[iObjPattern];
-                m_Relations[outRels[i]].m_SynReal.m_Cortege = newNode.m_Patterns[iObjPattern].GetGramCorteges()[0];
+                m_Relations[outRel].m_bInterpreted = true;
+                m_Relations[outRel].m_Valency.m_RossHolder = GetRossHolder(newNode.GetType());
+                m_Relations[outRel].m_Valency.m_UnitNo = newNode.GetUnitNo();
+                m_Relations[outRel].m_Valency.m_LeafId = 2;
+                m_Relations[outRel].m_Pattern = newNode.m_Patterns[iObjPattern];
+                m_Relations[outRel].m_SynReal.m_Cortege = newNode.m_Patterns[iObjPattern].GetGramCorteges()[0];
             }
         }
 
@@ -319,9 +319,9 @@ void CEngSemStructure::ApplyModalVerbTenseRule()
 		*/
         std::vector<long> rels;
         GetOutcomingRelations(iEngNode, rels);
-        for (int i = 0; i < rels.size(); i++)
+        for (const auto& rel : rels)
         {
-            CEngSemRelation& R = m_Relations[rels[i]];
+            CEngSemRelation& R = m_Relations[rel];
             if (R.m_bReverseRel)
                 continue;
             if (R.m_Valency.m_LeafId == 2)
@@ -408,11 +408,11 @@ bool CEngSemStructure::HasBeVerb(long NodeNo) const
 {
     std::vector<long> outRels;
     GetRelations(NodeNo, outRels);
-    for (int i = 0; i < outRels.size(); i++)
+    for (const auto& outRel : outRels)
     {
-        if (m_Nodes[m_Relations[outRels[i]].m_SourceNodeNo].GetPos() == eVBE)
+        if (m_Nodes[m_Relations[outRel].m_SourceNodeNo].GetPos() == eVBE)
             return true;
-        if (m_Nodes[m_Relations[outRels[i]].m_TargetNodeNo].GetPos() == eVBE)
+        if (m_Nodes[m_Relations[outRel].m_TargetNodeNo].GetPos() == eVBE)
             return true;
     };
     return false;
@@ -520,9 +520,9 @@ void CEngSemStructure::BuildAuxiliaryVerbs()
         // выходящим из главного глагола, поскольку
         // главный глагол может возникуть из правил (например, ApplyPredicativeRule)
         // и тогда группы времени будут зависеть от предикатива, а не от главного глагола (to be)
-        for (int i = 0; i < m_Relations.size(); i++)
+        for (auto& relation : m_Relations)
         {
-            const CEngSemNode& node = m_Nodes[m_Relations[i].m_TargetNodeNo];
+            const CEngSemNode& node = m_Nodes[relation.m_TargetNodeNo];
             if (node.m_ClauseNo != m_Nodes[AuxNodeNo].m_ClauseNo)
                 continue;
 
@@ -531,10 +531,10 @@ void CEngSemStructure::BuildAuxiliaryVerbs()
                 GetRossHolder(node.GetType())->GetSimpleFieldItemsFromArticle(node.GetUnitNo(), "POS", 0, 0, Positions);
             if (_find(Positions, "HAV"))
             {
-                m_Relations[i].m_SourceNodeNo = AuxNodeNo;
+                relation.m_SourceNodeNo = AuxNodeNo;
                 // указываем противоположное направление
                 // поскольку связь явялется реверсивной
-                m_Relations[i].m_Position = "<<";
+                relation.m_Position = "<<";
             }
         }
 
@@ -566,9 +566,9 @@ EngVerbTenseEnum CEngSemStructure::handle_AVREM_field(long RelNodeNo, bool bEngS
 
     std::vector<long> rels;
     Str.GetOutcomingRelations(RelNodeNo, rels);
-    for (int i = 0; i < rels.size(); i++)
+    for (const auto& rel_ : rels)
     {
-        const CSemRelation* rel = Str.GetRelation(rels[i]);
+        const CSemRelation* rel = Str.GetRelation(rel_);
         const CSemNode& node = Str.GetNode(rel->m_TargetNodeNo);
         if (node.GetType() == NoneRoss)
             continue;
@@ -584,14 +584,14 @@ EngVerbTenseEnum CEngSemStructure::handle_AVREM_field(long RelNodeNo, bool bEngS
         GetRossHolder(type)->GetFieldValues("RUSETENSE", unit, vec);
         if (vec.size() == 0)
             continue;
-        for (long j = 0; j < vec.size(); j++)
+        for (const auto& vec_item : vec)
         {
-            if (vec[j].is_null(0))
+            if (vec_item.is_null(0))
                 continue;
-            if (vec[j].is_null(2))
+            if (vec_item.is_null(2))
                 continue;
-            std::string s0 = GetRoss(type)->GetDomItemStr(vec[j].GetItem(0));
-            std::string s2 = GetRoss(type)->GetDomItemStr(vec[j].GetItem(2));
+            std::string s0 = GetRoss(type)->GetDomItemStr(vec_item.GetItem(0));
+            std::string s2 = GetRoss(type)->GetDomItemStr(vec_item.GetItem(2));
             AVREM_values.push_back(std::make_pair(s0, s2));
         }
     }
@@ -608,10 +608,10 @@ EngVerbTenseEnum CEngSemStructure::handle_AVREM_field(long RelNodeNo, bool bEngS
         {
             if (!RusStr.GetNode(TimNodeNo).HasOneGrammem(rPastTense))
                 return zero_tn;
-            for (int j = 0; j < AVREM_values.size(); j++)
+            for (const auto& aVREM_value : AVREM_values)
             {
-                std::string s1 = AVREM_values[j].first;
-                std::string s2 = AVREM_values[j].second;
+                std::string s1 = aVREM_value.first;
+                std::string s2 = aVREM_value.second;
                 if (s1 == "прш" && s2 == "Simple")
                     return gerund_prf_tn;
             }
@@ -624,10 +624,10 @@ EngVerbTenseEnum CEngSemStructure::handle_AVREM_field(long RelNodeNo, bool bEngS
     std::string sv, nsv;
 
     std::string DefaultTense;
-    for (int j = 0; j < AVREM_values.size(); j++)
+    for (const auto& aVREM_value : AVREM_values)
     {
-        std::string s0 = AVREM_values[j].first;
-        std::string s2 = AVREM_values[j].second;
+        std::string s0 = aVREM_value.first;
+        std::string s2 = aVREM_value.second;
         if (s0 == "*")
         {
             DefaultTense = s2;
@@ -903,9 +903,9 @@ bool CEngSemStructure::CorrectTenseByDictConjFeatures(int iNode, CDictUnitInterp
 
     if (m_Nodes[iNode].m_NodeType == MNA)
     {
-        for (int i = 0; i < outRels.size(); i++)
+        for (const auto& outRel : outRels)
         {
-            CEngSemNode& engNode = m_Nodes[m_Relations[outRels[i]].m_TargetNodeNo];
+            CEngSemNode& engNode = m_Nodes[m_Relations[outRel].m_TargetNodeNo];
             if (engNode.m_MainWordNo == -1)
                 continue;
             engNode.m_Words[engNode.m_MainWordNo].SetTense(NewTense, "CorrectTenseByDictConjFeatures");

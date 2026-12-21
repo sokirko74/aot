@@ -42,22 +42,22 @@ std::string CEngSemStructure::HasParticularPrepInField(CStructDictHolder* pRossD
 
     pRossDoc->GetFieldValues("PREP", UnitNo, vectorCortege);
 
-    for (int i = 0; i < vectorCortege.size(); i++)
+    for (const auto& vectorCortege_item : vectorCortege)
     {
 
-        const CSignat& Signat = pRossDoc->GetRoss()->GetSignat(vectorCortege[i]);
+        const CSignat& Signat = pRossDoc->GetRoss()->GetSignat(vectorCortege_item);
         if (Signat.GetDomsWoDelims().size() != 3)
             return strPrep;
 
         long DomNo = Signat.GetDomsWoDelims()[0];
         if (pRossDoc->GetRoss()->m_Domens[DomNo].GetDomStr() == "D_1")
         {
-            std::string strPattern = pRossDoc->GetRoss()->GetDomItemStr(vectorCortege[i].GetItem(0));
+            std::string strPattern = pRossDoc->GetRoss()->GetDomItemStr(vectorCortege_item.GetItem(0));
             long PrepNo;
             if (RusStr.CheckGroupBeginAndCase(strPattern, iRusActant, PrepNo))
             {
 
-                dom_item_id_t prepItemNo = vectorCortege[i].GetItem(2);
+                dom_item_id_t prepItemNo = vectorCortege_item.GetItem(2);
                 if (!is_null(prepItemNo))
                     return pRossDoc->GetRoss()->GetDomItemStr(prepItemNo);
             }

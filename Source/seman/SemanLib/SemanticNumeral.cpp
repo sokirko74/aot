@@ -201,14 +201,14 @@ void ConvertOneRusNumeralsToArabic(CRusSemStructure& R, CRusSemNode& node)
             //еще могут быть просто ряды числительных, которые нельзя считать целым QUANTIT, например:
             // "один два"
             if (node.m_Words.size() > 1)
-                for (long i = 0; i < node.m_Words.size(); i++)
+                for (auto& word : node.m_Words)
                 {
-                    float Res = FindInTable(node.m_Words[i].m_Lemma);
+                    float Res = FindInTable(word.m_Lemma);
                     if (Res != -1)
                     {
-                        node.m_Words[i].SetWord(DoubleToStr(Res));
-                        node.m_Words[i].m_Lemma = "";
-                        node.m_Words[i].m_ParadigmId = UnknownParadigmId;
+                        word.SetWord(DoubleToStr(Res));
+                        word.m_Lemma = "";
+                        word.m_ParadigmId = UnknownParadigmId;
                     };
                 };
             return;

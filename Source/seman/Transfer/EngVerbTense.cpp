@@ -148,17 +148,17 @@ bool CEngSynthes::IsInfinitivePatternWithoutTo(long NodeNo) const
                 return true;
 
     // поиск межклаузных союзов, которые требуют инфинитива, например "in_order_to"
-    for (int i = 0; i < Rels.size(); i++)
+    for (const auto& rel : Rels)
     {
-        if (E.m_Relations[Rels[i]].m_SynReal.m_Conj.m_DictType != EngObor)
+        if (E.m_Relations[rel].m_SynReal.m_Conj.m_DictType != EngObor)
             continue;
 
-        if (E.m_Relations[Rels[i]].m_SynReal.m_Conj.m_UnitNo == ErrUnitNo)
+        if (E.m_Relations[rel].m_SynReal.m_Conj.m_UnitNo == ErrUnitNo)
             continue;
 
         CSemPattern P;
         // загружаем GFi из словаря оборотов
-        P.InitSemPattern(E.GetRossHolder(EngObor), E.m_Relations[Rels[i]].m_SynReal.m_Conj.m_UnitNo, 2, 0);
+        P.InitSemPattern(E.GetRossHolder(EngObor), E.m_Relations[rel].m_SynReal.m_Conj.m_UnitNo, 2, 0);
         P.LoadGramFromDict();
         if (!P.GetGramCorteges().empty())
             if (P.GetSynRelStr(0) == "inf")

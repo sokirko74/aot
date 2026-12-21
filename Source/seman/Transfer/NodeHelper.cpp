@@ -7,11 +7,11 @@ void NodeHelper::get_out_rels(int node, std::vector<long>& res) const
         return;
     std::vector<long> rels;
     E.GetOutcomingRelations(node, rels);
-    for (int i = 0; i < rels.size(); i++)
+    for (const auto& rel : rels)
     {
-        if (IsBetweenClause(rels[i]))
+        if (IsBetweenClause(rel))
             continue;
-        res.push_back(rels[i]);
+        res.push_back(rel);
     }
 }
 
@@ -22,12 +22,12 @@ int NodeHelper::get_in_clause_rel(int node)
     int res = -1;
     std::vector<long> rels;
     E.GetIncomingRelations(node, rels, false);
-    for (int i = 0; i < rels.size(); i++)
+    for (const auto& rel : rels)
     {
-        if (!IsBetweenClause(rels[i]))
+        if (!IsBetweenClause(rel))
             continue;
         //assert(res == -1);
-        res = rels[i];
+        res = rel;
     }
     return res;
 }
@@ -39,12 +39,12 @@ int NodeHelper::get_in_rel(int node)
     int res = -1;
     std::vector<long> rels;
     E.GetIncomingRelations(node, rels, false);
-    for (int i = 0; i < rels.size(); i++)
+    for (const auto& rel : rels)
     {
-        if (IsBetweenClause(rels[i]))
+        if (IsBetweenClause(rel))
             continue;
         assert(res == -1);
-        res = rels[i];
+        res = rel;
     }
     return res;
 }

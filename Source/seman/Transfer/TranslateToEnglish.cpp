@@ -14,11 +14,11 @@ void CEngSemStructure::CreateEngClauses()
 {
     m_Clauses.clear();
     long EngClauseCount = 0;
-    for (int i = 0; i < m_Nodes.size(); i++)
+    for (const auto& node : m_Nodes)
     {
-        assert(m_Nodes[i].m_ClauseNo != -1);
-        if (m_Nodes[i].m_ClauseNo + 1 > EngClauseCount)
-            EngClauseCount = m_Nodes[i].m_ClauseNo + 1;
+        assert(node.m_ClauseNo != -1);
+        if (node.m_ClauseNo + 1 > EngClauseCount)
+            EngClauseCount = node.m_ClauseNo + 1;
     }
     m_Clauses.resize(EngClauseCount);
     for (int i = 0; i < m_Clauses.size(); i++)
@@ -52,8 +52,10 @@ void CEngSemStructure::IndexSemFets()
         if (m_Nodes[NodeNo].m_NodeSemFets.empty() && (m_Nodes[NodeNo].RusNode != -1))
         {
             const CSemNode& N = RusStr.GetNode(m_Nodes[NodeNo].RusNode);
-            for (long i = 0; i < N.m_NodeSemFets.size(); i++)
-                P.m_ActantSemFets.push_back(GetSemFetStr(N.m_NodeSemFets[i]));
+            for (const auto& nodeSemFet : N.m_NodeSemFets)
+            {
+                P.m_ActantSemFets.push_back(GetSemFetStr(nodeSemFet));
+            }
             m_Nodes[NodeNo].m_NodeSemFets = GetIndexedSemFets(P, false, true);
         };
 
@@ -66,13 +68,13 @@ void CEngSemStructure::TranslateActants(int iEngNode, int iClause)
     std::vector<long> outRels;
     GetOutcomingRelations(iEngNode, outRels);
 
-    for (int i = 0; i < outRels.size(); i++)
+    for (const auto& outRel : outRels)
     {
-        CSemRelation& semRel = m_Relations[outRels[i]];
+        CSemRelation& semRel = m_Relations[outRel];
         if (m_Nodes[semRel.m_SourceNodeNo].m_ClauseNo != iClause)
             return;
 
-        TranslateOneActant(outRels[i], iEngNode);
+        TranslateOneActant(outRel, iEngNode);
 
         if (m_Nodes[semRel.m_TargetNodeNo].m_bReached)
             continue;
@@ -186,11 +188,11 @@ std::string CEngSemStructure::GetMorphologyOfNode(long NodeNo) const
     if (W.m_TenseHistory.size() > 1)
     {
         Result += "\nTense History\n";
-        for (int i = 0; i < W.m_TenseHistory.size(); i++)
+        for (const auto& tenseHistory_item : W.m_TenseHistory)
         {
-            Result += GetTenseString(W.m_TenseHistory[i].m_Tense);
+            Result += GetTenseString(tenseHistory_item.m_Tense);
             Result += "\t";
-            Result += W.m_TenseHistory[i].m_Maker;
+            Result += tenseHistory_item.m_Maker;
             Result += "\n";
         };
     };
@@ -216,19 +218,19 @@ void CEngSemStructure::AssertValidGraph()
     CSemanticStructure::AssertValidGraph();
 
     // проверка правильности всех WordNo
-    for (int i = 0; i < m_Nodes.size(); i++)
+    for (const auto& node : m_Nodes)
     {
-        int iMainWordNo = m_Nodes[i].m_MainWordNo;
+        int iMainWordNo = node.m_MainWordNo;
         if (iMainWordNo == -1)
             continue;
-        int iWordNo = m_Nodes[i].m_Words[iMainWordNo].m_WordNo;
+        int iWordNo = node.m_Words[iMainWordNo].m_WordNo;
         assert(iWordNo != -1);
     }
 
     // проверка всех ClauseNo
-    for (int i = 0; i < m_Nodes.size(); i++)
+    for (const auto& node : m_Nodes)
     {
-        assert((m_Nodes[i].m_ClauseNo != -1) && (m_Nodes[i].m_ClauseNo < m_Clauses.size()));
+        assert((node.m_ClauseNo != -1) && (node.m_ClauseNo < m_Clauses.size()));
     };
 };
 
@@ -245,9 +247,9 @@ void CEngSemStructure::SetPositionOfChildrenByGrammems(long NodeNo, uint64_t Gra
 {
     std::vector<long> outRels;
     GetOutcomingRelations(NodeNo, outRels);
-    for (int i = 0; i < outRels.size(); i++)
+    for (const auto& outRel : outRels)
     {
-        CSemRelation& semRel = m_Relations[outRels[i]];
+        CSemRelation& semRel = m_Relations[outRel];
         if (m_Nodes[semRel.m_TargetNodeNo].GetGrammemsRich() & Grammems)
         {
             semRel.m_Position = Position;
@@ -274,9 +276,9 @@ void CEngSemStructure::SetPositionsFromConj()
             {
                 std::vector<TCortege> Corteges;
                 GetRossHolder(EngObor)->GetFieldValues("POS", conj.m_UnitNo, Corteges, 1, 0);
-                for (long j = 0; j < Corteges.size(); j++)
+                for (const auto& cortege : Corteges)
                 {
-                    TCortege C = Corteges[j];
+                    TCortege C = cortege;
                     if (C.is_null(0) || C.is_null(1))
                         continue;
 
@@ -359,15 +361,15 @@ void CEngSemStructure::SetLongRelations()
 
         if ((ClauseRelNos.size() > 0) && (InnerRelNos.size() > 0))
         {
-            for (int i = 0; i < ClauseRelNos.size(); i++)
+            for (const auto& clauseRelNo : ClauseRelNos)
             {
-                m_Relations[ClauseRelNos[i]].m_Position = ">";
-                m_Relations[ClauseRelNos[i]].m_PosType = FromAlgorithmPosType;
+                m_Relations[clauseRelNo].m_Position = ">";
+                m_Relations[clauseRelNo].m_PosType = FromAlgorithmPosType;
             };
-            for (int i = 0; i < InnerRelNos.size(); i++)
+            for (const auto& innerRelNo : InnerRelNos)
             {
-                m_Relations[InnerRelNos[i]].m_Position = ">>";
-                m_Relations[InnerRelNos[i]].m_PosType = FromAlgorithmPosType;
+                m_Relations[innerRelNo].m_Position = ">>";
+                m_Relations[innerRelNo].m_PosType = FromAlgorithmPosType;
             };
         }
     };
@@ -459,10 +461,10 @@ bool CEngSemStructure::TranslateToEnglish()
         std::vector<long> Roots;
         RusStr.GetRoots(Roots);
 
-        for (int i = 0; i < Roots.size(); i++)
+        for (const auto& root : Roots)
         {
-            SetInterpreted(Roots[i]);
-            InterpretRusNodeAndItsChildren(mapRNodeToENode, Roots[i]);
+            SetInterpreted(root);
+            InterpretRusNodeAndItsChildren(mapRNodeToENode, root);
         }
         MoveDopRelationsBack(*this);
         FilLexFunctRel();
@@ -506,10 +508,10 @@ bool CEngSemStructure::TranslateToEnglish()
             Roots.clear();
             GetClauseRoots(ClauseNo, Roots);
 
-            for (long i = 0; i < Roots.size(); i++)
+            for (const auto& root : Roots)
             {
-                m_Nodes[Roots[i]].m_bReached = true;
-                TranslateActants(Roots[i], ClauseNo);
+                m_Nodes[root].m_bReached = true;
+                TranslateActants(root, ClauseNo);
             }
         }
     }
@@ -534,26 +536,34 @@ bool CEngSemStructure::TranslateToEnglish()
             AddLexFuncNode(i);
 
         GetAlgNodes(algNodes);
-        for (int j = 0; j < algNodes.size(); j++)
-            ApplyALG_AL1(algNodes[j]);
+        for (const auto& algNode : algNodes)
+        {
+            ApplyALG_AL1(algNode);
+        }
 
         for (int j = 0; j < m_Nodes.size(); j++)
             ApplyALG_AL3(j);
 
         GetAlgNodes(algNodes);
-        for (int j = 0; j < algNodes.size(); j++)
-            ApplyNoRule(algNodes[j]);
+        for (const auto& algNode : algNodes)
+        {
+            ApplyNoRule(algNode);
+        }
 
         GetAlgNodes(algNodes);
-        for (int j = 0; j < algNodes.size(); j++)
-            ApplyBeRule(algNodes[j]);
+        for (const auto& algNode : algNodes)
+        {
+            ApplyBeRule(algNode);
+        }
 
         for (int i = 0; i < m_Nodes.size(); i++)
             ApplyKeepRule(i);
 
         GetAlgNodes(algNodes);
-        for (int j = 0; j < algNodes.size(); j++)
-            ApplyALG_it(algNodes[j]);
+        for (const auto& algNode : algNodes)
+        {
+            ApplyALG_it(algNode);
+        }
 
         //добавление словообразовательных граммем,
         AddFixedGrammemsToNode();
@@ -577,24 +587,34 @@ bool CEngSemStructure::TranslateToEnglish()
             ApplyPredicativeRule(i);
 
         GetAlgNodes(algNodes);
-        for (int j = 0; j < algNodes.size(); j++)
-            ApplyVerbToAdjRule(algNodes[j]);
+        for (const auto& algNode : algNodes)
+        {
+            ApplyVerbToAdjRule(algNode);
+        }
 
         GetAlgNodes(algNodes);
-        for (int j = 0; j < algNodes.size(); j++)
-            ImpersonalVerb(algNodes[j]);
+        for (const auto& algNode : algNodes)
+        {
+            ImpersonalVerb(algNode);
+        }
 
         GetAlgNodes(algNodes);
-        for (int j = 0; j < algNodes.size(); j++)
-            InfinitiveAndIf(algNodes[j]);
+        for (const auto& algNode : algNodes)
+        {
+            InfinitiveAndIf(algNode);
+        }
 
         GetAlgNodes(algNodes);
-        for (int j = 0; j < algNodes.size(); j++)
-            ApplyInvitatoryRule(algNodes[j]);
+        for (const auto& algNode : algNodes)
+        {
+            ApplyInvitatoryRule(algNode);
+        }
 
         GetAlgNodes(algNodes);
-        for (int j = 0; j < algNodes.size(); j++)
-            ApplyModalCopulRule(algNodes[j]);
+        for (const auto& algNode : algNodes)
+        {
+            ApplyModalCopulRule(algNode);
+        }
 
         for (int i = 0; i < m_Nodes.size(); i++)
             ApplyTwoNegationsRule(i);
@@ -603,8 +623,10 @@ bool CEngSemStructure::TranslateToEnglish()
 
         // добавляем межклаузные алгоритмы
         GetAlgNodes(algNodes);
-        for (int j = 0; j < algNodes.size(); j++)
-            ApplyALG_compl_obj(algNodes[j]);
+        for (const auto& algNode : algNodes)
+        {
+            ApplyALG_compl_obj(algNode);
+        }
 
         TranslateClauseRels();
 
@@ -619,16 +641,16 @@ bool CEngSemStructure::TranslateToEnglish()
 
         // "RUSETENSE"
         GetAlgNodes(algNodes);
-        for (int j = 0; j < algNodes.size(); j++)
+        for (const auto& algNode : algNodes)
         {
-            CEngSemNode& engNode = m_Nodes[algNodes[j]];
+            CEngSemNode& engNode = m_Nodes[algNode];
             if (!engNode.IsWordContainer())
                 continue;
             if (engNode.RusNode == -1)
                 continue;
             if (RusStr.GetNode(engNode.RusNode).IsTimeRossNode())
                 continue;
-            EngVerbTenseEnum AVREM_Tense = handle_AVREM_field(algNodes[j], true, engNode.RusNode);
+            EngVerbTenseEnum AVREM_Tense = handle_AVREM_field(algNode, true, engNode.RusNode);
             if (AVREM_Tense != zero_tn)
             {
                 engNode.m_Words[engNode.m_MainWordNo].SetTense(AVREM_Tense, "by field RUSETENSE");
@@ -731,10 +753,10 @@ bool CEngSemStructure::TranslateToEnglish()
         //Gri - удалим все позиции на связях, в которых я не уверен
         if (!IsConnected())
         {
-            for (int i = 0; i < m_Relations.size(); i++)
+            for (auto& relation : m_Relations)
             {
-                if (m_Relations[i].m_PosType != FromAlgorithmPosType)
-                    m_Relations[i].m_Position = "";
+                if (relation.m_PosType != FromAlgorithmPosType)
+                    relation.m_Position = "";
             }
         }
 

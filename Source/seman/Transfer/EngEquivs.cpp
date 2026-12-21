@@ -101,10 +101,10 @@ void CEngSemStructure::FindEnglishEquivMain(CEnglishEquivMap& mapRNodeToENode)
                     if (mapRNodeToENode.find(NodeNo) != mapRNodeToENode.end())
                     {
                         std::vector<CEngInterp>& mapRes = mapRNodeToENode[NodeNo];
-                        for (long i = 0; i < mapRes.size(); i++)
+                        for (auto& mapRe : mapRes)
                         {
-                            mapRes[i].m_TerminId = interp.m_TerminId;
-                            mapRes[i].m_ThesaurusId = interp.m_ThesaurusId;
+                            mapRe.m_TerminId = interp.m_TerminId;
+                            mapRe.m_ThesaurusId = interp.m_ThesaurusId;
                         }
                     };
                 }
@@ -127,9 +127,9 @@ void CEngSemStructure::FindEnglishEquivMain(CEnglishEquivMap& mapRNodeToENode)
         else if (RusNode.GetType() == CollocRoss)
         {
             EngDictTypes.push_back(EngCollocRoss);
-            for (int k = 0; k < vectorEngEquivs.size(); k++)
+            for (const auto& vectorEngEquiv : vectorEngEquivs)
             {
-                if (vectorEngEquivs[k].m_StrEngWord.find("_") == std::string::npos)
+                if (vectorEngEquiv.m_StrEngWord.find("_") == std::string::npos)
                 {
                     EngDictTypes.push_back(Aoss);
                     break;
@@ -139,9 +139,9 @@ void CEngSemStructure::FindEnglishEquivMain(CEnglishEquivMap& mapRNodeToENode)
         else
         {
             EngDictTypes.push_back(Aoss);
-            for (int k = 0; k < vectorEngEquivs.size(); k++)
+            for (const auto& vectorEngEquiv : vectorEngEquivs)
             {
-                if (vectorEngEquivs[k].m_StrEngWord.find("_") != std::string::npos)
+                if (vectorEngEquiv.m_StrEngWord.find("_") != std::string::npos)
                 {
                     EngDictTypes.push_back(EngCollocRoss);
                     EngDictTypes.push_back(EngObor);
@@ -169,9 +169,9 @@ void CEngSemStructure::FindEnglishEquivMain(CEnglishEquivMap& mapRNodeToENode)
 
 void CEngSemStructure::FindEquivForLexFunct(CEnglishEquivMap& mapRNodeToENode)
 {
-    for (int i = 0; i < RusStr.GetLexFuncts().size(); i++)
+    for (const auto& lexFunct : RusStr.GetLexFuncts())
     {
-        const CLexFunctRel& lexFun = RusStr.GetLexFuncts()[i];
+        const CLexFunctRel& lexFun = lexFunct;
         CEnglishEquivMap::iterator SitEquivs = mapRNodeToENode.find(lexFun.m_SourceNodeNo);
         if (SitEquivs == mapRNodeToENode.end())
             continue;
@@ -181,15 +181,15 @@ void CEngSemStructure::FindEquivForLexFunct(CEnglishEquivMap& mapRNodeToENode)
         CLexicalFunctionField LexicalFunct("", "");
         CRossInterp prep;
         CLexFunctRel LexFunctRel;
-        for (int k = 0; k < SitEquivs->second.size(); k++)
+        for (const auto& second_item : SitEquivs->second)
         {
-            if (HasThisLexFunc(lexFun.m_LexFunctName, SitEquivs->second[k], LexicalFunct))
+            if (HasThisLexFunc(lexFun.m_LexFunctName, second_item, LexicalFunct))
             {
                 MakeLower(LexicalFunct.m_Lemma);
                 long ParamUnitNo = GetRoss(Aoss)->LocateUnit(LexicalFunct.m_Lemma.c_str(), LexicalFunct.m_MeanNum);
                 if (ParamUnitNo != ErrUnitNo)
                 {
-                    newSitEquivs.push_back(SitEquivs->second[k]);
+                    newSitEquivs.push_back(second_item);
                     CEngInterp newInterp;
                     newInterp.m_UnitNo = ParamUnitNo;
                     newInterp.m_DictType = Aoss;
@@ -201,7 +201,7 @@ void CEngSemStructure::FindEquivForLexFunct(CEnglishEquivMap& mapRNodeToENode)
                 {
                     if (IsParameterOfAdjOrAdv(lexFun.m_LexFunctName))
                     {
-                        newSitEquivs.push_back(SitEquivs->second[k]);
+                        newSitEquivs.push_back(second_item);
                         LexFunctRel.m_LexFunParamLemma = LexicalFunct.m_Lemma;
                     }
                 }
@@ -420,17 +420,17 @@ void CEngSemStructure::GetEngEquivsFromRusArticle(std::vector<SEngEquiv>& vector
     std::vector<long> outRelsRus;
     RusStr.GetOutcomingRelations(iRusNode, outRelsRus);
     std::vector<long> usingRels;
-    for (int i = 0; i < inRelsRus.size(); i++)
+    for (const auto& inRelsRu : inRelsRus)
     {
-        const CSemRelation* R = RusStr.GetRelation(inRelsRus[i]);
+        const CSemRelation* R = RusStr.GetRelation(inRelsRu);
         if (R->m_bReverseRel && !R->m_bDopRelation)
-            usingRels.push_back(inRelsRus[i]);
+            usingRels.push_back(inRelsRu);
     }
-    for (int i = 0; i < outRelsRus.size(); i++)
+    for (const auto& outRelsRu : outRelsRus)
     {
-        const CSemRelation* R = RusStr.GetRelation(outRelsRus[i]);
+        const CSemRelation* R = RusStr.GetRelation(outRelsRu);
         if (!R->m_bReverseRel && !R->m_bDopRelation)
-            usingRels.push_back(outRelsRus[i]);
+            usingRels.push_back(outRelsRu);
     }
 
     // !!! если это место раскомментировать, "она" перейдет в "she", а не в "it"
@@ -443,31 +443,31 @@ void CEngSemStructure::GetEngEquivsFromRusArticle(std::vector<SEngEquiv>& vector
     GetAFieldVector("ELEX", DictType, vectorAlx, RusUnitNo);
 
     std::vector<long> vecGoodByAlx;
-    for (int i = 0; i < vectorAlx.size(); i++)
+    for (const auto& vectorAlx_item : vectorAlx)
     {
-        if (vectorAlx[i].is_null(0))
+        if (vectorAlx_item.is_null(0))
             continue;
-        long theId = vectorAlx[i].m_BracketLeafId - 1;
+        long theId = vectorAlx_item.m_BracketLeafId - 1;
 
-        if (vectorAlx[i].m_LeafId == 0) //если это ELEX без индекса
+        if (vectorAlx_item.m_LeafId == 0) //если это ELEX без индекса
         {
             // не может быть ELEX без индекса
             assert(false);
         }
 
-        std::string strALX = GetCortegeStr(rusNode.GetType(), vectorAlx[i]);
+        std::string strALX = GetCortegeStr(rusNode.GetType(), vectorAlx_item);
         MakeUpper(strALX);
 
-        for (int k = 0; k < usingRels.size(); k++)
+        for (const auto& usingRel : usingRels)
         {
-            if (RusStr.GetRelation(usingRels[k])->m_Valency.m_LeafId != vectorAlx[i].m_LeafId)
+            if (RusStr.GetRelation(usingRel)->m_Valency.m_LeafId != vectorAlx_item.m_LeafId)
                 continue;
 
             int iRusActant;
-            if (RusStr.GetRelation(usingRels[k])->m_bReverseRel)
-                iRusActant = RusStr.GetRelation(usingRels[k])->m_SourceNodeNo;
+            if (RusStr.GetRelation(usingRel)->m_bReverseRel)
+                iRusActant = RusStr.GetRelation(usingRel)->m_SourceNodeNo;
             else
-                iRusActant = RusStr.GetRelation(usingRels[k])->m_TargetNodeNo;
+                iRusActant = RusStr.GetRelation(usingRel)->m_TargetNodeNo;
 
             const CSemNode& rusNode = RusStr.GetNode(iRusActant);
             int iSemMainWord = rusNode.m_MainWordNo;
@@ -510,8 +510,10 @@ void CEngSemStructure::GetEngEquivsFromRusArticle(std::vector<SEngEquiv>& vector
 
     if (vecGoodByAlx.size() > 0)
     {
-        for (int i = 0; i < vecGoodByAlx.size(); i++)
-            tempEngEquivs.push_back(vectorEngEquivs[vecGoodByAlx[i]]);
+        for (const auto& vecGoodByAlx_item : vecGoodByAlx)
+        {
+            tempEngEquivs.push_back(vectorEngEquivs[vecGoodByAlx_item]);
+        }
         vectorEngEquivs = tempEngEquivs;
         return;
     }
@@ -521,14 +523,14 @@ void CEngSemStructure::GetEngEquivsFromRusArticle(std::vector<SEngEquiv>& vector
     GetAFieldVector("EOPERATOR", DictType, vectorAop, RusUnitNo);
 
     std::vector<long> vecGoodByAop;
-    for (int i = 0; i < vectorAop.size(); i++)
+    for (const auto& vectorAop_item : vectorAop)
     {
-        if (vectorAop[i].is_null(0))
+        if (vectorAop_item.is_null(0))
             continue;
-        long theId = vectorAop[i].m_BracketLeafId - 1;
+        long theId = vectorAop_item.m_BracketLeafId - 1;
 
-        std::string strAOP = GetCortegeStr(rusNode.GetType(), vectorAop[i]);
-        if (vectorAop[i].m_LeafId == 0) //если это EOPERATOR без индекса
+        std::string strAOP = GetCortegeStr(rusNode.GetType(), vectorAop_item);
+        if (vectorAop_item.m_LeafId == 0) //если это EOPERATOR без индекса
         {
             if (strAOP == "БЫ")
             {
@@ -544,16 +546,16 @@ void CEngSemStructure::GetEngEquivsFromRusArticle(std::vector<SEngEquiv>& vector
                 vecGoodByAop.push_back(theId);
         }
 
-        for (int k = 0; k < usingRels.size(); k++)
+        for (const auto& usingRel : usingRels)
         {
-            if (RusStr.GetRelation(usingRels[k])->m_Valency.m_LeafId != vectorAop[i].m_LeafId)
+            if (RusStr.GetRelation(usingRel)->m_Valency.m_LeafId != vectorAop_item.m_LeafId)
                 continue;
 
             int iRusActant;
-            if (RusStr.GetRelation(usingRels[k])->m_bReverseRel)
-                iRusActant = RusStr.GetRelation(usingRels[k])->m_SourceNodeNo;
+            if (RusStr.GetRelation(usingRel)->m_bReverseRel)
+                iRusActant = RusStr.GetRelation(usingRel)->m_SourceNodeNo;
             else
-                iRusActant = RusStr.GetRelation(usingRels[k])->m_TargetNodeNo;
+                iRusActant = RusStr.GetRelation(usingRel)->m_TargetNodeNo;
 
             const CSemNode& rusNode = RusStr.GetNode(iRusActant);
             if (!RusStr.GetNode(iRusActant).HasRelOperator(strAOP))
@@ -565,8 +567,10 @@ void CEngSemStructure::GetEngEquivsFromRusArticle(std::vector<SEngEquiv>& vector
 
     if (!vecGoodByAop.empty())
     {
-        for (int i = 0; i < vecGoodByAop.size(); i++)
-            tempEngEquivs.push_back(vectorEngEquivs[vecGoodByAop[i]]);
+        for (const auto& vecGoodByAop_item : vecGoodByAop)
+        {
+            tempEngEquivs.push_back(vectorEngEquivs[vecGoodByAop_item]);
+        }
         vectorEngEquivs = tempEngEquivs;
         return;
     }
@@ -576,16 +580,16 @@ void CEngSemStructure::GetEngEquivsFromRusArticle(std::vector<SEngEquiv>& vector
     GetAFieldVector("EPREP", DictType, vectorAPredlog, RusUnitNo);
 
     std::vector<long> vecGoodByAPredlog;
-    for (int i = 0; i < vectorAPredlog.size(); i++)
+    for (const auto& vectorAPredlog_item : vectorAPredlog)
     {
-        if (vectorAPredlog[i].is_null(0))
+        if (vectorAPredlog_item.is_null(0))
             continue;
-        if (vectorAPredlog[i].m_LeafId != 0)
+        if (vectorAPredlog_item.m_LeafId != 0)
             continue; //EPREP должен быть без индекса
-        long theId = vectorAPredlog[i].m_BracketLeafId - 1;
+        long theId = vectorAPredlog_item.m_BracketLeafId - 1;
         if (theId >= vectorEngEquivs.size())
             continue;
-        std::string strAOP = GetCortegeStr(rusNode.GetType(), vectorAPredlog[i]);
+        std::string strAOP = GetCortegeStr(rusNode.GetType(), vectorAPredlog_item);
         uint16_t UnitNo = GetRoss(OborRoss)->LocateUnit(strAOP.c_str(), 1);
         if (!rusNode.HasThePrep(UnitNo))
             continue;
@@ -594,8 +598,10 @@ void CEngSemStructure::GetEngEquivsFromRusArticle(std::vector<SEngEquiv>& vector
 
     if (vecGoodByAPredlog.size() > 0)
     {
-        for (int i = 0; i < vecGoodByAPredlog.size(); i++)
-            tempEngEquivs.push_back(vectorEngEquivs[vecGoodByAPredlog[i]]);
+        for (const auto& vecGoodByAPredlog_item : vecGoodByAPredlog)
+        {
+            tempEngEquivs.push_back(vectorEngEquivs[vecGoodByAPredlog_item]);
+        }
         vectorEngEquivs = tempEngEquivs;
         return;
     }
@@ -605,16 +611,16 @@ void CEngSemStructure::GetEngEquivsFromRusArticle(std::vector<SEngEquiv>& vector
     GetAFieldVector("ELF", DictType, vectorAlf, RusUnitNo);
 
     std::vector<long> vecGoodByALF;
-    for (int i = 0; i < vectorAlf.size(); i++)
+    for (const auto& vectorAlf_item : vectorAlf)
     {
-        if (vectorAlf[i].is_null(0))
+        if (vectorAlf_item.is_null(0))
             continue;
-        if (vectorAlf[i].m_LeafId != 0)
+        if (vectorAlf_item.m_LeafId != 0)
             continue; //ELF должен быть без индекса
-        long theId = vectorAlf[i].m_BracketLeafId - 1;
+        long theId = vectorAlf_item.m_BracketLeafId - 1;
         if (theId >= vectorEngEquivs.size())
             continue;
-        std::string strAOP = GetCortegeStr(rusNode.GetType(), vectorAlf[i]);
+        std::string strAOP = GetCortegeStr(rusNode.GetType(), vectorAlf_item);
         std::string LF;
         long RelNo = -1;
         if (strAOP.substr(0, 3) == "out")
@@ -639,8 +645,10 @@ void CEngSemStructure::GetEngEquivsFromRusArticle(std::vector<SEngEquiv>& vector
 
     if (vecGoodByALF.size() > 0)
     {
-        for (int i = 0; i < vecGoodByALF.size(); i++)
-            tempEngEquivs.push_back(vectorEngEquivs[vecGoodByALF[i]]);
+        for (const auto& vecGoodByALF_item : vecGoodByALF)
+        {
+            tempEngEquivs.push_back(vectorEngEquivs[vecGoodByALF_item]);
+        }
         vectorEngEquivs = tempEngEquivs;
         return;
     }
@@ -654,19 +662,19 @@ void CEngSemStructure::GetEngEquivsFromRusArticle(std::vector<SEngEquiv>& vector
 
     std::vector<long> vecListByAgx;
     std::vector<long> vecGoodByAgx;
-    for (int i = 0; i < vectorAgx.size(); i++)
+    for (auto& vectorAgx_item : vectorAgx)
     {
-        if (vectorAgx[i].is_null(0))
+        if (vectorAgx_item.is_null(0))
             continue;
-        long theId = vectorAgx[i].m_BracketLeafId - 1;
+        long theId = vectorAgx_item.m_BracketLeafId - 1;
         vecListByAgx.push_back(theId);
 
-        if (vectorAgx[i].m_LeafId == 0) //если это EGF без индекса
+        if (vectorAgx_item.m_LeafId == 0) //если это EGF без индекса
         {
-            if (!CheckDomensForCortege(domens, vectorAgx[i], DictType))
+            if (!CheckDomensForCortege(domens, vectorAgx_item, DictType))
                 continue;
 
-            std::string strGrammems = GetItemStr(vectorAgx[i].GetItem(0), DictType);
+            std::string strGrammems = GetItemStr(vectorAgx_item.GetItem(0), DictType);
             grammems_mask_t Grammems;
             uint32_t Pose;
 
@@ -691,31 +699,31 @@ void CEngSemStructure::GetEngEquivsFromRusArticle(std::vector<SEngEquiv>& vector
         else //если это EGFi
         {
             bool bFoundAGX = false;
-            std::string strAGX = GetCortegeStr(rusNode.GetType(), vectorAgx[i]);
+            std::string strAGX = GetCortegeStr(rusNode.GetType(), vectorAgx_item);
 
-            for (int k = 0; k < usingRels.size(); k++)
+            for (auto& usingRel : usingRels)
             {
-                if (RusStr.GetRelation(usingRels[k])->m_Valency.m_IsAddition)
+                if (RusStr.GetRelation(usingRel)->m_Valency.m_IsAddition)
                     continue;
-                if (RusStr.GetRelation(usingRels[k])->m_Valency.m_LeafId != vectorAgx[i].m_LeafId)
+                if (RusStr.GetRelation(usingRel)->m_Valency.m_LeafId != vectorAgx_item.m_LeafId)
                     continue;
 
                 bFoundAGX = true;
 
                 int iRusActant;
-                if (RusStr.GetRelation(usingRels[k])->m_bReverseRel)
-                    iRusActant = RusStr.GetRelation(usingRels[k])->m_SourceNodeNo;
+                if (RusStr.GetRelation(usingRel)->m_bReverseRel)
+                    iRusActant = RusStr.GetRelation(usingRel)->m_SourceNodeNo;
                 else
-                    iRusActant = RusStr.GetRelation(usingRels[k])->m_TargetNodeNo;
+                    iRusActant = RusStr.GetRelation(usingRel)->m_TargetNodeNo;
 
-                if (CheckDomensForCortege(domens, vectorAgx[i], DictType))
+                if (CheckDomensForCortege(domens, vectorAgx_item, DictType))
                 {
                     //если это не формат, взятый из GF а просто часть речи и граммемы
                     int semMainWord = RusStr.GetNode(iRusActant).m_MainWordNo;
                     if (semMainWord == -1)
                         continue;
 
-                    std::string strGrammems = GetItemStr(vectorAgx[i].GetItem(0), DictType);
+                    std::string strGrammems = GetItemStr(vectorAgx_item.GetItem(0), DictType);
                     part_of_speech_mask_t Pose;
                     grammems_mask_t Grammems;
                     m_pData->GetCustomGrammems(strGrammems, Grammems, Pose);
@@ -734,12 +742,12 @@ void CEngSemStructure::GetEngEquivsFromRusArticle(std::vector<SEngEquiv>& vector
                 }
                 else
                 {
-                    std::string dbg_str = GetItemStr(vectorAgx[i].GetItem(0), DictType);
+                    std::string dbg_str = GetItemStr(vectorAgx_item.GetItem(0), DictType);
 
                     //проверяем на эквивалентность с тем кортежем, по которому Леша собрал
 
-                    const CSemRelation& rusRel = *RusStr.GetRelation(usingRels[k]);
-                    if (!CompareCortegeItems(GetRossHolder(DictType), vectorAgx[i], rusRel.m_SynReal.m_Cortege) &&
+                    const CSemRelation& rusRel = *RusStr.GetRelation(usingRel);
+                    if (!CompareCortegeItems(GetRossHolder(DictType), vectorAgx_item, rusRel.m_SynReal.m_Cortege) &&
                         (strAGX != "+"))
                         continue;
                     if (theId < vectorEngEquivs.size())
@@ -767,16 +775,16 @@ void CEngSemStructure::GetEngEquivsFromRusArticle(std::vector<SEngEquiv>& vector
 
     std::vector<long> vecListByAcx;
     std::vector<long> vecGoodByAcx;
-    for (int i = 0; i < vectorAcx.size(); i++)
+    for (const auto& vectorAcx_item : vectorAcx)
     {
-        if (vectorAcx[i].is_null(0))
+        if (vectorAcx_item.is_null(0))
             continue;
-        long theId = vectorAcx[i].m_BracketLeafId - 1;
+        long theId = vectorAcx_item.m_BracketLeafId - 1;
         vecListByAcx.push_back(theId);
 
-        if (vectorAcx[i].m_LeafId == 0) // если это АCХ без индекса
+        if (vectorAcx_item.m_LeafId == 0) // если это АCХ без индекса
         {
-            std::string strACX = GetCortegeStr(rusNode.GetType(), vectorAcx[i]);
+            std::string strACX = GetCortegeStr(rusNode.GetType(), vectorAcx_item);
 
             std::vector<std::string> SemFets;
             SemFets.push_back(strACX.c_str());
@@ -800,20 +808,20 @@ void CEngSemStructure::GetEngEquivsFromRusArticle(std::vector<SEngEquiv>& vector
         else //если это АCХi
         {
             bool bFoundACX = false;
-            std::string strACX = GetCortegeStr(rusNode.GetType(), vectorAcx[i]);
+            std::string strACX = GetCortegeStr(rusNode.GetType(), vectorAcx_item);
 
-            for (int k = 0; k < usingRels.size(); k++)
+            for (const auto& usingRel : usingRels)
             {
-                if (RusStr.GetRelation(usingRels[k])->m_Valency.m_LeafId != vectorAcx[i].m_LeafId)
+                if (RusStr.GetRelation(usingRel)->m_Valency.m_LeafId != vectorAcx_item.m_LeafId)
                     continue;
 
                 bFoundACX = true;
 
                 int iRusActant;
-                if (RusStr.GetRelation(usingRels[k])->m_bReverseRel)
-                    iRusActant = RusStr.GetRelation(usingRels[k])->m_SourceNodeNo;
+                if (RusStr.GetRelation(usingRel)->m_bReverseRel)
+                    iRusActant = RusStr.GetRelation(usingRel)->m_SourceNodeNo;
                 else
-                    iRusActant = RusStr.GetRelation(usingRels[k])->m_TargetNodeNo;
+                    iRusActant = RusStr.GetRelation(usingRel)->m_TargetNodeNo;
 
                 std::vector<std::string> SemFets;
                 SemFets.push_back(strACX.c_str());
@@ -839,10 +847,10 @@ void CEngSemStructure::GetEngEquivsFromRusArticle(std::vector<SEngEquiv>& vector
     // формируем результат
     if (vecGoodByAgx.size() > 0 && vecGoodByAcx.size() > 0)
     {
-        for (int i = 0; i < vecGoodByAgx.size(); i++)
+        for (const auto& vecGoodByAgx_item : vecGoodByAgx)
         {
-            if (find(vecGoodByAcx.begin(), vecGoodByAcx.end(), vecGoodByAgx[i]) != vecGoodByAcx.end())
-                tempEngEquivs.push_back(vectorEngEquivs[vecGoodByAgx[i]]);
+            if (find(vecGoodByAcx.begin(), vecGoodByAcx.end(), vecGoodByAgx_item) != vecGoodByAcx.end())
+                tempEngEquivs.push_back(vectorEngEquivs[vecGoodByAgx_item]);
         }
 
         if (tempEngEquivs.size() > 0)
@@ -854,16 +862,20 @@ void CEngSemStructure::GetEngEquivsFromRusArticle(std::vector<SEngEquiv>& vector
 
     if (vecGoodByAgx.size() > 0)
     {
-        for (int i = 0; i < vecGoodByAgx.size(); i++)
-            tempEngEquivs.push_back(vectorEngEquivs[vecGoodByAgx[i]]);
+        for (const auto& vecGoodByAgx_item : vecGoodByAgx)
+        {
+            tempEngEquivs.push_back(vectorEngEquivs[vecGoodByAgx_item]);
+        }
         vectorEngEquivs = tempEngEquivs;
         return;
     }
 
     if (vecGoodByAcx.size() > 0)
     {
-        for (int i = 0; i < vecGoodByAcx.size(); i++)
-            tempEngEquivs.push_back(vectorEngEquivs[vecGoodByAcx[i]]);
+        for (const auto& vecGoodByAcx_item : vecGoodByAcx)
+        {
+            tempEngEquivs.push_back(vectorEngEquivs[vecGoodByAcx_item]);
+        }
         vectorEngEquivs = tempEngEquivs;
         return;
     }
@@ -908,35 +920,35 @@ void CEngSemStructure::GetEngEquivsFromRusArticle(std::vector<SEngEquiv>& vector
 void CEngSemStructure::FindEngWords(std::vector<CEngInterp>& resEngUnits, std::vector<SEngEquiv>& vectorEngEquivs,
                                     std::vector<DictTypeEnum> EngDictTypes)
 {
-    for (int j = 0; j < EngDictTypes.size(); j++)
+    for (const auto& engDictType : EngDictTypes)
     {
-        for (int i = 0; i < vectorEngEquivs.size(); i++)
+        for (const auto& vectorEngEquiv : vectorEngEquivs)
         {
             long UnitNo;
-            if (vectorEngEquivs[i].m_iMeanNum == 10)
-                UnitNo = GetRoss(EngDictTypes[j])->LocateUnit(vectorEngEquivs[i].m_StrEngWord.c_str(), 1);
+            if (vectorEngEquiv.m_iMeanNum == 10)
+                UnitNo = GetRoss(engDictType)->LocateUnit(vectorEngEquiv.m_StrEngWord.c_str(), 1);
             else
-                UnitNo = GetRoss(EngDictTypes[j])
-                             ->LocateUnit(vectorEngEquivs[i].m_StrEngWord.c_str(), vectorEngEquivs[i].m_iMeanNum);
+                UnitNo = GetRoss(engDictType)
+                             ->LocateUnit(vectorEngEquiv.m_StrEngWord.c_str(), vectorEngEquiv.m_iMeanNum);
             if (UnitNo != ErrUnitNo)
             {
-                if ((vectorEngEquivs[i].m_RusPoses != -1) && (EngDictTypes[j] == Aoss) &&
-                    (vectorEngEquivs[i].m_iMeanNum == 10))
+                if ((vectorEngEquiv.m_RusPoses != -1) && (engDictType == Aoss) &&
+                    (vectorEngEquiv.m_iMeanNum == 10))
                 {
                     CEngSemWord Dummy;
-                    ReadMorphFromMainGF(UnitNo, EngDictTypes[j], Dummy);
+                    ReadMorphFromMainGF(UnitNo, engDictType, Dummy);
                     part_of_speech_t engPos = GetOnePOS(Dummy.m_Poses);
                     //Gri !!!!!
                     // это место где need переходит в have
                     if (engPos == UnknownPartOfSpeech)
                         continue;
-                    if (!((1 << engPos) & (EngPOSesByRusPOS(GetOnePOS(vectorEngEquivs[i].m_RusPoses), ""))))
+                    if (!((1 << engPos) & (EngPOSesByRusPOS(GetOnePOS(vectorEngEquiv.m_RusPoses), ""))))
                         continue;
                     //gri
                 }
                 CEngInterp interp;
                 interp.m_UnitNo = UnitNo;
-                interp.m_DictType = EngDictTypes[j];
+                interp.m_DictType = engDictType;
                 resEngUnits.push_back(interp);
             }
         }

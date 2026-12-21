@@ -66,13 +66,13 @@ long CRusSemStructure::AddThesSemRelations(const CStructDictHolder* Dict, long U
     long Result = -1;
     long EndClauseNo = m_Clauses[m_Nodes[StartNodeNo].m_ClauseNo].m_EndNodeNo;
     long SaveDopRelationsCount = m_ThesSemRelations.size();
-    for (size_t k = 0; k < DopFields.size(); k++)
+    for (const auto& dopField : DopFields)
     {
         CSemThesRelation Rel;
-        Rel.m_TargetNodeNo = StartNodeNo + DopFields[k].m_Word1 - 1;
-        Rel.m_SourceNodeNo = StartNodeNo + DopFields[k].m_Word2 - 1;
-        Rel.m_SemRelName = DopFields[k].m_RelationStr;
-        if (MainItemNo == DopFields[k].m_Word2)
+        Rel.m_TargetNodeNo = StartNodeNo + dopField.m_Word1 - 1;
+        Rel.m_SourceNodeNo = StartNodeNo + dopField.m_Word2 - 1;
+        Rel.m_SemRelName = dopField.m_RelationStr;
+        if (MainItemNo == dopField.m_Word2)
             Result = Rel.m_SourceNodeNo;
         if ((Rel.m_SourceNodeNo >= EndClauseNo) || (Rel.m_TargetNodeNo >= EndClauseNo))
         {
@@ -322,13 +322,13 @@ void CRusSemStructure::AscribeFindConceptFets(long ClauseNo, const StringVector&
             long TerminId = m_Nodes[i].GetInterp()->m_TerminId;
             assert(TerminId != -1);
             const CThesaurus* Thes = m_pData->GetThes(GetThesIdByRossId(m_Nodes[i].GetType()));
-            for (long k = 0; k < ConceptStrs.size(); k++)
+            for (const auto& conceptStr : ConceptStrs)
             {
-                std::string S = ConceptStrs[k].substr(1, ConceptStrs[k].length() - 1).c_str();
+                std::string S = conceptStr.substr(1, conceptStr.length() - 1).c_str();
                 Trim(S);
                 bool Result = Thes->IsA(TerminId, S.c_str());
                 if (Result)
-                    m_Nodes[i].m_HigherConcepts.push_back(ConceptStrs[k]);
+                    m_Nodes[i].m_HigherConcepts.push_back(conceptStr);
             };
         };
 };
@@ -442,9 +442,9 @@ void LoadTerminItems(CRusSemStructure& R, EThesType thes_id, long TextItemId, co
 bool CheckAndBuildOneDividedTermin(CRusSemStructure& R, const CSemanTermin& T, const std::vector<CDopField>& DopFields,
                                    long MainItemNo)
 {
-    for (long DopFieldNo = 0; DopFieldNo < DopFields.size(); DopFieldNo++)
+    for (const auto& dopField : DopFields)
     {
-        const CDopField& F = DopFields[DopFieldNo];
+        const CDopField& F = dopField;
         long ItemNo1 = -1;
         long ItemNo2 = -1;
         for (long j = 0; j < T.m_TermItems.size(); j++)
@@ -510,13 +510,13 @@ bool CheckIfAllItemsFoundForDividedTermin(const CRusSemStructure& R, const CSema
 void GetThesInterpFirstVariant(CSemanTermin& T)
 {
     std::vector<bool> V(T.m_TextItemsCount, false);
-    for (int i = 0; i < T.m_TermItems.size(); i++)
+    for (auto& termItem : T.m_TermItems)
     {
-        int z = T.m_TermItems[i].m_ItemNo - 1;
+        int z = termItem.m_ItemNo - 1;
         assert(z < V.size());
         if (!V[z])
         {
-            T.m_TermItems[i].m_bSelected = true;
+            termItem.m_bSelected = true;
             V[z] = true;
         };
     };

@@ -9,19 +9,19 @@ std::string NounSemRel[NounSemRelCount] = {"SUB",     "OBJ",     "ADR",     "PAC
 void CRusSemStructure::MarkSemRelPOSViolations()
 {
 
-    for (size_t i = 0; i < m_Relations.size(); i++)
+    for (auto& relation : m_Relations)
     {
-        CRusSemNode& N = m_Nodes[m_Relations[i].m_TargetNodeNo];
+        CRusSemNode& N = m_Nodes[relation.m_TargetNodeNo];
         if (!HasRichPOS(N, NOUN) && !HasRichPOS(N, PRONOUN) // "я пришел"
             && !((N.m_MainWordNo != -1)                     // "каждый должен это сделать"
                  && N.m_Words[N.m_MainWordNo].IsRusSubstPronounP()) &&
             !(HasRichPOS(N, PRONOUN_P) // "на наш взгляд" (SUB - отношение)
-              && HasRichPOS(m_Relations[i].m_SourceNodeNo, NOUN)))
+              && HasRichPOS(relation.m_SourceNodeNo, NOUN)))
         {
             for (size_t k = 0; k < NounSemRelCount; k++)
-                if (m_Relations[i].m_Valency.m_RelationStr == NounSemRel[k])
+                if (relation.m_Valency.m_RelationStr == NounSemRel[k])
                 {
-                    m_Relations[i].m_bSemRelPOS = false;
+                    relation.m_bSemRelPOS = false;
                     break;
                 };
         };
@@ -671,14 +671,14 @@ long CRusSemStructure::GetSemFetDisagreeCount(long Tag)
 
     long Result = 0;
 
-    for (size_t i = 0; i < m_Relations.size(); i++)
+    for (const auto& relation : m_Relations)
     {
-        if (!HasTag(m_Relations[i].m_SourceNodeNo, Tag))
+        if (!HasTag(relation.m_SourceNodeNo, Tag))
             continue;
-        if (!HasTag(m_Relations[i].m_TargetNodeNo, Tag))
+        if (!HasTag(relation.m_TargetNodeNo, Tag))
             continue;
 
-        if (m_Relations[i].m_bRelUse && !m_Relations[i].m_bSemFetAgree)
+        if (relation.m_bRelUse && !relation.m_bSemFetAgree)
             Result++;
     };
 
@@ -964,8 +964,10 @@ long CRusSemStructure::GetWordWeightSumma(long Tag) const
             if (m_Nodes[i].GetType() == OborRoss)
                 Result += 30; // добавляем вес оборотам
 
-            for (size_t j = 0; j < m_Nodes[i].m_Words.size(); j++)
-                Result += m_Nodes[i].m_Words[j].m_WordWeight;
+            for (const auto& word : m_Nodes[i].m_Words)
+            {
+                Result += word.m_WordWeight;
+            }
         }
 
     return Result;

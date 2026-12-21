@@ -40,14 +40,14 @@ void CEngSemStructure::AddLexFuncNode(int iEngNode)
     GetEngEquivsFromRusArticle(vectorEngEquivs, RusNode.GetUnitNo(), RusNode.GetType(), iRusNode);
 
     std::string StrLexFunc = "";
-    for (int i = 0; i < vectorEngEquivs.size(); i++)
+    for (const auto& vectorEngEquiv : vectorEngEquivs)
     {
-        if (vectorEngEquivs[i].m_StrLexFunc.empty())
+        if (vectorEngEquiv.m_StrLexFunc.empty())
             continue;
-        long Tunit = GetRoss(Etype)->LocateUnit(vectorEngEquivs[i].m_StrEngWord.c_str(), vectorEngEquivs[i].m_iMeanNum);
+        long Tunit = GetRoss(Etype)->LocateUnit(vectorEngEquiv.m_StrEngWord.c_str(), vectorEngEquiv.m_iMeanNum);
         if (Tunit != Eunit)
             continue;
-        StrLexFunc = vectorEngEquivs[i].m_StrLexFunc;
+        StrLexFunc = vectorEngEquiv.m_StrLexFunc;
     }
 
     if (StrLexFunc.empty())
@@ -131,12 +131,12 @@ void CEngSemStructure::AddLexFuncNode(int iEngNode)
     bool bHasSub = false;
     std::vector<long> outRels;
     GetOutcomingRelations(iEngNode, outRels);
-    for (int i = 0; i < outRels.size(); i++)
+    for (const auto& outRel : outRels)
     {
-        if (!IsSubj(m_Relations[outRels[i]]) && !(EngWord == "feel" && m_Relations[outRels[i]].m_Valency.m_LeafId == 1))
+        if (!IsSubj(m_Relations[outRel]) && !(EngWord == "feel" && m_Relations[outRel].m_Valency.m_LeafId == 1))
             continue;
 
-        int iRusSubj = m_Nodes[m_Relations[outRels[i]].m_TargetNodeNo].RusNode;
+        int iRusSubj = m_Nodes[m_Relations[outRel].m_TargetNodeNo].RusNode;
         if (iRusSubj == -1)
             continue;
         int iSemSubjWord = RusStr.GetNode(iRusSubj).m_MainWordNo;
@@ -147,13 +147,13 @@ void CEngSemStructure::AddLexFuncNode(int iEngNode)
         else
             TransferNumberGrammems(RusStr.GetNode(iRusSubj), m_Nodes[iNewNode].m_Words[0]);
 
-        m_Relations[outRels[i]].m_SourceNodeNo = iNewNode;
+        m_Relations[outRel].m_SourceNodeNo = iNewNode;
 
-        CEngSemNode& VerbNode = m_Nodes[m_Relations[outRels[i]].m_SourceNodeNo];
+        CEngSemNode& VerbNode = m_Nodes[m_Relations[outRel].m_SourceNodeNo];
         if (HasSubjAsFirstValency(VerbNode))
         {
-            m_Relations[outRels[i]].m_Valency = VerbNode.m_Vals[0];
-            m_Relations[outRels[i]].m_SynReal.m_Cortege = VerbNode.m_Patterns[0].GetGramCorteges()[0];
+            m_Relations[outRel].m_Valency = VerbNode.m_Vals[0];
+            m_Relations[outRel].m_SynReal.m_Cortege = VerbNode.m_Patterns[0].GetGramCorteges()[0];
             bHasSub = true;
         };
         break;
@@ -216,13 +216,13 @@ long CEngSemStructure::FindNodeByLeafId(long NodeNo, int LeafId) const
 {
     std::vector<long> outRels;
     GetOutcomingRelations(NodeNo, outRels);
-    for (int m = 0; m < outRels.size(); m++)
+    for (const auto& outRel : outRels)
     {
-        if (m_Relations[outRels[m]].m_bReverseRel)
+        if (m_Relations[outRel].m_bReverseRel)
             continue;
 
-        if (m_Relations[outRels[m]].m_Valency.m_LeafId == LeafId)
-            return m_Relations[outRels[m]].m_TargetNodeNo;
+        if (m_Relations[outRel].m_Valency.m_LeafId == LeafId)
+            return m_Relations[outRel].m_TargetNodeNo;
     }
     return -1;
 };
@@ -279,12 +279,12 @@ void CEngSemStructure::ConvertClosedCollocToOpen()
         GetSArt(type, UnitNo, vecSArt);
         std::vector<ArticleEnum> articles(nWords, UnknownArticle);
 
-        for (int k = 0; k < vecSArt.size(); k++)
+        for (const auto& vecSArt_item : vecSArt)
         {
-            int no = vecSArt[k].m_BracketLeafId - 1;
+            int no = vecSArt_item.m_BracketLeafId - 1;
             if (no >= 0 && no < nWords)
             {
-                std::string s = GetCortegeStr(type, vecSArt[k]);
+                std::string s = GetCortegeStr(type, vecSArt_item);
                 MakeLower(s);
                 articles[no] = ArticleTypeByString(s);
                 assert(articles[no] != UnknownArticle);
@@ -297,24 +297,24 @@ void CEngSemStructure::ConvertClosedCollocToOpen()
         StringVector poses;
         for (int j = 0; j < nWords; j++)
             poses.push_back("");
-        for (int k = 0; k < vecSGxi.size(); k++)
+        for (const auto& vecSGxi_item : vecSGxi)
         {
-            if (vecSGxi[k].m_LeafId > 0)
+            if (vecSGxi_item.m_LeafId > 0)
                 continue;
-            int no = vecSGxi[k].m_BracketLeafId - 1;
+            int no = vecSGxi_item.m_BracketLeafId - 1;
             if (no < 0 || no >= nWords)
                 continue;
             int t = 0;
             std::string res = "";
             for (size_t t = 0; t < MaxNumDom; ++t)
             {
-                if (vecSGxi[k].is_null(t))
+                if (vecSGxi_item.is_null(t))
                     break;
                 if (t == 1)
                     res += " ";
                 else if (t > 1)
                     res += ",";
-                res += GetRoss(type)->GetDomItemStr(vecSGxi[k].GetItem(t));
+                res += GetRoss(type)->GetDomItemStr(vecSGxi_item.GetItem(t));
             }
             poses[no] = res;
         }
@@ -370,29 +370,29 @@ void CEngSemStructure::ConvertClosedCollocToOpen()
         // в outRels загрузим все нереверсивные связи
         std::vector<long> outRels;
         GetOutcomingRelations(iEngNode, outRelsRaw);
-        for (int m = 0; m < outRelsRaw.size(); m++)
+        for (const auto& outRelsRaw_item : outRelsRaw)
         {
-            if (!m_Relations[outRelsRaw[m]].m_bReverseRel)
-                outRels.push_back(outRelsRaw[m]);
+            if (!m_Relations[outRelsRaw_item].m_bReverseRel)
+                outRels.push_back(outRelsRaw_item);
         }
 
-        for (int m = 0; m < outRels.size(); m++)
+        for (const auto& outRel : outRels)
         {
-            if (m_Relations[outRels[m]].m_Valency.m_LeafId == 1)
+            if (m_Relations[outRel].m_Valency.m_LeafId == 1)
             {
                 /*
 					Закомментировано Сокиркой. Не понимаю, зачем это здесь
 				*/
-                //m_Relations[outRels[m]].m_bIsSubj = true;
+                //m_Relations[outRel].m_bIsSubj = true;
 
-                m_Relations[outRels[m]].m_SyntacticRelation = "subj";
-                m_Relations[outRels[m]].m_SynReal.m_Preps.clear();
+                m_Relations[outRel].m_SyntacticRelation = "subj";
+                m_Relations[outRel].m_SynReal.m_Preps.clear();
             }
 
-            if (IsObjPattern(m_Relations[outRels[m]]))
-                m_Relations[outRels[m]].m_SyntacticRelation = "obj";
+            if (IsObjPattern(m_Relations[outRel]))
+                m_Relations[outRel].m_SyntacticRelation = "obj";
 
-            m_Relations[outRels[m]].m_bInterpreted = false;
+            m_Relations[outRel].m_bInterpreted = false;
         }
 
         // просчитаем их будущие места в m_Nodes[]
@@ -418,33 +418,33 @@ void CEngSemStructure::ConvertClosedCollocToOpen()
         StringVector preps;
         for (int j = 0; j < nWords; j++)
             preps.push_back("");
-        for (int k = 0; k < vecSPrp.size(); k++)
+        for (const auto& vecSPrp_item : vecSPrp)
         {
-            int no = vecSPrp[k].m_BracketLeafId - 1;
+            int no = vecSPrp_item.m_BracketLeafId - 1;
             if (no >= 0 && no < nWords)
-                preps[no] = GetCortegeStr(type, vecSPrp[k]);
+                preps[no] = GetCortegeStr(type, vecSPrp_item);
         }
 
         // создадим новые связи
         SetRelsToDeleteFalse();
         std::vector<CEngSemRelation> newRels;
-        for (int k = 0; k < vecSINO.size(); k++)
+        for (const auto& vecSINO_item : vecSINO)
         {
-            assert(!vecSINO[k].is_null(0));
-            std::string ident = GetRoss(type)->GetDomItemStr(vecSINO[k].GetItem(0));
-            std::string value = GetCortegeStr(type, vecSINO[k]);
+            assert(!vecSINO_item.is_null(0));
+            std::string ident = GetRoss(type)->GetDomItemStr(vecSINO_item.GetItem(0));
+            std::string value = GetCortegeStr(type, vecSINO_item);
             bool bAuxRelation = ident == "numeral_transfer";
             //
-            assert(!vecSINO[k].is_null(1));
-            std::string e1 = GetRoss(type)->GetDomItemStr(vecSINO[k].GetItem(1));
+            assert(!vecSINO_item.is_null(1));
+            std::string e1 = GetRoss(type)->GetDomItemStr(vecSINO_item.GetItem(1));
             std::string e1lt = e1.substr(0, 1);
             assert(e1lt == "A" || e1lt == "C");
             std::string e1ns = e1.substr(1, 2);
             int e1no = atoi(e1ns.c_str());
             assert(e1no > 0 && (e1lt == "A" || e1no <= nWords));
             //
-            assert(!vecSINO[k].is_null(2));
-            std::string e2 = GetRoss(type)->GetDomItemStr(vecSINO[k].GetItem(2));
+            assert(!vecSINO_item.is_null(2));
+            std::string e2 = GetRoss(type)->GetDomItemStr(vecSINO_item.GetItem(2));
             std::string e2lt = e2.substr(0, 1);
             assert(e2lt == "A" || e2lt == "C");
             std::string e2ns = e2.substr(1, 2);
@@ -473,25 +473,25 @@ void CEngSemStructure::ConvertClosedCollocToOpen()
                 std::vector<long> outRelsRaw;
                 std::vector<long> outRels;
                 GetOutcomingRelations(iEngNode, outRelsRaw);
-                for (int m = 0; m < outRelsRaw.size(); m++)
+                for (const auto& outRelsRaw_item : outRelsRaw)
                 {
-                    if (!m_Relations[outRelsRaw[m]].m_bReverseRel)
-                        outRels.push_back(outRelsRaw[m]);
+                    if (!m_Relations[outRelsRaw_item].m_bReverseRel)
+                        outRels.push_back(outRelsRaw_item);
                 }
-                for (int m = 0; m < outRels.size(); m++)
+                for (const auto& outRel : outRels)
                 {
-                    if (m_Relations[outRels[m]].m_Valency.m_LeafId != e2no)
+                    if (m_Relations[outRel].m_Valency.m_LeafId != e2no)
                         continue;
-                    int Anode = m_Relations[outRels[m]].m_TargetNodeNo;
+                    int Anode = m_Relations[outRel].m_TargetNodeNo;
                     int Cnode = index[e1no - 1];
                     CEngSemRelation newRel(CValency(ident.c_str(), A_C), Cnode, Anode, ident.c_str());
                     newRel.m_bInterpreted = false;
-                    newRel.m_SynReal.m_Preps = m_Relations[outRels[m]].m_SynReal.m_Preps;
-                    newRel.m_Position = m_Relations[outRels[m]].m_Position;
-                    newRel.m_PosType = m_Relations[outRels[m]].m_PosType;
+                    newRel.m_SynReal.m_Preps = m_Relations[outRel].m_SynReal.m_Preps;
+                    newRel.m_Position = m_Relations[outRel].m_Position;
+                    newRel.m_PosType = m_Relations[outRel].m_PosType;
                     newRels.push_back(newRel);
                     if (!bAuxRelation)
-                        m_Relations[outRels[m]].m_bToDelete = true;
+                        m_Relations[outRel].m_bToDelete = true;
                     break;
                 }
             }
@@ -502,22 +502,22 @@ void CEngSemStructure::ConvertClosedCollocToOpen()
                 std::vector<long> outRelsRaw;
                 std::vector<long> outRels;
                 GetOutcomingRelations(iEngNode, outRelsRaw);
-                for (int m = 0; m < outRelsRaw.size(); m++)
+                for (const auto& outRelsRaw_item : outRelsRaw)
                 {
-                    if (!m_Relations[outRelsRaw[m]].m_bReverseRel)
-                        outRels.push_back(outRelsRaw[m]);
+                    if (!m_Relations[outRelsRaw_item].m_bReverseRel)
+                        outRels.push_back(outRelsRaw_item);
                 }
-                for (int m = 0; m < outRels.size(); m++)
+                for (auto& outRel : outRels)
                 {
-                    if (m_Relations[outRels[m]].m_Valency.m_LeafId != e1no)
+                    if (m_Relations[outRel].m_Valency.m_LeafId != e1no)
                         continue;
-                    int Anode = m_Relations[outRels[m]].m_TargetNodeNo;
+                    int Anode = m_Relations[outRel].m_TargetNodeNo;
                     int Cnode = index[e2no - 1];
                     CEngSemRelation newRel(CValency(ident.c_str(), A_C), Anode, Cnode, ident.c_str());
                     newRel.m_bInterpreted = false;
                     newRels.push_back(newRel);
                     if (!bAuxRelation)
-                        m_Relations[outRels[m]].m_bToDelete = true;
+                        m_Relations[outRel].m_bToDelete = true;
                     break;
                 }
             }
@@ -535,38 +535,38 @@ void CEngSemStructure::ConvertClosedCollocToOpen()
                 m_Nodes.push_back(newNodes[j]);
         }
         // вставим отношения
-        for (int k = 0; k < newRels.size(); k++)
+        for (auto& newRel : newRels)
         {
-            if (newRels[k].m_SyntacticRelation == "poss")
+            if (newRel.m_SyntacticRelation == "poss")
             {
                 try
                 {
                     CTempArticle A(const_cast<CDictionary*>(GetRoss(Aoss)));
                     A.ReadFromString("GF*     = *  NP_poss");
                     TCortege C = A.GetCortege(0);
-                    newRels[k].m_SynReal.m_Cortege = C;
+                    newRel.m_SynReal.m_Cortege = C;
                 }
                 catch (...)
                 {
                 };
             };
-            if (newRels[k].m_SyntacticRelation == "subj")
+            if (newRel.m_SyntacticRelation == "subj")
             {
 
                 assert(HasSubjAsFirstValency(OldCollocNode));
 
-                newRels[k].m_SynReal.m_Cortege = OldCollocNode.m_Patterns[0].GetGramCorteges()[0];
+                newRel.m_SynReal.m_Cortege = OldCollocNode.m_Patterns[0].GetGramCorteges()[0];
             };
 
-            if (newRels[k].m_SyntacticRelation == "numeral_transfer")
+            if (newRel.m_SyntacticRelation == "numeral_transfer")
             {
-                uint64_t TargetGrammems = m_Nodes[newRels[k].m_TargetNodeNo].GetGrammemsRich();
+                uint64_t TargetGrammems = m_Nodes[newRel.m_TargetNodeNo].GetGrammemsRich();
                 TargetGrammems &= ~eAllNumbers;
-                TargetGrammems |= eAllNumbers & m_Nodes[newRels[k].m_SourceNodeNo].GetGrammemsRich();
+                TargetGrammems |= eAllNumbers & m_Nodes[newRel.m_SourceNodeNo].GetGrammemsRich();
                 continue;
             };
 
-            m_Relations.push_back(newRels[k]);
+            m_Relations.push_back(newRel);
         }
 
         // вставим дополнительные отношения (только для THESAME)
@@ -594,14 +594,14 @@ bool CEngSemStructure::CheckQuestionClause(int iEngRoot, int& iQueRel, int& iSub
     iQueRel = -1;
     std::vector<long> outChilds;
     GetChildNodes(iEngRoot, outChilds);
-    for (int i = 0; i < outChilds.size(); i++)
+    for (const auto& outChild : outChilds)
     {
-        CEngSemNode& engNode = m_Nodes[outChilds[i]];
-        if (engNode.m_MainWordNo != -1 && HasQuest(outChilds[i]) &&
+        CEngSemNode& engNode = m_Nodes[outChild];
+        if (engNode.m_MainWordNo != -1 && HasQuest(outChild) &&
             engNode.m_Words[engNode.m_MainWordNo].m_Lemma != "whether")
         {
             std::vector<long> inRels;
-            GetIncomingRelations(outChilds[i], inRels, false);
+            GetIncomingRelations(outChild, inRels, false);
             assert(inRels.size() == 1);
             iQueRel = inRels[0];
             break;
@@ -612,11 +612,11 @@ bool CEngSemStructure::CheckQuestionClause(int iEngRoot, int& iQueRel, int& iSub
     iSubRel = -1;
     std::vector<long> outRels;
     GetOutcomingRelations(iEngRoot, outRels);
-    for (int i = 0; i < outRels.size(); i++)
+    for (const auto& outRel : outRels)
     {
-        if (IsSubj(m_Relations[outRels[i]]))
+        if (IsSubj(m_Relations[outRel]))
         {
-            iSubRel = outRels[i];
+            iSubRel = outRel;
             break;
         }
     }
@@ -767,9 +767,9 @@ void CEngSemStructure::HandleQuestionClause(int iEngRoot)
 NEXTSTEP:;
     std::vector<long> outChilds;
     GetChildNodes(iEngRoot, outChilds);
-    for (int i = 0; i < outChilds.size(); i++)
+    for (const auto& outChild : outChilds)
     {
-        CEngSemNode& engNode = m_Nodes[outChilds[i]];
+        CEngSemNode& engNode = m_Nodes[outChild];
         if (engNode.RusNode == -1)
             continue;
         const CSemNode& rusNode = RusStr.GetNode(engNode.RusNode);
@@ -778,7 +778,7 @@ NEXTSTEP:;
         if ((rusNode.GetWord(rusNode.m_MainWordNo).m_Lemma == "ЛИ" ||
              rusNode.GetWord(rusNode.m_MainWordNo).m_Lemma == "ЖЕ"))
         {
-            DelNode(outChilds[i]);
+            DelNode(outChild);
             goto NEXTSTEP;
         }
     }
@@ -860,11 +860,11 @@ bool CEngSemStructure::HandleQuestionNode()
 void CEngSemStructure::AddFixedGrammemsToNode()
 {
 
-    for (long iEngNode = 0; iEngNode < m_Nodes.size(); iEngNode++)
+    for (auto& node : m_Nodes)
     {
-        if (m_Nodes[iEngNode].m_MainWordNo == -1)
+        if (node.m_MainWordNo == -1)
             continue;
-        CEngSemNode& engNode = m_Nodes[iEngNode];
+        CEngSemNode& engNode = node;
         CEngSemWord& engWord = engNode.m_Words[engNode.m_MainWordNo];
         bool bProper = false;
         if (engNode.RusNode != -1)

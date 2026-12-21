@@ -301,9 +301,9 @@ bool CStructDictHolder::HasFullFieldValue(std::string strFieldName, std::string 
     std::vector<TCortege> corteges;
     GetFieldValues(strFieldName, UnitNo, corteges, LeafId);
     Trim(strValue);
-    for (int i = 0; i < corteges.size(); i++)
+    for (auto& cortege : corteges)
     {
-        TCortege& C = corteges[i];
+        TCortege& C = cortege;
         std::string FullFieldValue = GetRoss()->WriteToString(C);
         Trim(FullFieldValue);
         if (FullFieldValue == strValue)
@@ -475,7 +475,7 @@ void CStructDictHolder::GetLexFuncts(size_t UnitNo, std::vector<CLexicalFunction
 
                 OutVector.push_back(CLexicalFunctionField(LexFunct, Lemma, MeanNum));
                 if (interp.m_DictType != NoneRoss)
-                    OutVector[OutVector.size() - 1].m_Prep = interp;
+                    OutVector.back().m_Prep = interp;
             };
 };
 

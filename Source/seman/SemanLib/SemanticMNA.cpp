@@ -16,9 +16,9 @@ long GetMNAViolationsCountForChemOborot(const CRusSemStructure& R, long NodeNo, 
     ;
     long IncomRels[100];
     long IncomRelsCount = 0;
-    for (long l = 0; l < R.m_Nodes[NodeNo].m_InRels.size(); l++)
+    for (const auto& inRel : R.m_Nodes[NodeNo].m_InRels)
     {
-        long RelNo = R.m_Nodes[NodeNo].m_InRels[l];
+        long RelNo = inRel;
         if (!R.m_Relations[RelNo].m_bRelUse)
             continue;
         IncomRels[IncomRelsCount++] = RelNo;
@@ -129,9 +129,9 @@ long CRusSemStructure::GetMNAViolationsCount(long Tag)
             long SubordNodesCount = 0;
             bool HasCompAdj = false;
             bool HasNotCompAdj = false;
-            for (long l = 0; l < m_Nodes[NodeNo].m_OutRels.size(); l++)
+            for (const auto& outRel : m_Nodes[NodeNo].m_OutRels)
             {
-                long RelNo = m_Nodes[NodeNo].m_OutRels[l];
+                long RelNo = outRel;
 
                 if (!m_Relations[RelNo].m_bRelUse)
                     continue;
@@ -194,9 +194,9 @@ long CRusSemStructure::GetSemFetAgreeMNACount(long Tag)
                 {
                     long Nodes[MaxMNANodesCount];
                     long NodesCount = 0;
-                    for (long l = 0; l < m_Nodes[i].m_OutRels.size(); l++)
+                    for (const auto& outRel : m_Nodes[i].m_OutRels)
                     {
-                        long RelNo = m_Nodes[i].m_OutRels[l];
+                        long RelNo = outRel;
                         if (!m_Relations[RelNo].m_bRelUse)
                             continue;
                         if (!m_Relations[RelNo].m_Valency.m_RelationStr.empty())
@@ -262,7 +262,7 @@ void CRusSemStructure::ConvertFreeCoordConjToMNA(long ClauseNo)
                 m_Nodes[i].m_NodeType = MNA;
                 m_Nodes[i].m_MNAType = SimpleMNA;
                 AddRelation(CRusSemRelation(CValency(), i, NodeNo, ""));
-                m_Relations[m_Relations.size() - 1].m_CannotHaveOnlyCommaBetween = true;
+                m_Relations.back().m_CannotHaveOnlyCommaBetween = true;
             };
     }
     catch (...)
@@ -294,8 +294,10 @@ void CRusSemStructure::GetMNAMembers(long NodeNo, std::vector<long>& Nodes, bool
     GetMNARelations(NodeNo, Rels, UseUse);
 
     Nodes.clear();
-    for (size_t i = 0; i < Rels.size(); i++)
-        Nodes.push_back(m_Relations[Rels[i]].m_TargetNodeNo);
+    for (const auto& rel : Rels)
+    {
+        Nodes.push_back(m_Relations[rel].m_TargetNodeNo);
+    }
 };
 
 long CRusSemStructure::GetFirstMNAMemberIfHas(long NodeNo) const
@@ -455,7 +457,7 @@ void CRusSemStructure::BuildMNAOutcoming(long ClauseNo)
                     if (FindFirstRelation(NodeNo, LeftChildNo) == -1)
                     {
                         AddRelation(CRusSemRelation(CValency(), NodeNo, LeftChildNo, ""));
-                        m_Relations[m_Relations.size() - 1].m_CannotHaveOnlyCommaBetween = true;
+                        m_Relations.back().m_CannotHaveOnlyCommaBetween = true;
                     };
                 };
             NoMoreLeftChilds:;
@@ -550,13 +552,13 @@ void CRusSemStructure::BuildMNAIncoming(long ClauseNo)
 
                                 AddRelation(
                                     CRusSemRelation(m_Relations[m_Nodes[i].m_OutRels[j]].m_Valency, i, NodeNo, ""));
-                                m_Relations[m_Relations.size() - 1].m_CannotHaveOnlyCommaBetween = true;
-                                m_Relations[m_Relations.size() - 1].m_SynReal =
+                                m_Relations.back().m_CannotHaveOnlyCommaBetween = true;
+                                m_Relations.back().m_SynReal =
                                     m_Relations[m_Nodes[i].m_OutRels[j]].m_SynReal;
-                                m_Relations[m_Relations.size() - 1].m_SyntacticRelation =
+                                m_Relations.back().m_SyntacticRelation =
                                     m_Relations[m_Nodes[i].m_OutRels[j]].m_SyntacticRelation;
                                 if (m_Nodes[NodeNo].m_MNAType == CHEMOborot)
-                                    m_Relations[m_Relations.size() - 1].m_SemFets = GetSemFetsOfFirstValency(NodeNo);
+                                    m_Relations.back().m_SemFets = GetSemFetsOfFirstValency(NodeNo);
                             };
                         };
     }

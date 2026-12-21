@@ -190,14 +190,14 @@ uint32_t CTranslatorHolder::GetFirstParadigmId(const MorphLanguageEnum langua, s
             if (!ParadigmCollection.empty())
                 return ParadigmCollection[0].GetParadigmId();
         };
-        for (long k = 0; k < ParadigmCollection.size(); k++)
+        for (const auto& paradigmCollection_item : ParadigmCollection)
         {
-            std::string AnCode = ParadigmCollection[k].GetAncode(0);
+            std::string AnCode = paradigmCollection_item.GetAncode(0);
 
             long POS = G->GetPartOfSpeech(AnCode.c_str());
 
             if ((1 << POS) & Poses)
-                return ParadigmCollection[k].GetParadigmId();
+                return paradigmCollection_item.GetParadigmId();
         };
         return UnknownParadigmId;
     }

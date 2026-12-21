@@ -105,9 +105,9 @@ bool CEngSemStructure::HasOutRelationByGrammems(long NodeNo, uint64_t Grammems) 
 {
     std::vector<long> rels;
     GetOutcomingRelations(NodeNo, rels);
-    for (int i = 0; i < rels.size(); i++)
+    for (const auto& rel_ : rels)
     {
-        const CEngSemRelation& rel = m_Relations[rels[i]];
+        const CEngSemRelation& rel = m_Relations[rel_];
         if (m_Nodes[rel.m_TargetNodeNo].GetGrammemsRich() & Grammems)
             return true;
     }
@@ -118,12 +118,12 @@ int CEngSemStructure::GetOutRelationByWord(long NodeNo, std::string Word) const
 {
     std::vector<long> rels;
     GetOutcomingRelations(NodeNo, rels);
-    for (int i = 0; i < rels.size(); i++)
+    for (const auto& rel_ : rels)
     {
-        const CEngSemRelation& rel = m_Relations[rels[i]];
+        const CEngSemRelation& rel = m_Relations[rel_];
         if (m_Nodes[rel.m_TargetNodeNo].IsPrimitive())
             if (m_Nodes[rel.m_TargetNodeNo].m_Words[0].GetWord() == Word)
-                return rels[i];
+                return rel_;
     }
     return -1;
 }
@@ -201,11 +201,11 @@ void CEngSemStructure::InitArticleField()
         std::vector<long> Articles;
         FindAbstractAdditionArticle(Aoss, m_Nodes[NodeNo], Articles, false, -1);
 
-        for (int i = 0; i < Articles.size(); i++)
+        for (const auto& article : Articles)
         {
             const std::vector<CAbstractArticle>& AbstractArticles = *m_pData->GetAbstractArticles(Aoss);
             CSemPattern P;
-            P.InitSemPattern(GetRossHolder(Aoss), AbstractArticles[Articles[i]].m_UnitNo, 0, 0);
+            P.InitSemPattern(GetRossHolder(Aoss), AbstractArticles[article].m_UnitNo, 0, 0);
             P.LoadGramFromDict();
             update_article(P, m_Nodes[NodeNo]);
         };

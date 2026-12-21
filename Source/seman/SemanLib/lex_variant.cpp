@@ -16,9 +16,9 @@ part_of_speech_mask_t CSemanticStructure::GetPosesFromRusArticle(CStructDictHold
     if (GramFets.size() == 0)
         return 0;
     long ret_poses = 0;
-    for (long i = 0; i < GramFets.size(); i++)
+    for (const auto& gramFet : GramFets)
     {
-        std::string S = GramFets[i].substr(0, GramFets[i].find_first_of(":"));
+        std::string S = gramFet.substr(0, gramFet.find_first_of(":"));
 
         if (S == "СУЩ")
             ret_poses |= (1 << NOUN);
@@ -41,7 +41,7 @@ part_of_speech_mask_t CSemanticStructure::GetPosesFromRusArticle(CStructDictHold
             ret_poses |= ((1 << NUMERAL_P) | (1 << NUMERAL));
         else
         {
-            ErrorMessage(std::string("Unknown POS ") + std::string(GramFets[i]) + std::string(" in article ") +
+            ErrorMessage(std::string("Unknown POS ") + std::string(gramFet) + std::string(" in article ") +
                          std::string(Ross.GetRoss()->GetEntryStr(UnitNo)));
 
             return 0;
@@ -466,8 +466,10 @@ CRusSemNode CRusSemStructure::CreatePrimitiveNode(size_t WordNo)
     // =========   строим интерпретации в семантических словарях
     if (!H.m_SimplePrepNos.empty())
     {
-        for (long l = 0; l < H.m_SimplePrepNos.size(); l++)
-            N.AddInterp(CDictUnitInterp(OborRoss, H.m_SimplePrepNos[l]));
+        for (const auto& simplePrepNo : H.m_SimplePrepNos)
+        {
+            N.AddInterp(CDictUnitInterp(OborRoss, simplePrepNo));
+        }
     }
     else
     {
@@ -654,8 +656,10 @@ void CRusSemStructure::InterpretPrepNouns(long ClauseNo)
             if (m_Nodes[NounNode].m_Colloc.m_CollocSource != RossType)
             {
                 m_Nodes[NounNode].m_SynReal.m_Preps.clear();
-                for (long i = 0; i < m_Nodes[PrepNode].GetInterps().size(); i++)
-                    m_Nodes[NounNode].m_SynReal.m_Preps.push_back(m_Nodes[PrepNode].GetInterps()[i]);
+                for (const auto& interp : m_Nodes[PrepNode].GetInterps())
+                {
+                    m_Nodes[NounNode].m_SynReal.m_Preps.push_back(interp);
+                }
             };
 
             MoveIncomingSynRelations(PrepNode, NounNode);
@@ -731,9 +735,9 @@ void CRusSemStructure::InterpretRepeatConj(long ClauseNo)
                 long Word1 = m_Nodes[m_SynRelations[i].m_SourceNodeNo].m_Words[0].m_SynWordNo;
                 long Word2 = m_Nodes[m_SynRelations[i].m_TargetNodeNo].m_Words[0].m_SynWordNo;
                 // отсоюзное всегда идет слева направо
-                for (long NodeNo = 0; NodeNo < m_Nodes.size(); NodeNo++)
+                for (auto& node : m_Nodes)
                 {
-                    CRusSemNode& N = m_Nodes[NodeNo];
+                    CRusSemNode& N = node;
                     long W0 = N.m_Words[0].m_SynWordNo;
                     if ((Word1 < W0) && (W0 < Word2))
                     {
@@ -770,7 +774,7 @@ void CRusSemStructure::InterpretRepeatConj(long ClauseNo)
 
             // уничтожаем все отношения  ОТСОЮЗ, идущие от текущего узла
             DeleteSynRelations(Rels);
-            long ToNode = Nodes[Nodes.size() - 1];
+            long ToNode = Nodes.back();
             MoveSynRelations(NodeNo, ToNode);
             m_Nodes[ToNode].m_NodeType = MNA;
             m_Nodes[ToNode].m_MNAType = RepeatMNA;
@@ -1187,9 +1191,9 @@ void CRusSemStructure::CreateSemNodesBySynttaxRelations()
     PrintNodes();
 
     // создаем отношения
-    for (long RelNo = 0; RelNo < RelIt.GetRelations().size(); RelNo++)
+    for (const auto& relation : RelIt.GetRelations())
     {
-        const CSynOutputRelation& piRel = RelIt.GetRelations()[RelNo];
+        const CSynOutputRelation& piRel = relation;
         std::string RelName = m_piSent->GetOpt()->GetGroupNameByIndex(piRel.m_Relation.type);
         long SourceNodeNo = (piRel.m_iSourceGroup == -1) ? FindNodeByWordNo(piRel.m_Relation.m_iFirstWord)
                                                          : FindNodeBySyntaxGroupNo(piRel.m_iSourceGroup);
@@ -1380,11 +1384,11 @@ void CRusSemStructure::BuildSemNodesBySyntax()
 
     BuildAnalyticalSupelative();
 
-    for (size_t ClauseNo = 0; ClauseNo < m_Clauses.size(); ClauseNo++)
+    for (auto& clause : m_Clauses)
     {
-        m_Clauses[ClauseNo].m_bQuoted = true;
-        for (int NodeNo = m_Clauses[ClauseNo].m_BeginNodeNo; NodeNo < m_Clauses[ClauseNo].m_EndNodeNo; NodeNo++)
-            m_Clauses[ClauseNo].m_bQuoted = m_Clauses[ClauseNo].m_bQuoted && m_Nodes[NodeNo].m_bQuoteMarks;
+        clause.m_bQuoted = true;
+        for (int NodeNo = clause.m_BeginNodeNo; NodeNo < clause.m_EndNodeNo; NodeNo++)
+            clause.m_bQuoted = clause.m_bQuoted && m_Nodes[NodeNo].m_bQuoteMarks;
     };
     //*
 };

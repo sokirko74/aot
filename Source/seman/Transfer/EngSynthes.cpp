@@ -151,8 +151,10 @@ std::string CEngSynthes::BuildSentence()
             final_roots.push_back(MainClauseRoot);
         std::vector<long> roots;
         E.GetClauseRoots(ClauseNo, roots);
-        for (long i = 0; i < roots.size(); i++)
-            translate_node(roots[i]);
+        for (const auto& root : roots)
+        {
+            translate_node(root);
+        }
     }
 
     // проходим по всем абсолютнын вершинам и берем от них построенные строки
@@ -269,8 +271,10 @@ bool CEngSynthes::try_numeral_node(int node_no)
     // переводим сыновей числительного (для ЭЛЕКТ_ИГ)
     std::vector<long> rels;
     get_out_rels(node_no, rels);
-    for (long i = 0; i < rels.size(); i++)
-        translate_node(Rel(rels[i]).m_TargetNodeNo);
+    for (const auto& rel : rels)
+    {
+        translate_node(Rel(rel).m_TargetNodeNo);
+    }
 
     return true;
 };
@@ -297,15 +301,15 @@ bool CEngSynthes::try_verb_node(int node_no)
     EngVerbTense.make_verb_form();
 
     // переводим сыновей глагола
-    for (int i = 0; i < rels.size(); i++)
+    for (const auto& rel : rels)
     {
-        int sub = Rel(rels[i]).m_TargetNodeNo;
+        int sub = Rel(rel).m_TargetNodeNo;
         if (Res(sub).do_not_put)
             continue;
         translate_node(sub);
 
-        if (Rel(rels[i]).m_Position == "")
-            if (is_subj_rel(rels[i]))
+        if (Rel(rel).m_Position == "")
+            if (is_subj_rel(rel))
                 Res(sub).order("<", 0); // подлежащее в начало.
     }
 
@@ -327,9 +331,9 @@ bool CEngSynthes::try_default_node(int node_no)
         result_vec[node_no].m_WordForms.push_back(W.GetWord());
     }
     // sons are here
-    for (int i = 0; i < out_rels.size(); i++)
+    for (const auto& out_rel : out_rels)
     {
-        translate_node(Rel(out_rels[i]).m_TargetNodeNo);
+        translate_node(Rel(out_rel).m_TargetNodeNo);
     }
     handle_rel_operators(node_no);
     return true;
@@ -738,9 +742,9 @@ std::string CEngSynthes::collect_results(int node)
 
     MainNodeStr += result.prefix + " ";
 
-    for (int w = 0; w < result.m_WordForms.size(); w++)
+    for (const auto& wordForm : result.m_WordForms)
     {
-        MainNodeStr += result.m_WordForms[w];
+        MainNodeStr += wordForm;
         MainNodeStr += " ";
     }
 
@@ -1246,9 +1250,9 @@ bool CEngSynthes::try_conj_disrupt(int node_no)
     Res(Rel(rel2).m_TargetNodeNo).before_prep = "," + tr.substr(elpsis + strlen("..."));
 
     get_out_rels(node_no, rels);
-    for (int i = 0; i < rels.size(); i++)
+    for (const auto& rel : rels)
     {
-        translate_node(E.m_Relations[rels[i]].m_TargetNodeNo);
+        translate_node(E.m_Relations[rel].m_TargetNodeNo);
     }
     return true;
 }

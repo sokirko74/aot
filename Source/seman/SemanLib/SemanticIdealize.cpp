@@ -557,7 +557,7 @@ void CRusSemStructure::ApplyDopInfinitive()
             m_DopRelations.push_back(CRusSemRelation(m_Nodes[NodeNo].m_Vals[0], NodeNo, InfSubNodeNo, ""));
             CSemPattern P;
             GetActantPattern(NodeNo, 0, P);
-            m_DopRelations[m_DopRelations.size() - 1].m_SemFets = GetIndexedSemFets(P, true, false);
+            m_DopRelations.back().m_SemFets = GetIndexedSemFets(P, true, false);
         };
 };
 
@@ -668,8 +668,10 @@ void CRusSemStructure::FindQuestionClauses()
                     if (m_Clauses[i].m_HostClause == SimilClauses[j])
                         SimilClauses.push_back(i);
 
-        for (long j = 0; j < SimilClauses.size(); j++)
-            m_Clauses[SimilClauses[j]].m_bQuestion = true;
+        for (const auto& similClause : SimilClauses)
+        {
+            m_Clauses[similClause].m_bQuestion = true;
+        }
     };
 };
 

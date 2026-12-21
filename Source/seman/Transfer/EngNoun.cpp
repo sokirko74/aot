@@ -192,9 +192,9 @@ bool CEngSynthes::lemma_is_demonstrative_pronoun(std::string Lemma) const
         std::vector<CFormInfo> ParadigmCollection;
         E.m_pData->GetEngLemmatizer()->CreateParadigmCollection(true, Lemma, false, false, ParadigmCollection);
 
-        for (int i = 0; i < ParadigmCollection.size(); i++)
+        for (const auto& paradigmCollection_item : ParadigmCollection)
         {
-            std::string AnCode = ParadigmCollection[i].GetAncode(0);
+            std::string AnCode = paradigmCollection_item.GetAncode(0);
 
             if (E.m_pData->GetEngGramTab()->GetPartOfSpeech(AnCode.c_str()) == ePN_ADJ)
             {
@@ -263,9 +263,9 @@ bool CEngSynthes::try_pronoun_node(int node_no)
     // sons are here
     std::vector<long> rels;
     get_out_rels(node_no, rels);
-    for (int i = 0; i < rels.size(); i++)
+    for (const auto& rel : rels)
     {
-        translate_node(E.m_Relations[rels[i]].m_TargetNodeNo);
+        translate_node(E.m_Relations[rel].m_TargetNodeNo);
     }
 
     handle_rel_operators(node_no);

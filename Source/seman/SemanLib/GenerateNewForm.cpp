@@ -60,13 +60,15 @@ static void GenerateCoordinatedNodes(CRusSemStructure& R, int RelNo, uint64_t Ne
     {
         std::vector<long> SubRels;
         R.GetOutcomingRelations(Rel.m_TargetNodeNo, SubRels);
-        for (size_t j = 0; j < SubRels.size(); j++)
-            SubNodes.push_back(R.m_Relations[SubRels[j]].m_TargetNodeNo);
+        for (const auto& subRel : SubRels)
+        {
+            SubNodes.push_back(R.m_Relations[subRel].m_TargetNodeNo);
+        }
     };
 
-    for (size_t j = 0; j < SubNodes.size(); j++)
+    for (const auto& subNode : SubNodes)
     {
-        CRusSemNode& Target = R.m_Nodes[SubNodes[j]];
+        CRusSemNode& Target = R.m_Nodes[subNode];
         if (((rAllGenders & NewGrammems) != (rAllGenders & OldGrammems)) && (Target.m_MainWordNo != -1))
         {
             CRusSemWord& W = Target.m_Words[Target.m_MainWordNo];
@@ -123,10 +125,10 @@ static void GenerateNewWordFormAndAdjustCoordination(CRusSemStructure& R, int No
 
     std::vector<long> Rels;
     R.GetOutcomingRelations(NodeNo, Rels);
-    for (size_t i = 0; i < Rels.size(); i++)
+    for (const auto& rel : Rels)
     {
-        if (R.m_Relations[Rels[i]].m_SyntacticRelation == "ПРИЛ_СУЩ")
-            GenerateCoordinatedNodes(R, Rels[i], NewGrammems, OldGrammems);
+        if (R.m_Relations[rel].m_SyntacticRelation == "ПРИЛ_СУЩ")
+            GenerateCoordinatedNodes(R, rel, NewGrammems, OldGrammems);
     };
 
     CRelSet RelSet = R.GetIncomingRelations(NodeNo, false);
@@ -147,9 +149,9 @@ void GenerateRecursive(CRusSemStructure& R, int NodeNo)
 
     std::vector<long> Rels;
     R.GetOutcomingRelations(NodeNo, Rels, false);
-    for (size_t i = 0; i < Rels.size(); i++)
+    for (const auto& rel : Rels)
     {
-        const CRusSemRelation& Rel = R.m_Relations[Rels[i]];
+        const CRusSemRelation& Rel = R.m_Relations[rel];
         GenerateRecursive(R, Rel.m_TargetNodeNo);
     };
 

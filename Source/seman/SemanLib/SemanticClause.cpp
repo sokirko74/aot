@@ -42,8 +42,8 @@ bool CRusSemStructure::CreateClauseRelation(long ClauseRuleNo, long ClauseNo1, l
     else
         return false;
 
-    m_Relations[m_Relations.size() - 1].m_SynReal.m_Conj = Conj;
-    m_Relations[m_Relations.size() - 1].m_ClauseRuleNo = ClauseRuleNo;
+    m_Relations.back().m_SynReal.m_Conj = Conj;
+    m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
 
     return true;
 };
@@ -364,7 +364,7 @@ bool CRusSemStructure::TryClauseParenthesis(long ClauseRuleNo, long ClauseNo1, l
         return false;
 
     AddRelation(CRusSemRelation(CValency("МСДЛ", A_C), Nodes1[0], Nodes2[0], "ВВОДН"));
-    m_Relations[m_Relations.size() - 1].m_ClauseRuleNo = ClauseRuleNo;
+    m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
 
     /*
 	для того чтоыб правильно работала функция FindSemFetAgree,
@@ -409,7 +409,7 @@ bool CRusSemStructure::TryClauseNSO(long ClauseRuleNo, long ClauseNo1, long Clau
         return false;
 
     AddRelation(CRusSemRelation(CValency("PROPERT", A_C), NodeNo, Nodes2[0], "НСО"));
-    m_Relations[m_Relations.size() - 1].m_ClauseRuleNo = ClauseRuleNo;
+    m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
 
     return true;
 };
@@ -575,7 +575,7 @@ bool CRusSemStructure::TryClauseConjWord(long ClauseRuleNo, long ClauseNo1, long
         {
 
             AddRelation(CRusSemRelation(CValency("THESAME", A_C, GetRossHolder(Ross)), ConjNodeNo, NodeNo, ""));
-            m_Relations[m_Relations.size() - 1].m_ClauseRuleNo = ClauseRuleNo;
+            m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
 
             m_LexFuncts.push_back(CLexFunctRel(ConjNodeNo, NodeNo, "Relat"));
             return true;
@@ -610,8 +610,8 @@ bool CRusSemStructure::TryClauseConjWord(long ClauseRuleNo, long ClauseNo1, long
 
         P.m_PatternValency.m_RossHolder = GetRossHolder(Ross);
         AddRelation(CRusSemRelation(P.m_PatternValency, NodeNo, ConjNodeNo, ""));
-        m_Relations[m_Relations.size() - 1].m_SynReal = SynReal;
-        m_Relations[m_Relations.size() - 1].m_ClauseRuleNo = ClauseRuleNo;
+        m_Relations.back().m_SynReal = SynReal;
+        m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
 
         /*
 		у главного слово ищем валентность, которую заполнила группа "о том", если
@@ -639,7 +639,7 @@ bool CRusSemStructure::TryClauseConjWord(long ClauseRuleNo, long ClauseNo1, long
         {
             V.m_RossHolder = GetRossHolder(Ross);
             AddRelation(CRusSemRelation(V, NodeNo, ConjNodeNo, ""));
-            m_Relations[m_Relations.size() - 1].m_ClauseRuleNo = ClauseRuleNo;
+            m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
 
             return true;
         };
@@ -684,7 +684,7 @@ bool CRusSemStructure::TryClauseCHTOBY_GG(long ClauseRuleNo, long ClauseNo1, lon
         GetClauseRootsWithoutDeleted(ClauseNo2, Nodes2);
         if (Nodes2.size() != 2)
             return false;
-        long RootNodeNo2 = Nodes2[Nodes2.size() - 1];
+        long RootNodeNo2 = Nodes2.back();
 
         MakeLower(ConjStr);
         std::string SynFet1 = std::string(ConjStr) + std::string("+ГГ");
@@ -722,8 +722,8 @@ bool CRusSemStructure::TryClauseCHTOBY_GG(long ClauseRuleNo, long ClauseNo1, lon
             if (!CreateClauseRelation(ClauseRuleNo, ClauseNo1, ClauseNo2, V, ConjNodeNo, *Conj, NodeNo))
                 return false;
             BestSynReal.m_Conj = *Conj;
-            m_Relations[m_Relations.size() - 1].m_SynReal = BestSynReal;
-            m_Relations[m_Relations.size() - 1].m_SyntacticRelation = "ПРИД_ПР";
+            m_Relations.back().m_SynReal = BestSynReal;
+            m_Relations.back().m_SyntacticRelation = "ПРИД_ПР";
 
             return true;
         };
@@ -792,8 +792,8 @@ bool CRusSemStructure::TryClauseCoordSimpleConj(long ClauseRuleNo, long ClauseNo
     const CDictUnitInterp* Conj = m_Nodes[ConjNodeNo].GetInterp();
     CValency V = GetSemRelOfPrepOrConj(*Conj);
 
-    long PredicNodeNo1 = Nodes1[Nodes1.size() - 1];
-    long PredicNodeNo2 = Nodes2[Nodes2.size() - 1];
+    long PredicNodeNo1 = Nodes1.back();
+    long PredicNodeNo2 = Nodes2.back();
 
     if (m_Nodes[PredicNodeNo1].HasPOS(ADVERB_PARTICIPLE) != m_Nodes[PredicNodeNo2].HasPOS(ADVERB_PARTICIPLE))
         return false;
@@ -819,8 +819,8 @@ bool CRusSemStructure::TryClauseCoordSimpleConj(long ClauseRuleNo, long ClauseNo
     };
 
     AddRelation(CRusSemRelation(V, PredicNodeNo1, PredicNodeNo2, ""));
-    m_Relations[m_Relations.size() - 1].m_SynReal.m_Conj = *Conj;
-    m_Relations[m_Relations.size() - 1].m_ClauseRuleNo = ClauseRuleNo;
+    m_Relations.back().m_SynReal.m_Conj = *Conj;
+    m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
     m_Nodes[Nodes2[0]].m_bToDelete = true;
     return true;
 }
@@ -911,8 +911,8 @@ bool CRusSemStructure::TryClauseAnaphoricSubordWithoutAntecedent(long ClauseRule
             // я знаю, чем он пилил
             P.m_PatternValency.m_RossHolder = GetRossHolder(Ross);
             AddRelation(CRusSemRelation(P.m_PatternValency, NodeNo, AnaphoricNodeNo, ""));
-            m_Relations[m_Relations.size() - 1].m_SynReal = SynReal;
-            m_Relations[m_Relations.size() - 1].m_ClauseRuleNo = ClauseRuleNo;
+            m_Relations.back().m_SynReal = SynReal;
+            m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
 
             return true;
         }
@@ -931,9 +931,9 @@ bool CRusSemStructure::TryClauseAnaphoricSubordWithoutAntecedent(long ClauseRule
                     assert(Nodes2.size() == 1);
                     P.m_PatternValency.m_RossHolder = GetRossHolder(Ross);
                     AddRelation(CRusSemRelation(P.m_PatternValency, NodeNo, Nodes2[0], ""));
-                    m_Relations[m_Relations.size() - 1].m_SynReal = SynReal;
-                    m_Relations[m_Relations.size() - 1].m_SynReal.m_Conj = *m_Nodes[AnaphoricNodeNo].GetInterp();
-                    m_Relations[m_Relations.size() - 1].m_ClauseRuleNo = ClauseRuleNo;
+                    m_Relations.back().m_SynReal = SynReal;
+                    m_Relations.back().m_SynReal.m_Conj = *m_Nodes[AnaphoricNodeNo].GetInterp();
+                    m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
 
                     return true;
                 };
@@ -970,7 +970,7 @@ bool CRusSemStructure::TryClauseAnaphoricSubordWithoutAntecedent(long ClauseRule
         V.m_RossHolder = GetRossHolder(Ross);
         V.m_bOptional = true;
         AddRelation(CRusSemRelation(V, Nodes1[0], AnaphoricNodeNo, ""));
-        m_Relations[m_Relations.size() - 1].m_ClauseRuleNo = ClauseRuleNo;
+        m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
         return true;
     }
 
@@ -1131,8 +1131,8 @@ bool CRusSemStructure::TryClauseZeroSubordWithoutAntecedent(long ClauseRuleNo, l
     if ((Nodes2.size() != 1))
         return false;
     AddRelation(CRusSemRelation(P.m_PatternValency, NodeNo1, Nodes2[0], ""));
-    m_Relations[m_Relations.size() - 1].m_SynReal = SynReal;
-    m_Relations[m_Relations.size() - 1].m_ClauseRuleNo = ClauseRuleNo;
+    m_Relations.back().m_SynReal = SynReal;
+    m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
 
     return true;
 };
@@ -1177,7 +1177,7 @@ bool CRusSemStructure::TryClauseSimpleComma(long ClauseRuleNo, long ClauseNo1, l
         return false;
 
     AddRelation(CRusSemRelation(CValency("AND", A_C), Nodes1[0], Nodes2[0], "примык"));
-    m_Relations[m_Relations.size() - 1].m_ClauseRuleNo = ClauseRuleNo;
+    m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
     return true;
 };
 
@@ -1200,7 +1200,7 @@ bool CRusSemStructure::TryBracketClause(long ClauseRuleNo, long ClauseNo1, long 
         return false;
 
     AddRelation(CRusSemRelation(CValency("TOGETHER", A_C), Nodes1[0], Nodes2[0], "примык"));
-    m_Relations[m_Relations.size() - 1].m_ClauseRuleNo = ClauseRuleNo;
+    m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
     return true;
 };
 
@@ -1290,11 +1290,11 @@ bool CRusSemStructure::TryClauseSubordDoubleConj(long ClauseRuleNo, long ClauseN
         return false;
 
     AddRelation(CRusSemRelation(V, Nodes2[0], Nodes1[0], ""));
-    m_Relations[m_Relations.size() - 1].m_SynReal.m_Conj = Conj;
-    m_Relations[m_Relations.size() - 1].m_ClauseRuleNo = ClauseRuleNo;
+    m_Relations.back().m_SynReal.m_Conj = Conj;
+    m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
 
-    m_LexFuncts.push_back(CLexFunctRel(m_Relations[m_Relations.size() - 1].m_SourceNodeNo,
-                                       m_Relations[m_Relations.size() - 1].m_TargetNodeNo, "DoubleConj"));
+    m_LexFuncts.push_back(CLexFunctRel(m_Relations.back().m_SourceNodeNo,
+                                       m_Relations.back().m_TargetNodeNo, "DoubleConj"));
 
     return true;
 }
@@ -1381,10 +1381,10 @@ bool CRusSemStructure::CanHaveRightClauseRelation(long NodeNo1, long NodeNo2) co
                 std::vector<long> Rels;
                 GetRelations(i, Rels, false);
 
-                for (long k = 0; k < Rels.size(); k++)
+                for (const auto& rel : Rels)
                 {
-                    long nd = (m_Relations[Rels[k]].m_SourceNodeNo == i) ? m_Relations[Rels[k]].m_TargetNodeNo
-                                                                         : m_Relations[Rels[k]].m_SourceNodeNo;
+                    long nd = (m_Relations[rel].m_SourceNodeNo == i) ? m_Relations[rel].m_TargetNodeNo
+                                                                         : m_Relations[rel].m_SourceNodeNo;
                     //  копул приравниваем его хозяину
                     if (m_Nodes[nd].m_NodeType == Copul)
                     {
@@ -1485,7 +1485,7 @@ bool CRusSemStructure::TryClausePrichastie(long ClauseRuleNo, long ClauseNo1, lo
         m_DopRelations.push_back(CRusSemRelation(V, Nodes2[0], NounNodeNo, ""));
 
         AddRelation(CRusSemRelation(CValency("PROPERT", A_C), NounNodeNo, Nodes2[0], ""));
-        m_Relations[m_Relations.size() - 1].m_ClauseRuleNo = ClauseRuleNo;
+        m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
 
         // если перед нами страдательное причастие
         if (m_Nodes[Nodes2[0]].HasOneGrammem(rPassiveVoice))
@@ -1581,7 +1581,7 @@ bool CRusSemStructure::TryClauseConditionalImperative(long ClauseRuleNo, long Cl
         return false;
 
     AddRelation(CRusSemRelation(CValency("COND", A_C, GetRossHolder(Ross)), Nodes1[0], Nodes2[0], ""));
-    m_Relations[m_Relations.size() - 1].m_ClauseRuleNo = ClauseRuleNo;
+    m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
 
     return true;
 };
@@ -1845,7 +1845,7 @@ void CRusSemStructure::FindMotherLandForPustycha()
                         SaveNodes.push_back(m_Nodes[k]);
                         MoveSynRelations(k, -((int)SaveNodes.size() + 1));
                         m_Nodes[k].m_bToDelete = true;
-                        SaveNodes[SaveNodes.size() - 1].m_ClauseNo = MainClauseNo;
+                        SaveNodes.back().m_ClauseNo = MainClauseNo;
                     };
             };
         DelNodesToDelete();
@@ -2007,8 +2007,8 @@ bool CRusSemStructure::ClausesHaveCommonSituation(long ClauseNo1, long ClauseNo2
     if (Nodes2.size() == 0)
         return false;
     // берем последний узел, поскольку в начале могут стоять разные союзы
-    const CRusSemNode& RootNode1 = m_Nodes[Nodes1[Nodes1.size() - 1]];
-    const CRusSemNode& RootNode2 = m_Nodes[Nodes2[Nodes2.size() - 1]];
+    const CRusSemNode& RootNode1 = m_Nodes[Nodes1.back()];
+    const CRusSemNode& RootNode2 = m_Nodes[Nodes2.back()];
     for (long i = 0; i < RootNode1.m_ConnectedSits.size(); i++)
         for (long j = 0; j < RootNode2.m_ConnectedSits.size(); j++)
             if (RootNode1.m_ConnectedSits[i].m_UnitStr == RootNode2.m_ConnectedSits[j].m_UnitStr)
@@ -2067,10 +2067,10 @@ void CRusSemStructure::ApplyClauseRules(long GapSize)
                 for (long k = i + 1; (k < m_Clauses.size()) && (k - i < GapSize); k++)
                     ClausePairs.push_back(PairOfLong(i, k));
 
-        for (long i = 0; i < m_Clauses.size(); i++)
+        for (auto& clause : m_Clauses)
         {
-            m_Clauses[i].m_HostClause = -1;
-            m_Clauses[i].m_ClauseRuleNo = -1;
+            clause.m_HostClause = -1;
+            clause.m_ClauseRuleNo = -1;
         };
 
         ApplyClauseRulesOnly(ClausePairs);
@@ -2275,7 +2275,7 @@ long CRusSemStructure::GetClauseLastWordNo(long ClauseNo) const
 {
     for (int i = m_Clauses[ClauseNo].m_EndNodeNo - 1; i >= m_Clauses[ClauseNo].m_BeginNodeNo; i--)
         if (m_Nodes[i].IsWordContainer())
-            return m_Nodes[i].m_Words[m_Nodes[i].m_Words.size() - 1].m_WordNo;
+            return m_Nodes[i].m_Words.back().m_WordNo;
 
     return -1;
 };

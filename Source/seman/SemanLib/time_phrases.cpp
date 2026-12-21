@@ -153,17 +153,17 @@ bool CRusSemStructure::CheckOneTimeWord(const CTimeUnit& TimeUnit, CNodeHypotVec
     {
         bool LexRestrIsFound = false;
         ;
-        for (long i = 0; i < TimeUnit.m_LexicalFillings.size(); i++)
+        for (const auto& lexicalFilling : TimeUnit.m_LexicalFillings)
         {
-            BYTE LeafId = TimeUnit.m_LexicalFillings[i].m_LeafId;
-            BYTE BracketLeafId = TimeUnit.m_LexicalFillings[i].m_BracketLeafId;
+            BYTE LeafId = lexicalFilling.m_LeafId;
+            BYTE BracketLeafId = lexicalFilling.m_BracketLeafId;
             // заполнение поля LEXi
             if ((LeafId == 0) && (BracketLeafId == PlaceNo + 1))
-                for (long j = 0; j < TimeUnit.m_LexicalFillings[i].m_LexFets.size(); j++)
+                for (const auto& lexFet : lexicalFilling.m_LexFets)
                 {
-                    if (IsEqualTimeWord(TimeUnit.m_LexicalFillings[i].m_LexFets[j].first, m_Nodes[NodeNo], AbbrFunctNo))
+                    if (IsEqualTimeWord(lexFet.first, m_Nodes[NodeNo], AbbrFunctNo))
                     {
-                        Hypots[PlaceNo].m_LexFetNo = TimeUnit.m_LexicalFillings[i].m_LexFets[j].second - 1;
+                        Hypots[PlaceNo].m_LexFetNo = lexFet.second - 1;
                         return true;
                     };
                     LexRestrIsFound = true;
@@ -171,16 +171,16 @@ bool CRusSemStructure::CheckOneTimeWord(const CTimeUnit& TimeUnit, CNodeHypotVec
 
             // заполнение поля PREPi(j)
             if ((LeafId == PlaceNo + 1) && (BracketLeafId > 0))
-                for (long j = 0; j < TimeUnit.m_LexicalFillings[i].m_Preps.size(); j++)
+                for (const auto& prep : lexicalFilling.m_Preps)
                 {
                     if (_find(m_Nodes[NodeNo].GetInterps(),
-                              CDictUnitInterp(OborRoss, TimeUnit.m_LexicalFillings[i].m_Preps[j].first)))
+                              CDictUnitInterp(OborRoss, prep.first)))
                     {
                         if (BracketLeafId - 1 < Hypots.size())
                         {
-                            Hypots[BracketLeafId - 1].m_PrepNo = TimeUnit.m_LexicalFillings[i].m_Preps[j].first;
+                            Hypots[BracketLeafId - 1].m_PrepNo = prep.first;
                             Hypots[BracketLeafId - 1].m_PrepNoInArticle =
-                                TimeUnit.m_LexicalFillings[i].m_Preps[j].second - 1;
+                                prep.second - 1;
                         };
                         return true;
                     };

@@ -52,8 +52,10 @@ void CSemanticStructure::GetOutcomingNodes(long NodeNo, std::vector<long>& Nodes
     Nodes.clear();
     std::vector<long> Rels;
     GetOutcomingRelations(NodeNo, Rels, UseUse);
-    for (size_t i = 0; i < Rels.size(); i++)
-        Nodes.push_back(GetRelation(Rels[i])->m_TargetNodeNo);
+    for (const auto& rel : Rels)
+    {
+        Nodes.push_back(GetRelation(rel)->m_TargetNodeNo);
+    }
 };
 
 void CSemanticStructure::GetRelations(long NodeNo, std::vector<long>& Relations, bool UseUse) const
@@ -70,16 +72,16 @@ void CSemanticStructure::GetBrothers(long NodeNo, std::vector<long>& Nodes, bool
     Nodes.clear();
     std::vector<long> Rels;
     GetIncomingRelations(NodeNo, Rels, UseUse);
-    for (long i = 0; i < Rels.size(); i++)
+    for (const auto& rel : Rels)
     {
         std::vector<long> CurrNodes;
-        GetOutcomingNodes(GetRelation(Rels[i])->m_SourceNodeNo, CurrNodes, UseUse);
+        GetOutcomingNodes(GetRelation(rel)->m_SourceNodeNo, CurrNodes, UseUse);
         for (long j = 0; j < CurrNodes.size(); j++)
             if (!_find(Nodes, CurrNodes[j]))
                 Nodes.push_back(CurrNodes[j]);
 
         std::vector<long> DopRels;
-        GetOutcomingDopRelations(GetRelation(Rels[i])->m_SourceNodeNo, DopRels);
+        GetOutcomingDopRelations(GetRelation(rel)->m_SourceNodeNo, DopRels);
         for (long j = 0; j < DopRels.size(); j++)
             if (!_find(Nodes, GetDopRelation(DopRels[j])->m_TargetNodeNo))
                 Nodes.push_back(GetDopRelation(DopRels[j])->m_TargetNodeNo);
@@ -88,16 +90,16 @@ void CSemanticStructure::GetBrothers(long NodeNo, std::vector<long>& Nodes, bool
 	придется повторить это же для дополнительных отношений
 	*/
     GetIncomingDopRelations(NodeNo, Rels);
-    for (long i = 0; i < Rels.size(); i++)
+    for (const auto& rel : Rels)
     {
         std::vector<long> CurrNodes;
-        GetOutcomingNodes(GetDopRelation(Rels[i])->m_SourceNodeNo, CurrNodes, UseUse);
+        GetOutcomingNodes(GetDopRelation(rel)->m_SourceNodeNo, CurrNodes, UseUse);
         for (long j = 0; j < CurrNodes.size(); j++)
             if (!_find(Nodes, CurrNodes[j]))
                 Nodes.push_back(CurrNodes[j]);
 
         std::vector<long> DopRels;
-        GetOutcomingDopRelations(GetDopRelation(Rels[i])->m_SourceNodeNo, DopRels);
+        GetOutcomingDopRelations(GetDopRelation(rel)->m_SourceNodeNo, DopRels);
         for (long j = 0; j < DopRels.size(); j++)
             if (!_find(Nodes, GetDopRelation(DopRels[j])->m_TargetNodeNo))
                 Nodes.push_back(GetDopRelation(DopRels[j])->m_TargetNodeNo);
@@ -442,23 +444,23 @@ void CSemanticStructure::MoveAllRelations(long FromNode, long ToNode)
             GetDopRelation(k)->m_SourceNodeNo = ToNode;
     };
 
-    for (size_t k = 0; k < GetSynRels().size(); k++)
+    for (auto& synRel : GetSynRels())
     {
-        if (GetSynRels()[k].m_TargetNodeNo == FromNode)
-            GetSynRels()[k].m_TargetNodeNo = ToNode;
+        if (synRel.m_TargetNodeNo == FromNode)
+            synRel.m_TargetNodeNo = ToNode;
 
-        if (GetSynRels()[k].m_SourceNodeNo == FromNode)
-            GetSynRels()[k].m_SourceNodeNo = ToNode;
+        if (synRel.m_SourceNodeNo == FromNode)
+            synRel.m_SourceNodeNo = ToNode;
     };
 
-    for (size_t k = 0; k < GetLexFuncts().size(); k++)
+    for (auto& lexFunct : GetLexFuncts())
     {
 
-        if (GetLexFuncts()[k].m_TargetNodeNo == FromNode)
-            GetLexFuncts()[k].m_TargetNodeNo = ToNode;
+        if (lexFunct.m_TargetNodeNo == FromNode)
+            lexFunct.m_TargetNodeNo = ToNode;
 
-        if (GetLexFuncts()[k].m_SourceNodeNo == FromNode)
-            GetLexFuncts()[k].m_SourceNodeNo = ToNode;
+        if (lexFunct.m_SourceNodeNo == FromNode)
+            lexFunct.m_SourceNodeNo = ToNode;
     };
 };
 

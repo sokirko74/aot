@@ -140,7 +140,7 @@ void CEngSemStructure::CreateEnglNode(CEngInterp UnitInterp, CEngSemNode& engNod
         CreateEnglNodeForEngColloc(UnitInterp.m_UnitNo, engNode);
         assert(engNode.IsWordContainer());
         engNode.m_Words[0].m_WordNo = rusNode.GetMinWordNo();
-        engNode.m_Words[engNode.m_Words.size() - 1].m_WordNo = rusNode.GetMaxWordNo();
+        engNode.m_Words.back().m_WordNo = rusNode.GetMaxWordNo();
         return;
     }
 
@@ -150,7 +150,7 @@ void CEngSemStructure::CreateEnglNode(CEngInterp UnitInterp, CEngSemNode& engNod
         CreateEnglNodeForEngObor(UnitInterp.m_UnitNo, engNode);
         assert(engNode.IsWordContainer());
         engNode.m_Words[0].m_WordNo = rusNode.GetMinWordNo();
-        engNode.m_Words[engNode.m_Words.size() - 1].m_WordNo = rusNode.GetMaxWordNo();
+        engNode.m_Words.back().m_WordNo = rusNode.GetMaxWordNo();
         return;
     }
 
@@ -196,7 +196,7 @@ void CEngSemStructure::CreateEnglNode(CEngInterp UnitInterp, CEngSemNode& engNod
         else if (!bRusWasCoplex)
         {
             engNode.m_Words.push_back(rusNode.GetWord(i));
-            engNode.m_Words[engNode.m_Words.size() - 1].m_pData = m_pData;
+            engNode.m_Words.back().m_pData = m_pData;
         };
 
     engNode.m_Colloc = rusNode.m_Colloc;

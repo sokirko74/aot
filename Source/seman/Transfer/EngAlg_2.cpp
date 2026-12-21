@@ -16,17 +16,17 @@ void CEngSemStructure::ApplyModalCopulRule(int iEngNode)
     GetOutcomingRelations(iEngNode, outRels);
 
     int iSubjRel = -1, iVerbRel = -1;
-    for (int i = 0; i < outRels.size(); i++)
+    for (const auto& outRel : outRels)
     {
-        CSemRelation& engRel = m_Relations[outRels[i]];
+        CSemRelation& engRel = m_Relations[outRel];
         if (engRel.m_Valency.m_RelationStr == "SUB")
         {
-            iSubjRel = outRels[i];
+            iSubjRel = outRel;
             continue;
         }
         if (engRel.m_Valency.m_RelationStr == "CONTEN" || engRel.m_Valency.m_RelationStr == "ModalCopul")
         {
-            iVerbRel = outRels[i];
+            iVerbRel = outRel;
             continue;
         }
     }
@@ -48,17 +48,17 @@ void CEngSemStructure::ApplyModalCopulRule(int iEngNode)
         std::vector<long> mnaRels;
         GetOutcomingRelations(iVerbNode, mnaRels);
         int iTestVerb = -1;
-        for (int j = 0; j < mnaRels.size(); j++)
+        for (const auto& mnaRel : mnaRels)
         {
-            iTestVerb = m_Relations[mnaRels[j]].m_TargetNodeNo;
+            iTestVerb = m_Relations[mnaRel].m_TargetNodeNo;
             outRels.clear();
             GetOutcomingRelations(iTestVerb, outRels);
-            for (int i = 0; i < outRels.size(); i++)
+            for (const auto& outRel : outRels)
             {
-                int iTrg = m_Relations[outRels[i]].m_TargetNodeNo;
+                int iTrg = m_Relations[outRel].m_TargetNodeNo;
                 if (HasNeg(iTrg))
                 {
-                    iMCopRel = outRels[i];
+                    iMCopRel = outRel;
                     break;
                 }
             }
@@ -73,12 +73,12 @@ void CEngSemStructure::ApplyModalCopulRule(int iEngNode)
     {
         outRels.clear();
         GetOutcomingRelations(iVerbNode, outRels);
-        for (int i = 0; i < outRels.size(); i++)
+        for (const auto& outRel : outRels)
         {
-            int iTrg = m_Relations[outRels[i]].m_TargetNodeNo;
+            int iTrg = m_Relations[outRel].m_TargetNodeNo;
             if (HasNeg(iTrg))
             {
-                iMCopRel = outRels[i];
+                iMCopRel = outRel;
                 break;
             }
         }
@@ -89,12 +89,12 @@ void CEngSemStructure::ApplyModalCopulRule(int iEngNode)
     {
         outRels.clear();
         GetOutcomingRelations(iEngNode, outRels);
-        for (int i = 0; i < outRels.size(); i++)
+        for (const auto& outRel : outRels)
         {
-            int iTrg = m_Relations[outRels[i]].m_TargetNodeNo;
+            int iTrg = m_Relations[outRel].m_TargetNodeNo;
             if (HasNeg(iTrg))
             {
-                iMCopRel = outRels[i];
+                iMCopRel = outRel;
                 break;
             }
         }
@@ -251,35 +251,35 @@ void CEngSemStructure::ApplyNoRule(int iEngNode)
         return;
     //
     int iSubRel = -1, iObjRel = -1, iMoreRel = -1;
-    for (int i = 0; i < outRels.size(); i++)
+    for (const auto& outRel : outRels)
     {
         if (iSubRel < 0)
         {
-            if (m_Relations[outRels[i]].m_Valency.m_RelationStr == "SUB" ||
-                m_Relations[outRels[i]].m_Valency.m_RelationStr == "F-ACT")
+            if (m_Relations[outRel].m_Valency.m_RelationStr == "SUB" ||
+                m_Relations[outRel].m_Valency.m_RelationStr == "F-ACT")
             {
-                iSubRel = outRels[i];
+                iSubRel = outRel;
                 continue;
             }
         }
 
         if (iObjRel < 0)
         {
-            if (m_Relations[outRels[i]].m_Valency.m_RelationStr == "OBJ" ||
-                m_Relations[outRels[i]].m_Valency.m_RelationStr == "S-ACT")
+            if (m_Relations[outRel].m_Valency.m_RelationStr == "OBJ" ||
+                m_Relations[outRel].m_Valency.m_RelationStr == "S-ACT")
             {
-                int iRusObj = m_Nodes[m_Relations[outRels[i]].m_TargetNodeNo].RusNode;
+                int iRusObj = m_Nodes[m_Relations[outRel].m_TargetNodeNo].RusNode;
                 if (iRusObj < 0)
                     continue;
                 if (RusStr.IsNounOrMNANoun(iRusObj))
-                    iObjRel = outRels[i];
+                    iObjRel = outRel;
             }
         }
         if (iMoreRel == -1)
         {
-            const CEngSemNode& N = m_Nodes[m_Relations[outRels[i]].m_TargetNodeNo];
+            const CEngSemNode& N = m_Nodes[m_Relations[outRel].m_TargetNodeNo];
             if (N.IsLemma("many"))
-                iMoreRel = outRels[i];
+                iMoreRel = outRel;
         };
     }
     // должен Subj | Obj
@@ -428,9 +428,9 @@ void CEngSemStructure::ApplyNoRule(int iEngNode)
     GetChildNodes(iEngNode, outChilds);
     bool negChild = false;
     PrintRelations();
-    for (int i = 0; i < outChilds.size(); i++)
+    for (const auto& outChild : outChilds)
     {
-        if (HasNeg(outChilds[i]))
+        if (HasNeg(outChild))
         {
             negChild = true;
             break;
@@ -522,9 +522,9 @@ void CEngSemStructure::ApplyBeRule(int iEngNode)
     // если был Subj, надо проставить число для be и указать, что это больше не Subj
     std::vector<long> outRels;
     GetOutcomingRelations(iEngNode, outRels);
-    for (int i = 0; i < outRels.size(); i++)
+    for (const auto& outRel : outRels)
     {
-        int iRusRel = m_Relations[outRels[i]].m_RusRel;
+        int iRusRel = m_Relations[outRel].m_RusRel;
         if (iRusRel == -1)
             continue;
         if (!RusStr.IsRusSubj(iRusRel))
@@ -546,7 +546,7 @@ void CEngSemStructure::ApplyBeRule(int iEngNode)
         else
             m_Nodes[iEngNode].AddOneGrammemRich(eSingular);
 
-        m_Relations[outRels[i]].m_RusRel = -1;
+        m_Relations[outRel].m_RusRel = -1;
     }
 }
 
@@ -605,11 +605,11 @@ void CEngSemStructure::ApplyKeepRule(int iEngNode)
     int iSubRel = -1;
     std::vector<long> outRels;
     GetOutcomingRelations(iEngNode, outRels);
-    for (int i = 0; i < outRels.size(); i++)
+    for (const auto& outRel : outRels)
     {
-        if (IsSubj(m_Relations[outRels[i]]))
+        if (IsSubj(m_Relations[outRel]))
         {
-            iSubRel = outRels[i];
+            iSubRel = outRel;
             break;
         }
     }
@@ -621,11 +621,11 @@ void CEngSemStructure::ApplyKeepRule(int iEngNode)
         int iSubNode = m_Relations[iSubRel].m_TargetNodeNo;
         CEngSemNode& subNode = m_Nodes[iSubNode];
         if (subNode.m_NodeType == MNA)
-            m_Nodes[m_Nodes.size() - 1].AddOneGrammemRich(ePlural);
+            m_Nodes.back().AddOneGrammemRich(ePlural);
         else if (subNode.m_MainWordNo != -1)
-            m_Nodes[m_Nodes.size() - 1].AddGrammemsRich(subNode.GetGrammemsRich() & eAllNumbers);
+            m_Nodes.back().AddGrammemsRich(subNode.GetGrammemsRich() & eAllNumbers);
         else
-            m_Nodes[m_Nodes.size() - 1].AddOneGrammemRich(eSingular);
+            m_Nodes.back().AddOneGrammemRich(eSingular);
     }
 
     // проведем связь
@@ -642,11 +642,11 @@ void CEngSemStructure::ApplyKeepRule(int iEngNode)
     // надо прописать герундий всем "AND" связям с немодальными глаголами без НЕ
     outRels.clear();
     GetOutcomingRelations(iEngNode, outRels);
-    for (int i = 0; i < outRels.size(); i++)
+    for (const auto& outRel : outRels)
     {
-        if (m_Relations[outRels[i]].m_Valency.m_RelationStr != "AND")
+        if (m_Relations[outRel].m_Valency.m_RelationStr != "AND")
             continue;
-        int iNode = m_Relations[outRels[i]].m_TargetNodeNo;
+        int iNode = m_Relations[outRel].m_TargetNodeNo;
         if (m_Nodes[iNode].GetType() == NoneRoss)
             continue;
         if (GetRossHolder(m_Nodes[iNode].GetType())->HasFieldValue("SF", "MODL", m_Nodes[iNode].GetUnitNo()))
@@ -689,9 +689,9 @@ void CEngSemStructure::ApplyALG_it(int iEngNode)
 
     std::vector<long> outRels;
     GetOutcomingRelations(iEngNode, outRels);
-    for (int i = 0; i < outRels.size(); i++)
+    for (const auto& outRel : outRels)
     {
-        if (IsSubj(m_Relations[outRels[i]]))
+        if (IsSubj(m_Relations[outRel]))
             return;
     }
 
@@ -837,11 +837,11 @@ void CEngSemStructure::ApplyALG_compl_obj(int iEngNode)
     // надо прописать инфинитив всем "AND" связям с немодальными глаголами без НЕ
     outRels.clear();
     GetOutcomingRelations(iNodeVerb, outRels);
-    for (int i = 0; i < outRels.size(); i++)
+    for (const auto& outRel : outRels)
     {
-        if (m_Relations[outRels[i]].m_Valency.m_RelationStr != "AND")
+        if (m_Relations[outRel].m_Valency.m_RelationStr != "AND")
             continue;
-        int iNode = m_Relations[outRels[i]].m_TargetNodeNo;
+        int iNode = m_Relations[outRel].m_TargetNodeNo;
         if (m_Nodes[iNode].GetType() == NoneRoss)
             continue;
         if (GetRossHolder(m_Nodes[iNode].GetType())->HasFieldValue("SF", "MODL", m_Nodes[iNode].GetUnitNo()))
@@ -853,7 +853,7 @@ void CEngSemStructure::ApplyALG_compl_obj(int iEngNode)
         MakeEngInfinitive(iNode);
         if (!bUseTo)
         {
-            m_Relations[outRels[i]].m_SynReal.m_Preps.clear();
+            m_Relations[outRel].m_SynReal.m_Preps.clear();
             m_Nodes[iNode].SetInfinitiveWoTo();
         }
     }
@@ -873,9 +873,9 @@ void CEngSemStructure::ApplyALG_compl_obj(int iEngNode)
     m_Nodes[iNodeSubj].m_ClauseNo = m_Nodes[iEngNode].m_ClauseNo;
     outRels.clear();
     GetOutcomingRelations(iNodeSubj, outRels);
-    for (int i = 0; i < outRels.size(); i++)
+    for (const auto& outRel : outRels)
     {
-        m_Nodes[m_Relations[outRels[i]].m_TargetNodeNo].m_ClauseNo = m_Nodes[iEngNode].m_ClauseNo;
+        m_Nodes[m_Relations[outRel].m_TargetNodeNo].m_ClauseNo = m_Nodes[iEngNode].m_ClauseNo;
     }
 
     // "направление"

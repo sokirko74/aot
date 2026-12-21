@@ -141,8 +141,10 @@ void CRusSemStructure::FindConnectedSituations(long NodeNo)
 
     AddByLemma(m_pData->m_LexFunIndexesRusByValue, W.m_Lemma, m_Nodes[NodeNo].m_ConnectedSits);
 
-    for (long i = 0; i < W.m_WordEquals.size(); i++)
-        AddByLemma(m_pData->m_LexFunIndexesRusByValue, W.m_WordEquals[i], m_Nodes[NodeNo].m_ConnectedSits);
+    for (const auto& wordEqual : W.m_WordEquals)
+    {
+        AddByLemma(m_pData->m_LexFunIndexesRusByValue, wordEqual, m_Nodes[NodeNo].m_ConnectedSits);
+    }
 }
 
 /*
@@ -182,9 +184,9 @@ void CRusSemStructure::BuildVerbLexFunctParameterForTheNodes(long SitNodeNo, lon
     {
         // поищем среди эквивалентов
         const CRusSemWord& W = ParamNode.m_Words[ParamNode.m_MainWordNo];
-        for (long j = 0; j < W.m_WordEquals.size(); j++)
+        for (const auto& wordEqual : W.m_WordEquals)
         {
-            It = find(SitNode.m_LexFunctFields.begin(), SitNode.m_LexFunctFields.end(), W.m_WordEquals[j]);
+            It = find(SitNode.m_LexFunctFields.begin(), SitNode.m_LexFunctFields.end(), wordEqual);
             if (It != SitNode.m_LexFunctFields.end())
                 break;
         }
@@ -209,9 +211,9 @@ void CRusSemStructure::BuildVerbLexFunctParameterForTheNodes(long SitNodeNo, lon
     if (It == SitNode.m_LexFunctFields.end())
     {
         // поищем среди V0
-        for (long j = 0; j < ParamNode.m_VerbsOfS0.size(); j++)
+        for (const auto& verbsOfS0_item : ParamNode.m_VerbsOfS0)
         {
-            It = find(SitNode.m_LexFunctFields.begin(), SitNode.m_LexFunctFields.end(), ParamNode.m_VerbsOfS0[j]);
+            It = find(SitNode.m_LexFunctFields.begin(), SitNode.m_LexFunctFields.end(), verbsOfS0_item);
             if (It != SitNode.m_LexFunctFields.end())
             {
                 bS0 = true;

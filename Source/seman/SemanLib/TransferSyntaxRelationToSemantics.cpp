@@ -3,21 +3,21 @@
 
 void CRusSemStructure::FindPragmaticallyStrongSynRel()
 {
-    for (long RelNo = 0; RelNo < m_SynRelations.size(); RelNo++)
+    for (auto& synRelation : m_SynRelations)
     {
 
         // если из узла выходит более двух стрелок с однородным отношением,
         // тогда таким отношениям можно доверять
-        if (startswith(m_SynRelations[RelNo].m_SynRelName, "ОДНОР"))
+        if (startswith(synRelation.m_SynRelName, "ОДНОР"))
         {
             std::vector<long> Rels;
-            GetOutcomingSynRelations(m_SynRelations[RelNo].m_SourceNodeNo, Rels);
+            GetOutcomingSynRelations(synRelation.m_SourceNodeNo, Rels);
             long Count = 0;
             for (long i = 0; i < Rels.size(); i++)
                 if (startswith(m_SynRelations[Rels[i]].m_SynRelName, "ОДНОР"))
                     Count++;
             if (Count > 2)
-                m_SynRelations[RelNo].m_bPragmaticallyStrong = true;
+                synRelation.m_bPragmaticallyStrong = true;
         };
     }
 };
@@ -70,20 +70,20 @@ void CRusSemStructure::ApplySynStr(long ClauseNo)
                 std::vector<long> SynRels;
                 GetIncomingSynRelations(i, SynRels);
 
-                for (long l = 0; l < SynRels.size(); l++)
+                for (const auto& synRel : SynRels)
                 {
 
-                    if (!IsPragmaticallyStrongSynRel(SynRels[l]))
+                    if (!IsPragmaticallyStrongSynRel(synRel))
                         continue;
 
-                    std::string SynRelStr = m_SynRelations[SynRels[l]].m_SynRelName;
+                    std::string SynRelStr = m_SynRelations[synRel].m_SynRelName;
                     CRelSet R = GetIncomingRelations(i, false);
                     bool RelFound = false;
                     for (long j = 0; j < R.m_RelsCount; j++)
-                        if (m_Relations[R.m_Rels[j]].m_SourceNodeNo == m_SynRelations[SynRels[l]].m_SourceNodeNo)
+                        if (m_Relations[R.m_Rels[j]].m_SourceNodeNo == m_SynRelations[synRel].m_SourceNodeNo)
                         {
                             RelFound = true;
-                            m_Relations[R.m_Rels[j]].m_SyntacticRelation = m_SynRelations[SynRels[l]].m_SynRelName;
+                            m_Relations[R.m_Rels[j]].m_SyntacticRelation = m_SynRelations[synRel].m_SynRelName;
                             R.Erase(j);
                             j--;
                         };
@@ -91,15 +91,15 @@ void CRusSemStructure::ApplySynStr(long ClauseNo)
                     DeleteRelSet(R, "from IsPragmaticallyStrongSynRel");
                     if (!RelFound)
                     {
-                        if (!m_Nodes[m_SynRelations[SynRels[l]].m_SourceNodeNo].IsWordContainer())
+                        if (!m_Nodes[m_SynRelations[synRel].m_SourceNodeNo].IsWordContainer())
                             continue;
 
                         std::string SemRelStr;
                         if (SynRelStr == "ЧИСЛ_СУЩ")
                             SemRelStr = "QUANTIT";
 
-                        CRusSemRelation NewRelation(CValency(SemRelStr, A_C), m_SynRelations[SynRels[l]].m_SourceNodeNo,
-                                                    i, m_SynRelations[SynRels[l]].m_SynRelName);
+                        CRusSemRelation NewRelation(CValency(SemRelStr, A_C), m_SynRelations[synRel].m_SourceNodeNo,
+                                                    i, m_SynRelations[synRel].m_SynRelName);
 
                         if (SynRelStr == "ПРИЛ_СУЩ" || SynRelStr == "ЧИСЛ_СУЩ" ||
                             SynRelStr == "ПРИЧ_СУЩ" // можно что-нибудь еще добавить...

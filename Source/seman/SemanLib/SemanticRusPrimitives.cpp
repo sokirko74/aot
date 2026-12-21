@@ -199,8 +199,10 @@ void CRusSemStructure::FreeWordNo(long WordNo)
     for (long i = 0; i < GetNodesSize(); i++)
         ::FreeWordNo<CRusSemNode>(m_Nodes[i], WordNo);
 
-    for (long i = 0; i < m_Clauses.size(); i++)
-        m_Clauses[i].FreeWordNo(WordNo);
+    for (auto& clause : m_Clauses)
+    {
+        clause.FreeWordNo(WordNo);
+    }
 };
 
 long CRusSemStructure::InsertNode(CRusSemNode& N)
@@ -270,9 +272,9 @@ void CRusSemStructure::AssertValidGraph()
             assert(m_Nodes[NodeNo].m_ClauseNo == i);
         };
     }
-    for (long i = 0; i < m_Nodes.size(); i++)
+    for (auto& node : m_Nodes)
     {
-        const CRusSemNode& N = m_Nodes[i];
+        const CRusSemNode& N = node;
         assert(N.m_ClauseNo != -1);
 
         // проверка, что индекс диатезы не выходит за пределы числа валентностей
@@ -297,35 +299,35 @@ long CRusSemStructure::FindFirstNode(long ClauseNo) const
 
 void CRusSemStructure::EraseNode(int NodeNo)
 {
-    for (long i = 0; i < m_Clauses.size(); i++)
+    for (auto& clause : m_Clauses)
     {
-        if (m_Clauses[i].m_ClauseSyntaxTop > NodeNo)
-            m_Clauses[i].m_ClauseSyntaxTop--;
-        else if (m_Clauses[i].m_ClauseSyntaxTop == NodeNo)
-            m_Clauses[i].m_ClauseSyntaxTop = -1;
+        if (clause.m_ClauseSyntaxTop > NodeNo)
+            clause.m_ClauseSyntaxTop--;
+        else if (clause.m_ClauseSyntaxTop == NodeNo)
+            clause.m_ClauseSyntaxTop = -1;
 
-        if (m_Clauses[i].m_BeginNodeNo > NodeNo)
-            m_Clauses[i].m_BeginNodeNo--;
-        if (m_Clauses[i].m_EndNodeNo > NodeNo)
-            m_Clauses[i].m_EndNodeNo--;
+        if (clause.m_BeginNodeNo > NodeNo)
+            clause.m_BeginNodeNo--;
+        if (clause.m_EndNodeNo > NodeNo)
+            clause.m_EndNodeNo--;
 
-        assert(m_Clauses[i].m_BeginNodeNo <= m_Clauses[i].m_EndNodeNo);
+        assert(clause.m_BeginNodeNo <= clause.m_EndNodeNo);
         if (m_Nodes[NodeNo].IsWordContainer())
         {
-            if ((m_Nodes[NodeNo].GetMinWordNo() <= m_Clauses[i].m_RootWordNo) &&
-                (m_Clauses[i].m_RootWordNo <= m_Nodes[NodeNo].GetMaxWordNo()))
-                m_Clauses[i].m_RootWordNo = -1;
-            if ((m_Nodes[NodeNo].GetMinWordNo() <= m_Clauses[i].m_RootWordNo) &&
-                (m_Clauses[i].m_RootWordNo <= m_Nodes[NodeNo].GetMaxWordNo()))
-                m_Clauses[i].m_RootWordNo = -1;
+            if ((m_Nodes[NodeNo].GetMinWordNo() <= clause.m_RootWordNo) &&
+                (clause.m_RootWordNo <= m_Nodes[NodeNo].GetMaxWordNo()))
+                clause.m_RootWordNo = -1;
+            if ((m_Nodes[NodeNo].GetMinWordNo() <= clause.m_RootWordNo) &&
+                (clause.m_RootWordNo <= m_Nodes[NodeNo].GetMaxWordNo()))
+                clause.m_RootWordNo = -1;
 
-            if ((m_Nodes[NodeNo].GetMinWordNo() <= m_Clauses[i].m_PredicateWordNo) &&
-                (m_Clauses[i].m_PredicateWordNo <= m_Nodes[NodeNo].GetMaxWordNo()))
-                m_Clauses[i].m_RootWordNo = -1;
+            if ((m_Nodes[NodeNo].GetMinWordNo() <= clause.m_PredicateWordNo) &&
+                (clause.m_PredicateWordNo <= m_Nodes[NodeNo].GetMaxWordNo()))
+                clause.m_RootWordNo = -1;
 
-            if ((m_Nodes[NodeNo].GetMinWordNo() <= m_Clauses[i].m_SubjectWordNo) &&
-                (m_Clauses[i].m_SubjectWordNo <= m_Nodes[NodeNo].GetMaxWordNo()))
-                m_Clauses[i].m_RootWordNo = -1;
+            if ((m_Nodes[NodeNo].GetMinWordNo() <= clause.m_SubjectWordNo) &&
+                (clause.m_SubjectWordNo <= m_Nodes[NodeNo].GetMaxWordNo()))
+                clause.m_RootWordNo = -1;
         };
     };
 
@@ -334,19 +336,25 @@ void CRusSemStructure::EraseNode(int NodeNo)
 
 void CRusSemStructure::SaveClausesNodeReferences()
 {
-    for (long i = 0; i < m_Clauses.size(); i++)
-        m_Clauses[i].SaveNodesReferences();
+    for (auto& clause : m_Clauses)
+    {
+        clause.SaveNodesReferences();
+    }
 };
 void CRusSemStructure::RestoreClausesNodeReferences()
 {
-    for (long i = 0; i < m_Clauses.size(); i++)
-        m_Clauses[i].RestoreNodesReferences();
+    for (auto& clause : m_Clauses)
+    {
+        clause.RestoreNodesReferences();
+    }
 };
 
 void CRusSemStructure::PopClausesNodeReferences()
 {
-    for (long i = 0; i < m_Clauses.size(); i++)
-        m_Clauses[i].PopNodesReferences();
+    for (auto& clause : m_Clauses)
+    {
+        clause.PopNodesReferences();
+    }
 };
 
 bool CRusSemStructure::FullGleiche(long NounNodeNo, long AdjNodeNo) const
@@ -510,10 +518,10 @@ bool CRusSemStructure::HasGramFetAfterColon(long NodeNo, std::string ItemStr) co
         ->GetFullFieldItemsFromArticle(m_Nodes[NodeNo].GetUnitNo(), "GF", 0, 0, GramFets);
     if (GramFets.size() == 0)
         return false;
-    for (long i = 0; i < GramFets.size(); i++)
+    for (const auto& gramFet : GramFets)
     {
-        int c = GramFets[i].find_first_of(":");
-        std::string q = GramFets[i].substr(c + 1);
+        int c = gramFet.find_first_of(":");
+        std::string q = gramFet.substr(c + 1);
         Trim(q);
         if ((c != string::npos) && (q == ItemStr))
             return true;
@@ -741,7 +749,7 @@ bool CRusSemNode::IsILENode() const
 // проверяет, стоит ли после последнего слова узла знак препинания
 bool CRusSemNode::HasPostPunct(BYTE punct_char) const
 {
-    return (m_Words.size() > 0) && (m_Words[m_Words.size() - 1].m_PostPuncts.find(punct_char) != -1);
+    return (m_Words.size() > 0) && (m_Words.back().m_PostPuncts.find(punct_char) != -1);
 };
 // проверяет, стоит ли сразу же после последнего слова узла запятая
 bool CRusSemNode::HaveCommaAfter() const
@@ -867,11 +875,11 @@ void CRusSemNode::ModifyGramCodes(std::string GramCodes, int mode, const CRusGra
         SetGrammems(GetGrammems() & ~3665919 | R->GetAllGrammems(GramCodes.c_str()));
     }
     if (mode & 2)
-        for (long i = 0; i < m_Words.size(); i++)
+        for (auto& word : m_Words)
         {
-            m_Words[i].m_GramCodes = R->GleicheAncode1(CaseNumberGender0, m_Words[i].m_GramCodes, GramCodes);
-            m_Words[i].SetFormGrammems(m_Words[i].GetFormGrammems() & ~3665919 |
-                                       R->GetAllGrammems(m_Words[i].m_GramCodes.c_str()));
+            word.m_GramCodes = R->GleicheAncode1(CaseNumberGender0, word.m_GramCodes, GramCodes);
+            word.SetFormGrammems(word.GetFormGrammems() & ~3665919 |
+                                       R->GetAllGrammems(word.m_GramCodes.c_str()));
         }
 }
 //================================================

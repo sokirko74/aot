@@ -580,11 +580,11 @@ bool CSemanticsHolder::TokenizeDoubleConj()
         return false;
 
     // идем по всем статьям словаря групп времени
-    for (size_t _UnitNo = 0; _UnitNo < vectorOborStr.size(); _UnitNo++)
+    for (const auto& vectorOborStr_item : vectorOborStr)
     {
         try
         {
-            std::string Contents = vectorOborStr[_UnitNo].m_UnitStr;
+            std::string Contents = vectorOborStr_item.m_UnitStr;
             if (Contents.find("...") == string::npos)
                 continue;
             StringTokenizer token(Contents.c_str(), " ");
@@ -604,7 +604,7 @@ bool CSemanticsHolder::TokenizeDoubleConj()
                     DoubleConj.m_SecondPart.push_back(s);
             }
 
-            DoubleConj.m_UnitNo = vectorOborStr[_UnitNo].m_UnitNo;
+            DoubleConj.m_UnitNo = vectorOborStr_item.m_UnitNo;
             DoubleConj.m_bRepeating = (DoubleConj.m_FirstPart == DoubleConj.m_SecondPart);
             // проверка на повторы
             long i = 0;
@@ -618,7 +618,7 @@ bool CSemanticsHolder::TokenizeDoubleConj()
         catch (...)
         {
             ErrorMessage(Format("Cannot index article \"%s\"",
-                                GetRoss(OborRoss)->GetEntryStr(vectorOborStr[_UnitNo].m_UnitNo).c_str()));
+                                GetRoss(OborRoss)->GetEntryStr(vectorOborStr_item.m_UnitNo).c_str()));
             return false;
         };
     }

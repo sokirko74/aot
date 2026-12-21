@@ -9,13 +9,13 @@ void CEngSemStructure::GetChildNodes(int iNode, std::vector<long>& nodes) const
     GetOutcomingRelations(iNode, outRels);
     if (outRels.size() < 1)
         return;
-    for (int i = 0; i < outRels.size(); i++)
+    for (const auto& outRel : outRels)
     {
-        if (m_Nodes[m_Relations[outRels[i]].m_SourceNodeNo].m_ClauseNo !=
-            m_Nodes[m_Relations[outRels[i]].m_TargetNodeNo].m_ClauseNo)
+        if (m_Nodes[m_Relations[outRel].m_SourceNodeNo].m_ClauseNo !=
+            m_Nodes[m_Relations[outRel].m_TargetNodeNo].m_ClauseNo)
             continue;
-        nodes.push_back(m_Relations[outRels[i]].m_TargetNodeNo);
-        GetChildNodes(m_Relations[outRels[i]].m_TargetNodeNo, nodes);
+        nodes.push_back(m_Relations[outRel].m_TargetNodeNo);
+        GetChildNodes(m_Relations[outRel].m_TargetNodeNo, nodes);
     }
     sort(nodes.begin(), nodes.end());
     std::vector<long>::iterator it = unique(nodes.begin(), nodes.end());
@@ -36,10 +36,10 @@ void CEngSemStructure::GetAlgNodes(std::vector<long>& nodes) const
         std::vector<long> inRels;
         GetIncomingRelations(i, inRels, false);
         bool bOk = true;
-        for (int j = 0; j < inRels.size(); j++)
+        for (const auto& inRel : inRels)
         {
-            int iSrc = m_Nodes[m_Relations[inRels[j]].m_SourceNodeNo].m_ClauseNo;
-            int iTrg = m_Nodes[m_Relations[inRels[j]].m_TargetNodeNo].m_ClauseNo;
+            int iSrc = m_Nodes[m_Relations[inRel].m_SourceNodeNo].m_ClauseNo;
+            int iTrg = m_Nodes[m_Relations[inRel].m_TargetNodeNo].m_ClauseNo;
             if (iSrc == iTrg)
             {
                 bOk = false;
@@ -100,13 +100,13 @@ void CEngSemStructure::ChangeNegWord(int iEngNode)
     GetRossHolder(m_Nodes[iEngNode].GetType())
         ->GetLexFuncts(m_Nodes[iEngNode].GetUnitNo(), LexFuncts, EngObor, GetRossHolder(EngObor));
 
-    for (int i = 0; i < LexFuncts.size(); i++)
+    for (const auto& lexFunct : LexFuncts)
     {
-        if (LexFuncts[i].m_LexFunct == "Anti")
+        if (lexFunct.m_LexFunct == "Anti")
         {
-            std::string UnitStr = LexFuncts[i].m_Lemma;
+            std::string UnitStr = lexFunct.m_Lemma;
             MakeLower(UnitStr);
-            BYTE MeanNum = (LexFuncts[i].m_MeanNum != -1) ? LexFuncts[i].m_MeanNum : 1;
+            BYTE MeanNum = (lexFunct.m_MeanNum != -1) ? lexFunct.m_MeanNum : 1;
             uint16_t UnitNo = GetRoss(m_Nodes[iEngNode].GetType())->LocateUnit(UnitStr.c_str(), MeanNum);
             if (UnitNo == ErrUnitNo)
                 continue;
@@ -268,14 +268,14 @@ void CEngSemStructure::RefineEngCollocPreps()
 
         std::vector<long> inRels;
         GetIncomingRelations(i, inRels, false);
-        for (int k = 0; k < inRels.size(); k++)
+        for (const auto& inRel : inRels)
         {
-            if (m_Relations[inRels[k]].m_Valency.m_RelationStr != "THESAME")
+            if (m_Relations[inRel].m_Valency.m_RelationStr != "THESAME")
             {
                 if (value == "-")
-                    m_Relations[inRels[k]].m_SynReal.m_Preps.clear();
+                    m_Relations[inRel].m_SynReal.m_Preps.clear();
                 else
-                    SetSimpleEngPrep(value, -1, inRels[k]);
+                    SetSimpleEngPrep(value, -1, inRel);
                 break;
             }
         }
@@ -310,12 +310,12 @@ void CEngSemStructure::RefineComparativeMNAwithPreps()
         GetOutcomingRelations(i, outRelsRaw);
 
         std::vector<long> outRels;
-        for (int j = 0; j < outRelsRaw.size(); j++)
+        for (const auto& outRelsRaw_item : outRelsRaw)
         {
-            if (m_Relations[outRelsRaw[j]].m_Valency.m_RelationStr == "" &&
-                m_Relations[outRelsRaw[j]].m_SyntacticRelation == "")
+            if (m_Relations[outRelsRaw_item].m_Valency.m_RelationStr == "" &&
+                m_Relations[outRelsRaw_item].m_SyntacticRelation == "")
             {
-                outRels.push_back(outRelsRaw[j]);
+                outRels.push_back(outRelsRaw_item);
             }
         }
 
@@ -345,19 +345,19 @@ void CEngSemStructure::RefineComparativeMNAwithPreps()
 
 void CEngSemStructure::RefineUnknownRelsSynRel()
 {
-    for (int i = 0; i < m_Relations.size(); i++)
+    for (auto& relation : m_Relations)
     {
-        int iSrc = m_Nodes[m_Relations[i].m_SourceNodeNo].m_ClauseNo;
-        int iTrg = m_Nodes[m_Relations[i].m_TargetNodeNo].m_ClauseNo;
+        int iSrc = m_Nodes[relation.m_SourceNodeNo].m_ClauseNo;
+        int iTrg = m_Nodes[relation.m_TargetNodeNo].m_ClauseNo;
         if (iSrc != iTrg)
             continue;
-        if (m_Relations[i].m_bInterpreted)
+        if (relation.m_bInterpreted)
             continue;
-        if (m_Relations[i].m_SynReal.m_Preps.empty())
+        if (relation.m_SynReal.m_Preps.empty())
             continue;
-        if (!m_Relations[i].m_Position.empty())
+        if (!relation.m_Position.empty())
             continue;
-        m_Relations[i].m_SyntacticRelation = "indir_obj";
+        relation.m_SyntacticRelation = "indir_obj";
     }
 }
 

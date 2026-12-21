@@ -90,11 +90,11 @@ bool CEngSemStructure::HasThisLexFunc(std::string LexFunctName, CRossInterp Unit
     assert(UnitInterp.m_DictType != NoneRoss);
     std::vector<CLexicalFunctionField> LexFuncts;
     GetRossHolder(UnitInterp.m_DictType)->GetLexFuncts(UnitInterp.m_UnitNo, LexFuncts, EngObor, GetRossHolder(EngObor));
-    for (int i = 0; i < LexFuncts.size(); i++)
+    for (const auto& lexFunct : LexFuncts)
     {
-        if (LexFunctName == LexFuncts[i].m_LexFunct)
+        if (LexFunctName == lexFunct.m_LexFunct)
         {
-            LexicalFunct = LexFuncts[i];
+            LexicalFunct = lexFunct;
             if (LexicalFunct.m_MeanNum == -1)
                 LexicalFunct.m_MeanNum = 1;
             return true;
@@ -121,15 +121,15 @@ bool CEngSemStructure::HasStringInCortege(DictTypeEnum type, TCortege cortege, c
 
 bool CEngSemStructure::HasCopul(std::vector<CValency>& Vals, std::string strRusVal)
 {
-    for (int i = 0; i < Vals.size(); i++)
+    for (const auto& val : Vals)
     {
-        if (ValencyEq(strRusVal, Vals[i].m_RelationStr))
+        if (ValencyEq(strRusVal, val.m_RelationStr))
         {
-            DictTypeEnum t = m_pData->GetTypeByRossHolder(Vals[i].m_RossHolder);
+            DictTypeEnum t = m_pData->GetTypeByRossHolder(val.m_RossHolder);
             if (t == NoneRoss)
                 continue;
             CSemPattern semPattern;
-            semPattern.InitSemPattern(GetRossHolder(t), Vals[i].m_UnitNo, Vals[i].m_LeafId, Vals[i].m_BracketLeafId);
+            semPattern.InitSemPattern(GetRossHolder(t), val.m_UnitNo, val.m_LeafId, val.m_BracketLeafId);
             semPattern.LoadGramFromDict();
             for (auto& c : semPattern.GetGramCorteges())
             {
@@ -340,9 +340,9 @@ bool CEngSemStructure::IsSubj(const CEngSemRelation& Rel) const
     std::vector<long> outRels;
     GetOutcomingRelations(Rel.m_SourceNodeNo, outRels);
 
-    for (int i = 0; i < outRels.size(); i++)
+    for (const auto& outRel : outRels)
     {
-        if (IsSubjPattern(m_Relations[outRels[i]]))
+        if (IsSubjPattern(m_Relations[outRel]))
             return false;
     }
 
@@ -354,9 +354,9 @@ bool CEngSemStructure::IsSubj(const CEngSemRelation& Rel) const
     {
         std::vector<long> rels;
         GetOutcomingRelations(Rel.m_TargetNodeNo, rels);
-        for (int i = 0; i < rels.size(); i++)
+        for (const auto& rel : rels)
         {
-            if (IsSubj(m_Relations[rels[i]]))
+            if (IsSubj(m_Relations[rel]))
                 return true;
         }
     }
@@ -467,9 +467,9 @@ void CEngSemStructure::HideCopul()
                 std::vector<long> outcomRels;
                 GetOutcomingRelations(i, outcomRels);
 
-                for (int j = 0; j < outcomRels.size(); j++)
+                for (const auto& outcomRel : outcomRels)
                 {
-                    CEngSemRelation& semRel = m_Relations[outcomRels[j]];
+                    CEngSemRelation& semRel = m_Relations[outcomRel];
                     if (!semRel.m_Pattern.IsEmpty())
                     {
                         parentOfCopul.m_Patterns.push_back(semRel.m_Pattern);
@@ -614,8 +614,10 @@ void CEngSemStructure::ChangeGrammemsForDirObj(int iNode)
 
 void CEngSemStructure::FreeWordNo(long WordNo)
 {
-    for (int i = 0; i < m_Nodes.size(); i++)
-        ::FreeWordNo(m_Nodes[i], WordNo);
+    for (auto& node : m_Nodes)
+    {
+        ::FreeWordNo(node, WordNo);
+    }
 }
 
 // узел является самой левой вершиной клаузы
@@ -703,22 +705,22 @@ long CEngSemStructure::GetMainClauseRoot(long ClauseNo) const
         return roots[0];
 
     std::vector<CClauseRootProps> RootProps;
-    for (long i = 0; i < roots.size(); i++)
+    for (const auto& root : roots)
     {
         std::vector<long> Nodes;
-        dfs_out(roots[i], Nodes);
-        CClauseRootProps P(roots[i]);
+        dfs_out(root, Nodes);
+        CClauseRootProps P(root);
         ;
-        for (long j = 0; j < Nodes.size(); j++)
+        for (const auto& node : Nodes)
         {
             P.m_NodesCount++;
-            if (m_Nodes[Nodes[j]].GetTense())
+            if (m_Nodes[node].GetTense())
                 P.m_bHasPredicate = true;
         };
         RootProps.push_back(P);
     };
     sort(RootProps.begin(), RootProps.end());
-    return RootProps[RootProps.size() - 1].m_RootNodeNo;
+    return RootProps.back().m_RootNodeNo;
 };
 
 void CEngSemStructure::dfs(size_t NodeNo, bool ConsiderUseOfNodes, long Tag)
@@ -748,11 +750,11 @@ bool CEngSemStructure::has_plural_rel(long NodeNo) const
 
     std::vector<long> rels;
     GetOutcomingRelations(NodeNo, rels);
-    for (int i = 0; i < rels.size(); i++)
+    for (const auto& rel : rels)
     {
-        if (m_Relations[rels[i]].m_Valency.m_RelationStr == "QUANTIT")
+        if (m_Relations[rel].m_Valency.m_RelationStr == "QUANTIT")
         {
-            const CEngSemNode& node = m_Nodes[m_Relations[rels[i]].m_TargetNodeNo];
+            const CEngSemNode& node = m_Nodes[m_Relations[rel].m_TargetNodeNo];
 
             // случай how_much и how_many, для которых написан специальный алгоритм
             if (node.m_Words.size() != 1)

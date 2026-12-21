@@ -32,9 +32,9 @@ bool CheckTreeRecursive(const CRusSemStructure& AnswerStruct, int AnswerRoot, co
     std::vector<long> AnswerRels;
     AnswerStruct.GetOutcomingRelations(AnswerRoot, AnswerRels, false);
 
-    for (size_t i = 0; i < QuestRels.size(); i++)
+    for (const auto& questRel : QuestRels)
     {
-        const CRusSemRelation& QuestRel = QuestionStruct.m_Relations[QuestRels[i]];
+        const CRusSemRelation& QuestRel = QuestionStruct.m_Relations[questRel];
         if (QuestRel.m_bDopRelation)
             continue;
         bool bQuestionWord = QuestionStruct.m_Nodes[QuestRel.m_TargetNodeNo].m_bQuestionWord;
@@ -112,14 +112,14 @@ bool CRusSemStructure::SemanticAnswer(std::string& Result, const std::vector<CRu
 {
     try
     {
-        for (size_t i = 0; i < SavedSentences.size(); i++)
+        for (const auto& savedSentence : SavedSentences)
         {
-            int NodeNo = FindAnswer(SavedSentences[i], *this);
+            int NodeNo = FindAnswer(savedSentence, *this);
             if (NodeNo == -1)
                 continue;
 
             // generating answer
-            CRusSemStructure NewStructure = SavedSentences[i];
+            CRusSemStructure NewStructure = savedSentence;
             Result = NewStructure.RussianSynthesisOfNode(NodeNo);
             ::SetSpacesAndRegisterInSentence(Result);
             return true;

@@ -21,13 +21,13 @@ void CVisualSemGraph::InitFromSemantics(const CSemStructureBuilder& SemBuilder)
         m_Nodes.push_back(N);
     }
 
-    for (size_t i = 0; i < SemBuilder.m_RusStr.m_Relations.size(); i++)
+    for (const auto& relation : SemBuilder.m_RusStr.m_Relations)
     {
         CVisualRelation R;
-        R.m_SourceNodeNo = SemBuilder.m_RusStr.m_Relations[i].m_SourceNodeNo;
-        R.m_TargetNodeNo = SemBuilder.m_RusStr.m_Relations[i].m_TargetNodeNo;
-        R.m_RelationStr = SemBuilder.m_RusStr.m_Relations[i].m_Valency.m_RelationStr;
-        if (SemBuilder.m_RusStr.m_Relations[i].m_bDopRelation)
+        R.m_SourceNodeNo = relation.m_SourceNodeNo;
+        R.m_TargetNodeNo = relation.m_TargetNodeNo;
+        R.m_RelationStr = relation.m_Valency.m_RelationStr;
+        if (relation.m_bDopRelation)
             m_DopRelations.push_back(R);
         else
             m_Relations.push_back(R);
@@ -99,8 +99,10 @@ int CVisualSemGraph::GetLeavesCount(int Root) const
     if (Children.empty())
         return 1;
     int Result = 0;
-    for (size_t i = 0; i < Children.size(); i++)
-        Result += GetLeavesCount(Children[i]);
+    for (const auto& children_item : Children)
+    {
+        Result += GetLeavesCount(children_item);
+    }
     return Result;
 }
 

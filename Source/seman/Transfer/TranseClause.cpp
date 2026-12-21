@@ -387,10 +387,10 @@ void CEngSemStructure::ClauseRelRule_ChtoKtoAsConjWords(int iRelNum)
                 m_Relations.erase(m_Relations.begin() + iRelNum);
                 std::vector<long> inRels;
                 GetIncomingRelations(iAntecEngNode, inRels, false);
-                for (int k = 0; k < inRels.size(); k++)
+                for (const auto& inRel : inRels)
                 {
-                    m_Relations[inRels[k]].m_Type = ChtoKtoAsConjWords;
-                    m_Relations[inRels[k]].m_bSourceClauseIsMain = true;
+                    m_Relations[inRel].m_Type = ChtoKtoAsConjWords;
+                    m_Relations[inRel].m_bSourceClauseIsMain = true;
                     break;
                 }
                 MoveRelations(iAntecEngNode, iConjEngNode);
@@ -465,24 +465,24 @@ void CEngSemStructure::ClauseRelRule_ChtoKtoAsConjWords(int iRelNum)
 
     std::vector<long> incomeRels;
     GetIncomingRelations(iConjEngNode, incomeRels, false);
-    for (int i = 0; i < incomeRels.size(); i++)
+    for (const auto& incomeRel : incomeRels)
     {
-        if ((incomeRels[i] != iRelNum) || (iAntecRusNode != -1))
+        if ((incomeRel != iRelNum) || (iAntecRusNode != -1))
         {
-            if (m_Nodes[m_Relations[incomeRels[i]].m_SourceNodeNo].m_ClauseNo == engNode.m_ClauseNo)
+            if (m_Nodes[m_Relations[incomeRel].m_SourceNodeNo].m_ClauseNo == engNode.m_ClauseNo)
             {
-                if (m_Relations[incomeRels[i]].m_SynReal.m_Preps.size())
+                if (m_Relations[incomeRel].m_SynReal.m_Preps.size())
                 {
-                    int mainWord = m_Nodes[m_Relations[incomeRels[i]].m_SourceNodeNo].m_MainWordNo;
+                    int mainWord = m_Nodes[m_Relations[incomeRel].m_SourceNodeNo].m_MainWordNo;
                     if (mainWord != -1)
                     {
-                        m_Nodes[m_Relations[incomeRels[i]].m_SourceNodeNo].m_Words[mainWord].m_PosleLog.m_PosleLogPrep =
-                            m_Relations[incomeRels[i]].m_SynReal.m_Preps[0];
-                        m_Nodes[m_Relations[incomeRels[i]].m_SourceNodeNo].m_Words[mainWord].m_PosleLog.m_Position =
+                        m_Nodes[m_Relations[incomeRel].m_SourceNodeNo].m_Words[mainWord].m_PosleLog.m_PosleLogPrep =
+                            m_Relations[incomeRel].m_SynReal.m_Preps[0];
+                        m_Nodes[m_Relations[incomeRel].m_SourceNodeNo].m_Words[mainWord].m_PosleLog.m_Position =
                             "dir_obj _";
-                        m_Nodes[m_Relations[incomeRels[i]].m_TargetNodeNo].m_SynReal.m_Preps.clear();
-                        m_Relations[incomeRels[i]].m_SynReal.m_Preps.clear();
-                        m_Relations[incomeRels[i]].m_bInterpreted = true;
+                        m_Nodes[m_Relations[incomeRel].m_TargetNodeNo].m_SynReal.m_Preps.clear();
+                        m_Relations[incomeRel].m_SynReal.m_Preps.clear();
+                        m_Relations[incomeRel].m_bInterpreted = true;
                         break;
                     }
                 }

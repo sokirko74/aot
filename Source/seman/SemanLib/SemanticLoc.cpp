@@ -145,13 +145,13 @@ long CRusSemStructure::FindLocHost(long NodeNo, long ClauseNo)
     if (HypotNodes.size() == 0)
         return -1;
 
-    for (size_t i = 0; i < HypotNodes.size(); i++)
+    for (const auto& hypotNode : HypotNodes)
     {
-        std::string Q = Format("Loc Host Weight %i \n", HypotNodes[i].GetWeightOfLocHypot());
+        std::string Q = Format("Loc Host Weight %i \n", hypotNode.GetWeightOfLocHypot());
 
         size_t SaveRelSize = m_Relations.size();
         CValency V(std::string("test_loc"), A_C);
-        AddRelation(CRusSemRelation(V, HypotNodes[i].m_NodeNo, NodeNo, ""));
+        AddRelation(CRusSemRelation(V, hypotNode.m_NodeNo, NodeNo, ""));
 
         if (m_Clauses[ClauseNo].m_ClauseSyntaxTop != -1)
             for (size_t k = 0; k < m_Nodes.size(); k++)
@@ -170,7 +170,7 @@ long CRusSemStructure::FindLocHost(long NodeNo, long ClauseNo)
             EraseRelation(SaveRelSize, "FindLocHost delete relation");
 
         if (bProject)
-            return HypotNodes[i].m_NodeNo;
+            return hypotNode.m_NodeNo;
     };
 
     return -1;

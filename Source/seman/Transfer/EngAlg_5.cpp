@@ -20,32 +20,32 @@ void CEngSemStructure::MoveMeaningRelsToNewNode(int iOldNode, int iNewNode)
     // перевешиваем подлежащее на вспомогательный глагол
     std::vector<long> outRels;
     GetOutcomingRelations(iOldNode, outRels);
-    for (int i = 0; i < outRels.size(); i++)
+    for (const auto& outRel : outRels)
     {
-        if (IsSubj(m_Relations[outRels[i]]))
+        if (IsSubj(m_Relations[outRel]))
         {
-            m_Relations[outRels[i]].m_SourceNodeNo = iNewNode;
+            m_Relations[outRel].m_SourceNodeNo = iNewNode;
         }
     }
 
     // входящие связи
     std::vector<long> inRels;
     GetIncomingRelations(iOldNode, inRels, false);
-    for (int i = 0; i < inRels.size(); i++)
+    for (const auto& inRel : inRels)
     {
-        if (m_Relations[inRels[i]].m_SourceNodeNo != iNewNode)
-            m_Relations[inRels[i]].m_TargetNodeNo = iNewNode;
+        if (m_Relations[inRel].m_SourceNodeNo != iNewNode)
+            m_Relations[inRel].m_TargetNodeNo = iNewNode;
     }
 
     // выходящие межклаузные связи
     outRels.clear();
     GetOutcomingRelations(iOldNode, outRels);
-    for (int i = 0; i < outRels.size(); i++)
+    for (const auto& outRel : outRels)
     {
-        int iSrc = m_Nodes[m_Relations[outRels[i]].m_SourceNodeNo].m_ClauseNo;
-        int iTrg = m_Nodes[m_Relations[outRels[i]].m_TargetNodeNo].m_ClauseNo;
+        int iSrc = m_Nodes[m_Relations[outRel].m_SourceNodeNo].m_ClauseNo;
+        int iTrg = m_Nodes[m_Relations[outRel].m_TargetNodeNo].m_ClauseNo;
         if (iSrc != iTrg)
-            m_Relations[outRels[i]].m_SourceNodeNo = iNewNode;
+            m_Relations[outRel].m_SourceNodeNo = iNewNode;
     }
 
     // позиционные связи
@@ -84,13 +84,13 @@ int CEngSemStructure::MakeBeNodeForEngNode(int iEngNode, std::string sTenseHisto
     {
         std::vector<long> inRels;
         GetIncomingRelations(iEngNode, inRels, false);
-        for (int i = 0; i < inRels.size(); i++)
+        for (const auto& inRel : inRels)
         {
-            int iSrc = m_Nodes[m_Relations[inRels[i]].m_SourceNodeNo].m_ClauseNo;
-            int iTrg = m_Nodes[m_Relations[inRels[i]].m_TargetNodeNo].m_ClauseNo;
+            int iSrc = m_Nodes[m_Relations[inRel].m_SourceNodeNo].m_ClauseNo;
+            int iTrg = m_Nodes[m_Relations[inRel].m_TargetNodeNo].m_ClauseNo;
             if (iSrc != iTrg)
                 continue;
-            CEngSemNode& engNode = m_Nodes[m_Relations[inRels[i]].m_SourceNodeNo];
+            CEngSemNode& engNode = m_Nodes[m_Relations[inRel].m_SourceNodeNo];
             if (engNode.HasPOS(eVBE) || engNode.HasPOS(eMOD) || engNode.HasPOS(eVERB))
                 return -1;
         }
@@ -129,17 +129,17 @@ int CEngSemStructure::MakeBeNodeForEngNode(int iEngNode, std::string sTenseHisto
     std::vector<long> outRels;
     GetOutcomingRelations(iEngNode, outRels);
     int iSubRel = -1;
-    for (int i = 0; i < outRels.size(); i++)
+    for (const auto& outRel : outRels)
     {
-        if (IsSubj(m_Relations[outRels[i]]))
+        if (IsSubj(m_Relations[outRel]))
         {
-            iSubRel = outRels[i];
+            iSubRel = outRel;
             break;
         }
 
-        if (m_Relations[outRels[i]].m_RusRel != -1 && RusStr.IsRusSubj(m_Relations[outRels[i]].m_RusRel))
+        if (m_Relations[outRel].m_RusRel != -1 && RusStr.IsRusSubj(m_Relations[outRel].m_RusRel))
         {
-            iSubRel = outRels[i];
+            iSubRel = outRel;
             break;
         }
     }
@@ -207,17 +207,17 @@ void CEngSemStructure::ApplyALG_AL3(int iEngNode)
     GetOutcomingRelations(iEngNode, outRels);
 
     int iObjRel = -1, iDirRel = -1;
-    for (int i = 0; i < outRels.size(); i++)
+    for (const auto& outRel : outRels)
     {
-        CSemRelation& engRel = m_Relations[outRels[i]];
+        CSemRelation& engRel = m_Relations[outRel];
         if (engRel.m_Valency.m_RelationStr == "OBJ" || engRel.m_Valency.m_RelationStr == "CONTEN")
         {
-            iObjRel = outRels[i];
+            iObjRel = outRel;
             continue;
         }
         if (engRel.m_Valency.m_RelationStr == "ADR")
         {
-            iDirRel = outRels[i];
+            iDirRel = outRel;
             continue;
         }
     }
@@ -345,14 +345,14 @@ void CEngSemStructure::RefineByNumeralMarks(int iEngNode)
     GetEngEquivsFromRusArticle(vectorEngEquivs, RusNode.GetUnitNo(), RusNode.GetType(), iRusNode);
 
     std::string StrNumeral = "";
-    for (int i = 0; i < vectorEngEquivs.size(); i++)
+    for (const auto& vectorEngEquiv : vectorEngEquivs)
     {
-        if (vectorEngEquivs[i].m_StrNumeral.empty())
+        if (vectorEngEquiv.m_StrNumeral.empty())
             continue;
-        long Tunit = GetRoss(Etype)->LocateUnit(vectorEngEquivs[i].m_StrEngWord.c_str(), vectorEngEquivs[i].m_iMeanNum);
+        long Tunit = GetRoss(Etype)->LocateUnit(vectorEngEquiv.m_StrEngWord.c_str(), vectorEngEquiv.m_iMeanNum);
         if (Tunit != Eunit)
             continue;
-        StrNumeral = vectorEngEquivs[i].m_StrNumeral;
+        StrNumeral = vectorEngEquiv.m_StrNumeral;
     }
 
     if (StrNumeral.empty())
@@ -404,9 +404,9 @@ void CEngSemStructure::RefineSynRealMarks(int iEngNode)
 
     std::vector<long> inRels;
     GetIncomingRelations(iEngNode, inRels, false);
-    for (int i = 0; i < inRels.size(); i++)
+    for (const auto& inRel : inRels)
     {
-        m_Nodes[m_Relations[inRels[i]].m_SourceNodeNo].m_RelOperators.push_back("НЕ");
+        m_Nodes[m_Relations[inRel].m_SourceNodeNo].m_RelOperators.push_back("НЕ");
     }
 }
 

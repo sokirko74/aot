@@ -499,15 +499,15 @@ void CRusSemStructure::CalculateBestCorporaLabel(size_t ClauseNo)
 
     for (size_t NodeNo = 0; NodeNo < m_Nodes.size(); NodeNo++)
         if (IsInClause(NodeNo, ClauseNo))
-            for (long i = 0; i < m_Nodes[NodeNo].m_POs.size(); i++)
+            for (const auto& os_item : m_Nodes[NodeNo].m_POs)
             {
                 for (long j = 0; j < POs.size(); j++)
-                    if (POs[j].first == m_Nodes[NodeNo].m_POs[i])
+                    if (POs[j].first == os_item)
                     {
                         POs[j].second++;
                         break;
                     };
-                POs.push_back(StringIntPair(m_Nodes[NodeNo].m_POs[i], 1));
+                POs.push_back(StringIntPair(os_item, 1));
             };
 
     m_Clauses[ClauseNo].m_BestPONodesCount = 0;
@@ -655,8 +655,10 @@ void CRusSemStructure::CopyToMemory(long ClauseNo)
                     N.m_FirstPrepUnitNo = m_Nodes[NodeNo].m_SynReal.m_Preps[0].m_UnitNo;
                 else
                     N.m_FirstPrepUnitNo = ErrUnitNo;
-                for (long i = 0; i < m_Nodes[NodeNo].m_Words.size(); i++)
-                    N.m_Words.push_back((CRusMorphHomonym)m_Nodes[NodeNo].m_Words[i]);
+                for (const auto& word : m_Nodes[NodeNo].m_Words)
+                {
+                    N.m_Words.push_back((CRusMorphHomonym)word);
+                }
                 CopyInterpNode(N, m_Nodes[NodeNo]);
                 m_MemNodes.push_back(N);
             };
@@ -683,7 +685,7 @@ void CRusSemStructure::CopyToMemory(long ClauseNo)
             (m_Nodes[m_Relations[i].m_TargetNodeNo].m_MemNodeNo != -1))
         {
             m_MemRelations.push_back(m_Relations[i]);
-            CRusSemRelation& R = m_MemRelations[m_MemRelations.size() - 1];
+            CRusSemRelation& R = m_MemRelations.back();
             R.m_SourceNodeNo = m_Nodes[R.m_SourceNodeNo].m_MemNodeNo;
             R.m_TargetNodeNo = m_Nodes[R.m_TargetNodeNo].m_MemNodeNo;
         };
@@ -740,8 +742,10 @@ void CRusSemStructure::RestoreMemoryRelations(long ClauseNo)
     std::vector<long> Nodes;
     Nodes.resize(m_MemNodes.size());
 
-    for (long i = 0; i < Nodes.size(); i++)
-        Nodes[i] = -1;
+    for (auto& node : Nodes)
+    {
+        node = -1;
+    }
 
     // строим соответствие от старых узлов к новым
     const CRusSemClause& C = m_Clauses[ClauseNo];
@@ -946,8 +950,10 @@ bool CRusSemStructure::BuildHypotRelationsGraph(size_t ClauseNo)
             /*
             восстанавливаем значение слота СSynRelation::m_bPragmaticallyStrong
             */
-            for (long i = 0; i < m_SynRelations.size(); i++)
-                m_SynRelations[i].m_bPragmaticallyStrong = false;
+            for (auto& synRelation : m_SynRelations)
+            {
+                synRelation.m_bPragmaticallyStrong = false;
+            }
 
             ApplyTerminSemStr(ClauseNo);
 

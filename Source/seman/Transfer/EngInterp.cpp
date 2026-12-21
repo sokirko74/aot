@@ -16,11 +16,11 @@ void CEngSemStructure::InitEngVals(CEngSemNode& Node)
     Node.m_Patterns.clear();
     Node.m_CopulPatterns.clear();
 
-    for (int i = 0; i < Node.m_Vals.size(); i++)
+    for (const auto& val : Node.m_Vals)
     {
         CSemPattern semPattern;
-        semPattern.InitSemPattern(GetRossHolder(Node.GetType()), Node.GetUnitNo(), Node.m_Vals[i].m_LeafId,
-                                  Node.m_Vals[i].m_BracketLeafId);
+        semPattern.InitSemPattern(GetRossHolder(Node.GetType()), Node.GetUnitNo(), val.m_LeafId,
+                                  val.m_BracketLeafId);
         semPattern.LoadGramFromDict();
         if (semPattern.GetGramCorteges().empty())
         {
@@ -37,7 +37,7 @@ void CEngSemStructure::InitEngVals(CEngSemNode& Node)
             for (size_t ValNo = 1; ValNo <= 2; ValNo++)
             {
                 CSemPattern P;
-                P.InitSemPattern(GetRossHolder(Node.GetType()), Node.GetUnitNo(), Node.m_Vals[i].m_LeafId, ValNo);
+                P.InitSemPattern(GetRossHolder(Node.GetType()), Node.GetUnitNo(), val.m_LeafId, ValNo);
                 if (P.LoadGramFromDict())
                     Node.m_CopulPatterns.push_back(P);
             };
@@ -75,20 +75,20 @@ bool CEngSemStructure::ValencyEq(std::string strRusVal, std::string strEngVal)
     if (strRusVal == strEngVal)
         return true;
 
-    for (int i = 0; i < m_pData->m_HierarchySemRelDoc.m_TransitiveRels.size(); i++)
+    for (const auto& transitiveRel : m_pData->m_HierarchySemRelDoc.m_TransitiveRels)
     {
-        std::string strVal1 = m_pData->m_HierarchySemRelDoc.m_TransitiveRels[i].m_Source;
-        std::string strVal2 = m_pData->m_HierarchySemRelDoc.m_TransitiveRels[i].m_Target;
+        std::string strVal1 = transitiveRel.m_Source;
+        std::string strVal2 = transitiveRel.m_Target;
 
         if ((strVal1 == strEngVal) && (strVal2 == strRusVal))
             return true;
     }
 
-    for (int i = 0; i < m_SemRelEquivs.size(); i++)
+    for (const auto& semRelEquiv : m_SemRelEquivs)
     {
-        if ((m_SemRelEquivs[i].first == strRusVal) && (m_SemRelEquivs[i].second == strEngVal))
+        if ((semRelEquiv.first == strRusVal) && (semRelEquiv.second == strEngVal))
             return true;
-        if ((m_SemRelEquivs[i].second == strRusVal) && (m_SemRelEquivs[i].first == strEngVal))
+        if ((semRelEquiv.second == strRusVal) && (semRelEquiv.first == strEngVal))
             return true;
     }
 
@@ -116,9 +116,9 @@ int CEngSemStructure::GetEnglishNodeBadWeight(int iRusNode, CEngInterp& UnitInte
     bHasAL1 = false;
 
     bool bHasSJa = false;
-    for (int j = 0; j < vectorTargetRelationsNum.size(); j++)
+    for (const auto& vectorTargetRelationsNum_item : vectorTargetRelationsNum)
     {
-        if (RusStr.GetNode(RusStr.GetRelation(vectorTargetRelationsNum[j])->m_TargetNodeNo).m_NodeType == SJA)
+        if (RusStr.GetNode(RusStr.GetRelation(vectorTargetRelationsNum_item)->m_TargetNodeNo).m_NodeType == SJA)
             bHasSJa = true;
         RusRelationsToValsOfNode.push_back(-1);
     }
@@ -165,13 +165,13 @@ int CEngSemStructure::GetEnglishNodeBadWeight(int iRusNode, CEngInterp& UnitInte
         RusRelationsToValsOfNode[j] = iFoundEngVal;
     }
 
-    for (int i = 0; i < engNode.m_Vals.size(); i++)
+    for (const auto& val : engNode.m_Vals)
     {
         int j = 0;
         for (; j < vectorTargetRelationsNum.size(); j++)
         {
             std::string strRusVal = RusStr.GetRelation(vectorTargetRelationsNum[j])->m_Valency.m_RelationStr;
-            std::string strEngVal = engNode.m_Vals[i].m_RelationStr;
+            std::string strEngVal = val.m_RelationStr;
             if (ValencyEq(strRusVal, strEngVal))
                 break;
         }
@@ -180,8 +180,8 @@ int CEngSemStructure::GetEnglishNodeBadWeight(int iRusNode, CEngInterp& UnitInte
         if (j == vectorTargetRelationsNum.size())
         {
             CSemPattern semPattern;
-            semPattern.InitSemPattern(GetRossHolder(UnitInterp.m_DictType), engNode.m_Vals[i].m_UnitNo,
-                                      engNode.m_Vals[i].m_LeafId, engNode.m_Vals[i].m_BracketLeafId);
+            semPattern.InitSemPattern(GetRossHolder(UnitInterp.m_DictType), val.m_UnitNo,
+                                      val.m_LeafId, val.m_BracketLeafId);
             semPattern.LoadGramFromDict();
             if (!HasThisGX(semPattern.GetGramCorteges(), "-", UnitInterp.m_DictType))
             {
@@ -411,10 +411,10 @@ int CEngSemStructure::InterpretCopulNodeAndChildren(CEnglishEquivMap& mapRNodeTo
     std::vector<long> vectorTargetRelationsNum;
     RusStr.GetOutcomingRelations(iRusCopulNode, vectorTargetRelationsNum);
 
-    for (int i = 0; i < vectorTargetRelationsNum.size(); i++)
+    for (const auto& vectorTargetRelationsNum_item : vectorTargetRelationsNum)
     {
 
-        const CSemRelation& rusRel = *RusStr.GetRelation(vectorTargetRelationsNum[i]);
+        const CSemRelation& rusRel = *RusStr.GetRelation(vectorTargetRelationsNum_item);
 
         CEngSemRelation engRel = rusRel;
         engRel.m_SynReal = TranslateRelization(rusRel.m_SynReal, RusStr.GetNode(rusRel.m_TargetNodeNo));
@@ -445,7 +445,7 @@ int CEngSemStructure::InterpretCopulNodeAndChildren(CEnglishEquivMap& mapRNodeTo
         else
             engRel.m_TargetNodeNo = GetEngNodeByRusNode(rusRel.m_TargetNodeNo);
 
-        engRel.m_RusRel = vectorTargetRelationsNum[i];
+        engRel.m_RusRel = vectorTargetRelationsNum_item;
 
         if ((iValNum != -1) && (engRel.m_Valency.m_UnitNo != ErrUnitNo))
         {
@@ -581,9 +581,9 @@ CSynRealization CEngSemStructure::TranslateRelization(const CSynRealization& Rus
 
     Result.m_Cortege.SetItem(0, EmptyDomItemId);
 
-    for (int i = 0; i < RusSynReal.m_Preps.size(); i++)
+    for (const auto& prep : RusSynReal.m_Preps)
     {
-        const CRossInterp& prep_int = RusSynReal.m_Preps[i];
+        const CRossInterp& prep_int = prep;
         std::string debug;
         if (RusNode.IsWordContainer())
             debug = RusNode.GetWord(0).GetWord();
@@ -603,11 +603,11 @@ CSynRealization CEngSemStructure::TranslateRelization(const CSynRealization& Rus
         // перед началом -> before the door
         GetAFieldVector("ESF", OborRoss, vectorACX, prep_int.m_UnitNo);
 
-        for (int j = 0; j < vectorACX.size(); j++)
+        for (const auto& vectorACX_item : vectorACX)
         {
-            if (vectorACX[j].m_LeafId == 2) // если это АCХ2
+            if (vectorACX_item.m_LeafId == 2) // если это АCХ2
             {
-                strACX = GetCortegeStr(OborRoss, vectorACX[j]);
+                strACX = GetCortegeStr(OborRoss, vectorACX_item);
                 SemFets.clear();
                 SemFets.push_back(strACX);
                 IncludeLowerInHierarchy(&m_pData->m_HierarchySemFetDoc, SemFets);
@@ -615,7 +615,7 @@ CSynRealization CEngSemStructure::TranslateRelization(const CSynRealization& Rus
                 for (; k < SemFets.size(); k++)
                     if (HasSemFetPro(RusNode, SemFets[k]))
                         break;
-                int theId = vectorACX[j].m_BracketLeafId - 1;
+                int theId = vectorACX_item.m_BracketLeafId - 1;
                 if (k < SemFets.size())
                     if (!_find(goodIds, theId))
                         goodIds.push_back(theId);
@@ -625,21 +625,21 @@ CSynRealization CEngSemStructure::TranslateRelization(const CSynRealization& Rus
         if (!goodIds.empty())
         {
             std::vector<SEngEquiv> tempEngEquivs;
-            for (int j = 0; j < goodIds.size(); j++)
+            for (const auto& goodId : goodIds)
             {
-                //assert ( goodIds[j] < vectorEngEquivs.size() );
-                if (goodIds[j] < vectorEngEquivs.size())
-                    tempEngEquivs.push_back(vectorEngEquivs[goodIds[j]]);
+                //assert ( goodId < vectorEngEquivs.size() );
+                if (goodId < vectorEngEquivs.size())
+                    tempEngEquivs.push_back(vectorEngEquivs[goodId]);
             };
             vectorEngEquivs = tempEngEquivs;
         };
         // =============  конец обработки ESF2
-        for (int k = 0; k < vectorEngEquivs.size(); k++)
+        for (auto& vectorEngEquiv : vectorEngEquivs)
         {
-            if (vectorEngEquivs[k].m_iMeanNum == 10)
-                vectorEngEquivs[k].m_iMeanNum = 1;
+            if (vectorEngEquiv.m_iMeanNum == 10)
+                vectorEngEquiv.m_iMeanNum = 1;
             uint16_t EngUnitNo =
-                GetRoss(EngObor)->LocateUnit(vectorEngEquivs[k].m_StrEngWord.c_str(), vectorEngEquivs[k].m_iMeanNum);
+                GetRoss(EngObor)->LocateUnit(vectorEngEquiv.m_StrEngWord.c_str(), vectorEngEquiv.m_iMeanNum);
             if (EngUnitNo != ErrUnitNo)
             {
                 CDictUnitInterp I(EngObor, EngUnitNo);

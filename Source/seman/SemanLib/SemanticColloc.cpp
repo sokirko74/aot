@@ -249,8 +249,10 @@ void CRusSemStructure::FindCollocsHyps(long ClauseNo)
     }
 
     LOGV << "Hypots of collocations for clause: " << ClauseNo;
-    for (long i = 0; i < AllHyps.size(); i++)
-        LOGV << GetRoss(CollocRoss)->GetEntryStr(m_pData->m_RusCollocs[AllHyps[i].m_CollocNo].UnitNo);
+    for (const auto& allHyp : AllHyps)
+    {
+        LOGV << GetRoss(CollocRoss)->GetEntryStr(m_pData->m_RusCollocs[allHyp.m_CollocNo].UnitNo);
+    }
 
     // получение всех подмножеств множества гипотез для условных словосочетаний
     std::vector<std::vector<int>> subsets;
@@ -266,20 +268,22 @@ void CRusSemStructure::FindCollocsHyps(long ClauseNo)
     m_ClauseSetCollocHyps[ClauseNo].push_back(C);
 
     // сначала добавляем условные словосочетания
-    for (long i = 0; i < subsets.size(); i++)
+    for (const auto& subset : subsets)
     {
         CSemCollocHypVector C;
 
-        for (long k = 0; k < subsets[i].size(); k++)
-            C.push_back(AllHyps[subsets[i][k]]);
+        for (const auto& item : subset)
+        {
+            C.push_back(AllHyps[item]);
+        }
 
         m_ClauseSetCollocHyps[ClauseNo].push_back(C);
     };
 
     // затем безусловные (для всех подмножеств одно и то же)
-    for (long i = 0; i < m_ClauseSetCollocHyps[ClauseNo].size(); i++)
+    for (auto& item : m_ClauseSetCollocHyps[ClauseNo])
     {
-        CSemCollocHypVector& C = m_ClauseSetCollocHyps[ClauseNo][i];
+        CSemCollocHypVector& C = item;
 
         for (long k = 0; k < AllHyps.size(); k++)
             if (!m_pData->m_RusCollocs[AllHyps[k].m_CollocNo].IsConditional)

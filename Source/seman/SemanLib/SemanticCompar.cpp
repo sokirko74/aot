@@ -128,7 +128,7 @@ void CRusSemStructure::BuildOutcomingOf_CHEM_Obor(long ClauseNo)
                         if (RelNo != -1)
                             EraseRelation(RelNo, "OutcomingOf_CHEM_Obor");
                         AddRelation(CRusSemRelation(CValency(), CompNodeNo, k, ""));
-                        m_Relations[m_Relations.size() - 1].m_SemFets = SemFets;
+                        m_Relations.back().m_SemFets = SemFets;
                         break;
                     };
                 if (k == EndNodeNo)
@@ -145,7 +145,7 @@ void CRusSemStructure::BuildOutcomingOf_CHEM_Obor(long ClauseNo)
                                     (!IsAdverbial(AfterChemNodeNo) && (HasRichPOS(k, NOUN) || HasRichPOS(k, PRONOUN))))
                                 {
                                     AddRelation(CRusSemRelation(CValency(), CompNodeNo, k, ""));
-                                    m_Relations[m_Relations.size() - 1].m_SemFets = SemFets;
+                                    m_Relations.back().m_SemFets = SemFets;
                                 };
 
                 // уничтожаю "чем"

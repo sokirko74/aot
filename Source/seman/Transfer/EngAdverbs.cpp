@@ -5,9 +5,9 @@ long CEngSemStructure::FindDirObj(long VerbNodeNo) const
 {
     std::vector<long> rels;
     GetOutcomingRelations(VerbNodeNo, rels);
-    for (int i = 0; i < rels.size(); i++)
+    for (const auto& rel_ : rels)
     {
-        const CEngSemRelation& rel = m_Relations[rels[i]];
+        const CEngSemRelation& rel = m_Relations[rel_];
         if (rel.m_Type != NotBetweenClauses)
             continue;
         if (rel.m_Position != "")
@@ -28,10 +28,10 @@ bool CEngSemStructure::dir_obj_is_long(int NodeNo) const
     // выходящие межклаузные связи
     std::vector<long> outRels;
     GetOutcomingRelations(NodeNo, outRels);
-    for (int i = 0; i < outRels.size(); i++)
+    for (const auto& outRel : outRels)
     {
-        int iSrc = m_Nodes[m_Relations[outRels[i]].m_SourceNodeNo].m_ClauseNo;
-        int iTrg = m_Nodes[m_Relations[outRels[i]].m_TargetNodeNo].m_ClauseNo;
+        int iSrc = m_Nodes[m_Relations[outRel].m_SourceNodeNo].m_ClauseNo;
+        int iTrg = m_Nodes[m_Relations[outRel].m_TargetNodeNo].m_ClauseNo;
         if (iSrc != iTrg)
             return true;
     }
@@ -160,12 +160,12 @@ void CEngSemStructure::HandleAdverbPositions(long NodeNo)
     bool has_long_obj = DirObjNodeNo != -1 && !has_obj;
     bool has_prep_obj = DirObjNodeNo != -1 && m_Nodes[DirObjNodeNo].HasSomePrep();
 
-    for (int i = 0; i < adv_rels.size(); i++)
+    for (const auto& adv_rel : adv_rels)
     {
-        int n = m_Relations[adv_rels[i]].m_TargetNodeNo;
+        int n = m_Relations[adv_rel].m_TargetNodeNo;
         const CEngSemNode& node = m_Nodes[n];
         const CSemWord& w = node.m_Words[0];
-        long InRelNo = adv_rels[i];
+        long InRelNo = adv_rel;
 
         DictTypeEnum type = node.GetType();
         uint16_t unit = node.GetUnitNo();

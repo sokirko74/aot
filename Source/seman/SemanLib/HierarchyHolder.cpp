@@ -94,17 +94,17 @@ void CHierarchyHolder::MySerialize(bool IsStoring, bool WithoutView)
         assert(!WithoutView);
         std::string NodesStr;
 
-        for (int i = 0; i < Nodes.size(); i++)
+        for (const auto& node : Nodes)
         {
-            std::string S = Format("%s %i %i\r\n", Nodes[i].GetName().c_str(), Nodes[i].m_Point.y, Nodes[i].m_Point.x);
+            std::string S = Format("%s %i %i\r\n", node.GetName().c_str(), node.m_Point.y, node.m_Point.x);
             NodesStr += "NODE = " + S;
         };
 
         std::string RelationsStr;
-        for (int i = 0; i < Relations.size(); i++)
+        for (const auto& relation : Relations)
         {
-            std::string S = Format("%s %s\r\n", Nodes[Relations[i].node1].GetName().c_str(),
-                                   Nodes[Relations[i].node2].GetName().c_str());
+            std::string S = Format("%s %s\r\n", Nodes[relation.node1].GetName().c_str(),
+                                   Nodes[relation.node2].GetName().c_str());
             RelationsStr += "ISA = " + S;
         };
 
@@ -184,9 +184,11 @@ void CHierarchyHolder::SetHierarchyTransitiveClosure()
 {
     // TODO: Add your implementation code here
     m_TransitiveRels.clear();
-    for (long i = 0; i < Relations.size(); i++)
+    for (const auto& relation : Relations)
+    {
         m_TransitiveRels.push_back(
-            CStringRelation(Nodes[Relations[i].node1].GetName(), Nodes[Relations[i].node2].GetName()));
+            CStringRelation(Nodes[relation.node1].GetName(), Nodes[relation.node2].GetName()));
+    }
 
     // установка транзитивного замыкания
     size_t PrevCount = 0;

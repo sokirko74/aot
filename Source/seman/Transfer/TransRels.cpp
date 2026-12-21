@@ -127,21 +127,21 @@ void CEngSemStructure::TranslateOneActant(int iRel, int iEngNode)
         std::vector<SGramCortegesAndType> GramCortegesAndTypeV;
         GetGramCortegesAndTypeFromRel(GramCortegesAndTypeV, semRel);
 
-        for (int i = 0; i < GramCortegesAndTypeV.size(); i++)
+        for (auto& gramCortegesAndTypeV_item : GramCortegesAndTypeV)
         {
 
-            EGramCortegeType type = GramCortegesAndTypeV[i].m_Type;
+            EGramCortegeType type = gramCortegesAndTypeV_item.m_Type;
 
             switch (type)
             {
             case Subj:
-                bTranslated = Rule_TranslateSubj(iRusActant, iRel, GramCortegesAndTypeV[i].GetCorteges(), iEngNode);
+                bTranslated = Rule_TranslateSubj(iRusActant, iRel, gramCortegesAndTypeV_item.GetCorteges(), iEngNode);
                 if (bTranslated)
                     semRel.m_GramType = Subj;
                 break;
 
             case PossNp:
-                bTranslated = Rule_TranslatePoss(iRusActant, iRel, GramCortegesAndTypeV[i].GetCorteges(), iEngNode);
+                bTranslated = Rule_TranslatePoss(iRusActant, iRel, gramCortegesAndTypeV_item.GetCorteges(), iEngNode);
                 if (bTranslated)
                     semRel.m_GramType = PossNp;
                 break;
@@ -155,7 +155,7 @@ void CEngSemStructure::TranslateOneActant(int iRel, int iEngNode)
 
             case PrepNp:
                 bTranslated =
-                    Rule_TranslatePrepNounGroup(iRusActant, iRel, GramCortegesAndTypeV[i].GetCorteges(), iEngNode);
+                    Rule_TranslatePrepNounGroup(iRusActant, iRel, gramCortegesAndTypeV_item.GetCorteges(), iEngNode);
 
                 if (bTranslated)
                     semRel.m_GramType = PrepNp;
@@ -164,13 +164,13 @@ void CEngSemStructure::TranslateOneActant(int iRel, int iEngNode)
 
             case InfinitiveOrGerundGram:
                 bTranslated =
-                    Rule_TranslateInfinitive(iRusActant, iRel, GramCortegesAndTypeV[i].GetCorteges(), iEngNode);
+                    Rule_TranslateInfinitive(iRusActant, iRel, gramCortegesAndTypeV_item.GetCorteges(), iEngNode);
                 if (bTranslated)
                     semRel.m_GramType = InfinitiveOrGerundGram;
                 break;
 
             case Obj:
-                bTranslated = Rule_TranslateObj(iRusActant, iRel, GramCortegesAndTypeV[i].GetCorteges(), iEngNode);
+                bTranslated = Rule_TranslateObj(iRusActant, iRel, gramCortegesAndTypeV_item.GetCorteges(), iEngNode);
                 if (bTranslated)
                     semRel.m_GramType = Obj;
                 break;
@@ -258,8 +258,10 @@ void CEngSemStructure::FillSemRelToGramCortegeMap()
     SemRelToGramCortegeMap_t::iterator it;
     //отсортируем GF по частоте.
     for (it = m_SemRelToGramCortegeMap.begin(); it != m_SemRelToGramCortegeMap.end(); it++)
-        for (int i = 0; i < (*it).second.size(); i++)
-            sort((*it).second[i].m_WeightGramCorteges.begin(), (*it).second[i].m_WeightGramCorteges.end());
+        for (auto& rel : (*it).second)
+        {
+            sort(rel.m_WeightGramCorteges.begin(), rel.m_WeightGramCorteges.end());
+        }
 }
 
 /////////////////////////////////////////////////////////////////////////////

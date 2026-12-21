@@ -327,7 +327,7 @@ void CRusSemStructure::UncycleVariant(size_t VarNo, std::vector<CTreeVariant>& V
                 else
                 {
                     Variants.push_back(NewVariant);
-                    Variants[Variants.size() - 1].SetRel(i, Unhosted);
+                    Variants.back().SetRel(i, Unhosted);
                 };
 };
 
@@ -362,7 +362,7 @@ bool CRusSemStructure::SplitVariantWithRepeats(size_t VarNo, std::vector<CTreeVa
 
             Variants.push_back(Variants[VarNo]);
             // заново надо вычислить ссылку, поскольку после push_back она сбивается
-            Variants[Variants.size() - 1].SetRel(k, Unhosted);
+            Variants.back().SetRel(k, Unhosted);
 
             size_t Rel_i = Variants[VarNo].GetRel(i);
 
@@ -865,12 +865,16 @@ long IndexRelationStr(StringVector& Rels, std::string RelationStr)
 void CRusSemStructure::IndexRelations()
 {
     StringVector Rels;
-    for (long i = 0; i < m_Relations.size(); i++)
-        m_Relations[i].m_Valency.m_RelationId = IndexRelationStr(Rels, m_Relations[i].m_Valency.m_RelationStr);
+    for (auto& relation : m_Relations)
+    {
+        relation.m_Valency.m_RelationId = IndexRelationStr(Rels, relation.m_Valency.m_RelationStr);
+    }
 
     for (long NodeNo = 0; NodeNo < m_Nodes.size(); NodeNo++)
-        for (long k = 0; k < m_Nodes[NodeNo].m_Vals.size(); k++)
-            m_Nodes[NodeNo].m_Vals[k].m_RelationId = IndexRelationStr(Rels, m_Nodes[NodeNo].m_Vals[k].m_RelationStr);
+        for (auto& val : m_Nodes[NodeNo].m_Vals)
+        {
+            val.m_RelationId = IndexRelationStr(Rels, val.m_RelationStr);
+        }
 };
 
 void CRusSemStructure::ValueTreeVariant(TreeVariantValue& Value, long Tag)
@@ -992,7 +996,7 @@ void CRusSemStructure::BuildAnaphoricRels()
             if (Hypots.empty())
                 continue;
 
-            for (long HypotNo = 0; HypotNo < Hypots.size(); HypotNo++)
+            for (auto& hypot : Hypots)
             {
                 std::vector<CRusSemNode> SaveNodes = m_Nodes;
                 std::vector<CRusSemRelation> SaveRels = m_Relations;
@@ -1001,7 +1005,7 @@ void CRusSemStructure::BuildAnaphoricRels()
                 std::vector<CLexFunctRel> SaveLexFuncts = m_LexFuncts;
                 std::vector<CSemThesRelation> SaveThesSemRelations = m_ThesSemRelations;
 
-                CRusSemNode N = Hypots[HypotNo].m_Node;
+                CRusSemNode N = hypot.m_Node;
                 N.SetGrammems(m_Nodes[NodeNo].GetGrammems());
                 N.m_GramCodes = m_Nodes[NodeNo].m_GramCodes;
                 N.m_SynReal = m_Nodes[NodeNo].m_SynReal;
@@ -1030,7 +1034,7 @@ void CRusSemStructure::BuildAnaphoricRels()
                 AssertValidGraph();
                 // на самом деле, здесь нужны только оценка,
                 // а отношения не нужны
-                Hypots[HypotNo].m_Variant = (CTreeOfLexVariantWeight)BuildTheVariant(ClauseNo);
+                hypot.m_Variant = (CTreeOfLexVariantWeight)BuildTheVariant(ClauseNo);
 
                 m_Nodes = SaveNodes;
                 m_Relations = SaveRels;
@@ -1135,17 +1139,17 @@ bool CRusSemStructure::TryTestTree(std::string s)
         };
         if (CountRels == 0)
             return false;
-        for (long i = 0; i < Relations.size(); i++)
+        for (const auto& relation : Relations)
         {
-            if (FindNodeByWordNo(Relations[i].m_SourceNodeNo) == -1)
+            if (FindNodeByWordNo(relation.m_SourceNodeNo) == -1)
             {
-                CRusSemNode RusSemNode = CreateDummyNode(Relations[i].m_SourceNodeNo, m_pData);
+                CRusSemNode RusSemNode = CreateDummyNode(relation.m_SourceNodeNo, m_pData);
                 InsertNode(RusSemNode);
             }
 
-            if (FindNodeByWordNo(Relations[i].m_TargetNodeNo) == -1)
+            if (FindNodeByWordNo(relation.m_TargetNodeNo) == -1)
             {
-                CRusSemNode RusSemNode = CreateDummyNode(Relations[i].m_TargetNodeNo, m_pData);
+                CRusSemNode RusSemNode = CreateDummyNode(relation.m_TargetNodeNo, m_pData);
                 InsertNode(RusSemNode);
             }
         };

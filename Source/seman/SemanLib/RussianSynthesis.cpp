@@ -65,9 +65,9 @@ std::string CRusSemStructure::GetPrepOrConjOfNode(const CRusSemNode& Node) const
 void AddRelOperators(const CRusSemNode& Node, std::string& Result)
 {
     // Добавляем частицы ("не", "ни", "даже")
-    for (size_t i = 0; i < Node.m_RelOperators.size(); i++)
+    for (const auto& relOperator : Node.m_RelOperators)
     {
-        std::string s = Node.m_RelOperators[i];
+        std::string s = relOperator;
         MakeLower(s);
         Result = s + " " + Result;
     };
@@ -81,9 +81,9 @@ std::string SynthRecursive(const CRusSemStructure& R, int NodeNo, bool bRoot)
     R.GetOutcomingRelations(NodeNo, Rels, false);
 
     std::string left, right;
-    for (size_t i = 0; i < Rels.size(); i++)
+    for (const auto& rel : Rels)
     {
-        const CRusSemRelation& Rel = R.m_Relations[Rels[i]];
+        const CRusSemRelation& Rel = R.m_Relations[rel];
         if (Rel.m_bDopRelation)
             continue;
         int SubNodeNo = Rel.m_TargetNodeNo;
@@ -156,9 +156,9 @@ bool CRusSemStructure::RussianSynthesis(std::string& Result) const
     // берем все вершины клаузы
     std::vector<long> roots;
     GetRoots(roots);
-    for (size_t RootNo = 0; RootNo < roots.size(); RootNo++)
+    for (const auto& root : roots)
     {
-        str += NewStructure.RussianSynthesisOfNode(roots[RootNo]);
+        str += NewStructure.RussianSynthesisOfNode(root);
     };
     ::SetSpacesAndRegisterInSentence(str);
     NewStructure.SetLastSentencePunctuationMark(str);

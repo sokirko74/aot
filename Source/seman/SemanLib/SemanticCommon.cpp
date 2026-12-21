@@ -415,9 +415,9 @@ void GetCommonVariants(const std::vector<VectorLong>& Parents, VectorLong& V, st
     if (Variants.size() > 10000)
         return;
     if (Position < V.size())
-        for (long i = 0; i < Parents[Position].size(); i++)
+        for (const auto& item : Parents[Position])
         {
-            V[Position] = Parents[Position][i];
+            V[Position] = item;
             GetCommonVariants(Parents, V, Variants, Position + 1);
         }
     else
@@ -508,10 +508,10 @@ std::vector<uint64_t> CSemanticStructure::GetIndexedSemFets(const CSemPattern& P
 
     std::vector<uint64_t> Result;
 
-    for (int i = 0; i < P.m_ActantSemFets.size(); i++)
+    for (const auto& actantSemFet : P.m_ActantSemFets)
     {
         uint64_t OneSemFetsSet =
-            GetOneIndexedSemFet(P.m_ActantSemFets[i], bInlcudeLowerHierarcy, bInlcudeHigherHierarcy);
+            GetOneIndexedSemFet(actantSemFet, bInlcudeLowerHierarcy, bInlcudeHigherHierarcy);
 
         /*
 		надо добавить SF FIN,SOC (предметных областей), если предметных областей в SF не указано      Например, если SF=SITUAT и bInlcudeLowerHierarcy=true, тогда
@@ -576,8 +576,10 @@ std::string CSemanticStructure::GetSemFetsInOneStr(const std::vector<uint64_t>& 
         std::vector<std::string> SemFetStr = GetSemFetStr(SemFets[i]);
         assert(SemFetStr.size() <= m_IndexedSemFets.size());
         std::string Res = Format("%i ", i + 1);
-        for (long k = 0; k < SemFetStr.size(); k++)
-            Res += std::string(SemFetStr[k]) + std::string(",");
+        for (const auto& semFetStr_item : SemFetStr)
+        {
+            Res += std::string(semFetStr_item) + std::string(",");
+        }
         if (Res.length() > 0)
             Res.erase(Res.length() - 1);
         Result += Res;
@@ -599,9 +601,9 @@ bool CSemanticStructure::HasSemFet(const CSemNode& Node, const std::string& SemF
 
     bool Result = Node.m_NodeSemFets.size() > 0;
 
-    for (long i = 0; i < Node.m_NodeSemFets.size(); i++)
+    for (const auto& nodeSemFet : Node.m_NodeSemFets)
     {
-        Result = Result && ((_QM(Num) & Node.m_NodeSemFets[i]) > 0);
+        Result = Result && ((_QM(Num) & nodeSemFet) > 0);
     };
 
     return Result;
@@ -635,9 +637,9 @@ bool CSemanticStructure::HasSemFetPro(const CSemNode& Node, const std::string& S
 // проверяет, принадлежит ли узлу данная SF или какая-нибудь SF ниже по иерархии
 bool CSemanticStructure::HasSemFetOrLower(const CSemNode& Node, const std::string& SemFet) const
 {
-    for (long i = 0; i < Node.m_NodeSemFets.size(); i++)
+    for (const auto& nodeSemFet : Node.m_NodeSemFets)
     {
-        std::vector<std::string> SemFetStr = GetSemFetStr(Node.m_NodeSemFets[i]);
+        std::vector<std::string> SemFetStr = GetSemFetStr(nodeSemFet);
         IncludeHigherInHierarchy(&m_pData->m_HierarchySemFetDoc, SemFetStr);
         for (long j = 0; j < SemFetStr.size(); j++)
             if (SemFetStr[j] == SemFet)
@@ -659,10 +661,10 @@ bool CSemanticStructure::IsVerbOrMNAVerb(int iNode) const
     {
         std::vector<long> rels;
         GetOutcomingRelations(iNode, rels, false);
-        for (int i = 0; i < rels.size(); i++)
+        for (const auto& rel : rels)
         {
 
-            if (!IsVerbOrMNAVerb(GetRelation(rels[i])->m_TargetNodeNo))
+            if (!IsVerbOrMNAVerb(GetRelation(rel)->m_TargetNodeNo))
                 return false;
         }
         return true;
@@ -682,9 +684,9 @@ bool CSemanticStructure::IsInfinitiveOrMNAInfinitive(int iNode) const
     {
         std::vector<long> rels;
         GetOutcomingRelations(iNode, rels, false);
-        for (int i = 0; i < rels.size(); i++)
+        for (const auto& rel : rels)
         {
-            if (!IsInfinitiveOrMNAInfinitive(GetRelation(rels[i])->m_TargetNodeNo))
+            if (!IsInfinitiveOrMNAInfinitive(GetRelation(rel)->m_TargetNodeNo))
                 return false;
         }
         return true;
@@ -705,9 +707,9 @@ bool CSemanticStructure::IsNounOrMNANoun(int iNode) const
     {
         std::vector<long> rels;
         GetOutcomingRelations(iNode, rels, false);
-        for (int i = 0; i < rels.size(); i++)
+        for (const auto& rel : rels)
         {
-            if (!IsNounOrMNANoun(GetRelation(rels[i])->m_TargetNodeNo))
+            if (!IsNounOrMNANoun(GetRelation(rel)->m_TargetNodeNo))
                 return false;
         }
         return true;
@@ -771,20 +773,20 @@ void CSemanticStructure::AssertValidGraph()
         assert((GetRelation(i)->m_TargetNodeNo >= 0) && (GetRelation(i)->m_TargetNodeNo < GetNodesSize()));
     }
 
-    for (int i = 0; i < GetSynRels().size(); i++)
+    for (const auto& synRel : GetSynRels())
     {
-        assert((GetSynRels()[i].m_SourceNodeNo >= 0) && (GetSynRels()[i].m_SourceNodeNo < GetNodesSize()));
+        assert((synRel.m_SourceNodeNo >= 0) && (synRel.m_SourceNodeNo < GetNodesSize()));
 
-        assert((GetSynRels()[i].m_TargetNodeNo >= 0) && (GetSynRels()[i].m_TargetNodeNo < GetNodesSize()));
+        assert((synRel.m_TargetNodeNo >= 0) && (synRel.m_TargetNodeNo < GetNodesSize()));
     }
 }
 
 std::string CSemanticStructure::SynRealToStr(const CSynRealization& SynReal, std::string Delimiter) const
 {
     std::string Preps;
-    for (long l = 0; l < SynReal.m_Preps.size(); l++)
+    for (const auto& prep : SynReal.m_Preps)
     {
-        Preps += GetRoss(SynReal.m_Preps[l].m_DictType)->GetEntryStr(SynReal.m_Preps[l].m_UnitNo) + Delimiter;
+        Preps += GetRoss(prep.m_DictType)->GetEntryStr(prep.m_UnitNo) + Delimiter;
     }
 
     if (SynReal.m_Conj.m_UnitNo != ErrUnitNo)
@@ -979,8 +981,10 @@ void CSemanticStructure::AddSemFet(CSemNode& Node, const std::string& SemFet)
     if (Node.m_NodeSemFets.size() == 0)
         Node.m_NodeSemFets.push_back(_QM(Num));
     else
-        for (long i = 0; i < Node.m_NodeSemFets.size(); i++)
-            Node.m_NodeSemFets[i] |= _QM(Num);
+        for (auto& nodeSemFet : Node.m_NodeSemFets)
+        {
+            nodeSemFet |= _QM(Num);
+        }
 };
 
 // SF из тезауруса нужно получить до чтения добавочных статей
@@ -1123,9 +1127,9 @@ void CSemanticStructure::FindAbstractAdditionArticle(DictTypeEnum type, const CS
 void CSemanticStructure::AddAbstractAdditionVals(DictTypeEnum type, CSemNode& Node, const std::vector<long>& Articles)
 {
     const std::vector<CAbstractArticle>& AbstractArticles = *m_pData->GetAbstractArticles(type);
-    for (long i = 0; i < Articles.size(); i++)
+    for (const auto& article : Articles)
     {
-        long ArtNo = Articles[i];
+        long ArtNo = article;
         for (long l = 0; l < AbstractArticles[ArtNo].m_Vals.size(); l++)
             if (Node.m_Vals.size() + 1 < MaxValsCount)
             {

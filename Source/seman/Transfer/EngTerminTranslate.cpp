@@ -107,9 +107,9 @@ bool CEngSemStructure::set_multiword_termin(int NodeNo, const CInnerTermin* eng_
         { // get  word form by thesaurus entry in the proper form
             std::vector<CFormInfo> ParadigmCollection;
             m_pData->GetEngLemmatizer()->CreateParadigmCollection(true, lemma, true, false, ParadigmCollection);
-            for (int i = 0; i < ParadigmCollection.size(); i++)
+            for (const auto& paradigmCollection_item : ParadigmCollection)
             {
-                const CFormInfo& piParadigm = ParadigmCollection[i];
+                const CFormInfo& piParadigm = paradigmCollection_item;
                 std::string Ancode = piParadigm.GetAncode(0);
                 if ((pos != 255) && (m_pData->GetEngGramTab()->GetPartOfSpeech(Ancode.c_str()) != pos))
                     continue;

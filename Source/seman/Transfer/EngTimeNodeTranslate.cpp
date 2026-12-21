@@ -229,13 +229,13 @@ bool CEngSemStructure::translate_time_node(int MainNodeNo)
     // собираем все узлы словосочетания в один Map
     map<int, CEngSemNode*> nodes;
 
-    for (int i = 0; i < m_Nodes.size(); i++)
+    for (auto& node : m_Nodes)
     {
-        if (m_Nodes[i].m_CollocId == MainNode.m_CollocId)
+        if (node.m_CollocId == MainNode.m_CollocId)
         {
-            nodes[m_Nodes[i].m_Colloc.GetRossInterp().m_ItemNo + 1] = (&m_Nodes[i]);
-            if (!m_Nodes[i].IsMainTimeRossNode())
-                m_Nodes[i].m_bToDelete = true;
+            nodes[node.m_Colloc.GetRossInterp().m_ItemNo + 1] = (&node);
+            if (!node.IsMainTimeRossNode())
+                node.m_bToDelete = true;
         };
     }
 
@@ -265,7 +265,7 @@ bool CEngSemStructure::translate_time_node(int MainNodeNo)
         {
             if (eng_item == "NOSP")
             {
-                while (res.size() && res[res.size() - 1] == ' ')
+                while (res.size() && res.back() == ' ')
                 {
                     res.resize(res.size() - 1);
                 }

@@ -48,9 +48,9 @@ static void GetLexVariants(const std::vector<CDictUnitInterpVector>& Parents, CD
                 break;
         };
         if (i == Parents[Position].size())
-            for (size_t i = 0; i < Parents[Position].size(); i++)
+            for (const auto& item : Parents[Position])
             {
-                V[Position] = Parents[Position][i];
+                V[Position] = item;
                 GetLexVariants(Parents, V, Variants, Position + 1);
             }
         else
@@ -83,8 +83,10 @@ StartPoint:
             {
                 Parents.push_back(CDictUnitInterpVector());
                 m_Nodes[NodeNo].ResetCurrInterp();
-                for (size_t k = 0; k < m_Nodes[NodeNo].GetInterps().size(); k++)
-                    Parents[Parents.size() - 1].push_back(m_Nodes[NodeNo].GetInterps()[k]);
+                for (const auto& interp : m_Nodes[NodeNo].GetInterps())
+                {
+                    Parents.back().push_back(interp);
+                }
             }
 
     // получаем множество всех вариантов интерпретации
@@ -208,7 +210,7 @@ bool CRusSemStructure::InsertSAMNode(long ClauseNo, CRusSemNode& SamNode)
                                                     SamNodeNo, ""));
                         // оно должно быть реверсивным, чтобы не отличаться от простых
                         // наречий, чтобы занять правильное место в англ. предложении.
-                        m_Relations[m_Relations.size() - 1].m_bReverseRel = true;
+                        m_Relations.back().m_bReverseRel = true;
                         m_DopRelations.push_back(CRusSemRelation(CValency("THESAME", A_C), SamNodeNo,
                                                                  m_Relations[R.m_Rels[l]].m_TargetNodeNo,
                                                                  "anaphora_relation"));
@@ -484,8 +486,10 @@ void CRusSemStructure::InitRelationOperators(long ClauseNo)
         // хотя бы одно слово, не явл. преф. оператором ( к-й узел)
         if (k < m_Clauses[ClauseNo].m_EndNodeNo)
         {
-            for (long l = 0; l < PrefixRelOperators.size(); l++)
-                m_Nodes[k].m_RelOperators.push_back(PrefixRelOperators[l]);
+            for (const auto& prefixRelOperator : PrefixRelOperators)
+            {
+                m_Nodes[k].m_RelOperators.push_back(prefixRelOperator);
+            }
         }
         else
         {
@@ -685,12 +689,14 @@ long CRusSemStructure::FindSituationsForClauseVariantCombination(const std::vect
 
     V.resize(m_Clauses.size());
     std::vector<CLexVariantWeightVector> Parents;
-    for (long i = 0; i < m_Clauses.size(); i++)
+    for (const auto& clause : m_Clauses)
     {
-        long k = m_Clauses[i].m_AlreadyBuiltClauseVariantNo;
+        long k = clause.m_AlreadyBuiltClauseVariantNo;
         CLexVariantWeightVector V;
-        for (long j = 0; j < m_AlreadyBuiltClauseVariants[k].m_BestLexVariants.size(); j++)
-            V.push_back(m_AlreadyBuiltClauseVariants[k].m_BestLexVariants[j]);
+        for (const auto& bestLexVariant : m_AlreadyBuiltClauseVariants[k].m_BestLexVariants)
+        {
+            V.push_back(bestLexVariant);
+        }
         Parents.push_back(V);
     };
     GetIndexedVariants(Parents, V, Variants, 0);
@@ -843,12 +849,12 @@ struct CClauseComplexity
 std::string CRusSemStructure::GetClauseComplexitiesStr()
 {
     std::vector<CClauseComplexity> ComplexClauses;
-    for (long j = 0; j < m_AlreadyBuiltClauseVariants.size(); j++)
+    for (const auto& alreadyBuiltClauseVariant : m_AlreadyBuiltClauseVariants)
     {
 
         long i = 0;
         for (; i < ComplexClauses.size(); i++)
-            if (ComplexClauses[i].m_ClauseNo == m_AlreadyBuiltClauseVariants[j].m_SyntaxClauseNo)
+            if (ComplexClauses[i].m_ClauseNo == alreadyBuiltClauseVariant.m_SyntaxClauseNo)
                 break;
 
         if (i == ComplexClauses.size())
@@ -857,7 +863,7 @@ std::string CRusSemStructure::GetClauseComplexitiesStr()
             long Count = 0;
             for (long i = 0; i < m_AlreadyBuiltClauseVariants.size(); i++)
                 if (m_AlreadyBuiltClauseVariants[i].m_SyntaxClauseNo ==
-                    m_AlreadyBuiltClauseVariants[j].m_SyntaxClauseNo)
+                    alreadyBuiltClauseVariant.m_SyntaxClauseNo)
                 {
                     if (m_AlreadyBuiltClauseVariants[i].m_NodesCount > 0)
                         Value += (double)m_AlreadyBuiltClauseVariants[i].m_PanicRelationsCount /
@@ -867,12 +873,14 @@ std::string CRusSemStructure::GetClauseComplexitiesStr()
 
             if (Count > 0)
                 ComplexClauses.push_back(
-                    CClauseComplexity(m_AlreadyBuiltClauseVariants[j].m_SyntaxClauseNo, Value / Count));
+                    CClauseComplexity(alreadyBuiltClauseVariant.m_SyntaxClauseNo, Value / Count));
         };
     };
     std::string Result;
-    for (long j = 0; j < ComplexClauses.size(); j++)
-        Result += ComplexClauses[j].GetStr() + std::string("\n");
+    for (auto& complexClause : ComplexClauses)
+    {
+        Result += complexClause.GetStr() + std::string("\n");
+    }
     return Result;
 };
 
@@ -1091,8 +1099,10 @@ long CRusSemStructure::FindSituations(size_t SentNo)
 
     m_ClausePropertiesProtocol += S;
     m_ClauseVariantsStatistics = "";
-    for (long j = 0; j < m_AlreadyBuiltClauseVariants.size(); j++)
-        m_ClauseVariantsStatistics += m_AlreadyBuiltClauseVariants[j].GetStr() + std::string("\n");
+    for (auto& alreadyBuiltClauseVariant : m_AlreadyBuiltClauseVariants)
+    {
+        m_ClauseVariantsStatistics += alreadyBuiltClauseVariant.GetStr() + std::string("\n");
+    }
 
     return min_weight;
 };
