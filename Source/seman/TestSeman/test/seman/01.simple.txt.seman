@@ -300,5 +300,112 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Так, в 2003 году завод закрыли.",
+        "comments": "// ТАК (указат) перед запятой не однородный член с \"в 2003 году\"",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ТАК",
+                            "lemma": "ТАК",
+                            "inner_morph": "Н указат,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "Н указат,",
+                    "interps": [
+                        " +  ROSS: так 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "2003",
+                            "lemma": "2003",
+                            "inner_morph": "ЧИСЛ-П но,од,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "ЧИСЛ-П но,од,мр,пр,ед,",
+                    "interps": [
+                        " + TimeRoss: 1999_год1 (ItemNo=2)"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ГОДУ",
+                            "lemma": "ГОД",
+                            "inner_morph": "С 2,но,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С 2,но,мр,пр,ед,",
+                    "interps": [
+                        " + TimeRoss: 1999_год1 (ItemNo=3) (m_PrepNoInArticle=6)",
+                        " +  TimeRoss: год 1"
+                    ],
+                    "preposition": "в"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЗАВОД",
+                            "lemma": "ЗАВОД",
+                            "inner_morph": "С но,мр,вн,им,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,мр,вн,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЗАКРЫЛИ",
+                            "lemma": "ЗАКРЫТЬ",
+                            "inner_morph": "Г дст,пе,св,прш,мн,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "Г дст,пе,св,прш,мн,",
+                    "interps": [
+                        " +  ROSS: закрывать 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "METHOD",
+                    "source": "ЗАКРЫЛИ",
+                    "target": "ТАК",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "ЗАКРЫЛИ",
+                    "target": "ЗАВОД",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "TIME",
+                    "source": "ЗАКРЫЛИ",
+                    "target": "ГОДУ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ГОДУ",
+                    "target": "2003",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

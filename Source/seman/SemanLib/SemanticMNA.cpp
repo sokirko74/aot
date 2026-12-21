@@ -444,6 +444,7 @@ void CRusSemStructure::BuildMNAOutcoming(long ClauseNo)
                 uint64_t Grammems;
                 GetMNAPattern(NodeNo, PatternPoses, Grammems);
                 bool bAdjMNA = HasOutcomingSynRelation(NodeNo, "ОДНОР_ПРИЛ");
+                bool bCommaMNA = m_Nodes[NodeNo].IsPrimitive() && (m_Nodes[NodeNo].m_Words[0].GetWord() == ",");
 
                 // мы начинаем поиск левых потомков от оператора однородности
                 // (единственный правый потомок уже был присоединен в процедуре, которая ищет оператор однородности )
@@ -483,6 +484,12 @@ void CRusSemStructure::BuildMNAOutcoming(long ClauseNo)
                             break;
                     if (LeftChildNo < m_Clauses[ClauseNo].m_BeginNodeNo)
                         break;
+
+                    // a pronominal adverb before a comma is introductory or specified by the next group, not a member:
+                    // "Так, с конца 2002 года Армения начала...", "Там, за рекой, ..." (but "здесь и там")
+                    if (bCommaMNA && m_Nodes[LeftChildNo].HasPOS(ADV) &&
+                        (m_Nodes[LeftChildNo].GetGrammems() & _QM(rDemonstrative)))
+                        goto NoMoreLeftChilds;
 
                     if (FindFirstRelation(NodeNo, LeftChildNo) == -1)
                     {
