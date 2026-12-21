@@ -339,6 +339,22 @@ bool CRusSemStructure::TryClauseParenthesis(long ClauseRuleNo, long ClauseNo1, l
 
     std::vector<long> Nodes1;
     GetRootsWithoutDeletedOrSyntaxTop(*this, ClauseNo1, Nodes1);
+    if (Nodes1.size() > 1)
+    {
+        // the host clause is not connected ("Вместе с тем, доступ нельзя назвать дешевым и общедоступным" with a
+        // free coordination): the parenthesis goes to the root of the tree of the syntax top of the clause
+        long Top = m_Clauses[ClauseNo1].m_ClauseSyntaxTop;
+        for (size_t k = 0; Top != -1 && k < m_Nodes.size(); k++)
+        {
+            CRelSet R = GetIncomingRelations(Top, false);
+            if (R.m_RelsCount == 0)
+                break;
+            Top = m_Relations[R.m_Rels[0]].m_SourceNodeNo;
+        }
+        if (!_find(Nodes1, Top))
+            return false;
+        Nodes1.assign(1, Top);
+    }
     if (Nodes1.size() != 1)
         return false;
 

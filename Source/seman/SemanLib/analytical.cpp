@@ -191,6 +191,15 @@ void CRusSemStructure::CreateVerbAnalyticalForm(long AuxVerbNodeNo)
         AuxVerb->m_TypeAncode = m_Nodes[MainVerbNodeNo].m_TypeAncode;
         AuxVerb->m_Colloc = m_Nodes[MainVerbNodeNo].m_Colloc;
         MoveSynRelations(MainVerbNodeNo, AuxVerbNodeNo);
+        // the predicate of the clause ("возможны" in "стали возможны") goes to the analytical form, DelNode would
+        // forget it
+        CRusSemClause& C = m_Clauses[m_Nodes[MainVerbNodeNo].m_ClauseNo];
+        long RootWordNo = C.m_RootWordNo;
+        bool bRootInMain = RootWordNo != -1 && m_Nodes[MainVerbNodeNo].GetMinWordNo() <= RootWordNo &&
+                           RootWordNo <= m_Nodes[MainVerbNodeNo].GetMaxWordNo();
+        long AuxWordNo = m_Nodes[AuxVerbNodeNo].GetMinWordNo();
         DelNode(MainVerbNodeNo);
+        if (bRootInMain)
+            C.m_RootWordNo = AuxWordNo;
     };
 }
