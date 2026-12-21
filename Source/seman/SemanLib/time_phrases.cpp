@@ -43,8 +43,8 @@ CTimeNodeHypot::CTimeNodeHypot(long UnitNo, size_t CountOfHoles, const std::vect
     m_LengthInText = LengthInText;
     m_LengthInTitle = LengthInTitle;
     m_CountOfLexFet = 0;
-    for (size_t i = 0; i < Periods.size(); i++)
-        if (Periods[i].m_LexFetNo != -1)
+    for (const auto& period : Periods)
+        if (period.m_LexFetNo != -1)
             m_CountOfLexFet++;
 };
 
@@ -85,9 +85,9 @@ bool CRusSemStructure::IsIntervalNode(const CSemNode& N) const
     if (IsMonth(N) || IsWeekDay(N))
         return true;
 
-    for (long i = 0; i < N.GetInterps().size(); i++)
-        if (N.GetInterps()[i].m_DictType == TimeRoss)
-            if (GetRossHolder(TimeRoss)->HasCX(N.GetInterps()[i].m_UnitNo, "PERIO", "D_SF"))
+    for (const auto& interp : N.GetInterps())
+        if (interp.m_DictType == TimeRoss)
+            if (GetRossHolder(TimeRoss)->HasCX(interp.m_UnitNo, "PERIO", "D_SF"))
                 return true;
 
     return false;
@@ -299,8 +299,8 @@ bool CRusSemStructure::TimeHypotIsSyntaxAgree(CNodeHypotVector& V, const CTimeUn
             uint64_t Grammems = GetCaseGrammem(GetRossHolder(Ross), ItemNo);
             uint64_t Grm = m_Nodes[V[r.m_TargetNodeNo].m_NodeNo].GetGrammems();
 
-            for (long j = 0; j < V.size(); j++)
-                if (V[j].m_bShouldBeNumeral_P && !m_Nodes[V[j].m_NodeNo].HasPOS(NUMERAL_P))
+            for (const auto& v_item : V)
+                if (v_item.m_bShouldBeNumeral_P && !m_Nodes[v_item.m_NodeNo].HasPOS(NUMERAL_P))
                     return false;
 
             /*
@@ -572,11 +572,11 @@ void CRusSemStructure::ClearInterpsForFreeTimeGroups()
                     continue;
             };
             long CollocId = m_Nodes[NodeNo].m_CollocId;
-            for (int i = 0; i < m_Nodes.size(); i++)
-                if (m_Nodes[i].m_CollocId == CollocId)
+            for (auto& node : m_Nodes)
+                if (node.m_CollocId == CollocId)
                 {
-                    m_Nodes[i].m_Colloc.GetRossInterp().m_DictType = NoneRoss;
-                    m_Nodes[i].m_Colloc.m_CollocSource = NoneType;
+                    node.m_Colloc.GetRossInterp().m_DictType = NoneRoss;
+                    node.m_Colloc.m_CollocSource = NoneType;
                 };
         }
 };

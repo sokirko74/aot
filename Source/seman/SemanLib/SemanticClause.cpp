@@ -53,8 +53,8 @@ long CRusSemStructure::GetClauseRelationCount()
 
     long Result = 0;
 
-    for (long i = 0; i < m_Relations.size(); i++)
-        if (IsRelBetweenClauses(m_Relations[i]))
+    for (const auto& relation : m_Relations)
+        if (IsRelBetweenClauses(relation))
             Result++;
 
     return Result;
@@ -162,9 +162,9 @@ bool CRusSemStructure::IsConnectedClause(size_t ClauseNo)
 
     dfs((size_t)LastNodeNo, false);
 
-    for (size_t i = 0; i < m_Nodes.size(); i++)
-        if (m_Nodes[i].IsWordContainer())
-            if (!m_Nodes[i].m_bReached)
+    for (const auto& node : m_Nodes)
+        if (node.IsWordContainer())
+            if (!node.m_bReached)
                 return false;
 
     return true;
@@ -182,12 +182,12 @@ void CRusSemStructure::GetClauseRootsWithoutDeleted(size_t ClauseNo, std::vector
     /*проходим по всем связям, если связь идет от узла, которые помечен на удаление,
 	тогда,  и идет в узел, в который входит только одна связь - тогда это вершина
 	*/
-    for (size_t i = 0; i < m_Relations.size(); i++)
-        if (!m_Nodes[m_Relations[i].m_TargetNodeNo].m_bToDelete)
-            if (m_Nodes[m_Relations[i].m_SourceNodeNo].m_bToDelete)
-                if (IsInClause(m_Relations[i].m_TargetNodeNo, ClauseNo))
-                    if (m_Nodes[m_Relations[i].m_TargetNodeNo].m_IncomRelsCount == 1)
-                        Nodes.push_back(m_Relations[i].m_TargetNodeNo);
+    for (const auto& relation : m_Relations)
+        if (!m_Nodes[relation.m_TargetNodeNo].m_bToDelete)
+            if (m_Nodes[relation.m_SourceNodeNo].m_bToDelete)
+                if (IsInClause(relation.m_TargetNodeNo, ClauseNo))
+                    if (m_Nodes[relation.m_TargetNodeNo].m_IncomRelsCount == 1)
+                        Nodes.push_back(relation.m_TargetNodeNo);
 };
 
 /*
@@ -526,10 +526,10 @@ bool CRusSemStructure::TryClauseConjWord(long ClauseRuleNo, long ClauseNo1, long
     typedef std::pair<int, std::string> PosLemmaPair;
 
     std::vector<PosLemmaPair> Relats;
-    for (long l = 0; l < m_Nodes[ConjNodeNo].m_LexFunctFields.size(); l++)
-        if (m_Nodes[ConjNodeNo].m_LexFunctFields[l].m_LexFunct == "Relat")
+    for (const auto& lexFunctField : m_Nodes[ConjNodeNo].m_LexFunctFields)
+        if (lexFunctField.m_LexFunct == "Relat")
         {
-            std::string Lemma = m_Nodes[ConjNodeNo].m_LexFunctFields[l].m_Lemma;
+            std::string Lemma = lexFunctField.m_Lemma;
             int i = Lemma.find("(");
             part_of_speech_mask_t Poses = 0;
             if (i != string::npos)
@@ -621,9 +621,9 @@ bool CRusSemStructure::TryClauseConjWord(long ClauseRuleNo, long ClauseNo1, long
         uint16_t O_UnitNo = GetRoss(OborRoss)->LocateUnit("о+П", 1);
         std::vector<long> Nodes;
         GetOutcomingNodes(NodeNo, Nodes, false);
-        for (long j = 0; j < Nodes.size(); j++)
-            if (m_Nodes[Nodes[j]].IsLemma("ТОТ") && m_Nodes[Nodes[j]].HasThePrep(O_UnitNo))
-                m_Nodes[Nodes[j]].m_bToDelete = true;
+        for (const auto& node : Nodes)
+            if (m_Nodes[node].IsLemma("ТОТ") && m_Nodes[node].HasThePrep(O_UnitNo))
+                m_Nodes[node].m_bToDelete = true;
 
         return true;
     };
@@ -1964,30 +1964,30 @@ void CRusSemStructure::DeleteConjInTheBegining(long ClauseNo, CRusSemNode& First
 
 void CRusSemStructure::ApplyClauseRulesOnly(std::vector<PairOfLong>& ClausePairs)
 {
-    for (long i = 0; i < ClausePairs.size(); i++)
-        if (!AreConnectedClauses(ClausePairs[i].first, ClausePairs[i].second))
+    for (const auto& clausePair : ClausePairs)
+        if (!AreConnectedClauses(clausePair.first, clausePair.second))
         {
-            long ClauseNo = ClausePairs[i].first;
+            long ClauseNo = clausePair.first;
 
             for (size_t RuleNo = 0; RuleNo < m_ClauseRules.size(); RuleNo++)
             {
-                if (m_Clauses[ClausePairs[i].second].m_HostClause != -1)
+                if (m_Clauses[clausePair.second].m_HostClause != -1)
                     break;
 
                 if (m_ClauseRules[RuleNo].m_Direction == LeftToRight)
                 {
-                    if ((((*this).*(m_ClauseRules[RuleNo].m_Rule))(RuleNo, ClauseNo, ClausePairs[i].second)))
+                    if ((((*this).*(m_ClauseRules[RuleNo].m_Rule))(RuleNo, ClauseNo, clausePair.second)))
                     {
-                        m_Clauses[ClausePairs[i].second].m_HostClause = ClauseNo;
-                        m_Clauses[ClausePairs[i].second].m_ClauseRuleNo = RuleNo;
+                        m_Clauses[clausePair.second].m_HostClause = ClauseNo;
+                        m_Clauses[clausePair.second].m_ClauseRuleNo = RuleNo;
                     };
 
-                    if (m_Clauses[ClausePairs[i].second].m_HostClause != -1)
+                    if (m_Clauses[clausePair.second].m_HostClause != -1)
                         break;
                 }
-                else if (((*this).*(m_ClauseRules[RuleNo].m_Rule))(RuleNo, ClausePairs[i].second, ClauseNo))
+                else if (((*this).*(m_ClauseRules[RuleNo].m_Rule))(RuleNo, clausePair.second, ClauseNo))
                 {
-                    m_Clauses[ClauseNo].m_HostClause = ClausePairs[i].second;
+                    m_Clauses[ClauseNo].m_HostClause = clausePair.second;
                     m_Clauses[ClauseNo].m_ClauseRuleNo = RuleNo;
 
                     break;
@@ -2009,9 +2009,9 @@ bool CRusSemStructure::ClausesHaveCommonSituation(long ClauseNo1, long ClauseNo2
     // берем последний узел, поскольку в начале могут стоять разные союзы
     const CRusSemNode& RootNode1 = m_Nodes[Nodes1.back()];
     const CRusSemNode& RootNode2 = m_Nodes[Nodes2.back()];
-    for (long i = 0; i < RootNode1.m_ConnectedSits.size(); i++)
-        for (long j = 0; j < RootNode2.m_ConnectedSits.size(); j++)
-            if (RootNode1.m_ConnectedSits[i].m_UnitStr == RootNode2.m_ConnectedSits[j].m_UnitStr)
+    for (const auto& connectedSit_ : RootNode1.m_ConnectedSits)
+        for (const auto& connectedSit : RootNode2.m_ConnectedSits)
+            if (connectedSit_.m_UnitStr == connectedSit.m_UnitStr)
                 return true;
     return false;
 };

@@ -266,19 +266,19 @@ bool IsEqualOrHigherInHierarchy(const std::string& host, const std::string& slav
 void IncludeLowerInHierarchy(CHierarchyHolder* pHierarchyDoc, std::vector<std::string>& SemFets)
 {
     for (int i = 0; i < SemFets.size(); i++)
-        for (int k = 0; k < pHierarchyDoc->m_TransitiveRels.size(); k++)
-            if ((SemFets[i] == pHierarchyDoc->m_TransitiveRels[k].m_Source) &&
-                (find(SemFets.begin(), SemFets.end(), pHierarchyDoc->m_TransitiveRels[k].m_Target) == SemFets.end()))
-                SemFets.push_back(pHierarchyDoc->m_TransitiveRels[k].m_Target);
+        for (const auto& transitiveRel : pHierarchyDoc->m_TransitiveRels)
+            if ((SemFets[i] == transitiveRel.m_Source) &&
+                (find(SemFets.begin(), SemFets.end(), transitiveRel.m_Target) == SemFets.end()))
+                SemFets.push_back(transitiveRel.m_Target);
 };
 
 void IncludeHigherInHierarchy(CHierarchyHolder* pHierarchyDoc, std::vector<std::string>& SemFets)
 {
     for (int i = 0; i < SemFets.size(); i++)
-        for (int k = 0; k < pHierarchyDoc->m_TransitiveRels.size(); k++)
-            if ((SemFets[i] == pHierarchyDoc->m_TransitiveRels[k].m_Target) &&
-                (find(SemFets.begin(), SemFets.end(), pHierarchyDoc->m_TransitiveRels[k].m_Source) == SemFets.end()))
-                SemFets.push_back(pHierarchyDoc->m_TransitiveRels[k].m_Source);
+        for (const auto& transitiveRel : pHierarchyDoc->m_TransitiveRels)
+            if ((SemFets[i] == transitiveRel.m_Target) &&
+                (find(SemFets.begin(), SemFets.end(), transitiveRel.m_Source) == SemFets.end()))
+                SemFets.push_back(transitiveRel.m_Source);
 };
 
 const int MaxLevelId = 30;

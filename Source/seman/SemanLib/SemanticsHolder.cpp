@@ -928,10 +928,10 @@ bool CSemanticsHolder::BuildCollocs()
                 // a pair with two homonyms (ХВАТИТЬ безл and пе) comes twice: one ref, or two equal hypotheses kill each other
                 std::sort(Vec.begin(), Vec.end());
                 Vec.erase(std::unique(Vec.begin(), Vec.end()), Vec.end());
-                for (long j = 0; j < Vec.size(); j++)
-                    if (Vec[j] != S) // почему-то такое бывает? (двувидовые?)
+                for (const auto& vec_item : Vec)
+                    if (vec_item != S) // почему-то такое бывает? (двувидовые?)
                     {
-                        CCollocItemRefCollect* It = InsertRusCollocItemRef(Vec[j]);
+                        CCollocItemRefCollect* It = InsertRusCollocItemRef(vec_item);
                         It->Refs.push_back(CCollocItemRef(i, k));
                     };
             };

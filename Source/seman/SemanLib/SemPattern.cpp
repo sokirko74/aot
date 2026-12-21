@@ -79,9 +79,9 @@ std::string CSemPattern::GetSynRelStr(long cortege_no) const
 
 bool CSemPattern::HasSemFet(const std::string& SemFet) const
 {
-    for (long i = 0; i < m_ActantSemFets.size(); i++)
-        for (long k = 0; k < m_ActantSemFets[i].size(); k++)
-            if (SemFet == m_ActantSemFets[i][k])
+    for (const auto& actantSemFet : m_ActantSemFets)
+        for (const auto& item : actantSemFet)
+            if (SemFet == item)
                 return true;
 
     return false;

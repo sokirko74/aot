@@ -83,8 +83,8 @@ bool CEngSemStructure::HasOutRelationByName(long NodeNo, std::string RelationStr
 {
     std::vector<long> Rels;
     GetOutcomingInClauseRelations(NodeNo, Rels);
-    for (long j = 0; j < Rels.size(); j++)
-        if (m_Relations[Rels[j]].m_Valency.m_RelationStr == RelationStr)
+    for (const auto& rel : Rels)
+        if (m_Relations[rel].m_Valency.m_RelationStr == RelationStr)
             return true;
 
     return false;
@@ -94,8 +94,8 @@ bool CEngSemStructure::CheckAllOutcomingRelationsIfAnyExists(long NodeNo, std::s
 {
     std::vector<long> Rels;
     GetOutcomingInClauseRelations(NodeNo, Rels);
-    for (long j = 0; j < Rels.size(); j++)
-        if (m_Relations[Rels[j]].m_Valency.m_RelationStr != RelationStr)
+    for (const auto& rel : Rels)
+        if (m_Relations[rel].m_Valency.m_RelationStr != RelationStr)
             return false;
 
     return true;
@@ -189,10 +189,10 @@ void CEngSemStructure::InitArticleField()
 		*/
 
         GetOutcomingInClauseRelations(NodeNo, Rels);
-        for (long j = 0; j < Rels.size(); j++)
-            if (m_Relations[Rels[j]].m_bReverseRel)
+        for (const auto& rel : Rels)
+            if (m_Relations[rel].m_bReverseRel)
             {
-                update_article(m_Relations[Rels[j]].m_Pattern, m_Nodes[NodeNo]);
+                update_article(m_Relations[rel].m_Pattern, m_Nodes[NodeNo]);
             };
         ReverseRelArticles[NodeNo] = m_Nodes[NodeNo].GetArticle() != UnknownArticle;
 
@@ -220,10 +220,10 @@ void CEngSemStructure::InitArticleField()
         };
 
         // 4. выходящие реверсивные отношения (местоимения)
-        for (int j = 0; j < Rels.size(); j++)
-            if (m_Relations[Rels[j]].m_bReverseRel)
-                if (m_Nodes[m_Relations[Rels[j]].m_TargetNodeNo].HasPOS(ePN_ADJ))
-                    update_article(m_Relations[Rels[j]].m_Pattern, m_Nodes[NodeNo]);
+        for (const auto& rel : Rels)
+            if (m_Relations[rel].m_bReverseRel)
+                if (m_Nodes[m_Relations[rel].m_TargetNodeNo].HasPOS(ePN_ADJ))
+                    update_article(m_Relations[rel].m_Pattern, m_Nodes[NodeNo]);
     }
 
     // елси артикль быk записан на прилагательном, тогда его нужно перевесить на

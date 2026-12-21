@@ -53,9 +53,9 @@ void CalculateValencyNoWithProhibited(CRusSemNode& N)
            этот вариант
         */
         if (!deleted)
-            for (long l = 0; l < N.ProhibitedPairOfVals.size(); l++)
-                if (_find(Subsets[i], N.ProhibitedPairOfVals[l].first) &&
-                    _find(Subsets[i], N.ProhibitedPairOfVals[l].second))
+            for (const auto& prohibitedPairOfVal : N.ProhibitedPairOfVals)
+                if (_find(Subsets[i], prohibitedPairOfVal.first) &&
+                    _find(Subsets[i], prohibitedPairOfVal.second))
                 {
                     deleted = true;
                     break;
@@ -179,15 +179,15 @@ bool CRusSemStructure::InitValsRussian(long NodeNo)
         if (P.LoadSemFromDict())
         {
             // удаляем все LF из значений поля SF, кроме Copul и  ЛФ-прилагательных
-            for (int i = 0; i < P.m_ActantSemFets.size(); i++)
-                for (int k = 0; k < P.m_ActantSemFets[i].size(); k++)
-                    if (((std::string(P.m_ActantSemFets[i][k]) != "Copul") &&
-                         !IsParameterOfAdjOrAdv(std::string(P.m_ActantSemFets[i][k])) &&
-                         !is_null(GetRossHolder(Ross)->GetItemNoByItemStr(P.m_ActantSemFets[i][k], "D_LF", false))) ||
-                        (P.m_ActantSemFets[i][k] == "REL") // SF=REL только мешает
+            for (auto& actantSemFet : P.m_ActantSemFets)
+                for (int k = 0; k < actantSemFet.size(); k++)
+                    if (((std::string(actantSemFet[k]) != "Copul") &&
+                         !IsParameterOfAdjOrAdv(std::string(actantSemFet[k])) &&
+                         !is_null(GetRossHolder(Ross)->GetItemNoByItemStr(actantSemFet[k], "D_LF", false))) ||
+                        (actantSemFet[k] == "REL") // SF=REL только мешает
                     )
                     {
-                        P.m_ActantSemFets[i].erase(P.m_ActantSemFets[i].begin() + k);
+                        actantSemFet.erase(actantSemFet.begin() + k);
                         k--;
                     };
 
@@ -315,11 +315,11 @@ bool CRusSemStructure::InitValsRussian(long NodeNo)
                 совместных множеств, что означает, что
                 поле INCONS в таком случае будет использоваться.
                 */
-                for (long i = 0; i < m_Nodes[NodeNo].m_NotProhibitedValSets.size(); i++)
-                    if (!m_Nodes[NodeNo].m_Vals[m_Nodes[NodeNo].m_NotProhibitedValSets[i][0]].m_bOptional)
+                for (const auto& notProhibitedValSet : m_Nodes[NodeNo].m_NotProhibitedValSets)
+                    if (!m_Nodes[NodeNo].m_Vals[notProhibitedValSet[0]].m_bOptional)
                     {
-                        m_Nodes[NodeNo].m_Vals[m_Nodes[NodeNo].m_NotProhibitedValSets[i][0]].m_bObligatory = true;
-                        m_Nodes[NodeNo].m_Vals[m_Nodes[NodeNo].m_NotProhibitedValSets[i][0]].m_bObligatoryBecauseFirst =
+                        m_Nodes[NodeNo].m_Vals[notProhibitedValSet[0]].m_bObligatory = true;
+                        m_Nodes[NodeNo].m_Vals[notProhibitedValSet[0]].m_bObligatoryBecauseFirst =
                             true;
                     };
             };
@@ -346,9 +346,9 @@ bool CRusSemStructure::InitValsRussian(long NodeNo)
     if (It != m_IndexedSemFets.end())
     {
         uint64_t Num = It - m_IndexedSemFets.begin();
-        for (long i = 0; i < m_Nodes[NodeNo].m_NodeSemFets.size(); i++)
-            if ((_QM(Num) & m_Nodes[NodeNo].m_NodeSemFets[i]) > 0)
-                m_Nodes[NodeNo].m_NodeSemFets[i] &= ~_QM(Num);
+        for (auto& nodeSemFet : m_Nodes[NodeNo].m_NodeSemFets)
+            if ((_QM(Num) & nodeSemFet) > 0)
+                nodeSemFet &= ~_QM(Num);
     };
 
     return true;
@@ -501,21 +501,21 @@ void CRusSemStructure::CalculateBestCorporaLabel(size_t ClauseNo)
         if (IsInClause(NodeNo, ClauseNo))
             for (const auto& os_item : m_Nodes[NodeNo].m_POs)
             {
-                for (long j = 0; j < POs.size(); j++)
-                    if (POs[j].first == os_item)
+                for (auto& os_item_ : POs)
+                    if (os_item_.first == os_item)
                     {
-                        POs[j].second++;
+                        os_item_.second++;
                         break;
                     };
                 POs.push_back(StringIntPair(os_item, 1));
             };
 
     m_Clauses[ClauseNo].m_BestPONodesCount = 0;
-    for (long i = 0; i < POs.size(); i++)
-        if (POs[i].second > m_Clauses[ClauseNo].m_BestPONodesCount)
+    for (const auto& os_item : POs)
+        if (os_item.second > m_Clauses[ClauseNo].m_BestPONodesCount)
         {
-            m_Clauses[ClauseNo].m_BestPONodesCount = POs[i].second;
-            m_Clauses[ClauseNo].m_BestPO = POs[i].first;
+            m_Clauses[ClauseNo].m_BestPONodesCount = os_item.second;
+            m_Clauses[ClauseNo].m_BestPO = os_item.first;
         };
     if (m_Clauses[ClauseNo].m_BestPO == CommonDomain)
     {

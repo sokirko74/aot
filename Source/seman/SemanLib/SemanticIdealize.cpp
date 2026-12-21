@@ -75,11 +75,11 @@ long CRusSemStructure::Idealize()
         // если SF  "ОН" или "ОНА" равна ANIM, то нужно
         // прставить грамматическую одушевленность у местоимения, в противном случае будем ставить
         // неоудушевленнсть
-        for (long i = 0; i < m_Relations.size(); i++)
-            if (m_Relations[i].m_Valency.IsFromDict())
-                if (m_Relations[i].m_Valency.m_UnitNo != ErrUnitNo)
+        for (auto& relation : m_Relations)
+            if (relation.m_Valency.IsFromDict())
+                if (relation.m_Valency.m_UnitNo != ErrUnitNo)
                 {
-                    CRusSemNode& N = m_Nodes[m_Relations[i].m_TargetNodeNo];
+                    CRusSemNode& N = m_Nodes[relation.m_TargetNodeNo];
                     if (!N.IsPrimitive())
                         continue;
                     if (!(N.m_Words[0].m_Lemma == "ОН") && !(N.m_Words[0].m_Lemma == "ОНА") &&
@@ -97,16 +97,16 @@ long CRusSemStructure::Idealize()
         // соответствующее синтаксическое отношение НАР-НАР, НАР-ПРИЛ или НАР_ПРЕДИК
         // синтаксис не мог потсроить этого отношения, поскольку тогда получилась бы разрывная группа,
         // поэтому достраиваем синтаксис
-        for (long i = 0; i < m_Relations.size(); i++)
-            if (m_Nodes[m_Relations[i].m_TargetNodeNo].IsPrimitive())
-                if (m_Nodes[m_Relations[i].m_TargetNodeNo].m_Words[0].m_Lemma == "КАК")
+        for (auto& relation : m_Relations)
+            if (m_Nodes[relation.m_TargetNodeNo].IsPrimitive())
+                if (m_Nodes[relation.m_TargetNodeNo].m_Words[0].m_Lemma == "КАК")
                 {
-                    if (HasRichPOS(m_Relations[i].m_SourceNodeNo, ADJ_SHORT))
-                        m_Relations[i].m_SyntacticRelation = "НАР_ПРИЛ";
-                    if (HasRichPOS(m_Relations[i].m_SourceNodeNo, PREDK))
-                        m_Relations[i].m_SyntacticRelation = "НАР_ПРЕДИК";
-                    if (HasRichPOS(m_Relations[i].m_SourceNodeNo, ADV))
-                        m_Relations[i].m_SyntacticRelation = "НАР_НАР";
+                    if (HasRichPOS(relation.m_SourceNodeNo, ADJ_SHORT))
+                        relation.m_SyntacticRelation = "НАР_ПРИЛ";
+                    if (HasRichPOS(relation.m_SourceNodeNo, PREDK))
+                        relation.m_SyntacticRelation = "НАР_ПРЕДИК";
+                    if (HasRichPOS(relation.m_SourceNodeNo, ADV))
+                        relation.m_SyntacticRelation = "НАР_НАР";
                 };
 
         // MUA[','](x1, ... ,MUA[z](y1, ..., yn), .. xn)  => MUA[z] (x1,...,xn, y1...,yk)
@@ -194,34 +194,34 @@ void CRusSemStructure::ConvertVSE2_toOperator()
 void CRusSemStructure::InterpretAdjNounGroupsAfter()
 {
     // меняем направление стрелки для отношений ЧИСЛ_СУЩ, ПРИЛ_СУЩ
-    for (long i = 0; i < m_Relations.size(); i++)
-        if ((m_Relations[i].m_SyntacticRelation == "ЧИСЛ_СУЩ") ||
-            (m_Relations[i].m_SyntacticRelation == "АППРОКС_ИГ") ||
-            (m_Relations[i].m_SyntacticRelation == "НАР_ЧИСЛ_СУЩ"))
+    for (auto& relation : m_Relations)
+        if ((relation.m_SyntacticRelation == "ЧИСЛ_СУЩ") ||
+            (relation.m_SyntacticRelation == "АППРОКС_ИГ") ||
+            (relation.m_SyntacticRelation == "НАР_ЧИСЛ_СУЩ"))
         {
-            // swap(m_Relations[i].m_SourceNodeNo, m_Relations[i].m_TargetNodeNo);
-            m_Relations[i].m_Valency.m_Direction = A_C;
-            if (m_Relations[i].m_Valency.m_RelationStr.empty())
-                m_Relations[i].m_Valency.m_RelationStr = "QUANTIT";
+            // swap(relation.m_SourceNodeNo, relation.m_TargetNodeNo);
+            relation.m_Valency.m_Direction = A_C;
+            if (relation.m_Valency.m_RelationStr.empty())
+                relation.m_Valency.m_RelationStr = "QUANTIT";
         }
-        else if ((m_Relations[i].m_SyntacticRelation == "ПРИЛ_СУЩ") ||
-                 (m_Relations[i].m_SyntacticRelation == "НАР_ПРИЛ") ||
-                 (m_Relations[i].m_SyntacticRelation == "МОДИФ_ПРИЛ"))
+        else if ((relation.m_SyntacticRelation == "ПРИЛ_СУЩ") ||
+                 (relation.m_SyntacticRelation == "НАР_ПРИЛ") ||
+                 (relation.m_SyntacticRelation == "МОДИФ_ПРИЛ"))
         {
-            //swap(m_Relations[i].m_SourceNodeNo, m_Relations[i].m_TargetNodeNo);
-            m_Relations[i].m_Valency.m_Direction = A_C;
-            if (m_Relations[i].m_Valency.m_RelationStr.empty())
-                m_Relations[i].m_Valency.m_RelationStr = "PROPERT";
+            //swap(relation.m_SourceNodeNo, relation.m_TargetNodeNo);
+            relation.m_Valency.m_Direction = A_C;
+            if (relation.m_Valency.m_RelationStr.empty())
+                relation.m_Valency.m_RelationStr = "PROPERT";
         }
-        else if ((m_Relations[i].m_SyntacticRelation == "ОДНОР_ПРИЛ"))
+        else if ((relation.m_SyntacticRelation == "ОДНОР_ПРИЛ"))
         {
-            m_Nodes[m_Relations[i].m_SourceNodeNo].m_NodeType = MNA;
-            m_Nodes[m_Relations[i].m_SourceNodeNo].m_MNAType = SimpleMNA;
+            m_Nodes[relation.m_SourceNodeNo].m_NodeType = MNA;
+            m_Nodes[relation.m_SourceNodeNo].m_MNAType = SimpleMNA;
         }
-        else if (m_Relations[i].m_SyntacticRelation == "НАРЕЧ_ГЛАГОЛ")
+        else if (relation.m_SyntacticRelation == "НАРЕЧ_ГЛАГОЛ")
         {
-            if (m_Relations[i].m_Valency.m_RelationStr.empty())
-                m_Relations[i].m_Valency.m_RelationStr = "ASPECT";
+            if (relation.m_Valency.m_RelationStr.empty())
+                relation.m_Valency.m_RelationStr = "ASPECT";
         };
 };
 
@@ -376,10 +376,10 @@ void CRusSemStructure::ApplySubordinationCases()
       тогда нужно спрецировать это число на выходной узел
       Например, "чашечка кофе " Р_ед
     */
-    for (long i = 0; i < m_Relations.size(); i++)
-        if (m_Relations[i].m_Valency.IsFromDict())
+    for (const auto& relation : m_Relations)
+        if (relation.m_Valency.IsFromDict())
         {
-            const CRusSemRelation& R = m_Relations[i];
+            const CRusSemRelation& R = relation;
             const CStructDictHolder* RossHolder = R.m_Valency.m_RossHolder;
             const TCortege& C = R.m_SynReal.m_Cortege;
             long SynFet = RossHolder->GetSynFet(R.m_SynReal.m_Cortege);
@@ -388,7 +388,7 @@ void CRusSemStructure::ApplySubordinationCases()
             long CaseGrammems = GetCaseGrammem(RossHolder, SynFet);
             if ((CaseGrammems & rAllNumbers) == 0)
                 continue;
-            CRusSemNode& Target = m_Nodes[m_Relations[i].m_TargetNodeNo];
+            CRusSemNode& Target = m_Nodes[relation.m_TargetNodeNo];
             if (!Target.HasGrammems(rAllNumbers))
                 continue;
 
@@ -499,12 +499,12 @@ bool HasSynFet(const CSemPattern& P, dom_item_id_t item_id)
 
 void CRusSemStructure::ApplyDopInfinitive()
 {
-    for (long RelNo = 0; RelNo < m_Relations.size(); RelNo++)
-        if (HasRichPOS(m_Relations[RelNo].m_TargetNodeNo, INFINITIVE) &&
-            (IsVerbForm(m_Nodes[m_Relations[RelNo].m_SourceNodeNo]) ||
-             m_Nodes[m_Relations[RelNo].m_SourceNodeNo].HasPOS(ADJ_SHORT)))
+    for (const auto& relation : m_Relations)
+        if (HasRichPOS(relation.m_TargetNodeNo, INFINITIVE) &&
+            (IsVerbForm(m_Nodes[relation.m_SourceNodeNo]) ||
+             m_Nodes[relation.m_SourceNodeNo].HasPOS(ADJ_SHORT)))
         {
-            long NodeNo = m_Relations[RelNo].m_SourceNodeNo;
+            long NodeNo = relation.m_SourceNodeNo;
             std::vector<long> Rels;
             GetOutcomingRelations(NodeNo, Rels, false);
             long DativSubjNodeNo = -1;
@@ -545,7 +545,7 @@ void CRusSemStructure::ApplyDopInfinitive()
             if (InfSubNodeNo == -1)
                 continue;
 
-            NodeNo = m_Relations[RelNo].m_TargetNodeNo;
+            NodeNo = relation.m_TargetNodeNo;
             if (m_Nodes[NodeNo].m_Vals.size() == 0)
                 continue;
             std::vector<CValency> ValencyMisses;
@@ -586,20 +586,20 @@ long CRusSemStructure::GetValencyNoWithouProhibited(long NodeNo, long ValencyNo)
 
 void CRusSemStructure::ApplyDopLexFuncts()
 {
-    for (long RelNo = 0; RelNo < m_LexFuncts.size(); RelNo++)
-        if (IsOper(m_LexFuncts[RelNo].m_LexFunctName))
+    for (const auto& lexFunct : m_LexFuncts)
+        if (IsOper(lexFunct.m_LexFunctName))
         {
-            long SubjNodeNo = GetRusSubj(m_LexFuncts[RelNo].m_TargetNodeNo);
-            long NodeNo = m_LexFuncts[RelNo].m_SourceNodeNo;
+            long SubjNodeNo = GetRusSubj(lexFunct.m_TargetNodeNo);
+            long NodeNo = lexFunct.m_SourceNodeNo;
             if (SubjNodeNo == -1)
                 continue;
             CSemPattern P;
             long ValencyNo = -1;
-            if (IsOper1(m_LexFuncts[RelNo].m_LexFunctName))
+            if (IsOper1(lexFunct.m_LexFunctName))
                 ValencyNo = GetValencyNoWithouProhibited(NodeNo, 0);
-            else if (IsOper2(m_LexFuncts[RelNo].m_LexFunctName))
+            else if (IsOper2(lexFunct.m_LexFunctName))
                 ValencyNo = GetValencyNoWithouProhibited(NodeNo, 1);
-            else if (IsOper3(m_LexFuncts[RelNo].m_LexFunctName))
+            else if (IsOper3(lexFunct.m_LexFunctName))
                 ValencyNo = GetValencyNoWithouProhibited(NodeNo, 2);
             else
                 continue;
@@ -702,11 +702,11 @@ void CRusSemStructure::SolveImperativeHomonymy()
 void CRusSemStructure::dfs_in_clause(size_t NodeNo, std::vector<long>& Nodes) const
 {
     Nodes.push_back(NodeNo);
-    for (size_t i = 0; i < m_Relations.size(); i++)
-        if (m_Relations[i].m_SourceNodeNo == NodeNo)
-            if (!_find(Nodes, m_Relations[i].m_TargetNodeNo))
-                if (m_Nodes[NodeNo].m_ClauseNo == m_Nodes[m_Relations[i].m_TargetNodeNo].m_ClauseNo)
-                    dfs_in_clause(m_Relations[i].m_TargetNodeNo, Nodes);
+    for (const auto& relation : m_Relations)
+        if (relation.m_SourceNodeNo == NodeNo)
+            if (!_find(Nodes, relation.m_TargetNodeNo))
+                if (m_Nodes[NodeNo].m_ClauseNo == m_Nodes[relation.m_TargetNodeNo].m_ClauseNo)
+                    dfs_in_clause(relation.m_TargetNodeNo, Nodes);
 };
 
 void CRusSemStructure::ConvertParticipleTreeToClause()

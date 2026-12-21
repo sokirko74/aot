@@ -83,23 +83,23 @@ void CEngSynthes::find_position_for_slave_clause_components()
         assert(Nodes.size() > 0);
         long MainLeftNodeNo = Nodes[0];
 
-        for (long i = 0; i < roots.size(); i++)
-            if (roots[i] != MainClauseRoot)
+        for (const auto& root : roots)
+            if (root != MainClauseRoot)
             {
                 Nodes.clear();
-                E.dfs_out(roots[i], Nodes);
+                E.dfs_out(root, Nodes);
                 sort(Nodes.begin(), Nodes.end(), IsLessByMinWordNo(&E));
                 assert(Nodes.size() > 0);
                 long WordMo = E.m_Nodes[Nodes[0]].GetMinWordNo();
                 // считаем, что неглавные компоненты связностей, как бы, подчиненные клаузы
                 if (E.IsTheVeryLeftNodeOfClause(Nodes[0]))
                 {
-                    node_sub_clause_put_after.insert(std::make_pair(MainLeftNodeNo, std::make_pair(roots[i], false)));
+                    node_sub_clause_put_after.insert(std::make_pair(MainLeftNodeNo, std::make_pair(root, false)));
                 }
                 else
                 {
                     long NodeNo = E.FindLeftClosestNode(Nodes[0]);
-                    node_sub_clause_put_after.insert(std::make_pair(NodeNo, std::make_pair(roots[i], true)));
+                    node_sub_clause_put_after.insert(std::make_pair(NodeNo, std::make_pair(root, true)));
                 };
             };
     };
@@ -459,8 +459,8 @@ bool CEngSynthes::HasInfinitiveInTree(int node_no) const
         return true;
     std::vector<long> Rels;
     get_out_rels(node_no, Rels);
-    for (long i = 0; i < Rels.size(); i++)
-        if (HasInfinitiveInTree(E.m_Relations[Rels[i]].m_TargetNodeNo))
+    for (const auto& rel : Rels)
+        if (HasInfinitiveInTree(E.m_Relations[rel].m_TargetNodeNo))
             return true;
     return false;
 };
@@ -1153,9 +1153,9 @@ bool CEngSynthes::try_oneself_node(int node_no)
 
 int CEngSynthes::get_conj_word(int root_node_no)
 {
-    for (int i = 0; i < clause_conj_words.size(); i++)
-        if (root_node_no == clause_conj_words[i].m_RootNodeNo)
-            return clause_conj_words[i].m_ConjWordNodeNo;
+    for (const auto& clause_conj_word : clause_conj_words)
+        if (root_node_no == clause_conj_word.m_RootNodeNo)
+            return clause_conj_word.m_ConjWordNodeNo;
 
     return -1;
 };

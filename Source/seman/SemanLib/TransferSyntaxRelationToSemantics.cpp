@@ -13,8 +13,8 @@ void CRusSemStructure::FindPragmaticallyStrongSynRel()
             std::vector<long> Rels;
             GetOutcomingSynRelations(synRelation.m_SourceNodeNo, Rels);
             long Count = 0;
-            for (long i = 0; i < Rels.size(); i++)
-                if (startswith(m_SynRelations[Rels[i]].m_SynRelName, "ОДНОР"))
+            for (const auto& rel : Rels)
+                if (startswith(m_SynRelations[rel].m_SynRelName, "ОДНОР"))
                     Count++;
             if (Count > 2)
                 synRelation.m_bPragmaticallyStrong = true;

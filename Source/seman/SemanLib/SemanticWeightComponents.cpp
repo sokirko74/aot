@@ -271,10 +271,10 @@ long CRusSemStructure::GetCopulViolationsCount(long Tag) const
                 const std::vector<long>& Rels = m_Nodes[i].m_OutRels;
                 long CopulRelsCount = 0;
 
-                for (long k = 0; k < Rels.size(); k++)
-                    if (m_Relations[Rels[k]].m_bRelUse)
-                        if ((m_Relations[Rels[k]].m_Valency.m_RelationStr == "F-ACT") ||
-                            (m_Relations[Rels[k]].m_Valency.m_RelationStr == "S-ACT"))
+                for (const auto& rel : Rels)
+                    if (m_Relations[rel].m_bRelUse)
+                        if ((m_Relations[rel].m_Valency.m_RelationStr == "F-ACT") ||
+                            (m_Relations[rel].m_Valency.m_RelationStr == "S-ACT"))
                             CopulRelsCount++;
 
                 if ((CopulRelsCount != 0) && (CopulRelsCount != 2))
@@ -793,10 +793,10 @@ long CRusSemStructure::GetLexFetAgreeCount(long Tag)
 {
     size_t Result = 0;
 
-    for (size_t i = 0; i < m_Relations.size(); i++)
-        if (HasTag(m_Relations[i].m_SourceNodeNo, Tag))
-            if (m_Relations[i].m_bRelUse)
-                if (IsLexFetAgree(m_Relations[i].m_TargetNodeNo))
+    for (const auto& relation : m_Relations)
+        if (HasTag(relation.m_SourceNodeNo, Tag))
+            if (relation.m_bRelUse)
+                if (IsLexFetAgree(relation.m_TargetNodeNo))
                     Result++;
 
     return Result;
@@ -849,11 +849,11 @@ long CRusSemStructure::GetSubjectPredicateViolationsCount(long Tag)
 {
     size_t Result = 0;
 
-    for (size_t i = 0; i < m_Relations.size(); i++)
-        if (HasTag(m_Relations[i].m_SourceNodeNo, Tag))
-            if (m_Relations[i].m_bRelUse)
-                if (m_Relations[i].m_SyntacticRelation == "подл")
-                    if (!CheckSubjectPredicateRelation(m_Relations[i].m_TargetNodeNo, m_Relations[i].m_SourceNodeNo))
+    for (const auto& relation : m_Relations)
+        if (HasTag(relation.m_SourceNodeNo, Tag))
+            if (relation.m_bRelUse)
+                if (relation.m_SyntacticRelation == "подл")
+                    if (!CheckSubjectPredicateRelation(relation.m_TargetNodeNo, relation.m_SourceNodeNo))
                         Result++;
 
     return Result;
@@ -890,13 +890,13 @@ long CRusSemStructure::GetMiscSemAgreeCount(long Tag) const
 {
     long Result = 0;
 
-    for (size_t i = 0; i < m_Relations.size(); i++)
-        if (HasTag(m_Relations[i].m_SourceNodeNo, Tag))
-            if (m_Relations[i].m_bRelUse)
+    for (const auto& relation : m_Relations)
+        if (HasTag(relation.m_SourceNodeNo, Tag))
+            if (relation.m_bRelUse)
             {
-                if (HasSemFetPro(m_Nodes[m_Relations[i].m_SourceNodeNo].m_NodeSemFets, "UNIT"))
-                    if (HasPOS(m_Nodes[m_Relations[i].m_TargetNodeNo], NUMERAL) ||
-                        HasPOS(m_Nodes[m_Relations[i].m_TargetNodeNo], NUMERAL_P))
+                if (HasSemFetPro(m_Nodes[relation.m_SourceNodeNo].m_NodeSemFets, "UNIT"))
+                    if (HasPOS(m_Nodes[relation.m_TargetNodeNo], NUMERAL) ||
+                        HasPOS(m_Nodes[relation.m_TargetNodeNo], NUMERAL_P))
                         Result++;
             }
     return Result;

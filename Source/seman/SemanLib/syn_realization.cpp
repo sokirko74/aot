@@ -12,8 +12,8 @@ void CSynRealization::SetEmpty()
 // проверяет, приписан ли узлу предлог PrepNo
 bool CSynRealization::HasThePrep(uint16_t UnitNo) const
 {
-    for (long i = 0; i < m_Preps.size(); i++)
-        if (m_Preps[i].m_UnitNo == UnitNo)
+    for (const auto& prep : m_Preps)
+        if (prep.m_UnitNo == UnitNo)
             return true;
 
     return false;

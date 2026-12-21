@@ -416,10 +416,10 @@ long CStructDictHolder::GetDopFields(long UnitNo, std::vector<CDopField>& DopFie
 
     long Result = -1;
     // устанавливаем флаг	для	главного узла (узел, в который не вошло	ни одного отношения)
-    for (long i = 0; i < AllItems.size(); i++)
-        if (!_find(SubItems, AllItems[i]))
+    for (const auto& allItem : AllItems)
+        if (!_find(SubItems, allItem))
         {
-            Result = AllItems[i];
+            Result = allItem;
             break;
         };
     return Result;

@@ -13,8 +13,8 @@ bool CRusSemStructure::HasIncomingNotWeakSynRelation(long NodeNo) const
 {
     std::vector<long> Relations;
     GetIncomingSynRelations(NodeNo, Relations);
-    for (long i = 0; i < Relations.size(); i++)
-        if (!IsWeakSynRel(m_SynRelations[Relations[i]].m_SynRelName))
+    for (const auto& relation : Relations)
+        if (!IsWeakSynRel(m_SynRelations[relation].m_SynRelName))
             return true;
     return false;
 };
@@ -52,10 +52,10 @@ long CRusSemStructure::GetDefiniteRightHostByNotWeakSynRelation(long NodeNo) con
 long CRusSemStructure::GetSynRelationsCount(long NodeNo) const
 {
     long Result = 0;
-    for (size_t i = 0; i < m_SynRelations.size(); i++)
-        if (m_SynRelations[i].m_TargetNodeNo == NodeNo)
+    for (const auto& synRelation : m_SynRelations)
+        if (synRelation.m_TargetNodeNo == NodeNo)
             Result++;
-        else if (m_SynRelations[i].m_SourceNodeNo == NodeNo)
+        else if (synRelation.m_SourceNodeNo == NodeNo)
             Result++;
 
     return Result;
@@ -120,15 +120,15 @@ void CRusSemStructure::MoveIncomingSynRelations(long FromNode, long ToNode)
 
 bool CRusSemStructure::HasSynRelation(long NodeNo, std::string RelationStr) const
 {
-    for (long i = 0; i < m_SynRelations.size(); i++)
-        if (m_SynRelations[i].m_TargetNodeNo == NodeNo)
+    for (const auto& synRelation : m_SynRelations)
+        if (synRelation.m_TargetNodeNo == NodeNo)
         {
-            if (m_SynRelations[i].m_SynRelName == RelationStr)
+            if (synRelation.m_SynRelName == RelationStr)
                 return true;
         }
-        else if (m_SynRelations[i].m_SourceNodeNo == NodeNo)
+        else if (synRelation.m_SourceNodeNo == NodeNo)
         {
-            if (m_SynRelations[i].m_SynRelName == RelationStr)
+            if (synRelation.m_SynRelName == RelationStr)
                 return true;
         }
 
@@ -136,10 +136,10 @@ bool CRusSemStructure::HasSynRelation(long NodeNo, std::string RelationStr) cons
 };
 bool CRusSemStructure::HasOutcomingSynRelation(long NodeNo, std::string RelationStr, long NodeNo2) const
 {
-    for (long i = 0; i < m_SynRelations.size(); i++)
-        if (m_SynRelations[i].m_SourceNodeNo == NodeNo &&
-            (NodeNo2 == -1 || m_SynRelations[i].m_TargetNodeNo == NodeNo2))
-            if (m_SynRelations[i].m_SynRelName == RelationStr)
+    for (const auto& synRelation : m_SynRelations)
+        if (synRelation.m_SourceNodeNo == NodeNo &&
+            (NodeNo2 == -1 || synRelation.m_TargetNodeNo == NodeNo2))
+            if (synRelation.m_SynRelName == RelationStr)
                 return true;
 
     return false;

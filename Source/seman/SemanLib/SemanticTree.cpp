@@ -604,10 +604,10 @@ void CRusSemStructure::GetTree(long Tag, TreeAndValueVector& VarAndVals)
     };
     sort(CompCountAndNumber.begin(), CompCountAndNumber.end());
     long GoodVariantCount = 0;
-    for (size_t i = 0; i < CompCountAndNumber.size(); i++)
-        if (CompCountAndNumber[i].first != CompCountAndNumber[0].first)
+    for (const auto& compCountAndNumber_item : CompCountAndNumber)
+        if (compCountAndNumber_item.first != CompCountAndNumber[0].first)
         {
-            Variants[CompCountAndNumber[i].second].SetRel(0, MustBeIgnored);
+            Variants[compCountAndNumber_item.second].SetRel(0, MustBeIgnored);
         }
         else
             GoodVariantCount++;
@@ -624,13 +624,13 @@ void CRusSemStructure::GetTree(long Tag, TreeAndValueVector& VarAndVals)
     StartTimer("Tree estimation", 1);
 
     long l = 0;
-    for (long VarNo = 0; VarNo < Variants.size(); VarNo++)
-        if (Variants[VarNo].GetRel(0) != MustBeIgnored)
+    for (const auto& variant : Variants)
+        if (variant.GetRel(0) != MustBeIgnored)
         {
-            SetTreeVariant(Variants[VarNo]);
+            SetTreeVariant(variant);
             ValueTreeVariant(VarAndVals[l].second, Tag);
             VarAndVals[l].second.SetWeight(ConnectedComponentsCount, 1);
-            VarAndVals[l].first = Variants[VarNo];
+            VarAndVals[l].first = variant;
             l++;
         };
 
@@ -836,9 +836,9 @@ long CRusSemStructure::GetInstrAgentRelsCount(long Tag) const
 {
     long Result = 0;
 
-    for (size_t i = 0; i < m_Relations.size(); i++)
-        if (HasTag(m_Relations[i].m_SourceNodeNo, Tag))
-            if (m_Relations[i].m_Valency.m_InstrAgent)
+    for (const auto& relation : m_Relations)
+        if (HasTag(relation.m_SourceNodeNo, Tag))
+            if (relation.m_Valency.m_InstrAgent)
                 Result++;
     return Result;
 };
@@ -870,8 +870,8 @@ void CRusSemStructure::IndexRelations()
         relation.m_Valency.m_RelationId = IndexRelationStr(Rels, relation.m_Valency.m_RelationStr);
     }
 
-    for (long NodeNo = 0; NodeNo < m_Nodes.size(); NodeNo++)
-        for (auto& val : m_Nodes[NodeNo].m_Vals)
+    for (auto& node : m_Nodes)
+        for (auto& val : node.m_Vals)
         {
             val.m_RelationId = IndexRelationStr(Rels, val.m_RelationStr);
         }

@@ -109,8 +109,8 @@ size_t CRusSemStructure::CountLexFunctsInOneClause(long ClauseNo)
 {
     size_t Result = 0;
 
-    for (long i = 0; i < m_LexFuncts.size(); i++)
-        if (IsInClause(m_LexFuncts[i].m_SourceNodeNo, ClauseNo))
+    for (const auto& lexFunct : m_LexFuncts)
+        if (IsInClause(lexFunct.m_SourceNodeNo, ClauseNo))
             Result++;
 
     return Result;
@@ -317,35 +317,35 @@ void CRusSemStructure::BuildAdjOrAdvLexFunctParamNodes(long ClauseNo)
             std::vector<long> Rels;
             GetOutcomingSynRelations(NodeNo, Rels);
             // формируем множество узлов, которые могут быть лексическими функциями типа Magn
-            for (long i = 0; i < Rels.size(); i++)
-                if ((m_SynRelations[Rels[i]].m_SynRelName == "ПРИЛ_СУЩ") ||
-                    (m_SynRelations[Rels[i]].m_SynRelName == "НАРЕЧ_ГЛАГОЛ"))
+            for (const auto& rel : Rels)
+                if ((m_SynRelations[rel].m_SynRelName == "ПРИЛ_СУЩ") ||
+                    (m_SynRelations[rel].m_SynRelName == "НАРЕЧ_ГЛАГОЛ"))
                 {
                     std::vector<long> Rels1;
-                    GetOutcomingSynRelations(m_SynRelations[Rels[i]].m_TargetNodeNo, Rels1);
+                    GetOutcomingSynRelations(m_SynRelations[rel].m_TargetNodeNo, Rels1);
                     bool b = false;
                     ;
-                    for (long l = 0; l < Rels1.size(); l++)
-                        if ((m_SynRelations[Rels1[l]].m_SynRelName == "ОДНОР_ПРИЛ") ||
-                            (m_SynRelations[Rels1[l]].m_SynRelName == "ОДНОР_НАР"))
+                    for (const auto& rels1_item : Rels1)
+                        if ((m_SynRelations[rels1_item].m_SynRelName == "ОДНОР_ПРИЛ") ||
+                            (m_SynRelations[rels1_item].m_SynRelName == "ОДНОР_НАР"))
                         {
-                            Nodes.push_back(m_SynRelations[Rels1[l]].m_TargetNodeNo);
+                            Nodes.push_back(m_SynRelations[rels1_item].m_TargetNodeNo);
                             b = true;
                         };
                     if (b == false)
-                        Nodes.push_back(m_SynRelations[Rels[i]].m_TargetNodeNo);
+                        Nodes.push_back(m_SynRelations[rel].m_TargetNodeNo);
                 };
 
-            for (long i = 0; i < Nodes.size(); i++)
-                if (m_Nodes[Nodes[i]].IsPrimitive())
+            for (const auto& node : Nodes)
+                if (m_Nodes[node].IsPrimitive())
                 {
                     std::vector<CLexicalFunctionField>::const_iterator It =
                         find(m_Nodes[NodeNo].m_LexFunctFields.begin(), m_Nodes[NodeNo].m_LexFunctFields.end(),
-                             m_Nodes[Nodes[i]].m_Words[0].m_Lemma);
+                             m_Nodes[node].m_Words[0].m_Lemma);
                     if (It == m_Nodes[NodeNo].m_LexFunctFields.end())
                         continue;
                     //ведем стрелку от слова ситуации в LF
-                    m_LexFuncts.push_back(CLexFunctRel(NodeNo, Nodes[i], It->m_LexFunct));
+                    m_LexFuncts.push_back(CLexFunctRel(NodeNo, node, It->m_LexFunct));
                 };
         };
 };

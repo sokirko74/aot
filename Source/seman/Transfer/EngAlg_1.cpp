@@ -212,14 +212,14 @@ void CEngSemStructure::CreateOneselfNodes()
             {
                 std::vector<long> Rels;
                 GetOutcomingRelations(parent, Rels);
-                for (long i = 0; i < Rels.size(); i++)
-                    if ((m_Relations[Rels[i]].m_Valency.m_RelationStr == "C-AGENT") ||
-                        (m_Relations[Rels[i]].m_Valency.m_RelationStr == "OBJ") ||
-                        (m_Relations[Rels[i]].m_Valency.m_RelationStr == "ADR"))
-                        if (IsObjPattern(m_Relations[Rels[i]]))
-                            if ((m_Nodes[m_Relations[Rels[i]].m_TargetNodeNo].GetGrammemsRich() & _QM(eAnimative)) ||
-                                HasSemFet(m_Nodes[m_Relations[Rels[i]].m_TargetNodeNo], "ANIM"))
-                                AntecedentNodeNo = m_Relations[Rels[i]].m_TargetNodeNo;
+                for (const auto& rel : Rels)
+                    if ((m_Relations[rel].m_Valency.m_RelationStr == "C-AGENT") ||
+                        (m_Relations[rel].m_Valency.m_RelationStr == "OBJ") ||
+                        (m_Relations[rel].m_Valency.m_RelationStr == "ADR"))
+                        if (IsObjPattern(m_Relations[rel]))
+                            if ((m_Nodes[m_Relations[rel].m_TargetNodeNo].GetGrammemsRich() & _QM(eAnimative)) ||
+                                HasSemFet(m_Nodes[m_Relations[rel].m_TargetNodeNo], "ANIM"))
+                                AntecedentNodeNo = m_Relations[rel].m_TargetNodeNo;
             }
 
             if (AntecedentNodeNo != -1)

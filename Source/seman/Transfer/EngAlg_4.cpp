@@ -572,10 +572,10 @@ void CEngSemStructure::ConvertClosedCollocToOpen()
         // вставим дополнительные отношения (только для THESAME)
         std::vector<CDopField> DopFields;
         long MainItemNo = GetRossHolder(type)->GetDopFields(UnitNo, DopFields);
-        for (int i = 0; i < DopFields.size(); i++)
-            if (DopFields[i].m_RelationStr == "THESAME")
+        for (const auto& dopField : DopFields)
+            if (dopField.m_RelationStr == "THESAME")
             {
-                const CDopField& F = DopFields[i];
+                const CDopField& F = dopField;
                 int Nd1 = F.m_IsActant1 ? FindNodeByLeafId(iEngNode, F.m_Word1) : index[F.m_Word1 - 1];
                 int Nd2 = F.m_IsActant2 ? FindNodeByLeafId(iEngNode, F.m_Word2) : index[F.m_Word2 - 1];
                 if ((Nd1 == -1) || (Nd2 == -1))

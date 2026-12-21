@@ -142,22 +142,22 @@ void CEngSemStructure::SetInterpreted(long RusNodeNo)
 long CEngSemStructure::GetClauseFirstWordNo(long ClauseNo) const
 {
     long MinWordNo = 10000;
-    for (long i = 0; i < m_Nodes.size(); i++)
-        if (m_Nodes[i].m_ClauseNo == ClauseNo)
-            if (m_Nodes[i].IsWordContainer())
-                if (m_Nodes[i].GetMinWordNo() < MinWordNo)
-                    MinWordNo = m_Nodes[i].GetMinWordNo();
+    for (const auto& node : m_Nodes)
+        if (node.m_ClauseNo == ClauseNo)
+            if (node.IsWordContainer())
+                if (node.GetMinWordNo() < MinWordNo)
+                    MinWordNo = node.GetMinWordNo();
     return MinWordNo;
 }
 
 long CEngSemStructure::GetClauseLastWordNo(long ClauseNo) const
 {
     long MaxWordNo = 0;
-    for (long i = 0; i < m_Nodes.size(); i++)
-        if (m_Nodes[i].m_ClauseNo == ClauseNo)
-            if (m_Nodes[i].IsWordContainer())
-                if (MaxWordNo < m_Nodes[i].GetMaxWordNo())
-                    MaxWordNo = m_Nodes[i].GetMaxWordNo();
+    for (const auto& node : m_Nodes)
+        if (node.m_ClauseNo == ClauseNo)
+            if (node.IsWordContainer())
+                if (MaxWordNo < node.GetMaxWordNo())
+                    MaxWordNo = node.GetMaxWordNo();
     return MaxWordNo;
 }
 
@@ -228,7 +228,7 @@ void CEngSemStructure::AssertValidGraph()
     }
 
     // проверка всех ClauseNo
-    for (const auto& node : m_Nodes)
+    for (auto& node : m_Nodes)
     {
         assert((node.m_ClauseNo != -1) && (node.m_ClauseNo < m_Clauses.size()));
     };
@@ -236,11 +236,11 @@ void CEngSemStructure::AssertValidGraph()
 
 void CEngSemStructure::InitSyntaxRelations()
 {
-    for (long i = 0; i < m_Relations.size(); i++)
-        if (IsSubjPattern(m_Relations[i]))
-            m_Relations[i].m_SyntacticRelation = "subj";
-        else if (IsObjPattern(m_Relations[i]) && m_Relations[i].m_SyntacticRelation != "indir_obj")
-            m_Relations[i].m_SyntacticRelation = "obj";
+    for (auto& relation : m_Relations)
+        if (IsSubjPattern(relation))
+            relation.m_SyntacticRelation = "subj";
+        else if (IsObjPattern(relation) && relation.m_SyntacticRelation != "indir_obj")
+            relation.m_SyntacticRelation = "obj";
 };
 
 void CEngSemStructure::SetPositionOfChildrenByGrammems(long NodeNo, uint64_t Grammems, std::string Position)

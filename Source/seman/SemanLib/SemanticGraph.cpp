@@ -76,15 +76,15 @@ void CSemanticStructure::GetBrothers(long NodeNo, std::vector<long>& Nodes, bool
     {
         std::vector<long> CurrNodes;
         GetOutcomingNodes(GetRelation(rel)->m_SourceNodeNo, CurrNodes, UseUse);
-        for (long j = 0; j < CurrNodes.size(); j++)
-            if (!_find(Nodes, CurrNodes[j]))
-                Nodes.push_back(CurrNodes[j]);
+        for (const auto& currNode : CurrNodes)
+            if (!_find(Nodes, currNode))
+                Nodes.push_back(currNode);
 
         std::vector<long> DopRels;
         GetOutcomingDopRelations(GetRelation(rel)->m_SourceNodeNo, DopRels);
-        for (long j = 0; j < DopRels.size(); j++)
-            if (!_find(Nodes, GetDopRelation(DopRels[j])->m_TargetNodeNo))
-                Nodes.push_back(GetDopRelation(DopRels[j])->m_TargetNodeNo);
+        for (const auto& dopRel : DopRels)
+            if (!_find(Nodes, GetDopRelation(dopRel)->m_TargetNodeNo))
+                Nodes.push_back(GetDopRelation(dopRel)->m_TargetNodeNo);
     };
     /*
 	придется повторить это же для дополнительных отношений
@@ -94,15 +94,15 @@ void CSemanticStructure::GetBrothers(long NodeNo, std::vector<long>& Nodes, bool
     {
         std::vector<long> CurrNodes;
         GetOutcomingNodes(GetDopRelation(rel)->m_SourceNodeNo, CurrNodes, UseUse);
-        for (long j = 0; j < CurrNodes.size(); j++)
-            if (!_find(Nodes, CurrNodes[j]))
-                Nodes.push_back(CurrNodes[j]);
+        for (const auto& currNode : CurrNodes)
+            if (!_find(Nodes, currNode))
+                Nodes.push_back(currNode);
 
         std::vector<long> DopRels;
         GetOutcomingDopRelations(GetDopRelation(rel)->m_SourceNodeNo, DopRels);
-        for (long j = 0; j < DopRels.size(); j++)
-            if (!_find(Nodes, GetDopRelation(DopRels[j])->m_TargetNodeNo))
-                Nodes.push_back(GetDopRelation(DopRels[j])->m_TargetNodeNo);
+        for (const auto& dopRel : DopRels)
+            if (!_find(Nodes, GetDopRelation(dopRel)->m_TargetNodeNo))
+                Nodes.push_back(GetDopRelation(dopRel)->m_TargetNodeNo);
     };
 };
 
@@ -567,8 +567,8 @@ void CSemanticStructure::GetRoots(std::vector<long>& Roots) const
 		  Иначе во фразе "люди, живущие" - нет ни одного root
 		*/
         long NotDopRelationsCount = 0;
-        for (long j = 0; j < IncomRels.size(); j++)
-            if (!GetRelation(IncomRels[j])->m_bDopRelation)
+        for (const auto& incomRel : IncomRels)
+            if (!GetRelation(incomRel)->m_bDopRelation)
                 NotDopRelationsCount++;
 
         if (NotDopRelationsCount == 0)

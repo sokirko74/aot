@@ -142,9 +142,9 @@ bool CEngSynthes::IsInfinitivePatternWithoutTo(long NodeNo) const
     if (E.m_Nodes[E.m_Relations[Rels[0]].m_SourceNodeNo].m_NodeType == MNA)
         E.GetIncomingRelations(E.m_Relations[Rels[0]].m_SourceNodeNo, Rels, false);
 
-    for (long i = 0; i < Rels.size(); i++)
-        if (E.m_Relations[Rels[i]].m_bInterpreted)
-            if (E.IsGramFet(E.m_Relations[Rels[i]], "inf"))
+    for (const auto& rel : Rels)
+        if (E.m_Relations[rel].m_bInterpreted)
+            if (E.IsGramFet(E.m_Relations[rel], "inf"))
                 return true;
 
     // поиск межклаузных союзов, которые требуют инфинитива, например "in_order_to"

@@ -538,16 +538,16 @@ bool CSemanticStructure::GleicheSemFet(const std::vector<uint64_t>& SemFets1, co
     std::string debug1 = GetSemFetsInOneStr(SemFets1);
     std::string debug2 = GetSemFetsInOneStr(SemFets2);
 
-    for (long i = 0; i < SemFets1.size(); i++)
-        for (long k = 0; k < SemFets2.size(); k++)
+    for (const auto& semFets1_item : SemFets1)
+        for (const auto& semFets2_item : SemFets2)
             if (bInclusion)
             {
-                if ((SemFets1[i] & SemFets2[k]) == SemFets2[k])
+                if ((semFets1_item & semFets2_item) == semFets2_item)
                     return true;
             }
             else
             {
-                if ((SemFets1[i] & SemFets2[k]) > 0)
+                if ((semFets1_item & semFets2_item) > 0)
                     return true;
             };
 
@@ -620,9 +620,9 @@ bool CSemanticStructure::HasSemFetPro(const std::vector<uint64_t>& SemFets, cons
 
     assert(m_IndexedSemFets[0] == "NEG");
     assert(m_IndexedSemFets[1] == "CAUS");
-    for (long i = 0; i < SemFets.size(); i++)
-        if ((((1 << 0) | (1 << 1)) & SemFets[i]) == 0)
-            if (_QM(Num) & SemFets[i])
+    for (const auto& semFet : SemFets)
+        if ((((1 << 0) | (1 << 1)) & semFet) == 0)
+            if (_QM(Num) & semFet)
                 return true;
 
     return false;
@@ -641,8 +641,8 @@ bool CSemanticStructure::HasSemFetOrLower(const CSemNode& Node, const std::strin
     {
         std::vector<std::string> SemFetStr = GetSemFetStr(nodeSemFet);
         IncludeHigherInHierarchy(&m_pData->m_HierarchySemFetDoc, SemFetStr);
-        for (long j = 0; j < SemFetStr.size(); j++)
-            if (SemFetStr[j] == SemFet)
+        for (const auto& semFetStr_item : SemFetStr)
+            if (semFetStr_item == SemFet)
                 return true;
     };
     return false;
@@ -1043,10 +1043,10 @@ long CSemanticStructure::FindAbstractPlugArticle(DictTypeEnum type, uint64_t Gra
     {
         const CAbstractArticle& A = AbstractArticles[i];
 
-        for (long k = 0; k < A.m_GramInfos.size(); k++)
-            if ((((Poses > 0) && (Poses & A.m_GramInfos[k].m_PartOfSpeechMask) == Poses)) &&
-                ((A.m_GramInfos[k].m_Grammems == 0) ||
-                 ((Grammems > 0) && (Grammems & A.m_GramInfos[k].m_Grammems) == A.m_GramInfos[k].m_Grammems)) &&
+        for (const auto& gramInfo : A.m_GramInfos)
+            if ((((Poses > 0) && (Poses & gramInfo.m_PartOfSpeechMask) == Poses)) &&
+                ((gramInfo.m_Grammems == 0) ||
+                 ((Grammems > 0) && (Grammems & gramInfo.m_Grammems) == gramInfo.m_Grammems)) &&
                 (A.m_Type == atArticlePlug) && ((A.m_ClauseTypes.size() == 0) || _find(A.m_ClauseTypes, ClauseType)))
                 return i;
     };
@@ -1130,14 +1130,14 @@ void CSemanticStructure::AddAbstractAdditionVals(DictTypeEnum type, CSemNode& No
     for (const auto& article : Articles)
     {
         long ArtNo = article;
-        for (long l = 0; l < AbstractArticles[ArtNo].m_Vals.size(); l++)
+        for (const auto& val : AbstractArticles[ArtNo].m_Vals)
             if (Node.m_Vals.size() + 1 < MaxValsCount)
             {
-                CValency V = AbstractArticles[ArtNo].m_Vals[l];
+                CValency V = val;
                 V.m_IsAddition = true;
                 V.m_UnitNo = AbstractArticles[ArtNo].m_UnitNo;
-                V.m_LeafId = AbstractArticles[ArtNo].m_Vals[l].m_LeafId;
-                V.m_BracketLeafId = AbstractArticles[ArtNo].m_Vals[l].m_BracketLeafId;
+                V.m_LeafId = val.m_LeafId;
+                V.m_BracketLeafId = val.m_BracketLeafId;
                 Node.m_Vals.push_back(V);
             };
 
@@ -1318,11 +1318,11 @@ void SetSpacesAndRegisterInSentence(std::string& str)
     // Первая буква предложения всегда должна быть прописной
     // (проходим начальные знаки препинания (типа кавычки)
     auto wstr = utf8_to_wstring(str);
-    for (size_t k = 0; k < wstr.size(); k++)
-        if (!std::iswpunct(wstr[k]))
-            if (IsRussianOrGermanLetter(wstr[k]))
+    for (auto& wstr_item : wstr)
+        if (!std::iswpunct(wstr_item))
+            if (IsRussianOrGermanLetter(wstr_item))
             {
-                wstr[k] = toupper_utf32(wstr[k]);
+                wstr_item = toupper_utf32(wstr_item);
                 break;
             }
     str = wstring_to_utf8(wstr);

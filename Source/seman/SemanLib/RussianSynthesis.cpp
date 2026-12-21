@@ -48,9 +48,9 @@ std::string CRusSemStructure::GetPrepOrConjFromSynReal(const CSynRealization& Sy
         Result += std::string(" ") + GetRoss(SynReal.m_Conj.m_DictType)->GetEntryStr(SynReal.m_Conj.m_UnitNo);
 
     //  change '_' to ' ' in compound prepositions an conjunctions
-    for (size_t i = 0; i < Result.size(); i++)
-        if (Result[i] == '_')
-            Result[i] = ' ';
+    for (auto& result_item : Result)
+        if (result_item == '_')
+            result_item = ' ';
 
     return Result;
 };
@@ -139,10 +139,10 @@ std::string CRusSemStructure::RussianSynthesisOfNode(int NodeNo)
         // if it exists
         std::vector<long> Rels;
         CSemanticStructure::GetIncomingRelations(NodeNo, Rels, false);
-        for (size_t i = 0; i < Rels.size(); i++)
-            if (IsRelBetweenClauses(m_Relations[Rels[i]]))
+        for (const auto& rel : Rels)
+            if (IsRelBetweenClauses(m_Relations[rel]))
             {
-                Result = GetPrepOrConjFromSynReal(m_Relations[Rels[i]].m_SynReal) + " " + Result;
+                Result = GetPrepOrConjFromSynReal(m_Relations[rel].m_SynReal) + " " + Result;
             };
     };
 

@@ -6,10 +6,10 @@ long CRusSemStructure::GetAnaphoricRelationsCount(long Tag)
 {
     size_t Result = 0;
 
-    for (size_t i = 0; i < m_DopRelations.size(); i++)
-        if (HasTag(m_DopRelations[i].m_SourceNodeNo, Tag))
-            if (m_DopRelations[i].m_bRelUse)
-                if (m_DopRelations[i].m_SyntacticRelation == "anaphora_relation")
+    for (const auto& dopRelation : m_DopRelations)
+        if (HasTag(dopRelation.m_SourceNodeNo, Tag))
+            if (dopRelation.m_bRelUse)
+                if (dopRelation.m_SyntacticRelation == "anaphora_relation")
                     Result++;
 
     return Result;
@@ -295,9 +295,9 @@ void CRusSemStructure::ConnectClausesForLexVariantCombination()
         m_LexFuncts.insert(m_LexFuncts.end(), W.m_LexFuncts.begin(), W.m_LexFuncts.end());
         m_Clauses[ClauseNo] = W.m_Clauses[SaveClauseNo];
         m_Clauses[ClauseNo].m_CurrLexVariantNo = CurrLexVariant;
-        for (long i = 0; i < m_Clauses.size(); i++)
-            if (m_Clauses[i].m_BeginNodeNo > m_Clauses[ClauseNo].m_BeginNodeNo)
-                m_Clauses[i].IncrementNodesReferences(SaveLength - Length);
+        for (auto& clause : m_Clauses)
+            if (clause.m_BeginNodeNo > m_Clauses[ClauseNo].m_BeginNodeNo)
+                clause.IncrementNodesReferences(SaveLength - Length);
 
         /*
 		В W.m_SynRelations слоты m_SourceNodeNo и слоты m_TargetNodeNo
@@ -306,12 +306,12 @@ void CRusSemStructure::ConnectClausesForLexVariantCombination()
 		m_Nodes[W.m_SynRelations[j].m_SourceNodeNo] и
 		m_Nodes[W.m_SynRelations[j].m_TargetNodeNo]
 		*/
-        for (long j = 0; j < W.m_SynRelations.size(); j++)
-            if ((W.m_SynRelations[j].m_SourceNodeNo < m_Clauses[ClauseNo].m_EndNodeNo) &&
-                (W.m_SynRelations[j].m_TargetNodeNo < m_Clauses[ClauseNo].m_EndNodeNo) &&
-                (m_Clauses[ClauseNo].m_BeginNodeNo <= W.m_SynRelations[j].m_SourceNodeNo) &&
-                (m_Clauses[ClauseNo].m_BeginNodeNo <= W.m_SynRelations[j].m_TargetNodeNo))
-                m_SynRelations.push_back(W.m_SynRelations[j]);
+        for (const auto& synRelation : W.m_SynRelations)
+            if ((synRelation.m_SourceNodeNo < m_Clauses[ClauseNo].m_EndNodeNo) &&
+                (synRelation.m_TargetNodeNo < m_Clauses[ClauseNo].m_EndNodeNo) &&
+                (m_Clauses[ClauseNo].m_BeginNodeNo <= synRelation.m_SourceNodeNo) &&
+                (m_Clauses[ClauseNo].m_BeginNodeNo <= synRelation.m_TargetNodeNo))
+                m_SynRelations.push_back(synRelation);
 
         //*
 
@@ -861,13 +861,13 @@ std::string CRusSemStructure::GetClauseComplexitiesStr()
         {
             double Value = 0;
             long Count = 0;
-            for (long i = 0; i < m_AlreadyBuiltClauseVariants.size(); i++)
-                if (m_AlreadyBuiltClauseVariants[i].m_SyntaxClauseNo ==
+            for (const auto& alreadyBuiltClauseVariant_ : m_AlreadyBuiltClauseVariants)
+                if (alreadyBuiltClauseVariant_.m_SyntaxClauseNo ==
                     alreadyBuiltClauseVariant.m_SyntaxClauseNo)
                 {
-                    if (m_AlreadyBuiltClauseVariants[i].m_NodesCount > 0)
-                        Value += (double)m_AlreadyBuiltClauseVariants[i].m_PanicRelationsCount /
-                                 (double)m_AlreadyBuiltClauseVariants[i].m_NodesCount;
+                    if (alreadyBuiltClauseVariant_.m_NodesCount > 0)
+                        Value += (double)alreadyBuiltClauseVariant_.m_PanicRelationsCount /
+                                 (double)alreadyBuiltClauseVariant_.m_NodesCount;
                     Count++;
                 };
 

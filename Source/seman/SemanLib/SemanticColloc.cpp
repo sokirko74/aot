@@ -127,9 +127,9 @@ bool CRusSemStructure::CheckCollocItemGramFet(long CollocNo, long ItemNo, long N
 
 bool TwoSemCollocHypsCanBeTogether(const CSemCollocHyp& H1, const CSemCollocHyp& H2)
 {
-    for (long i = 0; i < H1.m_Coords.size(); i++)
-        for (long k = 0; k < H2.m_Coords.size(); k++)
-            if (H1.m_Coords[i].m_WordNo == H2.m_Coords[k].m_WordNo)
+    for (const auto& coord_ : H1.m_Coords)
+        for (const auto& coord : H2.m_Coords)
+            if (coord_.m_WordNo == coord.m_WordNo)
                 return false;
     return true;
 };
@@ -225,19 +225,19 @@ void CRusSemStructure::FindCollocsHyps(long ClauseNo)
         LOGV << "check SYNREP for "
              << GetRoss(CollocRoss)->GetEntryStr(m_pData->m_RusCollocs[AllHyps[i].m_CollocNo].UnitNo);
         const CColloc& C = m_pData->m_RusCollocs[AllHyps[i].m_CollocNo];
-        for (long j = 0; j < C.m_Rels.size(); j++)
-            if (C.m_Rels[j].m_SynRelName == "ПРИЛ_СУЩ")
+        for (const auto& rel : C.m_Rels)
+            if (rel.m_SynRelName == "ПРИЛ_СУЩ")
             {
                 std::vector<long> Rels;
                 long TargetNodeNo =
-                    FindNodeByWordNo(AllHyps[i].m_Coords[C.m_Rels[j].m_TargetNodeNo].m_WordNo, ClauseNo);
+                    FindNodeByWordNo(AllHyps[i].m_Coords[rel.m_TargetNodeNo].m_WordNo, ClauseNo);
                 long SourceNodeNo =
-                    FindNodeByWordNo(AllHyps[i].m_Coords[C.m_Rels[j].m_SourceNodeNo].m_WordNo, ClauseNo);
+                    FindNodeByWordNo(AllHyps[i].m_Coords[rel.m_SourceNodeNo].m_WordNo, ClauseNo);
                 GetIncomingSynRelations(TargetNodeNo, Rels);
                 long l = 0;
                 for (; l < Rels.size(); l++)
                     if ((SourceNodeNo == m_SynRelations[Rels[l]].m_SourceNodeNo))
-                        if (C.m_Rels[j].m_SynRelName == m_SynRelations[Rels[l]].m_SynRelName)
+                        if (rel.m_SynRelName == m_SynRelations[Rels[l]].m_SynRelName)
                             break;
                 if (l == Rels.size())
                 {
@@ -285,9 +285,9 @@ void CRusSemStructure::FindCollocsHyps(long ClauseNo)
     {
         CSemCollocHypVector& C = item;
 
-        for (long k = 0; k < AllHyps.size(); k++)
-            if (!m_pData->m_RusCollocs[AllHyps[k].m_CollocNo].IsConditional)
-                C.push_back(AllHyps[k]);
+        for (const auto& allHyp : AllHyps)
+            if (!m_pData->m_RusCollocs[allHyp.m_CollocNo].IsConditional)
+                C.push_back(allHyp);
     };
 
     // удаление всех несовместных множеств

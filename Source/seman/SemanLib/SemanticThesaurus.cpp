@@ -200,14 +200,14 @@ void CRusSemStructure::ReadThesInterps(long ClauseNo)
 
                 if (i <= Dict->GetRoss()->GetUnitLastPos(UnitNo))
                 {
-                    for (long i = 0; i < m_Nodes.size(); i++)
-                        if ((m_Nodes[i].m_CollocId == m_Nodes[StartNodeNo].m_CollocId) &&
-                            (m_Nodes[i].m_Colloc.m_CollocSource != NoneType) &&
-                            m_Nodes[i].m_Colloc.GetThesInterp().m_bMainWord)
+                    for (auto& node : m_Nodes)
+                        if ((node.m_CollocId == m_Nodes[StartNodeNo].m_CollocId) &&
+                            (node.m_Colloc.m_CollocSource != NoneType) &&
+                            node.m_Colloc.GetThesInterp().m_bMainWord)
                         {
-                            m_Nodes[i].SetInterp(CDictUnitInterp(
+                            node.SetInterp(CDictUnitInterp(
                                 Dict, GetRossIdByThesId(m_Nodes[StartNodeNo].m_ThesaurusId), UnitNo, false, false));
-                            m_Nodes[i].GetInterp()->m_TerminId = m_Nodes[StartNodeNo].m_TerminId;
+                            node.GetInterp()->m_TerminId = m_Nodes[StartNodeNo].m_TerminId;
                             // главное слово может быть только одно
                             break;
                         };
@@ -316,19 +316,19 @@ void CRusSemStructure::GetThesInterps(std::string UnitStr, const CRusSemWord& W,
 void CRusSemStructure::AscribeFindConceptFets(long ClauseNo, const StringVector& ConceptStrs)
 {
     // идем по всем узлам
-    for (long i = 0; i < m_Nodes.size(); i++)
-        if (IsThesRoss(m_Nodes[i].GetType()) && (m_Nodes[i].m_ClauseNo == ClauseNo))
+    for (auto& node : m_Nodes)
+        if (IsThesRoss(node.GetType()) && (node.m_ClauseNo == ClauseNo))
         {
-            long TerminId = m_Nodes[i].GetInterp()->m_TerminId;
+            long TerminId = node.GetInterp()->m_TerminId;
             assert(TerminId != -1);
-            const CThesaurus* Thes = m_pData->GetThes(GetThesIdByRossId(m_Nodes[i].GetType()));
-            for (const auto& conceptStr : ConceptStrs)
+            const CThesaurus* Thes = m_pData->GetThes(GetThesIdByRossId(node.GetType()));
+            for (auto& conceptStr : ConceptStrs)
             {
                 std::string S = conceptStr.substr(1, conceptStr.length() - 1).c_str();
                 Trim(S);
                 bool Result = Thes->IsA(TerminId, S.c_str());
                 if (Result)
-                    m_Nodes[i].m_HigherConcepts.push_back(conceptStr);
+                    node.m_HigherConcepts.push_back(conceptStr);
             };
         };
 };
@@ -346,13 +346,13 @@ void CRusSemStructure::FindConceptFetsFromArticles(long ClauseNo)
 
     const std::vector<CAbstractArticle>& AbstractArticles = *pAbstractArticles;
 
-    for (long i = 0; i < AbstractArticles.size(); i++)
-        if (AbstractArticles[i].m_Type == atAdditionArticle)
+    for (const auto& abstractArticle : AbstractArticles)
+        if (abstractArticle.m_Type == atAdditionArticle)
         {
-            const CAbstractArticle& A = AbstractArticles[i];
-            for (int k = 0; k < A.m_LexFets.size(); k++)
-                if ((A.m_LexFets[k].size() > 0) && (A.m_LexFets[k][0] == '#'))
-                    ConceptStrs.push_back(A.m_LexFets[k]);
+            const CAbstractArticle& A = abstractArticle;
+            for (const auto& lexFet : A.m_LexFets)
+                if ((lexFet.size() > 0) && (lexFet[0] == '#'))
+                    ConceptStrs.push_back(lexFet);
         };
 
     for (long i = 0; i < m_Nodes.size(); i++)
@@ -472,18 +472,18 @@ bool CheckAndBuildOneDividedTermin(CRusSemStructure& R, const CSemanTermin& T, c
     };
 
     long CollocId = -1;
-    for (long j = 0; j < T.m_TermItems.size(); j++)
-        if (T.m_TermItems[j].m_bSelected)
+    for (const auto& termItem : T.m_TermItems)
+        if (termItem.m_bSelected)
         {
-            long Nd = T.m_TermItems[j].m_TextItemId;
+            long Nd = termItem.m_TextItemId;
             if (CollocId == -1)
                 CollocId = R.m_Nodes[Nd].GetMinWordNo();
             R.m_Nodes[Nd].m_CollocId = CollocId;
             R.m_Nodes[Nd].m_Colloc.m_CollocSource = ThesType;
             R.m_Nodes[Nd].m_Colloc.GetThesInterp().m_ThesaurusId = T.m_ThesaurusId;
-            R.m_Nodes[Nd].m_Colloc.GetThesInterp().m_ItemNo = T.m_TermItems[j].m_ItemNo - 1;
+            R.m_Nodes[Nd].m_Colloc.GetThesInterp().m_ItemNo = termItem.m_ItemNo - 1;
             R.m_Nodes[Nd].m_Colloc.GetThesInterp().m_TerminId = T.m_TerminId;
-            R.m_Nodes[Nd].m_Colloc.GetThesInterp().m_bMainWord = (MainItemNo == T.m_TermItems[j].m_ItemNo);
+            R.m_Nodes[Nd].m_Colloc.GetThesInterp().m_bMainWord = (MainItemNo == termItem.m_ItemNo);
         };
     return true;
 };
@@ -627,10 +627,10 @@ void CRusSemStructure::FindAbbrTermins()
 {
     try
     {
-        for (long i = 0; i < m_Nodes.size(); i++)
-            if (m_Nodes[i].IsPrimitive() && m_Nodes[i].m_Words[0].m_CharCase == UpUp)
+        for (auto& node : m_Nodes)
+            if (node.IsPrimitive() && node.m_Words[0].m_CharCase == UpUp)
             {
-                std::string WordStr = m_Nodes[i].m_Words[0].GetWord();
+                std::string WordStr = node.m_Words[0].GetWord();
                 long TerminNo = -1;
                 long ThesId = 0;
                 if (TerminNo == -1)
@@ -660,17 +660,17 @@ void CRusSemStructure::FindAbbrTermins()
                 if (TerminNo == -1)
                     continue;
 
-                m_Nodes[i].m_ThesAbbrForm = true;
+                node.m_ThesAbbrForm = true;
                 const CThesaurus* Thes = m_pData->GetThes(ThesId);
                 long TerminId = Thes->m_Termins[TerminNo].m_TerminId;
-                m_Nodes[i].m_TerminId = TerminId;
-                m_Nodes[i].m_ThesaurusId = ThesId;
+                node.m_TerminId = TerminId;
+                node.m_ThesaurusId = ThesId;
                 bool IsIdent = Thes->IsA(TerminId, "IDENT");
                 if (IsIdent)
-                    m_Nodes[i].m_bProper = true;
+                    node.m_bProper = true;
 
                 if (Thes->IsA(TerminId, "ORG") && IsIdent)
-                    m_Nodes[i].m_bOrgName = true;
+                    node.m_bOrgName = true;
             }
     }
     catch (...)

@@ -370,9 +370,9 @@ bool CEngSemStructure::translate_time_node(int MainNodeNo)
 
             std::vector<long> Rels;
             GetOutcomingRelations(i, Rels);
-            for (int k = 0; k < Rels.size(); k++)
-                if (!m_Nodes[m_Relations[Rels[k]].m_TargetNodeNo].m_bToDelete)
-                    m_Relations[Rels[k]].m_SourceNodeNo = MainNodeNo;
+            for (const auto& rel : Rels)
+                if (!m_Nodes[m_Relations[rel].m_TargetNodeNo].m_bToDelete)
+                    m_Relations[rel].m_SourceNodeNo = MainNodeNo;
         };
     MainNode.m_Words[0].m_WordNo = MinWordNo;
     //удаляем все узлы, вошедшие в группу

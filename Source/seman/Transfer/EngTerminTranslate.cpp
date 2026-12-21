@@ -207,18 +207,18 @@ bool CEngSemStructure::translate_termin_node(int MainNodeNo)
         {
             std::vector<long> Rels;
             GetOutcomingRelations(i, Rels);
-            for (int k = 0; k < Rels.size(); k++)
-                if (!m_Nodes[m_Relations[Rels[k]].m_TargetNodeNo].m_bToDelete)
+            for (const auto& rel : Rels)
+                if (!m_Nodes[m_Relations[rel].m_TargetNodeNo].m_bToDelete)
                 {
                     if (i != MainNodeNo)
-                        m_Relations[Rels[k]].m_SourceNodeNo = MainNodeNo;
+                        m_Relations[rel].m_SourceNodeNo = MainNodeNo;
                     // считаем, что все отношения не пришли из
                     // из русского графа.
                     // это нужно,например, чтобы переводить "кредитовании промышленности и торговли",
                     // где отноешение между "кредитовании" и "промышленности"  было ГЕНИТ_ИГ, и поэтому
                     // синтез ставил "of" после trade
 
-                    m_Relations[Rels[k]].m_RusRel = -1;
+                    m_Relations[rel].m_RusRel = -1;
                 };
         };
     //удаляем все узлы, вошедшие в группу

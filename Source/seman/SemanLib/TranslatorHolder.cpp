@@ -145,16 +145,16 @@ StringVector CTranslatorHolder::GetAspVerb(std::string verb, bool IsPerfective)
         std::vector<CFormInfo> ParadigmCollection;
         GetRusLemmatizer()->CreateParadigmCollection(true, verb, false, false, ParadigmCollection);
 
-        for (int i = 0; i < ParadigmCollection.size(); i++)
-            if (GetRusGramTab()->GetPartOfSpeech(ParadigmCollection[i].GetSrcAncode().c_str()) == INFINITIVE)
+        for (const auto& paradigmCollection_item : ParadigmCollection)
+            if (GetRusGramTab()->GetPartOfSpeech(paradigmCollection_item.GetSrcAncode().c_str()) == INFINITIVE)
             {
                 uint64_t common_grm;
 
-                GetRusGramTab()->GetGrammems(ParadigmCollection[i].GetCommonAncode().c_str(), common_grm);
+                GetRusGramTab()->GetGrammems(paradigmCollection_item.GetCommonAncode().c_str(), common_grm);
 
                 if ((IsPerfective && (common_grm & _QM(rPerfective))) ||
                     (!IsPerfective && (common_grm & _QM(rNonPerfective))))
-                    return GetAspVerb(ParadigmCollection[i].GetParadigmId(), IsPerfective);
+                    return GetAspVerb(paradigmCollection_item.GetParadigmId(), IsPerfective);
             }
     }
     catch (...)

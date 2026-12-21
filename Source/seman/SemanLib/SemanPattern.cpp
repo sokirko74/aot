@@ -1228,12 +1228,12 @@ bool HasModalCopulPattern(const CSemPattern& P)
 bool ValencyIsOccupiedByLexFunct(const CRusSemStructure& R, size_t NodeNo, size_t ValencyNo)
 {
     int ValNo;
-    for (long i = 0; i < R.m_LexFuncts.size(); i++)
-        if (R.m_LexFuncts[i].m_SourceNodeNo == NodeNo)
-            if (IsOper(R.m_LexFuncts[i].m_LexFunctName, ValNo))
-                for (long j = 0; j < R.m_Nodes[NodeNo].m_NotProhibitedValSets.size(); j++)
+    for (const auto& lexFunct : R.m_LexFuncts)
+        if (lexFunct.m_SourceNodeNo == NodeNo)
+            if (IsOper(lexFunct.m_LexFunctName, ValNo))
+                for (const auto& notProhibitedValSet : R.m_Nodes[NodeNo].m_NotProhibitedValSets)
                     if ((R.m_Nodes[NodeNo].m_NotProhibitedValSets.size() > ValNo - 1) &&
-                        (R.m_Nodes[NodeNo].m_NotProhibitedValSets[j][ValNo - 1] == ValencyNo))
+                        (notProhibitedValSet[ValNo - 1] == ValencyNo))
                         return true;
 
     return false;
@@ -1429,11 +1429,11 @@ void CRusSemStructure::HeuristicsLocative(long ClauseNo)
         {
             long NounNodeNo = -1;
             long VerbNodeNo = -1;
-            for (long i = 0; i < m_Nodes[NodeNo].m_InRels.size(); i++)
-                if ((m_Relations[m_Nodes[NodeNo].m_InRels[i]].m_Valency.m_RelationStr == "LOK") &&
-                    m_Relations[m_Nodes[NodeNo].m_InRels[i]].m_bReverseRel)
+            for (const auto& inRel : m_Nodes[NodeNo].m_InRels)
+                if ((m_Relations[inRel].m_Valency.m_RelationStr == "LOK") &&
+                    m_Relations[inRel].m_bReverseRel)
                 {
-                    long N = m_Relations[m_Nodes[NodeNo].m_InRels[i]].m_SourceNodeNo;
+                    long N = m_Relations[inRel].m_SourceNodeNo;
                     if (HasRichPOS(m_Nodes[N], NOUN))
                         if (m_Nodes[N].GetMinWordNo() < m_Nodes[NodeNo].GetMinWordNo())
                             NounNodeNo = N;

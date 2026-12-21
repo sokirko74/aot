@@ -397,8 +397,8 @@ bool CEngSemStructure::IsAuxVerb(long NodeNo) const
 {
     std::vector<long> outRels;
     GetOutcomingRelations(NodeNo, outRels);
-    for (int i = 0; i < outRels.size(); i++)
-        if (m_Relations[outRels[i]].m_Valency.m_RelationStr == "AUX_VERB")
+    for (const auto& outRel : outRels)
+        if (m_Relations[outRel].m_Valency.m_RelationStr == "AUX_VERB")
             return true;
     return false;
 };

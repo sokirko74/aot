@@ -368,10 +368,10 @@ long CEngSemStructure::GetSubj(long NodeNo) const
 {
     std::vector<long> Rels;
     GetOutcomingRelations(NodeNo, Rels);
-    for (long i = 0; i < Rels.size(); i++)
-        if (!IsRelBetweenClauses(m_Relations[Rels[i]]))
-            if (IsSubj(m_Relations[Rels[i]]))
-                return m_Relations[Rels[i]].m_TargetNodeNo;
+    for (const auto& rel : Rels)
+        if (!IsRelBetweenClauses(m_Relations[rel]))
+            if (IsSubj(m_Relations[rel]))
+                return m_Relations[rel].m_TargetNodeNo;
     return -1;
 };
 
@@ -640,10 +640,10 @@ long CEngSemStructure::GetLeftClauseTop(long ClauseNo) const
 void CEngSemStructure::dfs_out(size_t NodeNo, std::vector<long>& Nodes) const
 {
     Nodes.push_back(NodeNo);
-    for (size_t i = 0; i < m_Relations.size(); i++)
-        if (m_Relations[i].m_SourceNodeNo == NodeNo)
-            if (!_find(Nodes, m_Relations[i].m_TargetNodeNo))
-                dfs_out(m_Relations[i].m_TargetNodeNo, Nodes);
+    for (const auto& relation : m_Relations)
+        if (relation.m_SourceNodeNo == NodeNo)
+            if (!_find(Nodes, relation.m_TargetNodeNo))
+                dfs_out(relation.m_TargetNodeNo, Nodes);
 };
 
 struct CClauseRootProps
@@ -685,11 +685,11 @@ bool CEngSemStructure::IsTheVeryLeftNodeOfClause(long NodeNo) const
 
     // если найдется узел, который стоял раньше узла node, то э
     // то не opener
-    for (long i = 0; i < m_Nodes.size(); i++)
-        if (m_Nodes[i].RusNode != -1)
-            if (RusStr.GetNode(m_Nodes[i].RusNode).m_ClauseNo == cl_no)
-                if (RusStr.GetNode(m_Nodes[i].RusNode).IsWordContainer())
-                    if (RusStr.GetNode(m_Nodes[i].RusNode).GetMinWordNo() < w_pos)
+    for (const auto& node : m_Nodes)
+        if (node.RusNode != -1)
+            if (RusStr.GetNode(node.RusNode).m_ClauseNo == cl_no)
+                if (RusStr.GetNode(node.RusNode).IsWordContainer())
+                    if (RusStr.GetNode(node.RusNode).GetMinWordNo() < w_pos)
                         return false;
 
     return true;

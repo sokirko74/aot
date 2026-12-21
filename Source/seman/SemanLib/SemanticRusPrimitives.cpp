@@ -371,8 +371,8 @@ bool CRusSemStructure::FullGleiche(long NounNodeNo, long AdjNodeNo) const
 long CRusSemStructure::FindNodeByWordNo(long WordNo) const
 {
     for (size_t i = 0; i < m_Nodes.size(); i++)
-        for (size_t k = 0; k < m_Nodes[i].m_Words.size(); k++)
-            if (m_Nodes[i].m_Words[k].m_WordNo == WordNo)
+        for (const auto& word : m_Nodes[i].m_Words)
+            if (word.m_WordNo == WordNo)
                 return i;
     return -1;
 };
@@ -380,8 +380,8 @@ long CRusSemStructure::FindNodeByWordNo(long WordNo) const
 long CRusSemStructure::FindNodeByWordNo(long WordNo, long ClauseNo) const
 {
     for (size_t i = m_Clauses[ClauseNo].m_BeginNodeNo; i < m_Clauses[ClauseNo].m_EndNodeNo; i++)
-        for (size_t k = 0; k < m_Nodes[i].m_Words.size(); k++)
-            if (m_Nodes[i].m_Words[k].m_WordNo == WordNo)
+        for (const auto& word : m_Nodes[i].m_Words)
+            if (word.m_WordNo == WordNo)
                 return i;
     return -1;
 };
@@ -770,11 +770,11 @@ bool CRusSemNode::RelsCanBeTogether(const long RelationId1, const long RelationI
 {
     if (RelationId1 == RelationId2)
         return false;
-    for (long i = 0; i < ProhibitedPairOfVals.size(); i++)
-        if (((RelationId1 == m_Vals[ProhibitedPairOfVals[i].first].m_RelationId) &&
-             (RelationId2 == m_Vals[ProhibitedPairOfVals[i].second].m_RelationId)) ||
-            ((RelationId1 == m_Vals[ProhibitedPairOfVals[i].second].m_RelationId) &&
-             (RelationId2 == m_Vals[ProhibitedPairOfVals[i].first].m_RelationId)))
+    for (const auto& prohibitedPairOfVal : ProhibitedPairOfVals)
+        if (((RelationId1 == m_Vals[prohibitedPairOfVal.first].m_RelationId) &&
+             (RelationId2 == m_Vals[prohibitedPairOfVal.second].m_RelationId)) ||
+            ((RelationId1 == m_Vals[prohibitedPairOfVal.second].m_RelationId) &&
+             (RelationId2 == m_Vals[prohibitedPairOfVal.first].m_RelationId)))
             return false;
     return true;
 };

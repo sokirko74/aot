@@ -728,12 +728,12 @@ void CRusSemStructure::InterpretRepeatConj(long ClauseNo)
     Наоборот, возможно. Поскольку, чтобы построилось
     отношение  MUA, нужно, чтобы сначала подчинилисьчлены MUA, хотя в заключительной структуре и обратного не булет.
     */
-    for (long i = 0; i < m_SynRelations.size(); i++)
-        if (m_Nodes[m_SynRelations[i].m_SourceNodeNo].m_ClauseNo == ClauseNo)
-            if (m_SynRelations[i].m_SynRelName == "ОТСОЮЗ")
+    for (const auto& synRelation : m_SynRelations)
+        if (m_Nodes[synRelation.m_SourceNodeNo].m_ClauseNo == ClauseNo)
+            if (synRelation.m_SynRelName == "ОТСОЮЗ")
             {
-                long Word1 = m_Nodes[m_SynRelations[i].m_SourceNodeNo].m_Words[0].m_SynWordNo;
-                long Word2 = m_Nodes[m_SynRelations[i].m_TargetNodeNo].m_Words[0].m_SynWordNo;
+                long Word1 = m_Nodes[synRelation.m_SourceNodeNo].m_Words[0].m_SynWordNo;
+                long Word2 = m_Nodes[synRelation.m_TargetNodeNo].m_Words[0].m_SynWordNo;
                 // отсоюзное всегда идет слева направо
                 for (auto& node : m_Nodes)
                 {
@@ -781,9 +781,9 @@ void CRusSemStructure::InterpretRepeatConj(long ClauseNo)
             // все разрывные союзы находятся в словаре оборотов
             m_Nodes[ToNode].DelAllInterps();
 
-            for (long i = 0; i < m_Nodes[NodeNo].GetInterps().size(); i++)
-                if (m_Nodes[NodeNo].GetInterps()[i].m_DictType == OborRoss)
-                    m_Nodes[ToNode].AddInterp(m_Nodes[NodeNo].GetInterps()[i]);
+            for (const auto& interp : m_Nodes[NodeNo].GetInterps())
+                if (interp.m_DictType == OborRoss)
+                    m_Nodes[ToNode].AddInterp(interp);
 
             m_Nodes[NodeNo].m_bToDelete = true;
             for (long i = 0; i < Nodes.size() - 1; i++)
@@ -1313,16 +1313,16 @@ void CRusSemStructure::BuildSemNodesBySyntax()
     for (size_t i = 0; i < m_Nodes.size(); i++)
         CreateVerbAnalyticalForm(i);
 
-    for (long ClauseNo = 0; ClauseNo < m_Clauses.size(); ClauseNo++)
-        if (m_Clauses[ClauseNo].m_BeginNodeNo + 1 < m_Clauses[ClauseNo].m_EndNodeNo)
-            if ((m_Nodes[m_Clauses[ClauseNo].m_BeginNodeNo].m_Words[0].m_GraphDescrs.find("OPN") != -1)
+    for (auto& clause : m_Clauses)
+        if (clause.m_BeginNodeNo + 1 < clause.m_EndNodeNo)
+            if ((m_Nodes[clause.m_BeginNodeNo].m_Words[0].m_GraphDescrs.find("OPN") != -1)
                 /*
                 надо проверить, что последний или
                 предпоследний (в  конце может стоять точка) знак закрывающая скобка .
                 */
-                && ((m_Nodes[m_Clauses[ClauseNo].m_EndNodeNo - 1].m_Words[0].m_GraphDescrs.find("CLS") != -1) ||
-                    (m_Nodes[m_Clauses[ClauseNo].m_EndNodeNo - 2].m_Words[0].m_GraphDescrs.find("CLS") != -1)))
-                m_Clauses[ClauseNo].m_bBracketed = true;
+                && ((m_Nodes[clause.m_EndNodeNo - 1].m_Words[0].m_GraphDescrs.find("CLS") != -1) ||
+                    (m_Nodes[clause.m_EndNodeNo - 2].m_Words[0].m_GraphDescrs.find("CLS") != -1)))
+                clause.m_bBracketed = true;
 
     CreateSimilarInfinitives();
 
@@ -1360,10 +1360,10 @@ void CRusSemStructure::BuildSemNodesBySyntax()
     у слова СЕБЯ не прописао число, а может быть как мн, так и ед.
     Например, "ты любишь себя", "*они заключили договор между собой"
     */
-    for (size_t i = 0; i < m_Nodes.size(); i++)
-        if ((m_Nodes[i].IsPrimitive()) && (m_Nodes[i].m_Words[0].m_Lemma == "СЕБЯ"))
+    for (auto& node : m_Nodes)
+        if ((node.IsPrimitive()) && (node.m_Words[0].m_Lemma == "СЕБЯ"))
 
-            m_Nodes[i].AddGrammems(rAllNumbers);
+            node.AddGrammems(rAllNumbers);
 
     for (size_t i = 0; i < m_Nodes.size(); i++)
         m_Nodes[i].m_bCompAdj = IsCompAdj(i) || HasSynRelation(i, "АНАТ_СРАВН");
