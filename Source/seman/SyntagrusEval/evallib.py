@@ -97,6 +97,25 @@ def convert_mua(r, node_tokens):
 
 
 
+def add_numeral_words(r, node_tokens, m):
+    # a numeral of several words is one node of seman with the number of its last syntax word ("десять тысяч" is
+    # "10000" at "тысяч", "830 тысяч" is "830000"); the free syntax words just before it belong to this node
+    syn_words = r["syn_words"]
+    used = {w["syn_word_no"] for nd in r["nodes"] for w in nd["words"]}
+    for k, nd in enumerate(r["nodes"]):
+        if len(nd["words"]) != 1:
+            continue
+        w = nd["words"][0]
+        no = w["syn_word_no"]
+        if not w.get("inner_morph", "").startswith("ЧИСЛ") or not (0 <= no < len(syn_words)) or \
+                syn_words[no].upper() == w["word"]:
+            continue
+        j = no - 1
+        while j >= 0 and j not in used and any(c.isalnum() for c in syn_words[j]):
+            if j in m:
+                node_tokens[k].add(m[j])
+            j -= 1
+
 def seman_pairs(sem, golds):
     out, errors = [], 0
     for s, g in zip(sem, golds):
@@ -105,6 +124,7 @@ def seman_pairs(sem, golds):
             errors += 1; out.append(([], [])); continue
         m = align(r["syn_words"], [t[0] for t in g])
         node_tokens = [node_token_set(nd, r["syn_words"], m) for nd in r["nodes"]]
+        add_numeral_words(r, node_tokens, m)
         rels = convert_mua(r, node_tokens)
         out.append((rels, [t for t in node_tokens if len(t) > 1]))
     return out, errors
