@@ -1488,8 +1488,11 @@ TIME_CREATE       = 18/3/3 16:40:21
 CAT     = 1  LABL.OBJ
 GF      = 1  СУЩ:ИГ
 VAL     =  BELNG , C , A1
+           IDENT , A2 , C
 GF1     = 1  к_доп : Р
 SF1     = 1  LOK
+GF2     = 1  прим_опр : И
+          2  к_доп : квч
 ============
 TITLE        = @ModelId4
 SENSE       = 1
