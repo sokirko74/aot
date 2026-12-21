@@ -21,7 +21,9 @@ as relations. The relation names are not compared. A token of a system for sever
 "ИТ", "-", "предприятий") covers all of them, for both systems. A prepositional oborot of AOT that is a free phrase
 in SynTagRus ("в середине века": TIME ПАЛО -> ВЕКА with the preposition "в середине") is converted to UD: the head word
 of the oborot ("середине") takes the relation of the host and heads the node; the closed list `FREE_OBOROTS` (92
-oborots) is taken from the train part of SynTagRus (free in at least 80% of the uses).
+oborots) is taken from the train part of SynTagRus (free in at least 80% of the uses). A chain of adjacent
+circumstances (SPECIF of BuildCircumsChains, "в 1794 году в Мадрасе") is converted to UD: every member depends on the
+host of the first one; a chain started by an adverb ("уже в 1512 году") is kept, UD attaches it either way.
 
 ## The deadline
 

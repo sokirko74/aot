@@ -274,6 +274,25 @@ def convert_selective(r):
             if y is not x and y["target_node"] == noun and y["source_node"] != num and y["name"] != "PROPERT":
                 y["target_node"] = num
 
+def convert_specif(r):
+    # BuildCircumsChains links adjacent circumstances in a chain ("в 1794 году в Мадрасе": TIME ВЫШЛА -> ГОДУ,
+    # SPECIF ГОДУ -> МАДРАСЕ); in UD every circumstance of the chain depends on the host of the first one.
+    # A chain started by an adverb is kept: UD has "уже" -> "году" in "уже в 1512 году", "пространстве" -> "везде"
+    for x in r["relations"]:
+        if x["name"] != "SPECIF" or x.get("syntax_rel") or r["nodes"][x["source_node"]].get("morph", "").startswith("Н "):
+            continue
+        src, seen = x["source_node"], set()
+        while src not in seen:
+            seen.add(src)
+            h = next((y for y in r["relations"] if y["target_node"] == src and y is not x
+                      and y["name"] in ("TIME", "LOK", "SPECIF")), None)
+            if h is None:
+                break
+            if h["name"] != "SPECIF" or h.get("syntax_rel"):
+                x["source_node"] = h["source_node"]
+                break
+            src = h["source_node"]
+
 def convert_free_oborots(r, rels, m):
     # seman makes "в середине" the preposition of the next node (TIME ПАЛО -> ВЕКА); in UD the head word of the oborot
     # takes the relation of the host and heads the node
@@ -332,6 +351,7 @@ def seman_pairs(sem, golds):
         add_numeral_words(r, node_tokens, m)
         merge_dates(r, node_tokens)
         convert_selective(r)
+        convert_specif(r)
         rels = convert_mua(r, node_tokens)
         rels = convert_free_oborots(r, rels, m)
         out.append((rels, [t for t in node_tokens if len(t) > 1]))
