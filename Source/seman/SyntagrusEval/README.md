@@ -1,0 +1,34 @@
+# AOT seman vs Natasha on SynTagRus
+
+The scripts are here, the data are in `$SYNTAGRUS_EVAL_DATA` (`~/data/syntagrus_eval`): the sets, the outputs of
+seman and Natasha, the venv of Natasha (`python3 -m venv natenv; natenv/bin/pip install natasha`).
+
+The sets (`make_sets.py`, from `~/data/UD_Russian-SynTagRus/ru_syntagrus-ud-test.conllu`):
+
+- `dev`: the first 200 sentences of the test (2961 words). We look at its errors (`losses.py`).
+- `heldout`: the next 1000 sentences (13050 words). Only for the measurements: do not look at its sentences,
+  do not run `losses.py` on it.
+
+Run: `./run.sh dev`, `./run.sh heldout` (seman of the `build` folder of this RML, `TestSeman --word-numbers`; Natasha only if
+`SET.natasha.json` is missing, its venv is `natenv`). Every run appends a line to `results.tsv`:
+date, set, RML commit (`+` = uncommitted changes), seman P, R, F1, Natasha F1.
+
+The metric (`evallib.py`): unlabeled relations between content words (NOUN PROPN VERB ADJ ADV NUM PRON DET INTJ),
+undirected, because the direction of a semantic relation is often not syntactic. The conventions of seman are
+converted to UD: a coordination node (MUA) -> the first member heads the others; a copula node (Copul) -> the copula
+verb; an analytical form ("БЫЛИ-НАМЕЧЕНЫ") covers both words; the lexical functions (Oper1 РОЛЬ -> ИГРАЮТ) count
+as relations. The relation names are not compared.
+
+## The deadline
+
+2026-12-21: the user set a deadline of two months (2027-02-21) for the seman project, with a checkpoint in a month
+(2027-01-21). At the checkpoint: the F1 gain on heldout and how many fixes went into the dictionaries vs. new
+weights or small rules in the code. If heldout F1 grows by less than ~0.02 in a month or the fixes go into weights,
+consider the fork: a neural parser for the syntax and AOT seman as the explanation layer.
+
+## Baseline (2026-12-21, RML 132e69b2)
+
+| set | seman P | seman R | seman F1 | Natasha F1 |
+|---|---|---|---|---|
+| dev | 0.851 | 0.729 | 0.785 | 0.880 |
+| heldout | 0.822 | 0.681 | 0.745 | 0.790 |

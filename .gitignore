@@ -13,3 +13,6 @@ Dicts/EngObor/
 
 # the neural tagger (Dicts/NeuralTagger, the model v4 int8)
 !Dicts/NeuralTagger/*.bin
+
+# python
+__pycache__/
