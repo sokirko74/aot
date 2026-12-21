@@ -19091,7 +19091,6 @@ REDACT       = boris
 TIME_CREATE       = 18/1/1 13:49:52
 CAT     = 1  LABL
 GF      = 1  СУЩ:ИГ
-RESTR   =  мн
 SF      = 1  Bon
 VAL     =  BELNG , A1 , C
            SPHERE , A2 , C
