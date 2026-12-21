@@ -24359,7 +24359,8 @@ GF      = 1  СУЩ:ИГ
 SF      = 1  MEDINF
 VAL     =  RESTR , A1 , C
 GF1     = 1  к_доп : на+П
-LEX1    =  язык
+MANLEX1 =  язык
+           #_ЯЗЫК
 ENG     =  book
 ============
 TITLE        = кодекс
