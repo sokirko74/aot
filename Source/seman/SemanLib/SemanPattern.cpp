@@ -610,9 +610,10 @@ bool CRusSemStructure::CheckPatternGramFetLine(CSemPattern& P, CSynRealization& 
                         !CanBeSubjectForImperative(NodeNo, P.m_SourceNo) &&
                         ((m_Nodes[P.m_SourceNo].GetGrammems() & rAllTimes) == 0))
                         return false;
-                    //"мама и папа пришли"
+                    //"мама и папа пришли"; the noun of a selective group does not agree with the verb, its
+                    // numeral does ("один из студентов ушел", checked by the syntax)
                     if (m_Nodes[P.m_SourceNo].HasPOS(VERB) &&
-                        ((m_Nodes[NodeNo].HasPOS(NOUN) &&
+                        ((m_Nodes[NodeNo].HasPOS(NOUN) && !HasSynRelation(NodeNo, "ЭЛЕКТ_ИГ") &&
                           m_pData->GetRusGramTab()->ConflictGenderNumber(m_Nodes[P.m_SourceNo].m_GramCodes.c_str(),
                                                                          m_Nodes[NodeNo].m_GramCodes.c_str())) ||
                          (m_Nodes[NodeNo].m_NodeType == MNA &&

@@ -262,6 +262,17 @@ FREE_OBOROTS = {
     "сроком на": 0,
 }
 
+def convert_selective(r):
+    # a selective group of seman ("один из студентов": СТУДЕНТОВ -> ОДИН, SUB УШЕЛ -> СТУДЕНТОВ) to UD, where the
+    # numeral is the head (nsubj ушел -> один, nmod один -> студентов): the relations of the noun go to the numeral
+    for x in r["relations"]:
+        if x.get("syntax_rel") != "ЭЛЕКТ_ИГ":
+            continue
+        noun, num = x["source_node"], x["target_node"]
+        for y in r["relations"]:
+            if y is not x and y["target_node"] == noun and y["source_node"] != num and y["name"] != "PROPERT":
+                y["target_node"] = num
+
 def convert_free_oborots(r, rels, m):
     # seman makes "в середине" the preposition of the next node (TIME ПАЛО -> ВЕКА); in UD the head word of the oborot
     # takes the relation of the host and heads the node
@@ -319,6 +330,7 @@ def seman_pairs(sem, golds):
         node_tokens = [node_token_set(nd, r["syn_words"], m, spans) for nd in r["nodes"]]
         add_numeral_words(r, node_tokens, m)
         merge_dates(r, node_tokens)
+        convert_selective(r)
         rels = convert_mua(r, node_tokens)
         rels = convert_free_oborots(r, rels, m)
         out.append((rels, [t for t in node_tokens if len(t) > 1]))
