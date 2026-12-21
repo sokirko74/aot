@@ -338,7 +338,10 @@ bool CRusFormatCaller::format_for_partic_clause(CGroup& G)
                 else
                     G.m_MainGroup.m_iLastWord = j;
 
-                G.SetGrammems(Wj.GetGrammems());
+                // the cases of the noun group too, not only of the noun: "15 фирм" (ЧИСЛ_СУЩ) is nominative,
+                // "Работают 15 фирм, занимающихся сборкой" (the subject)
+                G.SetGrammems(Wj.GetGrammems() |
+                              ((varMainWrd == j && m != -1) ? (GetGroups()[m].GetGrammems() & rAllCases) : 0));
 
                 for (m = GetGroups().size() - 1; m >= 0; m--)
                     if (GetGroups()[m].m_iFirstWord < G.m_iFirstWord && GetGroups()[m].m_iLastWord == i - 1)

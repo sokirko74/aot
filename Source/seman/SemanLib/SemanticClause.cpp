@@ -1398,6 +1398,18 @@ bool CRusSemStructure::CanHaveRightClauseRelation(long NodeNo1, long NodeNo2) co
     return true;
 };
 
+// the case of a noun after a numeral is the case of the whole group ("Работают 15 фирм" - nominative), but
+// a participle can agree with the form of the noun itself: "Работают 15 фирм, занимающихся сборкой"
+bool CRusSemStructure::NumeralNounGleiche(long NounNodeNo, long AdjNodeNo) const
+{
+    const CRusSemNode& N = m_Nodes[NounNodeNo];
+    if (N.m_MainWordNo == -1 || !HasOutcomingSynRelation(NounNodeNo, "ЧИСЛ_СУЩ"))
+        return false;
+    return m_pData->GetRusGramTab()->GleicheGenderNumberCase(N.m_TypeAncode.c_str(),
+                                                             N.m_Words[N.m_MainWordNo].m_GramCodes.c_str(),
+                                                             m_Nodes[AdjNodeNo].m_GramCodes.c_str()) > 0;
+}
+
 //Сгорел дом, стоявший на пригорке
 bool CRusSemStructure::TryClausePrichastie(long ClauseRuleNo, long ClauseNo1, long ClauseNo2)
 {
@@ -1439,7 +1451,7 @@ bool CRusSemStructure::TryClausePrichastie(long ClauseRuleNo, long ClauseNo1, lo
     {
         for (long i = m_Clauses[ClauseNo1].m_EndNodeNo - 1; i >= m_Clauses[ClauseNo1].m_BeginNodeNo; i--)
             if (m_Nodes[i].IsWordContainer() && m_Nodes[Nodes2[0]].IsWordContainer())
-                if (FullGleiche(i, Nodes2[0]))
+                if (FullGleiche(i, Nodes2[0]) || NumeralNounGleiche(i, Nodes2[0]))
                     if ((m_Nodes[i].GetMinWordNo() < m_Nodes[Nodes2[0]].GetMinWordNo()) &&
                         CanHaveRightClauseRelation(i, Nodes2[0]))
                     {

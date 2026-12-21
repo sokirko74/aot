@@ -1517,6 +1517,7 @@ public:
      возвращает истину, если узлы согласованы по роду, числу, падежу и одушевленности
     */
     bool FullGleiche(long NounNodeNo, long AdjNodeNo) const;
+    bool NumeralNounGleiche(long NounNodeNo, long AdjNodeNo) const;
 
     void CreateVerbAnalyticalForm(long AuxVerbNodeNo);
 
