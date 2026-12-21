@@ -76,7 +76,6 @@ public:
     int GetWorkParent(int NodeNo);
 
     size_t FindNodeByName(const char* name) const;
-    int IncomingEdgesCount(int NodeNo) const;
     void SetHierarchyTransitiveClosure();
     void ReadFromRoss(bool WithoutView);
     void WriteToRoss(std::string Entry);

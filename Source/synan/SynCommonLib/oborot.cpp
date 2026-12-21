@@ -89,18 +89,6 @@ std::vector<int> COborDic::FindAllArticlesForSimplePrep(std::string strPrep) con
     return v;
 }
 
-int COborDic::FindSimplePrep(std::string strPrep) const
-{
-    MakeLower(strPrep);
-    auto it = m_mapSimplePrep.find(strPrep);
-    if (it != m_mapSimplePrep.end())
-    {
-        assert(it->second.size() > 0);
-        return it->second[0];
-    }
-    return -1;
-}
-
 void COborDic::WriteSimplePrep(std::string s, int OborotNo)
 {
     std::string strPrep = s;

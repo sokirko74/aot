@@ -75,10 +75,7 @@ public:
     bool Load(const SymbolInformationType* Info, std::string GrammarFileName);
 
     //  access members
-    void GetOccurrences(const TerminalString& Text, std::vector<COccurrence>& Occurrences) const;
     void PrintChildren(size_t NodeNo) const;
-    void UpdatePossibleOutputSymbols(const std::set<size_t>& CurrentStates,
-                                     std::vector<bool>& PossibleOutputSymbols) const;
     int NextState(int State, size_t TextPositionNo, TerminalSymbolType Symbol,
                   std::vector<COccurrence>& Occurrences) const;
     size_t GetChildrenCount(size_t NodeNo) const;

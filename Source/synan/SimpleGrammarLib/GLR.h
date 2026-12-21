@@ -129,7 +129,6 @@ public:
     bool ParseSymbol(const std::set<CInputSymbol>& Symbols);
     std::string GetDotStringOfStack(bool bShowStates) const;
     void DumpParser(bool bShowStates) const;
-    bool HasGrammarRootAtStart() const;
     std::string GetDotStringOfSymbolNode(size_t SymbolNodeNo) const;
     std::string GetDotStringOfStackRecursive(size_t SymbolNodeNo) const;
     void GetParseNodesRecursiveWithoutSyntaxAmbiguity(size_t SymbolNodeNo, std::vector<size_t>& Nodes,

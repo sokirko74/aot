@@ -15,5 +15,4 @@ struct CInputSymbol
     bool operator<(const CInputSymbol& X) const;
     bool operator==(const CInputSymbol& X) const;
     void CopyAttributes(const CInputSymbol& X);
-    const std::string& GetGrmInfoByAttributeName(const std::string& AttributeName) const;
 };

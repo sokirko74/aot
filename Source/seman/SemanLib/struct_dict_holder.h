@@ -166,7 +166,6 @@ public:
     CDictionary* GetRoss();
     DictTypeEnum GetRossType() const;
     const CDictionary* GetRoss() const;
-    const std::string& GetDictPath() const;
 
     bool LoadStructDict(const std::string strPathName, bool bDontLoadExamples, long last_update_time = 1);
 
@@ -200,7 +199,6 @@ public:
     uint16_t LocateUnit(const char* UnitStr, BYTE MeanNum) const;
     // читает поле AUX, возвращает номер главного слова
     long GetDopFields(long UnitNo, std::vector<CDopField>& DopFields) const;
-    bool GetVal(long UnitNo, CValency& V) const;
     void GetLexFuncts(size_t UnitNo, std::vector<CLexicalFunctionField>& OutVector, DictTypeEnum type = NoneRoss,
                       const CStructDictHolder* pRossHolderObor = NULL) const;
     // по словарной статье предлога или союза выдает семантическое отношение, которое они выражает

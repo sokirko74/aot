@@ -236,6 +236,5 @@ public:
 
     bool CheckSubclausePredicatePositionForAllRoots(const CClause& C);
 
-    int FindAuxVerbByLemma(int MainWordNo, const std::string& Lemma) const;
     int FindFirstAuxVerb(int MainWordNo) const;
 };

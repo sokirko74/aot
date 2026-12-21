@@ -45,15 +45,3 @@ void CInputSymbol::CopyAttributes(const CInputSymbol& X)
     m_bClause = X.m_bClause;
 };
 
-const std::string& CInputSymbol::GetGrmInfoByAttributeName(const std::string& AttributeName) const
-{
-    if (AttributeName == "grm")
-        return m_GramCodes;
-    else if (AttributeName == "type_grm")
-        return m_TypeGramCodes;
-    else
-    {
-        assert(false);
-        return m_GramCodes;
-    }
-};

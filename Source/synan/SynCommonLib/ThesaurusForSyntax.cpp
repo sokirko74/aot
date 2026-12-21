@@ -81,11 +81,6 @@ CThesaurus* CThesaurusForSyntax::LoadThesaurus(std::string ThesName) const
     return T;
 };
 
-const CTermin& CThesaurusForSyntax::GetTermin(int i) const
-{
-    return m_Termins[i];
-}
-
 const CVectorOfTermins* CThesaurusForSyntax::GetTermins() const
 {
     return &m_Termins;
@@ -169,11 +164,6 @@ void CThesaurusForSyntax::ReadTermins(const CThesaurus* piThes, EThesType eThesT
             ++termId;
         }
     }
-}
-
-bool InitWordScheme(const CSyntaxOpt* Opt, CSynPlmLine& WordScheme, const CAtomGroup& piWordScheme)
-{
-    return true;
 }
 
 void CThesaurusForSyntax::ReadModels(const CThesaurus& Thes, EThesType eThesType)

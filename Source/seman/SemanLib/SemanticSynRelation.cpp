@@ -98,16 +98,6 @@ void CRusSemStructure::DeleteSynRelationsByName(long NodeNo, std::string Name)
             };
 };
 
-void CRusSemStructure::DeleteSynRelationsOfClause(long ClauseNo)
-{
-    for (size_t i = 0; i < m_SynRelations.size(); i++)
-        if (m_Nodes[m_SynRelations[i].m_SourceNodeNo].m_ClauseNo == ClauseNo)
-        {
-            m_SynRelations.erase(m_SynRelations.begin() + i);
-            i--;
-        };
-};
-
 void CRusSemStructure::MoveIncomingSynRelations(long FromNode, long ToNode)
 {
     if (FromNode == -1)

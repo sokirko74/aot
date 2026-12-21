@@ -361,7 +361,6 @@ public:
     void IntersectEngEquivs(std::vector<SEngEquiv>& vectorEngEquivsFromRusArticle,
                             std::vector<CEngInterp>& vectorEngEquivsFromAoss);
     bool HasThisGX(const std::vector<TCortege>& gramCorteges, std::string value, DictTypeEnum type) const;
-    void ChangeClauseNo(int oldClauseNo, int newClauseNo);
 
     bool Init();
     bool TranslateToEnglish();
@@ -594,7 +593,6 @@ public:
     /*
 		устанавливает в GF отношения константу subj
 	*/
-    bool SetSubjPattern(CEngSemRelation& semRel);
 
     /*
 		проверяет, что в словарной  статье  узла есть запись GF1 = 1 subj	*/

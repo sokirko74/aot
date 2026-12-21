@@ -180,7 +180,6 @@ struct CTreeOfLexVariantWeight
 
     long GetBestTreeWeight(bool checkConnect = true, bool checkWordWeight = true) const;
     long GetBestTreeWeight1(bool checkConnect = true, bool checkWordWeight = true) const;
-    void CopyTreeOfLexVariantWeight(const CTreeOfLexVariantWeight& X);
     bool operator==(const CTreeOfLexVariantWeight& X) const;
     bool operator<(const CTreeOfLexVariantWeight& X) const;
 };

@@ -171,17 +171,6 @@ BYTE CHierarchyHolder::GetDomNo() const
     return GetRoss()->GetDomenNoByDomStr((m_Type == SemRel) ? "D_SEM_REL" : "D_SF");
 };
 
-int CHierarchyHolder::IncomingEdgesCount(int NodeNo) const
-{
-    int Result = 0;
-
-    for (size_t i = 0; i < Relations.size(); i++)
-        if (Relations[i].node2 == NodeNo)
-            Result++;
-
-    return Result;
-};
-
 size_t CHierarchyHolder::FindNodeByName(const char* name) const
 {
     size_t i = 0;

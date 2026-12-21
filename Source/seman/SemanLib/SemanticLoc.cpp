@@ -207,21 +207,3 @@ void CRusSemStructure::PutLocRelations(long ClauseNo)
         };
 };
 
-long CRusSemStructure::GetLocInterp(std::string UnitStr, bool& NegativeForm) const
-{
-    NegativeForm = false;
-    uint16_t UnitNo = GetRossHolder(LocRoss)->LocateUnit(UnitStr.c_str(), 1);
-    if (UnitNo == ErrUnitNo)
-        if (UnitStr.substr(0, 2) == "не")
-        {
-            UnitNo = GetRossHolder(LocRoss)->LocateUnit(UnitStr.substr(0, UnitStr.length() - 2).c_str(), 1);
-            if (UnitNo != ErrUnitNo)
-                NegativeForm = true;
-        };
-    std::string PO = GetPO(GetRoss(LocRoss), UnitNo, GetRossHolder(LocRoss)->POFieldNo);
-    if (UnitNo != ErrUnitNo)
-        if ((PO == CommonDomain) || (m_UserOpts.m_Domain == PO))
-            return UnitNo;
-
-    return ErrUnitNo;
-};

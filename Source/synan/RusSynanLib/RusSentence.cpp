@@ -7,11 +7,6 @@
 #include "groups/RusFormatCaller.h"
 #include "RusWord.h"
 
-CSentence* NewSentenceRussian(const CSyntaxOpt* pSyntaxOptions)
-{
-    return new CRusSentence(pSyntaxOptions);
-}
-
 CFormatCaller* CRusSentence::GetNewFormatCaller() const
 {
     return new CRusFormatCaller(GetOpt());

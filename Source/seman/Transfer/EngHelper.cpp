@@ -451,20 +451,6 @@ bool CEngSemStructure::FindSubjPattern(const CEngSemNode& N, CSemPattern& Result
     return false;
 };
 
-bool CEngSemStructure::SetSubjPattern(CEngSemRelation& semRel)
-{
-    const CStructDictHolder* R = semRel.m_Valency.m_RossHolder;
-    if (R == 0)
-        return false;
-
-    TCortege T;
-    T.SetItem(0, R->EnglSubjSynONo);
-    T.m_FieldNo = R->GramFetFieldNo;
-    T.m_LeafId = semRel.m_Valency.m_LeafId;
-    semRel.m_SynReal.m_Cortege = T;
-    return true;
-}
-
 void CEngSemStructure::HideCopul()
 {
     PrintNodes();

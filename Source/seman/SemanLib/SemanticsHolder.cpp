@@ -331,7 +331,6 @@ bool CSemanticsHolder::InitTimeUnits()
     return true;
 };
 
-
 bool CSemanticsHolder::CreateEngOborIndex()
 {
     return CreateEngDictIndex(EngObor, m_RusEquivsEngObor);
@@ -491,11 +490,6 @@ bool WordMeanComp(const CDictReference& arg1, const CDictReference& arg2)
         return arg1.m_MeanNum < arg2.m_MeanNum;
 
     return arg1.m_UnitStr < arg2.m_UnitStr;
-}
-
-bool LexFunArgComp(const SLexFunIndexes& arg1, const SLexFunIndexes& arg2)
-{
-    return WordMeanComp(arg1.m_LexFunArg, arg2.m_LexFunArg);
 }
 
 bool LexFunValueComp(const SLexFunIndexes& arg1, const SLexFunIndexes& arg2)
@@ -987,20 +981,3 @@ size_t GetCaseGrammem(const CStructDictHolder* RossDoc, long ItemNo)
         return 0;
 };
 
-size_t GetCaseItemNo(CStructDictHolder* RossDoc, long GrammemNo)
-{
-    if (GrammemNo == rNominativ)
-        return RossDoc->NominativeNo;
-    else if (GrammemNo == rGenitiv)
-        return RossDoc->GenitivNo;
-    else if (GrammemNo == rDativ)
-        return RossDoc->DativNo;
-    else if (GrammemNo == rLocativ)
-        return RossDoc->VocativNo;
-    else if (GrammemNo == rAccusativ)
-        return RossDoc->AccusativNo;
-    else if (GrammemNo == rInstrumentalis)
-        return RossDoc->InstrumentalisNo;
-
-    return 0;
-};

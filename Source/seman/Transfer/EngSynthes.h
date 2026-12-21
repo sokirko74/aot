@@ -80,7 +80,6 @@ struct NodeHelper
     // выдает входящеt отношения без межклаузных
     int get_in_rel(int node);
     // выдает все выходящее клаузные отношения
-    void get_out_clause_rel(int node, std::vector<long>& res);
     // выдает входящее клаузное отношение
     int get_in_clause_rel(int node);
 
@@ -93,7 +92,6 @@ struct NodeHelper
     bool node_has_poses(int node, uint32_t eng_poses) const;
     bool node_is_verb(int node_no) const;
     bool node_is_noun(int node_no) const;
-    bool node_is_numeral(int node_no) const;
     bool node_is_pronoun(int node_no) const;
     bool node_is_adj(int node_no) const;
 
@@ -215,13 +213,8 @@ public:
 
 private:
     int get_conj_word(int parent);
-    bool is_some_conj_word(int conj_word);
     bool is_conj_word(int parent, int son);
-    bool is_clause_opener(int ClauseNo, int OpenerNodeNo);
     bool dir_obj_is_long(int node_no);
-    bool dir_obj_has_prep(int node_no);
-
-    std::string translate_son(int node_no);
 
     void handle_rel_operators(int node, bool with_no = true);
 

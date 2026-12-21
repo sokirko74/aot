@@ -285,23 +285,6 @@ bool is_infinitive(EngVerbTenseEnum t)
     return false;
 }
 
-bool is_continous(EngVerbTenseEnum t)
-{
-    switch (t)
-    {
-    case present_cnt_tn:
-    case past_cnt_tn:
-    case future_cnt_tn:
-    case present_prf_cnt_tn:
-    case past_prf_cnt_tn:
-    case future_prf_cnt_tn:
-    case would_cnt_tn:
-    case would_prf_cnt_tn:
-        return true;
-    }
-    return false;
-}
-
 bool is_finite_continous(EngVerbTenseEnum t)
 {
     switch (t)
@@ -350,21 +333,6 @@ bool is_gerund(EngVerbTenseEnum t)
 bool is_not_finite_form(EngVerbTenseEnum t)
 {
     return is_infinitive(t) || is_gerund(t) || (t == pp_tn);
-};
-
-EngVerbTenseEnum convert_finite_form_to_infinitive(EngVerbTenseEnum t)
-{
-    if (is_not_finite_form(t))
-        return t;
-
-    if (is_finite_continous(t) && is_finite_perfect(t))
-        return prf_cont_inf_tn;
-    else if (is_finite_perfect(t))
-        return prf_inf_tn;
-    else if (is_finite_continous(t))
-        return present_cont_inf_tn;
-    else
-        return present_inf_tn;
 };
 
 bool node_is_adv(const CEngSemNode& Node)

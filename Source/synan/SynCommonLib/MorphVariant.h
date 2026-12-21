@@ -114,7 +114,6 @@ struct CMorphVariant
     /*
 	 comparing CMorphVariant by  m_SynUnits
 	*/
-    bool EqualTo(const CMorphVariant& variant) const;
 
     /*
 	  the procedure return a period in sentence coordinates by a period in morph. variant coordinates (units)

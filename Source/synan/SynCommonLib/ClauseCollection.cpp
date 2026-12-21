@@ -53,38 +53,6 @@ void CClauseCollection::DeleteClause(int iClauseNum)
     Renumerate();
 }
 
-void CClauseCollection::ChangeRightBorderPr(int i, int iNewBorder)
-{
-
-    CClause& pPrClause = m_Clauses[i];
-    pPrClause.m_iLastWord = iNewBorder;
-    /*
-	  пройдемся по вершинам фрагмента, если какая-та вершина 
-	  теперь находится за пределами фрагмента, тогда ее нужно удалить
-	*/
-    for (int j = 0; j < pPrClause.m_vectorTypes.size(); j++)
-        if (pPrClause.m_vectorTypes[j].m_Root.m_WordNo > iNewBorder)
-        {
-            pPrClause.DeleteClauseType(j);
-            j--;
-        };
-}
-
-int CClauseCollection::FindPreviousClauseIndex(int ClauseNo) const
-{
-    const CClause& pClause = m_Clauses[ClauseNo];
-    std::vector<CClause>::const_iterator pClause1;
-    do
-    {
-        ClauseNo--;
-        if (ClauseNo == -1)
-            return ClauseNo;
-        pClause1 = m_Clauses.begin() + ClauseNo;
-    } while (pClause.m_iFirstWord <= pClause1->m_iFirstWord);
-
-    return ClauseNo;
-}
-
 int CClauseCollection::GetMininalParentByClauseNo(int ClauseNo) const
 {
     for (int i = ClauseNo + 1; i < m_Clauses.size(); i++)

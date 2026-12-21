@@ -5,34 +5,6 @@
 #include "nlp_base/lemmatizer_base_lib/rus_numerals.h"
 #include "RusFormatCaller.h"
 
-bool check_number_noun_coordination(const uint64_t& number_grammems, const CSynPlmLine& Noun,
-                                    const CAgramtab* piRusGramTab)
-{
-    if (!Noun.GetGramcodes())
-        return false;
-    if (!(Noun.GetGrammems() & (1 << rPlural)))
-        return false;
-
-    for (int i = 0; i < strlen(Noun.GetGramcodes()); i += 2)
-    {
-        uint64_t gram;
-        piRusGramTab->GetGrammems(Noun.GetGramcodes() + i, gram);
-        if (gram & (1 << rPlural))
-        {
-            if (number_grammems & ((1 << rNominativ) | (1 << rAccusativ))) //"пять мальчиков", "пять мальчиков"
-            {
-                if (gram & (1 << rGenitiv))
-                    return true;
-            }
-            if (number_grammems //"пятью мальчиками", "о пяти мальчиках"...
-                & gram & ((1 << rGenitiv) | (1 << rDativ) | (1 << rInstrumentalis) | (1 << rLocativ)))
-                return true;
-        };
-    }
-
-    return false;
-}
-
 void set_noun_numeral_group_type(CGroup& G, EGroupType type)
 {
     G.m_GroupType = type;

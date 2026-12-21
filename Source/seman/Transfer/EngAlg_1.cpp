@@ -123,13 +123,6 @@ void CEngSemStructure::ChangeNegWord(int iEngNode)
 
 /////////////////////////////////////////////////////////////////////////////
 
-void CEngSemStructure::ChangeClauseNo(int oldClauseNo, int newClauseNo)
-{
-    for (int i = 0; i < m_Nodes.size(); i++)
-        if (m_Nodes[i].m_ClauseNo == oldClauseNo)
-            m_Nodes[i].m_ClauseNo = newClauseNo;
-}
-
 /////////////////////////////////////////////////////////////////////////////
 // создает #oneself - "он написал себе письмо"
 // см. "l:\documents\one's и oneself"

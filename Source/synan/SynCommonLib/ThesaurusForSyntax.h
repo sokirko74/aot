@@ -77,7 +77,6 @@ public:
     CThesaurus* LoadThesaurus(std::string ThesName) const;
 
     void ReadThesaurusForSyntax(std::string ThesName, const CThesaurus* Thes);
-    const CTermin& GetTermin(int i) const;
     const CVectorOfTermins* GetTermins() const;
     void SortIndexes();
 

@@ -91,30 +91,6 @@ int CMorphVariant::GetHomNum(int iMemb) const
     return m_SynUnits[iMemb].m_iHomonymNum;
 }
 
-/*
- сравнение CMorphVariant-ов по номерам омонимов и по номерам вершин вложенных клауз
-*/
-bool CMorphVariant::EqualTo(const CMorphVariant& variant) const
-{
-    if (variant.m_SynUnits.size() != m_SynUnits.size())
-        return false;
-
-    for (int i = 0; i < m_SynUnits.size(); i++)
-        if (m_SynUnits[i].m_Type == EWord)
-        {
-            if (m_SynUnits[i].m_iHomonymNum != variant.m_SynUnits[i].m_iHomonymNum)
-                return false;
-        }
-        else
-        {
-            if (m_SynUnits[i].m_Type == EClause)
-                if (m_SynUnits[i].m_iClauseTypeNum != variant.m_SynUnits[i].m_iClauseTypeNum)
-                    return false;
-        };
-
-    return true;
-}
-
 int CMorphVariant::UnitNoByWordNo(int iWord) const
 {
     if (iWord == -1)

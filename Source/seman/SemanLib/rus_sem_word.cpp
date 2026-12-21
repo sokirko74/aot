@@ -23,12 +23,6 @@ CRusSemWord::CRusSemWord(long WordNo, std::string Lemma) : CSemWord(WordNo, Lemm
     Init();
 };
 
-bool CRusSemWord::IsReflexiveVerb() const
-{
-    return (HasPOS(VERB) || HasPOS(INFINITIVE) || HasPOS(PARTICIPLE) || HasPOS(ADVERB_PARTICIPLE)) &&
-           HasReflexiveSuffix(GetWord());
-};
-
 part_of_speech_mask_t CRusSemWord::GetRusRichPoses() const
 {
     part_of_speech_mask_t Poses = m_Poses;
@@ -92,8 +86,3 @@ void CRusSemWord::SetWord(const std::string& s)
     MakeUpper(m_WordUpper);
 }
 
-// является ли данное слово кавычкой
-bool CRusSemWord::IsQuoteMark() const
-{
-    return GetWord() == "\"";
-};

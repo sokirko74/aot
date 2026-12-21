@@ -6,11 +6,3 @@
 
 #include "groups/RusFormatCaller.h"
 
-void InitAllRules(CFormatCaller& FormatCaller);
-void InitGroupRulesForClause(CFormatCaller& FormatCaller);
-void InitRulesBeforeSimClauses(CFormatCaller& FormatCaller);
-void InitRulesAfterSimClauses(CFormatCaller& FormatCaller);
-void InitSimpleSimilarRules(CFormatCaller& FormatCaller);
-void InitSimpleRulesForAnalyticalVerbFormChecking(CFormatCaller& FormatCaller);
-void InitSimilarNounGroupRules(CFormatCaller& FormatCaller);
-

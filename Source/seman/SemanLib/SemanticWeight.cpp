@@ -275,14 +275,6 @@ long CTreeOfLexVariantWeight::GetBestTreeWeight1(bool checkConnect, bool checkWo
         return 1000;
     return m_BestValue.GetWeight1(checkConnect, checkWordWeight);
 };
-void CTreeOfLexVariantWeight::CopyTreeOfLexVariantWeight(const CTreeOfLexVariantWeight& X)
-{
-    m_SetCollocHypNo = X.m_SetCollocHypNo;
-    m_LexVariantNo = X.m_LexVariantNo;
-    m_BestValue = X.m_BestValue;
-    TreeVariantCount = X.TreeVariantCount;
-    AllRelationsCount = X.AllRelationsCount;
-};
 
 bool CTreeOfLexVariantWeight::operator==(const CTreeOfLexVariantWeight& X) const
 {

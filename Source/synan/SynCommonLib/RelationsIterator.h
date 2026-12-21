@@ -34,7 +34,6 @@ protected:
     bool BuildRelationsOfGroups(const CClause& clause, CSVI pSynVar);
     void BuildSubjRel(const CMorphVariant& SynVar, int iClauseNo);
     int FindFirmGroup(const CGroup& group) const;
-    void ResetAll();
 
 public:
     void SetSentence(const CSentence* pSent);

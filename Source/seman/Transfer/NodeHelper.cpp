@@ -49,20 +49,6 @@ int NodeHelper::get_in_rel(int node)
     return res;
 }
 
-void NodeHelper::get_out_clause_rel(int node, std::vector<long>& res)
-{
-    if (node == -1)
-        return;
-    std::vector<long> rels;
-    E.GetOutcomingRelations(node, rels);
-    for (int i = 0; i < rels.size(); i++)
-    {
-        if (!IsBetweenClause(rels[i]))
-            continue;
-        res.push_back(rels[i]);
-    }
-}
-
 bool NodeHelper::node_has_poses(int node_no, part_of_speech_mask_t eng_poses) const
 {
     if (E.m_Nodes[node_no].IsAbstract())
@@ -87,11 +73,6 @@ bool NodeHelper::node_is_noun(int node_no) const
         return true;
 
     return node_has_poses(node_no, _QM(eNOUN));
-}
-
-bool NodeHelper::node_is_numeral(int node_no) const
-{
-    return node_has_poses(node_no, 1 << eNUMERAL);
 }
 
 bool NodeHelper::node_is_pronoun(int node_no) const

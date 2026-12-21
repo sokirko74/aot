@@ -2,11 +2,6 @@
 #include "EngSentence.h"
 #include "EngFormatCaller.h"
 
-CSentence* NewSentenceEnglish(const CSyntaxOpt* pSyntaxOptions)
-{
-    return new CEngSentence(pSyntaxOptions);
-};
-
 CEngSentence::CEngSentence(const CSyntaxOpt* pSyntaxOptions) : CSentence(pSyntaxOptions) {}
 
 CEngSentence::~CEngSentence() {

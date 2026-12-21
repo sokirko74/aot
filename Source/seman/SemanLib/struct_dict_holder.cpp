@@ -42,11 +42,6 @@ const CDictionary* CStructDictHolder::GetRoss() const
     return &m_Ross;
 }
 
-const std::string& CStructDictHolder::GetDictPath() const
-{
-    return m_Ross.GetConfig().DictFolder;
-}
-
 bool CStructDictHolder::LoadStructDict(const std::string directory, bool bDontLoadExamples, long last_update_time)
 {
     m_LastUpdateTime = last_update_time;
@@ -428,17 +423,6 @@ long CStructDictHolder::GetDopFields(long UnitNo, std::vector<CDopField>& DopFie
             break;
         };
     return Result;
-};
-
-bool CStructDictHolder::GetVal(long UnitNo, CValency& V) const
-{
-    for (size_t i = GetRoss()->GetUnitStartPos(UnitNo); i <= GetRoss()->GetUnitLastPos(UnitNo); i++)
-        if (GetRoss()->GetCortegeFieldNo(i) == ValFieldNo)
-        {
-            V = CValency(GetRoss()->GetCortege(i), this);
-            return true;
-        };
-    return false;
 };
 
 // эта функция не обнуляет  вектор OutVector!!!

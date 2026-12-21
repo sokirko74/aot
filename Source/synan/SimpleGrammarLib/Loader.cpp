@@ -33,11 +33,6 @@ size_t CWorkGrammar::GetItemId(const CGrammarItem& I)
     };
 };
 
-std::string CWorkGrammar::GetLeftPartStr(std::set<CWorkRule>::const_iterator it) const
-{
-    return m_UniqueGrammarItems[it->m_LeftPart].GetDumpString();
-};
-
 std::string CWorkGrammar::GetRuleStr(const CWorkRule& R, int AsteriskNo, bool bPrintFeatures) const
 {
     std::string Result = m_UniqueGrammarItems[R.m_LeftPart].GetDumpString() + "->";
@@ -100,16 +95,6 @@ void CWorkGrammar::Print() const
     {
         LOGV << r.m_RuleId << ") " << GetRuleStr(r);
     };
-};
-
-void CWorkGrammar::AddToken(CTokenItem I)
-{
-    assert(!I.m_TokenStr.empty());
-    MakeUpper(I.m_TokenStr);
-
-    I.m_bPunctuation = (std::iswpunct(I.m_TokenStr[0]) != 0);
-
-    m_TokenList.push_back(I);
 };
 
 #ifdef WIN32
@@ -226,27 +211,6 @@ void CWorkGrammar::CreateTokenList()
     };
 };
 
-bool CWorkGrammar::HasOnlyTerminalOnTheRight(CWRI it) const
-{
-    for (size_t i = 0; i < it->m_RightPart.m_RuleItems.size(); i++)
-    {
-        const CGrammarItem& I = m_UniqueGrammarItems[it->m_RightPart.m_RuleItems[i]];
-        if (I.m_bMeta)
-            return false;
-    };
-    return true;
-};
-
-size_t CWorkGrammar::GetCountOfSymbolOnTheRight(CWRI it, size_t ItemNo) const
-{
-    size_t Result = 0;
-    for (size_t l = 0; l < it->m_RightPart.m_RuleItems.size(); l++)
-        if (it->m_RightPart.m_RuleItems[l] == ItemNo)
-            Result++;
-
-    return Result;
-};
-
 size_t CWorkGrammar::GetCountOfRoots() const
 {
     size_t result = 0;
@@ -267,29 +231,12 @@ int CWorkGrammar::GetFirstRoot() const
     return -1;
 };
 
-size_t CWorkGrammar::GetRulesCount() const
-{
-    return m_EncodedRules.size();
-};
-
 void CWorkGrammar::CreateAutomatSymbolInformation()
 {
     m_AutomatSymbolInformation.clear();
 
     for (TerminalSymbolType i = 0; i < m_UniqueGrammarItems.size(); i++)
         m_AutomatSymbolInformation[i] = m_UniqueGrammarItems[i].GetDumpString();
-};
-
-void PrintGroups(const CWorkGrammar& Grammar)
-{
-    for (CWRI it = Grammar.m_EncodedRules.begin(); it != Grammar.m_EncodedRules.end(); it++)
-    {
-        const CWorkRule& R = *it;
-        ;
-        printf("%s ->", Grammar.m_UniqueGrammarItems[R.m_LeftPart].GetDumpString().c_str());
-
-        printf("\n");
-    };
 };
 
 void CWorkGrammar::ConvertToPrecompiled(const std::set<CWorkRule>& EncodedRules)
@@ -342,31 +289,6 @@ void UpdateOld2NewMap(std::map<int, int>& Old2New, size_t& Index, int& MaxNewInd
     };
 };
 
-void CWorkGrammar::DeleteUnusedSymbols()
-{
-    std::set<CWorkRule> NewEncodedRules;
-    std::map<int, int> Old2New;
-    int CountOfUsedSymbols = 0;
-    for (WRI it = m_EncodedRules.begin(); it != m_EncodedRules.end(); it++)
-    {
-        CWorkRule R = (*it);
-        UpdateOld2NewMap(Old2New, R.m_LeftPart, CountOfUsedSymbols);
-        for (int l = 0; l < R.m_RightPart.m_RuleItems.size(); l++)
-            UpdateOld2NewMap(Old2New, (size_t&)R.m_RightPart.m_RuleItems[l], CountOfUsedSymbols);
-
-        NewEncodedRules.insert(R);
-    };
-
-    m_EncodedRules = NewEncodedRules;
-
-    std::vector<CGrammarItem> NewUniqueRuleItems(CountOfUsedSymbols);
-    std::map<int, int>::const_iterator it1 = Old2New.begin();
-    for (; it1 != Old2New.end(); it1++)
-        NewUniqueRuleItems[it1->second] = m_UniqueGrammarItems[it1->first];
-
-    m_UniqueGrammarItems = NewUniqueRuleItems;
-};
-
 /*
 A work attribute is an attribute which is used to compare a node with the input text.
 For example, attribute "grm" (grammems) contains morphological grammems which should 
@@ -387,7 +309,6 @@ For example,
 [A] -> [B grm="gen"]					[A] -> [B grm="gen"]
 										[B grm="gen"] -> [D grm="gen"]
 										[D grm="gen"] -> [FILE name="test.txt" grm="gen"]
-
 
 */
 

@@ -23,9 +23,6 @@ public:
 
     CRusSemWord(long WordNo, std::string Lemma);
 
-    // словоформа - глагольная форма, которая заканчивается на "ся", "сь"
-    bool IsReflexiveVerb() const;
-
     uint32_t GetRusRichPoses() const;
 
     bool HasPOS(part_of_speech_t POS) const;
@@ -38,6 +35,4 @@ public:
 
     void SetWord(const std::string& s);
 
-    // является ли данное слово кавычкой
-    bool IsQuoteMark() const;
 };

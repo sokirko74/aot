@@ -68,12 +68,6 @@ size_t CDerivDictonary::TargetToSource(uint32_t id, DwordVector& ids, DwordVecto
     return ids.size();
 }
 
-//! Number of afixes
-size_t CDerivDictonary::AfixCount() const
-{
-    return pref.size();
-}
-
 bool CDerivDictonary::Load(int TypeDict)
 {
     bool bResult = false;
@@ -101,7 +95,3 @@ bool CDerivDictonary::Load(int TypeDict)
     return bResult;
 }
 
-const std::string& CDerivDictonary::GetAffixStr(uint32_t index) const
-{
-    return pref[index];
-}

@@ -6,23 +6,6 @@ const char g_strFreqFinPath[] = "Software\\Dialing\\EngRusFreqDict\\Fin";
 const char g_strFreqHudPath[] = "Software\\Dialing\\EngRusFreqDict\\Hud";
 const char g_strAdjNounDualFreqPath[] = "Software\\Dialing\\DualFreq\\linkA";
 
-std::string CTranslatorHolder::GetThesPath(int ThesId) const
-{
-    switch (ThesId)
-    {
-    case LocThes:
-        return GetRegistryString("Software\\Dialing\\EngRusFreqDict\\Loc");
-    case OmniThes:
-        return GetRegistryString("Software\\Dialing\\EngRusFreqDict\\Omni");
-    case CompThes:
-        return GetRegistryString("Software\\Dialing\\EngRusFreqDict\\Comp");
-    case FinThes:
-        return GetRegistryString("Software\\Dialing\\EngRusFreqDict\\Fin");
-    default:
-        throw CExpc("Unknown thesaurus");
-    };
-}
-
 CTranslatorHolder::CTranslatorHolder()
     : m_OwnRusHolder(std::make_unique<CSyntaxHolder>(morphRussian)), m_pRusHolder(m_OwnRusHolder.get())
 {
@@ -188,34 +171,6 @@ void CTranslatorHolder::ErrorMessage(std::string Mess)
         m_LastError = Mess;
     else
         ::ErrorMessage("Seman Error", Mess);
-};
-
-uint32_t CTranslatorHolder::GetFirstParadigmIdAndLemma(const MorphLanguageEnum langua, std::string WordForm,
-                                                       part_of_speech_mask_t Poses, std::string& ResultLemma) const
-{
-    const CLemmatizer* L = GetLemmatizer(langua);
-    const CAgramtab* G = GetGramTab(langua);
-    try
-    {
-
-        std::vector<CFormInfo> paradigms;
-        L->CreateParadigmCollection(false, WordForm, false, false, paradigms);
-        for (auto& p : paradigms)
-        {
-            std::string AnCode = p.GetAncode(0);
-            part_of_speech_t POS = G->GetPartOfSpeech(AnCode.c_str());
-            if (((1 << POS) & Poses) == Poses)
-            {
-                ResultLemma = p.GetWordForm(0);
-                return p.GetParadigmId();
-            };
-        };
-        return UnknownParadigmId;
-    }
-    catch (...)
-    {
-        return UnknownParadigmId;
-    };
 };
 
 uint32_t CTranslatorHolder::GetFirstParadigmId(const MorphLanguageEnum langua, std::string Lemma,

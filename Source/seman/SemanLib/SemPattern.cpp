@@ -43,11 +43,6 @@ void CSemPattern::CopyGramCorteges(const CSemPattern& from)
     m_GramCorteges = from.GetGramCorteges();
 }
 
-void CSemPattern::DeleteGramCortege(size_t index)
-{
-    m_GramCorteges.erase(m_GramCorteges.begin() + index);
-}
-
 void CSemPattern::DeleteAllGramCortege()
 {
     m_GramCorteges.clear();

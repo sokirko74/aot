@@ -11,7 +11,6 @@ struct CInputSentence
 
     size_t ReadSentence(const CLemmatizedText& PlmLines, size_t StartLineNo);
     void AddToResultPlmLinesCollection(CLemmatizedText& Result) const;
-    size_t GetOffsetInHomonyms(size_t StartWordNo, size_t EndWordNo) const;
 };
 
 struct CInputSentenceGLR : public CInputSentence
@@ -46,16 +45,6 @@ size_t CInputSentence::ReadSentence(const CLemmatizedText& text, size_t StartLin
         }
     };
     return text.m_LemWords.size();
-};
-
-size_t CInputSentence::GetOffsetInHomonyms(size_t StartWordNo, size_t EndWordNo) const
-{
-    size_t Result = 0;
-    for (size_t j = StartWordNo; j < EndWordNo; j++)
-    {
-        Result += m_Words[j].GetHomonymsCount();
-    };
-    return StartWordNo + Result;
 };
 
 void CInputSentence::AddToResultPlmLinesCollection(CLemmatizedText& text) const

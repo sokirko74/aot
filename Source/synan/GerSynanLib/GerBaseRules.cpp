@@ -272,49 +272,6 @@ bool CGerSentence::RuleForModalVerb(int iClauseNum)
     return false;
 }
 
-//  "um"  is used without a comma
-bool CGerSentence::RuleForUmZuKonstruktion(int iClauseNum)
-{
-    const CClause& C = m_Clauses[iClauseNum];
-    if (!C.HasType(VERBSATZ_T))
-        return false;
-    if (GetMaxChildByLastWord(C, C.m_iLastWord) != -1)
-        return false;
-
-    int LastWordNo = C.m_iLastWord;
-    for (; LastWordNo > C.m_iFirstWord; LastWordNo--)
-        if (m_Words[LastWordNo].m_bWord)
-            break;
-
-    const CSynWord& LastWord = m_Words[LastWordNo];
-    int HomonymNo = LastWord.GetHomonymByGrammem(gZuVerbForm);
-    if (HomonymNo == -1)
-        return false;
-
-    int LastUM = -1;
-    for (int WordNo = LastWordNo; WordNo > C.m_iFirstWord; WordNo--)
-    {
-
-        if (m_Words[WordNo].IsWordUpper("UM") && (GetMinClauseByWordNo(WordNo) == iClauseNum))
-        {
-            LastUM = WordNo;
-            break;
-        };
-    }
-
-    if (LastUM != -1)
-        if (CreateEnclosedNotStrongClause(iClauseNum, LastUM, LastWordNo,
-                                          SClauseType(INFINITIVSATZ_T, LastWordNo, HomonymNo)))
-        {
-            CClause* newClause = FindClauseByPeriod(CPeriod(LastUM, LastWordNo));
-            assert(newClause);
-            DeleteHomonym_UM_AsPreposition(newClause, LastUM);
-            return true;
-        };
-
-    return false;
-}
-
 bool CGerSentence::RuleForDividedVerbForms(int iClauseNum)
 {
     const CClause& Clause = GetClause(iClauseNum);

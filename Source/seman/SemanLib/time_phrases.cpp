@@ -93,16 +93,6 @@ bool CRusSemStructure::IsIntervalNode(const CSemNode& N) const
     return false;
 };
 
-bool CRusSemStructure::HasTimeSemFet(const CSemNode& N, std::string SemFet) const
-{
-    for (auto& i : N.GetInterps())
-        if (i.m_DictType == TimeRoss)
-            if (GetRossHolder(TimeRoss)->HasCX(i.m_UnitNo, SemFet, "D_SF"))
-                return true;
-
-    return false;
-};
-
 long GetFullForm(std::vector<CAbbrFunct> TimeAbbrPairs, std::string AbbrForm)
 {
     for (long i = 0; i < TimeAbbrPairs.size(); i++)

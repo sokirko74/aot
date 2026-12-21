@@ -193,13 +193,11 @@ public:
     /*
 	 Изменяет правую границу фрагмента.
 	*/
-    void ChangeRightBorderPr(int i, int iNewBorder);
 
     /*
 	  находит ближашую клаузу слева, которая не вкладывается в 
 	  клаузу ClauseNo
 	*/
-    int FindPreviousClauseIndex(int ClauseNo) const;
 
     /*
 	  выдает минимальную клаузу, которая включает данную клаузу

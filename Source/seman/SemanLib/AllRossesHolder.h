@@ -30,7 +30,6 @@ public:
     CStructDictHolder* GetRossHolder(DictTypeEnum Type);
     const CStructDictHolder* GetRossHolder(DictTypeEnum Type) const;
     DictTypeEnum GetTypeByRossHolder(const CStructDictHolder* pHolder) const;
-    DictTypeEnum GetTypeByStr(std::string DictName);
     CDictionary* GetRoss(DictTypeEnum Type);
     DictTypeEnum GetRegisteredRossId(std::string FileName) const;
 

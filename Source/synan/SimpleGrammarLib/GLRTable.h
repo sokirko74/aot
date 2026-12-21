@@ -54,7 +54,6 @@ public:
     CGLRTable();
 
     bool BuildGLRTable();
-    void PrintGLRTable(FILE* fp) const;
 
     void ConvertAndSaveGLRTable(std::string FileName);
     bool LoadGLRTable(std::string FileName);

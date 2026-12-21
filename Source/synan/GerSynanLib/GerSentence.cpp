@@ -11,11 +11,6 @@ static bool IsLowerSecondChar(const std::string& word_utf8)
     return w.length() > 1 && (toupper_utf32(w[1]) != (uint32_t)w[1] || w[1] == L'ß');
 }
 
-CSentence* NewSentenceGerman(const CSyntaxOpt* pSyntaxOptions)
-{
-    return new CGerSentence(pSyntaxOptions);
-};
-
 CGerSentence::CGerSentence(const CSyntaxOpt* pSyntaxOptions) : CSentence(pSyntaxOptions)
 {
     InitClauseVectorRules();

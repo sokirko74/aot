@@ -219,7 +219,6 @@ struct SLexFunIndexes
 };
 
 bool WordInList(const char* word_list, int count, std::string word);
-bool LexFunArgComp(const SLexFunIndexes& arg1, const SLexFunIndexes& arg2);
 bool LexFunValueComp(const SLexFunIndexes& arg1, const SLexFunIndexes& arg2);
 
 // класс, в котором по номеру статьи из Aoss,  EngCollocRoss или EngObor можно получить один из переводов,
@@ -527,4 +526,3 @@ public:
 };
 
 extern size_t GetCaseGrammem(const CStructDictHolder* RossDoc, long ItemNo);
-extern size_t GetCaseItemNo(CStructDictHolder* RossDoc, long GrammemNo);

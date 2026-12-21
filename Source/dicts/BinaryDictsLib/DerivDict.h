@@ -53,14 +53,11 @@ class CDerivDictonary
     bool LoadFromFile(FILE* fp);
 
 public:
-    const std::string& GetAffixStr(uint32_t index) const;
 
     bool Load(int TypeDict);
     //! find target by source. Return number of found targets.
     size_t SourceToTarget(uint32_t id, DwordVector& ids, DwordVector& afixes) const;
     //! find source by target. Return number of found sources.
     size_t TargetToSource(uint32_t id, DwordVector& ids, DwordVector& afixes) const;
-    //! Number of afixes
-    size_t AfixCount() const;
 };
 

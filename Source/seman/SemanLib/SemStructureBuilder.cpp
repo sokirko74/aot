@@ -163,16 +163,6 @@ void CSemStructureBuilder::ClearSavedSentences(void)
     m_SavedSentences.clear();
 }
 
-long CSemStructureBuilder::GetScrollMax() const
-{
-    return m_RusStr.m_ClauseCombinationVariantsCount;
-}
-
-long CSemStructureBuilder::GetScrollCurrent() const
-{
-    return m_RusStr.m_ClauseVariantsCombinationNo;
-}
-
 class MyFormatter
 {
 public:

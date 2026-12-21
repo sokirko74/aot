@@ -590,9 +590,6 @@ public:
     // выдает строковое представление SF
     std::string GetSemFetsInOneStr(const std::vector<uint64_t>& SemFets) const;
 
-    // проверяет, есть ли в статье AL1, если есть, то выдает его
-    SEngEquiv GetAL1Value(int NodeNo) const;
-
     // по словарной статье предлога или союза выдает семантическое отношение, которое они выражает
     CValency GetSemRelOfPrepOrConj(const CDictUnitInterp& Unit) const;
 
@@ -622,9 +619,6 @@ public:
     // ====================   общие функции инициализации
     // перевод синтаксической реализации в строку
     std::string SynRealToStr(const CSynRealization& SynReal, std::string Delimiter) const;
-
-    // перевод графа в текстовое представление
-    std::string GetTxtGraph();
 
     // печатает все словарные интерпретации  узла
     std::vector<std::string> GetNodeDictInterps(size_t nodeIndex) const;

@@ -601,23 +601,6 @@ void CGLRParser::DumpParser(bool bShowStates) const
     int dummy = system("dot.exe stack.dot -o stack.jpg -Tjpg");
 }
 
-/*
-return true if the main symbol of the grammar was recognized from the
-start of the input
-*/
-bool CGLRParser::HasGrammarRootAtStart() const
-{
-    for (size_t i = 0; i < m_SymbolNodes.size(); i++)
-    {
-        int SymbolNo = m_SymbolNodes[i].m_Symbol.m_GrammarSymbolNo;
-        if (m_pTable->m_pWorkGrammar->m_UniqueGrammarItems[SymbolNo].m_bGrammarRoot &&
-            m_SymbolNodes[i].m_InputStart == 0)
-            return true;
-    };
-
-    return false;
-};
-
 void CGLRParser::GetParseNodesRecursiveWithoutSyntaxAmbiguity(size_t SymbolNodeNo, std::vector<size_t>& Nodes,
                                                               bool bShouldBeLeaf) const
 {

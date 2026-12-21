@@ -885,27 +885,9 @@ int CEngSynthes::compare_node_positions_by_min_word_no(int n1, int n2) const
     return E.m_Nodes[n1].GetMinWordNo() - E.m_Nodes[n2].GetMinWordNo();
 }
 
-bool CEngSynthes::dir_obj_has_prep(int node_no)
-{
-    return Res(node_no).has_prep();
-}
-
 bool CEngSynthes::is_conj_word(int parent, int son)
 {
     return get_conj_word(parent) == son;
-}
-
-bool CEngSynthes::is_clause_opener(int ClauseNo, int OpenerNodeNo)
-{
-    std::map<int, int>::iterator It = clause_openers.find(ClauseNo);
-
-    return (It != clause_openers.end()) && (*It).second == OpenerNodeNo;
-}
-
-std::string CEngSynthes::translate_son(int node_no)
-{
-    translate_node(node_no);
-    return collect_results(node_no);
 }
 
 bool IsWh_NounWord(std::string Lemma)
@@ -1172,15 +1154,6 @@ int CEngSynthes::get_conj_word(int root_node_no)
             return clause_conj_words[i].m_ConjWordNodeNo;
 
     return -1;
-};
-
-bool CEngSynthes::is_some_conj_word(int conj_word)
-{
-    for (int i = 0; i < clause_conj_words.size(); i++)
-        if (conj_word == clause_conj_words[i].m_ConjWordNodeNo)
-            return true;
-
-    return false;
 };
 
 void CEngSynthes::detect_clause_openers()

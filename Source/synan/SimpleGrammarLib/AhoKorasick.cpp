@@ -266,20 +266,6 @@ void CTrieHolder::UpdatePossibleOutputSymbolsbyOnState(size_t NodeNo, std::vecto
     };
 };
 
-void CTrieHolder::UpdatePossibleOutputSymbols(const std::set<size_t>& CurrentStates,
-                                              std::vector<bool>& PossibleOutputSymbols) const
-{
-    PossibleOutputSymbols.resize(GetAlphabetSize(), false);
-
-    for (std::set<size_t>::const_iterator it = CurrentStates.begin(); it != CurrentStates.end(); it++)
-    {
-        UpdatePossibleOutputSymbolsbyOnState(*it, PossibleOutputSymbols);
-
-        for (int r = m_Nodes[(*it)].m_FailureFunction; r != -1; r = m_Nodes[r].m_FailureFunction)
-            UpdatePossibleOutputSymbolsbyOnState(r, PossibleOutputSymbols);
-    };
-};
-
 int CTrieHolder::NextState(int State, size_t TextPositionNo, TerminalSymbolType Symbol,
                            std::vector<COccurrence>& Occurrences) const
 {
@@ -304,16 +290,6 @@ int CTrieHolder::NextState(int State, size_t TextPositionNo, TerminalSymbolType 
     };
 
     return State;
-};
-
-void CTrieHolder::GetOccurrences(const TerminalString& Text, std::vector<COccurrence>& Occurrences) const
-{
-    int r = 0;
-    Occurrences.clear();
-    for (size_t i = 0; i < Text.size(); i++)
-    {
-        r = NextState(r, i, Text[i], Occurrences);
-    };
 };
 
 inline size_t get_size_in_bytes(const CTrieNode& t)

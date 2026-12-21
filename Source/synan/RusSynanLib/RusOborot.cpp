@@ -6,11 +6,6 @@
 #include "StdSynan.h"
 #include "RusOborot.h"
 
-COborDic* NewOborDicRussian(CSyntaxOpt* Opt)
-{
-    return new CRusOborDic(Opt);
-};
-
 static const int SubConjsCount = 21;
 static const std::string strSubConjs[SubConjsCount] = {
     "ЧТО",  "ЧТОБЫ", "ГДЕ",       "КОГДА", "ЕСЛИ", "ЗАЧЕМ",  "ОТЧЕГО", "ПОЧЕМУ",  "СКОЛЬКО", "НАСКОЛЬКО", "ЧЕМ",

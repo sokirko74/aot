@@ -431,11 +431,3 @@ bool CThesaurus::LoadSynItems(std::string FileName)
     return true;
 };
 
-void CThesaurus::SetDicts(MorphLanguageEnum MainLanguage, const CDictionary* OborDic, const CAgramtab* MainGramtab,
-                          const CAgramtab* EngGramtab)
-{
-    m_MainLanguage = MainLanguage;
-    m_pOborDictionary = OborDic;
-    m_pMainGramTab = MainGramtab;
-    m_pEngGramTab = EngGramtab;
-}

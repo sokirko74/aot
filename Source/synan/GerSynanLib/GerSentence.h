@@ -49,7 +49,6 @@ public:
     bool CanBeRelativeAntecedent(const CSynHomonym& H) const;
     bool RuleForPartzipialKonstruktion(int iClauseNum);
     bool RuleForEmptyClauses(int iClauseNum);
-    bool RuleForUmZuKonstruktion(int iClauseNum);
     bool RuleForModalVerb(int iClauseNum);
     bool RuleForInfinitive(int iClauseNum);
     bool RuleForDividedVerbForms(int iClauseNum);

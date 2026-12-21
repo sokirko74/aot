@@ -253,13 +253,6 @@ void CRelationsIterator::BuildSubjRel(const CMorphVariant& SynVar, int iClauseNo
     }
 }
 
-void CRelationsIterator::ResetAll()
-{
-    m_mapClauseNo2SynVar.clear();
-    m_vectorIRelations.clear();
-    m_vectorGroups.clear();
-};
-
 int CRelationsIterator::FindFirmGroup(const CGroup& group) const
 {
     for (int i = 0; i < m_vectorGroups.size(); i++)

@@ -275,20 +275,6 @@ void CRusSemStructure::ConvertFreeCoordConjToMNA(long ClauseNo)
 long RepeatConjCount = 2;
 const std::string RepeatConj[2] = {"ТО", "ЛИБО"};
 
-long CRusSemStructure::GetRepeatConj(long NodeNo)
-{
-    if (m_Nodes[NodeNo].m_Words.size() == 0)
-        return -1;
-    for (size_t i = 0; i < RepeatConjCount; i++)
-    {
-
-        std::string WordStr = m_Nodes[NodeNo].m_Words[0].GetWord();
-        if (WordStr == std::string(RepeatConj[i]))
-            return i;
-    };
-    return -1;
-};
-
 void CRusSemStructure::GetMNARelations(long NodeNo, std::vector<long>& Rels, bool UseUse) const
 {
     GetOutcomingRelations(NodeNo, Rels, UseUse);
@@ -326,31 +312,6 @@ long CRusSemStructure::GetFirstMNAMemberIfHas(long NodeNo) const
 
     return Nodes[0];
 };
-
-// предлог "c"
-bool CRusSemStructure::DealWithNodePrepS(long NodeNo)
-{
-    long nd = NodeNo;
-    if (m_Nodes[NodeNo].m_NodeType == MNA)
-        nd = GetFirstMNAMemberIfHas(NodeNo);
-
-    long PrepNo;
-    if (!CheckGroupBeginAndCase("с+Т", nd, PrepNo))
-        return false;
-    long SourceNodeNo = FindLeftClosestNode(nd);
-    if (SourceNodeNo == -1)
-        return false;
-    if (!IsInClause(SourceNodeNo, m_Nodes[nd].m_ClauseNo))
-        return false;
-    if (!HasRichPOS(SourceNodeNo, NOUN) && !HasPOS(SourceNodeNo, PRONOUN))
-        return false;
-    CValency V("TOGETHER", A_C, 0);
-    assert(PrepNo != -1);
-    AddRelation(CRusSemRelation(V, SourceNodeNo, NodeNo, ""));
-    m_Relations[m_Relations.size() - 1].m_SynReal.m_Preps.push_back(m_Nodes[NodeNo].m_SynReal.m_Preps[PrepNo]);
-    m_Nodes[SourceNodeNo].m_Vals.push_back(V);
-    return true;
-}
 
 // функция, которая дает ограничения на валентность для однородного ряда
 // именных групп.

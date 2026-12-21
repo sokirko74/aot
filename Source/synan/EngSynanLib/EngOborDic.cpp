@@ -2,11 +2,6 @@
 #include "EngOborDic.h"
 #pragma warning(disable : 4786)
 
-COborDic* NewOborDicEnglish(CSyntaxOpt* Opt)
-{
-    return new CEngOborDic(Opt);
-};
-
 static const size_t CoordConjTypesCount = 21;
 static const CCoordConjType CoordConjTypes[CoordConjTypesCount] = {
     {"AND", false},    {"OR", false},    {"AS", false},   {"BECAUSE", false}, {"BEFORE", false},

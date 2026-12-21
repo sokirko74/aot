@@ -222,19 +222,9 @@ public:
 
     size_t GetItemId(const CGrammarItem& I);
 
-    void AddToken(CTokenItem I);
-
-    size_t GetRulesCount() const;
-
     bool DeleteMetaSymbols();
 
-    bool HasOnlyTerminalOnTheRight(CWRI it) const;
-
     void Print() const;
-
-    size_t GetCountOfSymbolOnTheRight(CWRI it, size_t ItemNo) const;
-
-    std::string GetLeftPartStr(CWRI it) const;
 
     std::string GetRuleStr(CWRI it) const;
 
@@ -258,8 +248,6 @@ public:
     void ConvertToPrecompiled(const std::set<CWorkRule>& EncodedRules);
 
     void PrintPrecompiled() const;
-
-    void DeleteUnusedSymbols();
 
     void Build_FIRST_Set();
 

@@ -565,8 +565,6 @@ public:
 
     const long GetSemClausesCount() const;
 
-    void FindPossibleAntecedents();
-
     // межклаузные синтаксические отношения
     std::vector<CSynRelation> m_SynClauseRels;
 
@@ -667,8 +665,6 @@ public:
     // свободная локативная валентность
     void HeuristicsLocative(long ClauseNo);
 
-    void DeleteSynRelationsOfClause(long ClauseNo);
-
     //=====================   Основные примитивы
 
     //выдает по узлу  его подлежащее
@@ -711,12 +707,6 @@ public:
     bool IsPredicative(long NodeNo) const;
 
     bool IsCompAdj(long NodeNo) const;
-
-    bool IsPrep(long NodeNo) const;
-
-    bool IsAdjFull(long NodeNo) const;
-
-    bool IsSimpleNounGroupUnderPrep(long NodeNo) const;
 
     CRusSemNode CreatePronounByLemma(std::string Lemma);
 
@@ -848,8 +838,6 @@ public:
 
     // ===========     Локативные узлы
 
-    long GetLocInterp(std::string UnitStr, bool& NegativeForm) const;
-
     void BuildParataxNodes(long ClauseNo);
 
     void PrintAllLocNodes();
@@ -863,8 +851,6 @@ public:
     void PutLocRelations(long ClauseNo);
 
     // ===========  Операторы однородности MNA
-    // проверяет, что NodeNo - явл. повт. союзом
-    long GetRepeatConj(long NodeNo);
 
     // конвертирует соч. союзы, которые не являются пока MUA, в MUA и находит ближаший справа актант
     void ConvertFreeCoordConjToMNA(long ClauseNo);
@@ -889,9 +875,6 @@ public:
 
     // интерпретирует оператор однородности, построенныы синтаксиом
     void InterpretSimilarNounGroups(long ClauseNo);
-
-    // строит оператор однородности для предлога типа Иван с Марией
-    bool DealWithNodePrepS(long NodeNo);
 
     //"я не знаю человека добрее, чем Вася"
     void BuildOutcomingOf_CHEM_Obor(long ClauseNo);
@@ -932,9 +915,6 @@ public:
 
     // находит, узел, который может подчинять подч. союз "когда"
     long FindTimeHost(long NodeNo, long ClauseNo);
-
-    // проверяет SF по ТАймроссу
-    bool HasTimeSemFet(const CSemNode& W, std::string SemFet) const;
 
     // проверяет лекс. совп. DictLemma со словом W (с учетом Abbr)
     bool IsEqualTimeWord(std::string DictLemma, const CRusSemNode& N, long& AbbrFunctNo) const;
@@ -1272,8 +1252,6 @@ public:
     void UpdateBlockedRelations();
 
     void InitPassivePattern(size_t NodeNo, BYTE ValencyNo, CSemPattern& P);
-
-    bool IsPostSpecifAdjNode(long NodeNo) const;
 
     bool CheckCollocItemPosition(long SourceNodeNo, long TargetNodeNo, long Position);
 

@@ -113,7 +113,6 @@ public:
     const StringVector& GetSubConjs() const { return m_SimpleSubConj; };
     int FindSubConj(const std::string& word_upper) const;
 
-    int FindSimplePrep(std::string strPrep) const;
     std::vector<int> FindAllArticlesForSimplePrep(std::string strPrep) const;
 
     void WriteSimplePrep(std::string s, int OborotNo);

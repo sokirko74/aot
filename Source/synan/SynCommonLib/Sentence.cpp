@@ -1406,17 +1406,6 @@ bool CSentence::IsStrictLeftClauseBorder(CPeriod P) const
     return false;
 }
 
-int CSentence::FindAuxVerbByLemma(int MainWordNo, const std::string& Lemma) const
-{
-    for (size_t WordNo = 0; WordNo < m_Words.size(); WordNo++)
-        for (size_t i = 0; i < m_Words[WordNo].m_MainVerbs.size(); i++)
-            if (m_Words[WordNo].m_MainVerbs[i] == MainWordNo)
-                if (m_Words[WordNo].FindLemma(Lemma))
-                    return WordNo;
-
-    return -1;
-};
-
 int CSentence::FindFirstAuxVerb(int MainWordNo) const
 {
     for (size_t WordNo = 0; WordNo < m_Words.size(); WordNo++)

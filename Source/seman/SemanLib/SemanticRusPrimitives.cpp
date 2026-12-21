@@ -203,15 +203,6 @@ void CRusSemStructure::FreeWordNo(long WordNo)
         m_Clauses[i].FreeWordNo(WordNo);
 };
 
-bool CRusSemStructure::IsPostSpecifAdjNode(long NodeNo) const
-{
-    CRelSet R = GetIncomingRelations(NodeNo, false);
-    if (R.m_RelsCount != 1)
-        return false;
-    return (GetRelation(R.m_Rels[0])->m_Valency.m_RelationStr == "PROPERT") &&
-           (GetRelation(R.m_Rels[0])->m_SyntacticRelation == "уточн");
-};
-
 long CRusSemStructure::InsertNode(CRusSemNode& N)
 {
     if (N.IsAbstract())
@@ -684,28 +675,6 @@ bool CRusSemStructure::IsCompAdj(long NodeNo) const
 	Нам нужно считать сравнительные числительные  MUA, для того чтобы				фраза "Я хочу больше тебя" переводилась бы "I want more than you",
 				а  не "I want bigger than you"
 		*/
-};
-bool CRusSemStructure::IsPrep(long NodeNo) const
-{
-    return (m_Nodes[NodeNo].IsPrimitive() && m_Nodes[NodeNo].m_Words[0].HasPOS(PREP)) ||
-           (m_Nodes[NodeNo].GetType() == OborRoss);
-};
-
-bool CRusSemStructure::IsAdjFull(long NodeNo) const
-{
-    return HasRichPOS(NodeNo, ADJ_FULL);
-};
-
-bool CRusSemStructure::IsSimpleNounGroupUnderPrep(long NodeNo) const
-{
-    return (m_Nodes[NodeNo].IsPrimitive() &&
-            (m_Nodes[NodeNo].m_Words[0].HasPOS(NOUN) || m_Nodes[NodeNo].m_Words[0].HasPOS(PRONOUN) ||
-             m_Nodes[NodeNo].m_Words[0].m_ILE || (m_Nodes[NodeNo].m_Words[0].m_Lemma == "КОТОРЫЙ"))) ||
-           (m_Nodes[NodeNo].m_SynGroupTypeStr == NOUN_ADJ_STR) ||
-           (m_Nodes[NodeNo].m_SynGroupTypeStr == NOUN_NUMERAL_STR) ||
-           (m_Nodes[NodeNo].m_SynGroupTypeStr == NUMERAL_NOUN_STR) ||
-           (m_Nodes[NodeNo].m_SynGroupTypeStr == NUMERAL_ADVERB_STR) ||
-           (m_Nodes[NodeNo].m_SynGroupTypeStr == SELECTIVE_GR_STR);
 };
 
 CRusSemNode CRusSemStructure::CreateCopulNode(long ClauseNo)

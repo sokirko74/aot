@@ -333,7 +333,6 @@ void CRusSemStructure::UncycleVariant(size_t VarNo, std::vector<CTreeVariant>& V
 
 /*
 
-
 */
 
 bool CRusSemStructure::SplitVariantWithRepeats(size_t VarNo, std::vector<CTreeVariant>& Variants)
@@ -458,16 +457,6 @@ long AreEqual(const CTreeVariant& V1, const CTreeVariant& V2)
             break;
 
     return i == V1.GetRelsCount();
-};
-
-void TestEquality(const std::vector<CTreeVariant>& Variants)
-{
-    for (size_t VarNo = 0; VarNo < Variants.size(); VarNo++)
-        for (size_t VarNo1 = VarNo + 1; VarNo1 < Variants.size(); VarNo1++)
-            if (AreEqual(Variants[VarNo], Variants[VarNo1]))
-            {
-                LOGV << "error !!!";
-            };
 };
 
 void GetTreeVariants(const std::vector<CTreeVariant>& Parents, CTreeVariant& V, std::vector<CTreeVariant>& Variants,
@@ -958,35 +947,6 @@ struct CAntecedentHypot
 size_t CRusSemStructure::GetSynWordsCount() const
 {
     return m_piSent->m_Words.size();
-}
-
-void CRusSemStructure::FindPossibleAntecedents()
-{
-    size_t WordCount = GetSynWordsCount();
-
-    for (std::map<std::pair<int, CRusSemNode>, int>::iterator it = m_PriorNounNodes2Distance.begin();
-         it != m_PriorNounNodes2Distance.end(); it++)
-    {
-        it->second += WordCount;
-        printf("%i,%s -> %i\n", it->first.first, GetNodeStr((const CSemNode&)it->first.second).c_str(), it->second);
-    }
-
-    printf("===\n");
-    for (long NodeNo = 0; NodeNo < m_Nodes.size(); NodeNo++)
-        if (m_Nodes[NodeNo].IsWordContainer() && m_Nodes[NodeNo].IsPrimitive() && HasRichPOS(NodeNo, NOUN))
-        {
-            m_PriorNounNodes2Distance[std::pair<int, CRusSemNode>(m_SentenceCount, m_Nodes[NodeNo])] =
-                WordCount - m_Nodes[NodeNo].GetMaxWordNo();
-        }
-
-    printf("new m_PriorNounNodes2Distance ===\n");
-    for (std::map<std::pair<int, CRusSemNode>, int>::iterator it = m_PriorNounNodes2Distance.begin();
-         it != m_PriorNounNodes2Distance.end(); it++)
-    {
-        printf("%i,%s -> %i\n", it->first.first, GetNodeStr((const CSemNode&)it->first.second).c_str(), it->second);
-    }
-
-    m_SentenceCount++;
 }
 
 void CRusSemStructure::BuildAnaphoricRels()

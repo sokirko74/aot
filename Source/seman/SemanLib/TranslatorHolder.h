@@ -57,9 +57,6 @@ public:
     StringVector GetAspVerb(std::string Verb, bool IsPerfective);
     void ErrorMessage(std::string Mess);
     bool MakeSyntaxStr(const char* text, CMyTimeSpanHolder& GlobalSpan);
-    uint32_t GetFirstParadigmIdAndLemma(const MorphLanguageEnum langua, std::string WordForm,
-                                        part_of_speech_mask_t Poses, std::string& ResultLemma) const;
     uint32_t GetFirstParadigmId(const MorphLanguageEnum langua, std::string WordForm,
                                 part_of_speech_mask_t Poses) const;
-    std::string GetThesPath(int ThesId) const;
 };

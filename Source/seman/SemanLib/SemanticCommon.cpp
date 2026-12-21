@@ -469,45 +469,6 @@ std::string CSemanticStructure::OpenCollocInterpToStr(const COpenCollocInterp& I
     return S;
 };
 
-std::string CSemanticStructure::GetTxtGraph()
-{
-    std::string Res;
-    Res += "Nodes\n";
-    for (size_t i = 0; i < GetNodesSize(); i++)
-        if (GetNode(i).IsWordContainer())
-        {
-            ;
-            Res += Format("%i %-25s", i, GetNodeLemStr(i).c_str());
-            if (GetNode(i).GetType() == NoneRoss)
-            {
-                Res += " -1 NoneRoss";
-            }
-            else
-            {
-                std::string RossName = m_pData->GetRoss(GetNode(i).GetType())->GetDictName();
-                int MeanNum = -1;
-
-                if (GetNode(i).GetUnitNo() != ErrUnitNo)
-                    GetRoss(GetNode(i).GetType())->GetUnitMeanNum(GetNode(i).GetUnitNo());
-
-                Res += Format(" %i %s", MeanNum, RossName.c_str());
-            };
-            Res += '\n';
-        };
-
-    Res += "Relations\n";
-
-    for (size_t i = 0; i < GetRelationsSize(); i++)
-    {
-        std::string SynReal = SynRealToStr(GetRelation(i)->m_SynReal, "\n");
-        TrimRight(SynReal);
-        Res += Format("%-10s %-3i %-3i %s\n", GetRelation(i)->m_Valency.m_RelationStr.c_str(),
-                      GetRelation(i)->m_TargetNodeNo, GetRelation(i)->m_SourceNodeNo, SynReal.c_str());
-    };
-
-    return Res;
-};
-
 uint64_t CSemanticStructure::GetOneIndexedSemFet(const std::vector<std::string>& _SemFets, bool bInlcudeLowerHierarcy,
                                                  bool bInlcudeHigherHierarcy)
 {
@@ -799,38 +760,6 @@ bool CSemanticStructure::IsRusSubj(int iRel) const
             return true;
     }
     return false;
-}
-
-SEngEquiv CSemanticStructure::GetAL1Value(int UnitNo) const
-{
-    SEngEquiv res;
-    res.m_iMeanNum = 1;
-    if (UnitNo == ErrUnitNo)
-        return res;
-
-    std::vector<TCortege> corteges;
-    GetRossHolder(Ross)->GetFieldValues(std::string("SF"), UnitNo, corteges);
-
-    for (auto& c : corteges)
-    {
-        if (!c.is_null(0))
-        {
-            std::string str1 = GetRossHolder(Ross)->GetDomItemStrWrapper(c.GetItem(0));
-            if (str1 == "AL1")
-                if (!c.is_null(1))
-                {
-                    str1 = GetRossHolder(Ross)->GetDomItemStrWrapper(c.GetItem(1));
-                    res.m_StrEngWord = str1;
-                    if (!c.is_null(2))
-                    {
-                        std::string meanNum = GetRossHolder(Ross)->GetDomItemStrWrapper(c.GetItem(2));
-                        res.m_iMeanNum = meanNum[0] - '0';
-                    }
-                }
-        }
-    }
-
-    return res;
 }
 
 void CSemanticStructure::AssertValidGraph()

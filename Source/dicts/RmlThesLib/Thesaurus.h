@@ -138,8 +138,6 @@ public:
     uint32_t QueryTerminItem(const std::string& ItemStr, std::vector<int>& CurrentTerminItems) const;
     thesaurus_termin_set_t QueryLowerTermins(const std::string& conceptStr, MorphLanguageEnum lang) const;
     int FindAbbr(const std::string& str) const;
-    void SetDicts(MorphLanguageEnum MainLanguage, const CDictionary* OborDic, const CAgramtab* MainGramtab,
-                  const CAgramtab* EngGramtab);
     void SetDirectory(std::string directory);
     std::string GetConceptStrById(const thesaurus_concept_t& id) const;
     int GetTerminNoByTextEntryId(long TextEntryId) const;
