@@ -1425,5 +1425,124 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Написанная вчера книга лежит на столе.",
+        "comments": "// НСО из причастия и наречия",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "НАПИСАННАЯ",
+                            "lemma": "НАПИСАТЬ",
+                            "inner_morph": "ПРИЧАСТИЕ стр,пе,св,но,од,прш,жр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "ПРИЧАСТИЕ стр,пе,св,но,од,прш,жр,им,ед,",
+                    "interps": [
+                        " +  ROSS: писать 1(passive)"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВЧЕРА",
+                            "lemma": "ВЧЕРА",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  TimeRoss: вчера 1"
+                    ]
+                },
+                {
+                    "words": [],
+                    "index": 2,
+                    "morph": "",
+                    "interps": [],
+                    "node_str": "СЯ2"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КНИГА",
+                            "lemma": "КНИГА",
+                            "inner_morph": "С но,жр,им,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,жр,им,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЛЕЖИТ",
+                            "lemma": "ЛЕЖАТЬ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "Г дст,нп,нс,3л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: лежать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СТОЛЕ",
+                            "lemma": "СТОЛ",
+                            "inner_morph": "С но,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С но,мр,пр,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ],
+                    "preposition": "на"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "TIME",
+                    "source": "НАПИСАННАЯ",
+                    "target": "ВЧЕРА",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "SUB",
+                    "source": "ЛЕЖИТ",
+                    "target": "КНИГА",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "LOK",
+                    "source": "ЛЕЖИТ",
+                    "target": "СТОЛЕ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "КНИГА",
+                    "target": "НАПИСАННАЯ",
+                    "syntax_rel": "НСО"
+                },
+                {
+                    "name": "AGENT",
+                    "source": "НАПИСАННАЯ",
+                    "target": "СЯ2",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

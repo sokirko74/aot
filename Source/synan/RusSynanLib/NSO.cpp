@@ -76,6 +76,7 @@ bool CRusSentence::RuleForFragNounGroup(int iClauseNum)
                 ig_W1 = ig_W2 = 0;
                 ig_Grp1 = NULL;
                 ig_Grp2 = NULL;
+                bool bOnlyAdverbs = false;
                 for (k = WordNo + 1; k <= pClause1->m_iLastWord; k++)
                 {
                     const CSynWord& w2 = GetWords()[k];
@@ -93,6 +94,23 @@ bool CRusSentence::RuleForFragNounGroup(int iClauseNum)
                         continue;
 
                     const CGroup* Grp = pClause1->GetLastHost(k, j);
+                    // a participle with adverbs only: "написанная вчера книга", "построенный совсем недавно дом"
+                    if (iPartPartic != -1 && (ig_W1 == 0 || bOnlyAdverbs))
+                    {
+                        if (Grp == NULL && w2.m_Homonyms[V.m_SynUnits[UnitNo].m_iHomonymNum].HasPos(ADV))
+                        {
+                            ig_W1 = k;
+                            bOnlyAdverbs = true;
+                            continue;
+                        }
+                        if (Grp != NULL && Grp->m_GroupType == ADV_ADV) // "построенный совсем недавно дом"
+                        {
+                            ig_W1 = k = Grp->m_iLastWord;
+                            bOnlyAdverbs = true;
+                            continue;
+                        }
+                    }
+                    bOnlyAdverbs = false;
                     if (w2.CanBeSynNoun() && Grp == NULL)
                     {
                         if (ig_W1 == 0)
