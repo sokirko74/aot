@@ -84,7 +84,21 @@ def node_token_set(nd, syn_words, m):
 def convert_mua(r, node_tokens):
     # a coordination node of seman ("MUA: И" -> its members) to UD: the first member is the head of the other members
     # and takes the relations of the coordination node
-    rels = [(x["source_node"], x["target_node"]) for x in r["relations"] + r.get("lex_functs", [])]
+    rels = [(x["source_node"], x["target_node"]) for x in r["relations"] + r.get("lex_functs", [])
+            if x["name"] != "THESAME"]
+    # a relative pronoun of seman refers to its antecedent ("THESAME КОТОРАЯ -> КОМПАНИИ"); in UD the antecedent is
+    # the head of the relative clause (acl:relcl КОМПАНИИ -> ПРИОБРЕЛА): the top of the tree of the pronoun
+    parent = {}
+    for x in r["relations"]:
+        if x["name"] != "THESAME":
+            parent.setdefault(x["target_node"], x["source_node"])
+    for x in r["relations"]:
+        if x["name"] == "THESAME":
+            top, seen = x["source_node"], set()
+            while top in parent and top not in seen and parent[top] != x["target_node"]:
+                seen.add(top)
+                top = parent[top]
+            rels.append((x["target_node"], top))
     # a copula node of seman ("СТАЛ -> Copul10 -> ВИЗИТ, ВЕХОЙ") is the copula verb, as in UD
     for x in r["relations"]:
         if x["target"].startswith("Copul") and not node_tokens[x["target_node"]]:
