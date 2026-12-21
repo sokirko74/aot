@@ -2596,5 +2596,348 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Рынок сформирован ввозимой из других стран вычислительной техникой.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "РЫНОК",
+                            "lemma": "РЫНОК",
+                            "inner_morph": "С но,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,мр,им,ед,",
+                    "interps": [
+                        " +  RML_THES_FIN: 177665 1",
+                        " -  RML_THES_LOC: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СФОРМИРОВАН",
+                            "lemma": "СФОРМИРОВАТЬ",
+                            "inner_morph": "КР_ПРИЧАСТИЕ стр,пе,св,но,од,нст,мр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "КР_ПРИЧАСТИЕ стр,пе,св,но,од,прш,нст,мр,ед,",
+                    "interps": [
+                        " +  ROSS: формировать 1(passive)"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВЫЧИСЛИТЕЛЬНОЙ",
+                            "lemma": "ВЫЧИСЛИТЕЛЬНЫЙ",
+                            "inner_morph": "П но,од,жр,тв,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "П но,жр,тв,ед,",
+                    "interps": [
+                        " + CompThes: 173966 (ItemNo=1)",
+                        " +  ROSS: вычислительный 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ТЕХНИКОЙ",
+                            "lemma": "ТЕХНИКА",
+                            "inner_morph": "С но,жр,тв,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,жр,тв,ед,",
+                    "interps": [
+                        " + CompThes: 173966 (ItemNo=2)",
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВВОЗИМОЙ",
+                            "lemma": "ВВОЗИТЬ",
+                            "inner_morph": "ПРИЧАСТИЕ стр,пе,нс,но,од,нст,жр,тв,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "ПРИЧАСТИЕ стр,пе,нс,но,од,нст,жр,тв,ед,",
+                    "interps": [
+                        " +  ROSS: ввозить 1(passive)"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДРУГИХ",
+                            "lemma": "ДРУГОЙ",
+                            "inner_morph": "МС-П но,од,рд,мн,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "МС-П но,рд,мн,",
+                    "interps": [
+                        " +  ROSS: другой 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СТРАН",
+                            "lemma": "СТРАНА",
+                            "inner_morph": "С но,жр,рд,мн,"
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "С но,жр,рд,мн,",
+                    "interps": [
+                        " +  RML_THES_LOC: @ModelId3 1"
+                    ],
+                    "preposition": "из"
+                },
+                {
+                    "words": [],
+                    "index": 7,
+                    "morph": "",
+                    "interps": [],
+                    "node_str": "СЯ7"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "OBJ",
+                    "source": "СФОРМИРОВАН",
+                    "target": "РЫНОК",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "SUB",
+                    "source": "СФОРМИРОВАН",
+                    "target": "ТЕХНИКОЙ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ТЕХНИКОЙ",
+                    "target": "ВЫЧИСЛИТЕЛЬНОЙ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "SRC-PNT",
+                    "source": "ВВОЗИМОЙ",
+                    "target": "СТРАН",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "СТРАН",
+                    "target": "ДРУГИХ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ТЕХНИКОЙ",
+                    "target": "ВВОЗИМОЙ",
+                    "syntax_rel": "НСО"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ВВОЗИМОЙ",
+                    "target": "СЯ7",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Вновь переизбранный в 2003 году президент страны провозгласил цель.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ВНОВЬ",
+                            "lemma": "ВНОВЬ",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: вновь 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПЕРЕИЗБРАННЫЙ",
+                            "lemma": "ПЕРЕИЗБРАТЬ",
+                            "inner_morph": "ПРИЧАСТИЕ стр,пе,св,но,од,прш,мр,вн,им,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "ПРИЧАСТИЕ стр,пе,св,но,од,прш,мр,вн,им,ед,",
+                    "interps": [
+                        " +  ROSS: +ПЕР_ГЛАГ 1(passive)"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "2003",
+                            "lemma": "2003",
+                            "inner_morph": "ЧИСЛ-П но,од,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "ЧИСЛ-П но,од,мр,пр,ед,",
+                    "interps": [
+                        " + TimeRoss: 1999_год1 (ItemNo=2)"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ГОДУ",
+                            "lemma": "ГОД",
+                            "inner_morph": "С 2,но,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С 2,но,мр,пр,ед,",
+                    "interps": [
+                        " + TimeRoss: 1999_год1 (ItemNo=3) (m_PrepNoInArticle=6)",
+                        " +  TimeRoss: год 1"
+                    ],
+                    "preposition": "в"
+                },
+                {
+                    "words": [],
+                    "index": 4,
+                    "morph": "",
+                    "interps": [],
+                    "node_str": "СЯ4"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРЕЗИДЕНТ",
+                            "lemma": "ПРЕЗИДЕНТ",
+                            "inner_morph": "С од,мр,им,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С од,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: президент 1",
+                        " -  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СТРАНЫ",
+                            "lemma": "СТРАНА",
+                            "inner_morph": "С но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "С но,жр,рд,ед,",
+                    "interps": [
+                        " +  RML_THES_LOC: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРОВОЗГЛАСИЛ",
+                            "lemma": "ПРОВОЗГЛАСИТЬ",
+                            "inner_morph": "Г дст,пе,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 7,
+                    "morph": "Г дст,пе,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: провозглашать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЦЕЛЬ",
+                            "lemma": "ЦЕЛЬ",
+                            "inner_morph": "С но,жр,вн,ед,"
+                        }
+                    ],
+                    "index": 8,
+                    "morph": "С но,жр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: цель 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "TIME",
+                    "source": "ПЕРЕИЗБРАННЫЙ",
+                    "target": "ВНОВЬ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "TIME",
+                    "source": "ПЕРЕИЗБРАННЫЙ",
+                    "target": "ГОДУ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ГОДУ",
+                    "target": "2003",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "BELNG",
+                    "source": "СТРАНЫ",
+                    "target": "ПРЕЗИДЕНТ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ПРОВОЗГЛАСИЛ",
+                    "target": "ПРЕЗИДЕНТ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ПРОВОЗГЛАСИЛ",
+                    "target": "ЦЕЛЬ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ПРЕЗИДЕНТ",
+                    "target": "ПЕРЕИЗБРАННЫЙ",
+                    "syntax_rel": "НСО"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ПЕРЕИЗБРАННЫЙ",
+                    "target": "СЯ4",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

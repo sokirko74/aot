@@ -403,7 +403,8 @@ bool CRusSemStructure::TryClauseNSO(long ClauseRuleNo, long ClauseNo1, long Clau
     for (; NodeNo < m_Clauses[ClauseNo1].m_EndNodeNo; NodeNo++)
         if (!m_Nodes[NodeNo].IsAbstract())
             if (m_Nodes[Nodes2[0]].GetMinWordNo() < m_Nodes[NodeNo].GetMinWordNo())
-                if (FullGleiche(NodeNo, Nodes2[0]))
+                // an adjective of the noun agrees too ("ввозимой из других стран вычислительной техникой")
+                if (!HasRichPOS(NodeNo, ADJ_FULL) && !HasRichPOS(NodeNo, PARTICIPLE) && FullGleiche(NodeNo, Nodes2[0]))
                     break;
     if (NodeNo == m_Clauses[ClauseNo1].m_EndNodeNo)
         return false;

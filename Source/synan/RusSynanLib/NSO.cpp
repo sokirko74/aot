@@ -51,8 +51,15 @@ bool CRusSentence::RuleForFragNounGroup(int iClauseNum)
         if (MainStartingAdj.GetHomonymsCount() > 1 && !bOnlyAdjOrPartic)
             continue;
 
-        if (pClause1->GetMaxLastHost(WordNo))
-            continue;
+        // the participle may head a group of adverbs before it ("вновь переизбранный в 2003 году президент"), then the
+        // clause starts with the group
+        int StartWordNo = WordNo;
+        if (const CGroup* Host = pClause1->GetMaxLastHost(WordNo))
+        {
+            if (Host->m_MainWordNo != WordNo || Host->m_iLastWord != WordNo)
+                continue;
+            StartWordNo = Host->m_iFirstWord;
+        }
 
         int iPartAdj, iPartPartic;
         iPartAdj = MainStartingAdj.GetHomonymByPOS(ADJ_FULL);
@@ -191,7 +198,7 @@ bool CRusSentence::RuleForFragNounGroup(int iClauseNum)
                                 MainStartingAdj.m_Homonyms[AdjPartNo].GetGramCodes().c_str()))
                         {
                             SClauseType ClType(UNDETACHED_ADJ_PATIC, WordNo, 0);
-                            if (CreateEnclosedNotStrongClause(iClauseNum, WordNo, ig_W1, ClType))
+                            if (CreateEnclosedNotStrongClause(iClauseNum, StartWordNo, ig_W1, ClType))
                                 return true;
                         }
                     };
