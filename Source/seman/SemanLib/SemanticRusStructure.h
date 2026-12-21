@@ -1277,6 +1277,7 @@ public:
 
     // проверяет, что между узлами стоит один только знак препинания "ch", и ничего больше
     bool HaveOnlyPunctBetween(size_t NodeNo1, size_t NodeNo2, int punct_char) const;
+    bool IsInBrackets(size_t NodeNo) const;
 
     // иницилизирует CSemRelation::m_LeapsCount для всех отношений клаузы
     void BuildRelationLeapsCount(long ClauseNo);

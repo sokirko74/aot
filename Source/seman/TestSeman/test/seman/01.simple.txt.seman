@@ -2471,5 +2471,130 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Заводом владеет компания \"Русский алюминий\" (РУСАЛ).",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ЗАВОДОМ",
+                            "lemma": "ЗАВОД",
+                            "inner_morph": "С но,мр,тв,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,мр,тв,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВЛАДЕЕТ",
+                            "lemma": "ВЛАДЕТЬ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,нс,3л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: владеть 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КОМПАНИЯ",
+                            "lemma": "КОМПАНИЯ",
+                            "inner_morph": "С но,жр,им,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,жр,им,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РУССКИЙ",
+                            "lemma": "РУССКИЙ",
+                            "inner_morph": "П но,од,мр,им,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "П но,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: русский 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "АЛЮМИНИЙ",
+                            "lemma": "АЛЮМИНИЙ",
+                            "inner_morph": "С но,мр,им,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РУСАЛ",
+                            "lemma": "РУСАЛ",
+                            "inner_morph": "С но,ср,жр,мр,пр,тв,вн,дт,рд,им,ед,мн,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С но,ср,жр,мр,пр,тв,вн,дт,рд,им,ед,мн,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "F-ACT",
+                    "source": "ВЛАДЕЕТ",
+                    "target": "КОМПАНИЯ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "S-ACT",
+                    "source": "ВЛАДЕЕТ",
+                    "target": "ЗАВОДОМ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "IDENT",
+                    "source": "КОМПАНИЯ",
+                    "target": "АЛЮМИНИЙ",
+                    "syntax_rel": "прим_опр"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "АЛЮМИНИЙ",
+                    "target": "РУССКИЙ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "IDENT",
+                    "source": "АЛЮМИНИЙ",
+                    "target": "РУСАЛ",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

@@ -637,6 +637,11 @@ bool CRusSemStructure::CheckPatternGramFetLine(CSemPattern& P, CSynRealization& 
         HasRichPOS(NodeNo, PRONOUN) && (SynFet == P.m_pRossDoc->GenitivNo))
         return false;
 
+    // a noun in brackets is another name of the noun before it ("компания "Русский алюминий" (РУСАЛ)"), not its
+    // genitive dependent
+    if (SynFet == P.m_pRossDoc->GenitivNo && IsInBrackets(NodeNo))
+        return false;
+
     // существительное не может управлять  стоящим от него слева существительным
     // Если отноешение не является реверсивным, тогда это же касается
     // прилагательных или местоимений, а реверсивные отношения были выше.
@@ -862,6 +867,20 @@ bool CRusSemStructure::CheckPatternGramFetLine(CSemPattern& P, CSynRealization& 
 
     return false;
 };
+
+// the node is enclosed in brackets: "(" after the closest word before the node, ")" after the node
+bool CRusSemStructure::IsInBrackets(size_t NodeNo) const
+{
+    const CRusSemNode& N = m_Nodes[NodeNo];
+    if (!N.IsWordContainer() || !N.HasPostPunct(')'))
+        return false;
+    const CRusSemNode* Prev = nullptr;
+    for (const auto& M : m_Nodes)
+        if (M.IsWordContainer() && M.GetMaxWordNo() < N.GetMinWordNo() &&
+            (!Prev || M.GetMaxWordNo() > Prev->GetMaxWordNo()))
+            Prev = &M;
+    return Prev && Prev->HasPostPunct('(');
+}
 
 bool CRusSemStructure::HaveOnlyPunctBetween(size_t NodeNo1, size_t NodeNo2, int punct_char) const
 {

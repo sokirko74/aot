@@ -542,6 +542,15 @@ void CRusSemStructure::ProcessEveryIdents(long ClauseNo)
         {
             AddRelation(CRusSemRelation(CValency("IDENT", A_C), NodeNo - 1, NodeNo, ""));
         };
+
+    // a noun in brackets is another name of the closest noun before it: "информационных технологий (ИТ)"
+    for (long NodeNo = m_Clauses[ClauseNo].m_BeginNodeNo + 1; NodeNo < m_Clauses[ClauseNo].m_EndNodeNo; NodeNo++)
+        if (HasRichPOS(NodeNo, NOUN) && IsInBrackets(NodeNo))
+        {
+            long Prev = FindLeftClosestNode(NodeNo);
+            if (Prev != -1 && HasRichPOS(Prev, NOUN))
+                AddRelation(CRusSemRelation(CValency("IDENT", A_C), Prev, NodeNo, ""));
+        };
 }
 
 void CRusSemStructure::BuildIZCHORelation(long ClauseNo)
