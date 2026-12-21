@@ -115,6 +115,14 @@ bool CRusSentence::RuleForFragNounGroup(int iClauseNum)
                     {
                         if (ig_W1 == 0)
                         {
+                            // the first noun agrees with the adjective, the adjective modifies it ("развитие
+                            // естественнонаучной мысли Армении" is not "Армении, естественнонаучной мысли")
+                            int AdjNo = (iPartAdj != -1) ? iPartAdj : iPartPartic;
+                            const CSynHomonym& N = w2.m_Homonyms[V.m_SynUnits[UnitNo].m_iHomonymNum];
+                            if (GetRusGramTab()->GleicheGenderNumberCase(N.m_CommonGramCode.c_str(),
+                                                                         N.GetGramCodes().c_str(),
+                                                                         MainStartingAdj.m_Homonyms[AdjNo].GetGramCodes().c_str()))
+                                break;
                             ig_W1 = k;
                             continue;
                         }

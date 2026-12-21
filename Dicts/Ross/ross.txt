@@ -1010,6 +1010,25 @@ LF      =  A0 : азимутальный
            Func2 : равняться
 ENG     =  azimuth 1
 ============
+TITLE        = академия
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 21/12/26 12:0:0
+EXM     =  академия наук РА
+           Российская академия наук
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  ORG
+VAL     =  SPHERE , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : Р
+SF1     = 1  SITUAT
+          2  EMPL
+GF2     = 1  к_доп : Р
+SF2     = 1  LOK
+          2  ORG
+ENG     =  academy
+============
 TITLE        = акватория
 SENSE       = 1
 TIME_CREATE       = 18/1/1 13:49:46
@@ -24782,6 +24801,25 @@ ENG     =  general
            officer
            commander
 ============
+TITLE        = комитет
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 21/12/26 12:0:0
+EXM     =  комитет по науке правительства Армении
+           комитет Государственной думы
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  ORG
+VAL     =  SPHERE , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : по+Д
+SF1     = 1  SITUAT
+          2  EMPL
+GF2     = 1  к_доп : Р
+SF2     = 1  LOK
+          2  ORG
+ENG     =  committee
+============
 TITLE        = коммерциализация
 SENSE       = 1
 REDACT       = boris
@@ -29402,6 +29440,25 @@ SF2     = 1  QUANTIT
 LF      =  Func2 : составлять
            Func2 : равняться
 ENG     =  minimum 1
+============
+TITLE        = министерство
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 21/12/26 12:0:0
+EXM     =  министерство транспорта и связи РА
+           министерство обороны России
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  ORG
+VAL     =  SPHERE , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : Р
+SF1     = 1  SITUAT
+          2  EMPL
+GF2     = 1  к_доп : Р
+SF2     = 1  LOK
+          2  ORG
+ENG     =  ministry
 ============
 TITLE        = министр
 SENSE       = 1
@@ -44447,6 +44504,20 @@ GF2     = 1  к_доп : Р
 SF2     = 1  MEDINF
 ENG     =  initialling 1
 ============
+TITLE        = парламент
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 21/12/26 12:0:0
+EXM     =  парламент Армении
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  ORG
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+SF1     = 1  LOK
+          2  ORG
+ENG     =  parliament
+============
 TITLE        = партнер
 SENSE       = 1
 REDACT       = boris
@@ -52479,6 +52550,21 @@ SYN     =  должный
            верный
 ENC     =  Anti ( ложный )
 ============
+TITLE        = правительство
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 21/12/26 12:0:0
+EXM     =  правительство Армении
+           требования правительства страны
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  ORG
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+SF1     = 1  LOK
+          2  ORG
+ENG     =  government
+============
 TITLE        = править
 SENSE       = 1
 AUTHOR       = user
@@ -53807,6 +53893,22 @@ VAL     =  CONTEN , A1 , C
 GF1     = 1  подл : инф
 SF1     = 1  SITUAT
 ENG     =  premature 1
+============
+TITLE        = президент
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 21/12/26 12:0:0
+EXM     =  президент Армении
+           президент компании
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+GENUS   =  М/Ж
+SF      = 1  PROF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+SF1     = 1  LOK
+          2  ORG
+ENG     =  president
 ============
 TITLE        = преимущественный
 SENSE       = 1

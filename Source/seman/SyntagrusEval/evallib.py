@@ -163,6 +163,132 @@ def merge_dates(r, node_tokens):
                 all(w["word"].isdigit() for w in nodes[b]["words"]) and nodes[b]["words"]:
             node_tokens[a] |= node_tokens[b]
 
+# the prepositional oborots of AOT that are free phrases in SynTagRus ("в середине века": века <- середине, not fixed
+# as "в течение"), with the number of the head word of the oborot; taken from the train part of SynTagRus (at least
+# 80% of the uses are free with this head)
+FREE_OBOROTS = {
+    "без учета": 1,
+    "в адрес": 1,
+    "в деле": 1,
+    "в зависимости от": 1,
+    "в защиту": 1,
+    "в знак": 1,
+    "в интересах": 1,
+    "в лице": 1,
+    "в момент": 1,
+    "в направлении": 1,
+    "в начале": 1,
+    "в области": 1,
+    "в ожидании": 1,
+    "в ответ на": 1,
+    "в отсутствие": 1,
+    "в плане": 1,
+    "в поддержку": 1,
+    "в пользу": 1,
+    "в преддверии": 1,
+    "в пределах": 1,
+    "в присутствии": 1,
+    "в продолжение": 1,
+    "в противовес": 1,
+    "в процессе": 1,
+    "в размере": 1,
+    "в рамках": 1,
+    "в свете": 1,
+    "в середине": 1,
+    "в случае": 1,
+    "в сопровождении": 1,
+    "в состоянии": 1,
+    "в сочетании с": 1,
+    "в сравнении с": 1,
+    "в сфере": 1,
+    "в ущерб": 1,
+    "в форме": 1,
+    "в целях": 1,
+    "в части": 1,
+    "в честь": 1,
+    "в числе": 1,
+    "вместе с": 0,
+    "вне зависимости от": 1,
+    "вниз по": 0,
+    "во имя": 1,
+    "вслед за": 0,
+    "за пределами": 1,
+    "задолго до": 0,
+    "из числа": 1,
+    "исходя из": 0,
+    "к концу": 1,
+    "как следствие": 1,
+    "на базе": 1,
+    "на грани": 1,
+    "на краю": 1,
+    "на основании": 1,
+    "на основе": 1,
+    "на протяжении": 1,
+    "на стороне": 1,
+    "на тему": 1,
+    "начиная с": 0,
+    "не считая": 1,
+    "независимо от": 0,
+    "незадолго до": 0,
+    "одновременно с": 0,
+    "от имени": 1,
+    "отдельно от": 0,
+    "по адресу": 1,
+    "по вопросам": 1,
+    "по вопросу": 1,
+    "по истечении": 1,
+    "по причине": 1,
+    "по просьбе": 1,
+    "по прошествии": 1,
+    "по пути": 1,
+    "по части": 1,
+    "под видом": 1,
+    "при виде": 1,
+    "при наличии": 1,
+    "при отсутствии": 1,
+    "при поддержке": 1,
+    "при участии": 1,
+    "применительно к": 0,
+    "рядом с": 0,
+    "с использованием": 1,
+    "с позиции": 1,
+    "с применением": 1,
+    "с точки зрения": 1,
+    "с участием": 1,
+    "с учетом": 1,
+    "с целью": 1,
+    "со скоростью": 1,
+    "совместно с": 0,
+    "сроком на": 0,
+}
+
+def convert_free_oborots(r, rels, m):
+    # seman makes "в середине" the preposition of the next node (TIME ПАЛО -> ВЕКА); in UD the head word of the oborot
+    # takes the relation of the host and heads the node
+    syn = [w.lower().replace("ё", "е") for w in r["syn_words"]]
+    covered = {w["syn_word_no"] for nd in r["nodes"] for w in nd["words"]}
+    first = {}
+    for nd in r["nodes"]:
+        if "preposition" in nd:
+            no = min(w["syn_word_no"] for w in nd["words"])
+            first[no] = nd
+    out = list(rels)
+    for i in range(len(syn)):
+        for ob, h in FREE_OBOROTS.items():
+            w = ob.split()
+            if syn[i:i + len(w)] != w or i + h in covered or i + h not in m:
+                continue
+            x = next((first[k] for k in range(i + len(w), min(i + len(w) + 6, len(syn))) if k in first), None)
+            if x is None:
+                continue
+            tx = {m[k] for k in [x_w["syn_word_no"] for x_w in x["words"]] if k in m}
+            if not tx:
+                continue
+            c = {m[i + h]}
+            out = [(hs, c) if ds == tx and not (hs & c) else (hs, ds) for hs, ds in out]
+            out.append((c, tx))
+    return out
+
 def add_numeral_words(r, node_tokens, m):
     # a numeral of several words is one node of seman with the number of its last syntax word ("десять тысяч" is
     # "10000" at "тысяч", "830 тысяч" is "830000"); the free syntax words just before it belong to this node
@@ -194,6 +320,7 @@ def seman_pairs(sem, golds):
         add_numeral_words(r, node_tokens, m)
         merge_dates(r, node_tokens)
         rels = convert_mua(r, node_tokens)
+        rels = convert_free_oborots(r, rels, m)
         out.append((rels, [t for t in node_tokens if len(t) > 1]))
     return out, errors
 

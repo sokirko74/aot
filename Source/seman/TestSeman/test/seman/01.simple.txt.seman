@@ -896,7 +896,8 @@
                     "index": 3,
                     "morph": "С но,ср,им,ед,",
                     "interps": [
-                        " +  RML_THES_OMNI: @ModelId3 1"
+                        " +  ROSS: правительство 1",
+                        " -  RML_THES_OMNI: @ModelId3 1"
                     ]
                 },
                 {
@@ -1648,6 +1649,185 @@
                     "source": "ГОДУ",
                     "target": "1926",
                     "syntax_rel": "ПРИЛ_СУЩ"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Вместе с тем, развитие естественнонаучной мысли Армении восходит к древнейшим периодам.",
+        "comments": "// не НСО: прилагательное согласовано с первым существительным после него",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ВМЕСТЕ",
+                            "lemma": "ВМЕСТЕ",
+                            "inner_morph": "ВВОДН "
+                        },
+                        {
+                            "word": "С",
+                            "lemma": "С",
+                            "inner_morph": ""
+                        },
+                        {
+                            "word": "ТЕМ",
+                            "lemma": "ТОТ",
+                            "inner_morph": ""
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "ВВОДН ",
+                    "interps": [
+                        " +  RusOborots: вместе_с_тем 1"
+                    ],
+                    "node_str": "ВМЕСТЕ С ТЕМ"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РАЗВИТИЕ",
+                            "lemma": "РАЗВИТИЕ",
+                            "inner_morph": "С но,ср,им,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,ср,им,ед,",
+                    "interps": [
+                        " -  ROSS: развитие 1",
+                        " -  ROSS: развитие 2",
+                        " +  ROSS: развитие 3"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЕСТЕСТВЕННОНАУЧНОЙ",
+                            "lemma": "ЕСТЕСТВЕННОНАУЧНЫЙ",
+                            "inner_morph": "П но,од,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "П но,жр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: +ПРИЛ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "МЫСЛИ",
+                            "lemma": "МЫСЛЬ",
+                            "inner_morph": "С но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,жр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: мысль 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "АРМЕНИИ",
+                            "lemma": "АРМЕНИЯ",
+                            "inner_morph": "С дфст,лок,но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С дфст,лок,но,жр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВОСХОДИТ",
+                            "lemma": "ВОСХОДИТЬ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "Г дст,нп,нс,3л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: +НП_ГЛАГ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДРЕВНЕЙШИМ",
+                            "lemma": "ДРЕВНИЙ",
+                            "inner_morph": "П прев,кач,но,од,дт,мн,"
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "П прев,кач,но,дт,мн,",
+                    "interps": [
+                        " +  ROSS: +ПРИЛ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПЕРИОДАМ",
+                            "lemma": "ПЕРИОД",
+                            "inner_morph": "С но,мр,дт,мн,"
+                        }
+                    ],
+                    "index": 7,
+                    "morph": "С но,мр,дт,мн,",
+                    "interps": [
+                        " +  ROSS: период 1"
+                    ],
+                    "preposition": "к"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "PROPERT",
+                    "source": "МЫСЛИ",
+                    "target": "ЕСТЕСТВЕННОНАУЧНОЙ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "BELNG",
+                    "source": "АРМЕНИИ",
+                    "target": "МЫСЛИ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ПЕРИОДАМ",
+                    "target": "ДРЕВНЕЙШИМ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "TRG-PNT",
+                    "source": "ВОСХОДИТ",
+                    "target": "ПЕРИОДАМ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "РАЗВИТИЕ",
+                    "target": "МЫСЛИ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ВОСХОДИТ",
+                    "target": "РАЗВИТИЕ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "МСДЛ",
+                    "source": "ВОСХОДИТ",
+                    "target": "ВМЕСТЕ С ТЕМ",
+                    "syntax_rel": "ВВОДН"
                 }
             ],
             "aux_relations": []

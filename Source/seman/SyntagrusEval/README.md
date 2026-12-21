@@ -18,7 +18,10 @@ undirected, because the direction of a semantic relation is often not syntactic.
 converted to UD: a coordination node (MUA) -> the first member heads the others; a copula node (Copul) -> the copula
 verb; an analytical form ("БЫЛИ-НАМЕЧЕНЫ") covers both words; the lexical functions (Oper1 РОЛЬ -> ИГРАЮТ) count
 as relations. The relation names are not compared. A token of a system for several gold tokens ("ИТ-предприятий" for
-"ИТ", "-", "предприятий") covers all of them, for both systems.
+"ИТ", "-", "предприятий") covers all of them, for both systems. A prepositional oborot of AOT that is a free phrase
+in SynTagRus ("в середине века": TIME ПАЛО -> ВЕКА with the preposition "в середине") is converted to UD: the head word
+of the oborot ("середине") takes the relation of the host and heads the node; the closed list `FREE_OBOROTS` (92
+oborots) is taken from the train part of SynTagRus (free in at least 80% of the uses).
 
 ## The deadline
 
