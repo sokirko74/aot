@@ -42,7 +42,13 @@ bool CRusSentence::RuleForFragNounGroup(int iClauseNum)
         };
 
         const CSynWord& MainStartingAdj = GetWords()[WordNo];
-        if (MainStartingAdj.GetHomonymsCount() > 1)
+        // several homonyms are allowed if all of them are adjectives or participles ("проживающая" of the two verbs
+        // ПРОЖИВАТЬ, нп and пе)
+        bool bOnlyAdjOrPartic = true;
+        for (const auto& h : MainStartingAdj.m_Homonyms)
+            if (h.m_iPoses & ~(part_of_speech_mask_t)((1 << ADJ_FULL) | (1 << PARTICIPLE)))
+                bOnlyAdjOrPartic = false;
+        if (MainStartingAdj.GetHomonymsCount() > 1 && !bOnlyAdjOrPartic)
             continue;
 
         if (pClause1->GetMaxLastHost(WordNo))

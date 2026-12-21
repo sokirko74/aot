@@ -2203,6 +2203,8 @@ CRusSemStructure::CRusSemStructure()
 
     //"приостановить разорительную для меня реформу"
     m_ClauseRules.push_back(CSemanClauseRule(&CRusSemStructure::TryClauseNSO, LeftToRight, "НСО"));
+    // "Проживающая в США диаспора помогает": the НСО clause is the first one, its host is to the right
+    m_ClauseRules.push_back(CSemanClauseRule(&CRusSemStructure::TryClauseNSO, RightToLeft, "НСО(справа налево)"));
 
     // он ушел, наверно
     m_ClauseRules.push_back(
