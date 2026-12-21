@@ -513,5 +513,124 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Работают около 15 фирм, занимающихся сборкой.",
+        "comments": "// ЧИСЛ_СУЩ \"15 фирм\" не теряет связь, когда ПГ перестраивается под ПРИЧ_СУЩ",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "РАБОТАЮТ",
+                            "lemma": "РАБОТАТЬ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,мн,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "Г дст,нп,нс,3л,нст,мн,",
+                    "interps": [
+                        " +  ROSS: работать 1",
+                        " -  ROSS: работать 2",
+                        " -  ROSS: работать 3"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "15",
+                            "lemma": "15",
+                            "inner_morph": "ЧИСЛ рд,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "ЧИСЛ рд,",
+                    "interps": []
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ФИРМ",
+                            "lemma": "ФИРМА",
+                            "inner_morph": "С но,жр,рд,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,жр,рд,мн,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ],
+                    "preposition": "около"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЗАНИМАЮЩИХСЯ",
+                            "lemma": "ЗАНИМАТЬСЯ",
+                            "inner_morph": "ПРИЧАСТИЕ дст,нп,нс,но,од,нст,пр,вн,рд,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "ПРИЧАСТИЕ дст,нп,нс,но,од,нст,пр,вн,рд,мн,",
+                    "interps": [
+                        " +  ROSS: заниматься 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СБОРКОЙ",
+                            "lemma": "СБОРКА",
+                            "inner_morph": "С но,жр,тв,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,жр,тв,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "QUANTIT",
+                    "source": "ФИРМ",
+                    "target": "15",
+                    "syntax_rel": "ЧИСЛ_СУЩ"
+                },
+                {
+                    "name": "ACT",
+                    "source": "РАБОТАЮТ",
+                    "target": "ФИРМ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ЗАНИМАЮЩИХСЯ",
+                    "target": "СБОРКОЙ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ФИРМ",
+                    "target": "ЗАНИМАЮЩИХСЯ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "SUB",
+                    "source": "ЗАНИМАЮЩИХСЯ",
+                    "target": "ФИРМ",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": [
+                {
+                    "name": "SUB",
+                    "source": "ЗАНИМАЮЩИХСЯ",
+                    "target": "ФИРМ",
+                    "syntax_rel": ""
+                }
+            ]
+        }
     }
 ]

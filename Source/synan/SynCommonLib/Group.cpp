@@ -195,11 +195,21 @@ int CGroupsVector::find_group(const CPeriod& P) const
     return -1;
 };
 
+// deletes the group and its own relations; a relation inside a subgroup that stays belongs to the subgroup
+// ("около 15 фирм" is rebuilt into "около 15 фирм, занимающихся...", ЧИСЛ_СУЩ "15 фирм" keeps its relation)
 void CGroupsVector::del_group(size_t GroupNo)
 {
+    const CGroup& G = m_Groups[GroupNo];
     for (int i = m_Relations.size() - 1; i >= 0; i--)
-        if (m_Relations[i].is_part_of(m_Groups[GroupNo]))
+    {
+        if (!m_Relations[i].is_part_of(G))
+            continue;
+        bool in_subgroup = false;
+        for (size_t k = 0; k < m_Groups.size() && !in_subgroup; k++)
+            in_subgroup = k != GroupNo && m_Groups[k].is_part_of(G) && m_Relations[i].is_part_of(m_Groups[k]);
+        if (!in_subgroup)
             m_Relations.erase(m_Relations.begin() + i);
+    }
     m_Groups.erase(m_Groups.begin() + GroupNo);
 };
 
