@@ -76,6 +76,9 @@ enum SemantiWeightComponentEnum : long
     // the syntax attached a word to the noun on its left (ГЕНИТ_ИГ), but the tree makes it the direct object (п_доп)
     // of a word on its right: "Распад СССР привел к ..." is not "привел СССР"
     GenitGroupBrokenByObject,
+    // a free adjunct (an optional valency of an addition article, "? LOK" of +СУЩ) is taken by a noun, not by the
+    // predicate of the clause: "В 1926 году в Ереване начались ..." is not "году в Ереване"
+    AdjunctNotAtPredicate,
     //
     SemantiWeightComponentSize
 };

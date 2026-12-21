@@ -1024,3 +1024,27 @@ long CRusSemStructure::GetGenitGroupBrokenByObjectCount(long Tag) const
     }
     return Result;
 }
+
+// a free adjunct (an optional valency of an addition article, "? LOK" of +СУЩ "недвижимость в Москве") taken by a noun
+// while the clause has a predicate that is not a noun: such adjuncts usually belong to the predicate, the length of
+// the relations alone attached them to the nearest noun
+long CRusSemStructure::GetAdjunctNotAtPredicateCount(long Tag) const
+{
+    long Result = 0;
+    for (size_t i = 0; i < m_Relations.size(); i++)
+    {
+        const CRusSemRelation& R = m_Relations[i];
+        if (!HasTag(R.m_SourceNodeNo, Tag) || !R.m_bRelUse)
+            continue;
+        // only an optional valency of an addition article; the relations of prepositional oborots with any host (X!)
+        // are often right at a noun ("книги на армянском языке"), counting them made SynTagRus dev worse
+        if (!R.m_Valency.m_IsAddition || !IsOptional(i))
+            continue;
+        long Top = m_Clauses[m_Nodes[R.m_SourceNodeNo].m_ClauseNo].m_ClauseSyntaxTop;
+        if (Top == -1 || Top == R.m_SourceNodeNo || HasRichPOS(Top, NOUN))
+            continue;
+        if (HasRichPOS(R.m_SourceNodeNo, NOUN))
+            Result++;
+    }
+    return Result;
+}

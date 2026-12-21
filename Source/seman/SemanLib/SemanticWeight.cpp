@@ -40,6 +40,7 @@ void TreeVariantValueCoefs::InitAllComponents()
         {PanicMode, "PanicMode", 1000, WeightType::Weight1},
         // more than OptionalValencyPenalty: the genitive relation (BELNG) comes from an additional article
         {GenitGroupBrokenByObject, "GenitGroupBrokenByObject", 100, WeightType::Weight1},
+        {AdjunctNotAtPredicate, "AdjunctNotAtPredicate", 60, WeightType::Weight1},
     };
 };
 
