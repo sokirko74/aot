@@ -203,6 +203,18 @@ bool CRusSemStructure::InitValsRussian(long NodeNo)
     std::vector<long> Articles;
     FindAbstractAdditionArticle(Ross, m_Nodes[NodeNo], Articles, IsClauseSyntaxRoot,
                                 m_Clauses[m_Nodes[NodeNo].m_ClauseNo].m_ClauseType);
+
+    // a noun whose article has no valencies (most of the thesaurus articles: "книги брата", "доллары США")
+    // takes the valencies of the plug article (+СУЩЕСТВ_одуш, +СУЩЕСТВ_неодуш), as a word without any article
+    if (m_Nodes[NodeNo].m_Vals.empty() && m_Nodes[NodeNo].m_MainWordNo != -1 && HasRichPOS(NodeNo, NOUN) &&
+        !m_Nodes[NodeNo].IsTimeRossNode()) // not "9 мая"
+    {
+        const CSemWord& W = m_Nodes[NodeNo].GetWord(m_Nodes[NodeNo].m_MainWordNo);
+        long PlugNo = FindAbstractPlugArticle(Ross, W.GetAllGrammems(), W.m_Poses,
+                                              m_Clauses[m_Nodes[NodeNo].m_ClauseNo].m_ClauseType);
+        if (PlugNo != -1)
+            Articles.push_back(PlugNo);
+    }
     AddAbstractAdditionVals(Ross, m_Nodes[NodeNo], Articles);
 
     if (m_Nodes[NodeNo].GetGrammems() & (_QM(rSurName) | _QM(rName) | _QM(rPatronymic)))
