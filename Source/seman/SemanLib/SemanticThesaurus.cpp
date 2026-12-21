@@ -76,7 +76,9 @@ long CRusSemStructure::AddThesSemRelations(const CStructDictHolder* Dict, long U
             Result = Rel.m_SourceNodeNo;
         if ((Rel.m_SourceNodeNo >= EndClauseNo) || (Rel.m_TargetNodeNo >= EndClauseNo))
         {
-            ErrorMessage(" Ошибка в интерпретации поля AUX");
+            // the term goes beyond the clause ("аппаратные средства ЭВМ и вел ..."): the term is not applied, the
+            // sentence is analyzed without it (it was an error of the whole sentence)
+            LOGV << "the AUX field of a thesaurus term goes beyond the clause, the term is skipped";
             m_ThesSemRelations.erase(m_ThesSemRelations.begin() + SaveDopRelationsCount, m_ThesSemRelations.end());
             return -1;
         };
