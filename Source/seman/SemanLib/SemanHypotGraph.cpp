@@ -240,7 +240,20 @@ bool CRusSemStructure::InitValsRussian(long NodeNo)
         AddSemFet(m_Nodes[NodeNo], "ANIM");
 
     if (IsLocNode(NodeNo))
-        AddSemFet(m_Nodes[NodeNo], "LOK");
+    {
+        // a toponym is a place as one more alternative of its SF ("Россия": STAT or LOK, as the dictionary writes
+        // "SF1 = 1 STAT 2 LOK"), not LOK added to each alternative (STAT,LOK filled no valency with STAT or LOK)
+        if (m_Nodes[NodeNo].m_NodeSemFets.empty() || HasSemFet(m_Nodes[NodeNo], "LOK"))
+            AddSemFet(m_Nodes[NodeNo], "LOK");
+        else
+        {
+            std::vector<uint64_t> SemFets = m_Nodes[NodeNo].m_NodeSemFets;
+            m_Nodes[NodeNo].m_NodeSemFets.clear();
+            AddSemFet(m_Nodes[NodeNo], "LOK");
+            SemFets.insert(SemFets.end(), m_Nodes[NodeNo].m_NodeSemFets.begin(), m_Nodes[NodeNo].m_NodeSemFets.end());
+            m_Nodes[NodeNo].m_NodeSemFets = SemFets;
+        }
+    }
     if (m_Nodes[NodeNo].IsMainTimeRossNode())
         AddSemFet(m_Nodes[NodeNo], "TIME");
 
