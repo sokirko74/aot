@@ -327,35 +327,3 @@ void CGLRTable::PrintGLRTable(FILE* fp) const
     };
 };
 
-/*
-bool CGLRTable::SaveOldGLRTable(std::string FileName) const
-{
-	FILE* fp = fopen (FileName.c_str(), "wb");
-	if (!fp) 
-	{
-		ErrorMessage (Format("Cannot write to %s",FileName.c_str()));
-		return false;
-	};
-	fprintf (fp, "%i\n", m_RuleInfos.size());
-	for (size_t i=0; i<m_RuleInfos.size(); i++)
-	{
-		const CGLRRuleInfo& R = m_RuleInfos[i];
-		fprintf (fp,"%i %i %i %i %i\n", R.m_RuleId, R.m_LeftPart,R.m_RuleLength,R.m_SynMainItemNo, R.m_RuleFeaturesNo);
-	};
-	fprintf (fp, "%i %i\n", m_WorkTable.size()/m_pWorkGrammar->m_UniqueGrammarItems.size(), m_pWorkGrammar->m_UniqueGrammarItems.size());
-	for (size_t i=0; i<m_WorkTable.size(); i++)
-	{
-		const CSLRCellWork& C = m_WorkTable[i];
-		size_t end = i+1 == m_WorkTable.size() ? m_ReduceRuleSets.size(): m_WorkTable[i+1].m_ReduceRulesSetStart;
-		fprintf (fp, "%i %i %i", C.m_bShift ? 1 : 0, C.m_GotoLine, end - C.m_ReduceRulesSetStart);
-		for (size_t j=C.m_ReduceRulesSetStart; j< end; j++)
-			fprintf (fp, " %i", m_ReduceRuleSets[j]);
-		fprintf (fp, "\n");
-		
-	};
-	fclose(fp);
-
-
-	return true;
-};
-*/

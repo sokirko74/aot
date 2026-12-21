@@ -2,8 +2,7 @@
 // ==========  Dialing Syntax Analysis (www.aot.ru)
 // ==========  Copyright by Dmitry Pankratov, Igor Nozhov, Alexey Sokirko
 
-#ifndef rus_oborot_h
-#define rus_oborot_h
+#pragma once
 
 #include "synan/SynCommonLib/oborot.h"
 
@@ -15,4 +14,3 @@ public:
 protected:
     bool ReadOborDic(const CDictionary* piOborDic);
 };
-#endif

@@ -2,8 +2,7 @@
 // ==========  Dialing Syntax Analysis (www.aot.ru)
 // ==========  Copyright by Dmitry Pankratov, Igor Nozhov, Alexey Sokirko
 
-#ifndef oborot_h
-#define oborot_h
+#pragma once
 
 #include "stdafx.h"
 #include "assert.h"
@@ -139,4 +138,3 @@ protected:
     void MergeCasesOfSimililarSimplePreps();
 };
 
-#endif

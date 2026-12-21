@@ -363,16 +363,6 @@ void CClause::BuildVectorOfWords(CFormatCaller& FormatCaller, CSVI pVar) const
         FormatCaller.AddWord(plmWord);
     }
 
-    /*
-	for(i = 0 ; i < FormatCaller.sent.size() ; i++ )
-	{
-		if( FormatCaller.sent[i].m_UnitType == EClause )
-			continue;
-
-		assert(i <  synVar.m_SynUnits.size() );
-
-		FormatCaller.SetGrammems(i,synVar.m_SynUnits[i].m_iGrammems, synVar.m_SynUnits[i].m_GramCodes.c_str());
-	}*/
 }
 
 void CClause::GetBuildingUnits(std::vector<CBuildingUnit>& BuildingUnits)

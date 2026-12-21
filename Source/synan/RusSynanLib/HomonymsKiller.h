@@ -2,12 +2,7 @@
 // ==========  Dialing Syntax Analysis (www.aot.ru)
 // ==========  Copyright by Dmitry Pankratov, Igor Nozhov, Alexey Sokirko
 
-#ifndef HomonymsKiller_h
-#define HomonymsKiller_h
-
-#if _MSC_VER > 1000
 #pragma once
-#endif // _MSC_VER > 1000
 
 #include "RusClause.h"
 
@@ -25,4 +20,3 @@ private:
     const CAgramtab* m_piRusGramTab;
 };
 
-#endif

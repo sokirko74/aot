@@ -2,8 +2,7 @@
 // ==========  Dialing Syntax Analysis (www.aot.ru)
 // ==========  Copyright by Dmitry Pankratov, Igor Nozhov, Alexey Sokirko
 
-#ifndef eng_format_caller
-#define eng_format_caller
+#pragma once
 
 #include "../SynCommonLib/Group.h"
 #include "../SynCommonLib/FormatCaller.h"
@@ -30,4 +29,3 @@ public:
     void BuildOborotGroups() {};
 };
 
-#endif

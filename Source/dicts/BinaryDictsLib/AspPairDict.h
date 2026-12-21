@@ -1,7 +1,6 @@
 // BinaryDictionary.h : Declaration of the CBinaryDictionary
 
-#ifndef __ABINARYDICTIONARY_H_
-#define __ABINARYDICTIONARY_H_
+#pragma once
 #pragma warning(disable : 4786)
 #pragma warning(disable : 4530)
 
@@ -45,4 +44,3 @@ public:
     size_t perf2nonperf(uint32_t perf, DwordVector& res) const;
 };
 
-#endif //__BINARYDICTIONARY_H_

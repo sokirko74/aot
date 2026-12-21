@@ -621,9 +621,6 @@ bool CRusSemStructure::CheckPatternGramFetLine(CSemPattern& P, CSynRealization& 
                         //m_Nodes[NodeNo].m_NodeType == MNA ? m_pData->GetRusGramTab()->GetAllGramCodes(NOUN, _QM(rPlural) | _QM(rNominativ), CaseNumber).c_str()
                         //:
                         return false;
-                    bool xx = m_Nodes[NodeNo].m_NodeType == MNA;
-                    xx = ((m_Nodes[P.m_SourceNo].GetGrammems() & rAllNumbers) == _QM(rSingular));
-                    xx = m_Nodes[P.m_SourceNo].HasPOS(VERB);
                     SynRealization.m_Grammems = _QM(rNominativ);
                     return true;
                 }

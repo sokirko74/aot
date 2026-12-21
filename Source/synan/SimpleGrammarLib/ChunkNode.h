@@ -2,8 +2,7 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#ifndef CHUNK_NODE_H
-#define CHUNK_NODE_H
+#pragma once
 
 #include "nlp_base/common/utilit.h"
 #include "list"
@@ -96,4 +95,3 @@ public:
     void AddRules(const CChunkGrammar& R);
 };
 
-#endif

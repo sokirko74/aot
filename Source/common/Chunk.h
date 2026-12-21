@@ -1,5 +1,4 @@
-#ifndef Chunk_h
-#define Chunk_h
+#pragma once
 
 struct CChunkInfo
 {
@@ -75,4 +74,3 @@ inline size_t restore_from_bytes(CChunkOccurrence& i, const BYTE* buf)
 }
 
 const int ClauseIndexDelta = 100;
-#endif

@@ -1,5 +1,4 @@
-#ifndef rus_thesaurus_h
-#define rus_thesaurus_h
+#pragma once
 
 #include "synan/SynCommonLib/ThesaurusForSyntax.h"
 
@@ -12,4 +11,3 @@ protected:
     void AssignMainGroupsToModel(CGroups& model, const CInnerModel& piModel);
 };
 
-#endif

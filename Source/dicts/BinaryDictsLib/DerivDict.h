@@ -1,7 +1,6 @@
 // BinaryDictionary.h : Declaration of the CBinaryDictionary
 
-#ifndef __DERIVDIC_H_
-#define __DERIVDIC_H_
+#pragma once
 #pragma warning(disable : 4786)
 #pragma warning(disable : 4530)
 
@@ -65,4 +64,3 @@ public:
     size_t AfixCount() const;
 };
 
-#endif

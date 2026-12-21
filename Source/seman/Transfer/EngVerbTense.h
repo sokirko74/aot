@@ -1,7 +1,6 @@
 #pragma warning(disable : 4786)
 #pragma warning(disable : 4503)
-#ifndef INCL_VERB_TENCE_H
-#define INCL_VERB_TENCE_H
+#pragma once
 #include "EngSynthes.h"
 
 class CEngVerbTense : public CGrammemsAnalyzer
@@ -59,4 +58,3 @@ private:
     long GetPersonGrammemsIfCan(CEngSemNode& EngNode);
 };
 
-#endif // INCL_VERB_TENCE_H

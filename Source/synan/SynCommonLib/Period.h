@@ -2,8 +2,7 @@
 // ==========  Dialing Syntax Analysis (www.aot.ru)
 // ==========  Copyright by Dmitry Pankratov, Igor Nozhov, Alexey Sokirko
 
-#ifndef period_h
-#define period_h
+#pragma once
 
 struct CPeriod
 {
@@ -75,4 +74,3 @@ inline bool StandardPeriodLess(const CPeriod& _X1, const CPeriod& _X2)
     return _X1.m_iLastWord < _X2.m_iLastWord;
 };
 
-#endif

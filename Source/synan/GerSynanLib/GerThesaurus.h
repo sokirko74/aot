@@ -1,5 +1,4 @@
-#ifndef ger_thesaurus_h
-#define ger_thesaurus_h
+#pragma once
 
 #include "../SynCommonLib/ThesaurusForSyntax.h"
 
@@ -12,4 +11,3 @@ protected:
     void AssignMainGroupsToModel(CGroups& model, const CInnerModel& piModel);
 };
 
-#endif

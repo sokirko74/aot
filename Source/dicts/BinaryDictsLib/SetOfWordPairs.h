@@ -1,7 +1,6 @@
 // SetOfWordPairs.h : Declaration of the CSetOfWordPairs
 
-#ifndef __SETOFWORDPAIRS_H_
-#define __SETOFWORDPAIRS_H_
+#pragma once
 
 #include "nlp_base/common/utilit.h"
 
@@ -26,4 +25,3 @@ public:
     part_of_speech_t GetSimplifiedPartOfSpeech(long pair_index) const;
 };
 
-#endif //__SETOFWORDPAIRS_H_

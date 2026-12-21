@@ -331,24 +331,6 @@ bool CSemanticsHolder::InitTimeUnits()
     return true;
 };
 
-bool CSemanticsHolder::PrintRusEquivs(std::string strFileName, DictTypeEnum type)
-{
-    /*std::ofstream file;
-	file.open(strFileName.c_str());
-	std::vector<CEngUnitNoToRusUnit>& equivs = GetRusEquivIndexes(type);
-	for(int i = 0 ; i < equivs.size() ; i++ )
-	{
-		std::string str = "<" + equivs[i].m_RusUnitStr + ">";
-		std::string ss = Format("%d", equivs[i].m_RusMeanNum);
-		str = str + " " + ss;
-		ss = GetRoss(type)->GetEntryStr(equivs[i].m_EngUnitNo);
-		str = ss + " :" + str;
-		file << str.c_str() << endl;
-	}
-
-	file.close();*/
-    return true;
-}
 
 bool CSemanticsHolder::CreateEngOborIndex()
 {

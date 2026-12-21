@@ -1,6 +1,5 @@
 
-#ifndef eng_sentence_h
-#define eng_sentence_h
+#pragma once
 
 #include "../SynCommonLib/Sentence.h"
 #include "EngSyntaxOpt.h"
@@ -45,4 +44,3 @@ public:
     void CloneHomonymsForOborots() override {};
 };
 
-#endif

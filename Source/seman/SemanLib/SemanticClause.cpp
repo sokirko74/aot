@@ -785,19 +785,6 @@ bool CRusSemStructure::TryClauseCoordSimpleConj(long ClauseRuleNo, long ClauseNo
     if (Nodes2.size() < 2)
         return false;
 
-    /*  if (m_Clauses[ClauseNo2].m_bHasParticleConjAnd)
-	  {
-		  CDictUnitInterp Conj;
-		  Conj.m_DictType  = OborRoss;
-		  Conj.m_UnitNo  = GetRossHolder(OborRoss)->LocateUnit ("и", 1);
-		  CValency V = GetSemRelOfPrepOrConj(Conj);
-		  if (Nodes1.size() != 1) return false;
-		  AddRelation(CRusSemRelation(V, Nodes1[0], Nodes2[Nodes2.size() - 1],   ""));
-		  m_Relations[m_Relations.size()-1].m_SynReal.m_Conj = Conj;
-		  m_Relations[m_Relations.size()-1].m_ClauseRuleNo = ClauseRuleNo;
-
-		  return true;
-	  };*/
 
     long ConjNodeNo = GetClauseCoordSimpleConj(ClauseNo2);
     if (ConjNodeNo == -1)

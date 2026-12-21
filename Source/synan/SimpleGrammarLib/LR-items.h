@@ -1,5 +1,4 @@
-#ifndef LR_items_h
-#define LR_items_h
+#pragma once
 
 struct CWorkRule;
 class CWorkGrammar;
@@ -70,4 +69,3 @@ struct CLR0OutputItem : public CInputPeriod
     const CWorkRule* m_pRule;
 };
 
-#endif

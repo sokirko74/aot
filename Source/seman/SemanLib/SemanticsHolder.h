@@ -503,7 +503,6 @@ public:
     bool CreateEngCollocsROSSIndex();
     bool CreateEngDictIndex(DictTypeEnum type, std::vector<CEngUnitNoToRusUnit>& RusEquivs);
     bool CreateLexFunIndexes(const CDictionary* pRoss, std::vector<SLexFunIndexes>& LexFunIndexes);
-    bool PrintRusEquivs(std::string strFileName, DictTypeEnum type);
 
     bool ReadAbstractArticles(DictTypeEnum type);
     bool BuildOborottos();

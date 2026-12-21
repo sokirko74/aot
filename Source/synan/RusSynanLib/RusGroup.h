@@ -2,11 +2,9 @@
 // ==========  Dialing Syntax Analysis (www.aot.ru)
 // ==========  Copyright by Dmitry Pankratov, Igor Nozhov, Alexey Sokirko
 
-#ifndef rus_group_h
-#define rus_group_h
+#pragma once
 
 #include "synan/SynCommonLib/Group.h"
 
 const std::unordered_set<std::string> g_strAdjModif = {"САМЫЙ", "ТАКОЙ"};
 
-#endif

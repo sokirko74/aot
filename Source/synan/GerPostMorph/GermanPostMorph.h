@@ -1,6 +1,5 @@
 
-#ifndef __GermanPostMorph_h
-#define __GermanPostMorph_h
+#pragma once
 
 #include "../MAPostLib/PostMorphInterface.h"
 #include "../SimpleGrammarLib/SimpleGrammar.h"
@@ -20,4 +19,3 @@ public:
     bool Init(const CAgramtab* GerGramTab);
 };
 
-#endif

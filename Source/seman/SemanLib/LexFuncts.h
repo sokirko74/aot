@@ -1,5 +1,4 @@
-#ifndef LexFuncts_H
-#define LexFuncts_H
+#pragma once
 
 extern bool IsOper1(const std::string& LexFunct);
 extern bool IsOper2(const std::string& LexFunct);
@@ -15,4 +14,3 @@ extern bool IsFunc(const std::string& lexFun, int& FuncNum);
 extern bool IsParameterOfVerb(const std::string& LexFunct);
 extern bool IsParameterOfAdjOrAdv(const std::string& LexFunct);
 
-#endif

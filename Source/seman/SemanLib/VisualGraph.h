@@ -1,5 +1,4 @@
-#ifndef _INCL_VISUALGRAPH_H_
-#define _INCL_VISUALGRAPH_H_
+#pragma once
 
 #include "SemStructureBuilder.h"
 
@@ -35,4 +34,3 @@ struct CVisualSemGraph
     std::string GetResultStr() const;
 };
 
-#endif

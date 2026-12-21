@@ -2,8 +2,7 @@
 // ==========  Dialing Syntax Analysis (www.aot.ru)
 // ==========  Copyright by Dmitry Pankratov, Igor Nozhov, Alexey Sokirko
 
-#ifndef ger_syntax_init_h
-#define ger_syntax_init_h
+#pragma once
 
 #pragma warning(disable : 4786)
 
@@ -68,4 +67,3 @@ typedef enum
 
 } gGroupTypeEnum;
 
-#endif

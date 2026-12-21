@@ -2,8 +2,7 @@
 // ==========  Dialing Syntax Analysis (www.aot.ru)
 // ==========  Copyright by Dmitry Pankratov, Igor Nozhov, Alexey Sokirko
 
-#ifndef format_caller_init
-#define format_caller_init
+#pragma once
 
 #include "groups/RusFormatCaller.h"
 
@@ -15,4 +14,3 @@ void InitSimpleSimilarRules(CFormatCaller& FormatCaller);
 void InitSimpleRulesForAnalyticalVerbFormChecking(CFormatCaller& FormatCaller);
 void InitSimilarNounGroupRules(CFormatCaller& FormatCaller);
 
-#endif

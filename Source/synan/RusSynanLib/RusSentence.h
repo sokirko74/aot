@@ -2,8 +2,7 @@
 // ==========  Dialing Syntax Analysis (www.aot.ru)
 // ==========  Copyright by Dmitry Pankratov, Igor Nozhov, Alexey Sokirko
 
-#ifndef rus_sentence_h
-#define rus_sentence_h
+#pragma once
 
 #include "StdSynan.h"
 #include "synan/SynCommonLib/Sentence.h"
@@ -200,4 +199,3 @@ public:
     void CloneHomonymsForOborots() override;
 };
 
-#endif

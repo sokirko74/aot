@@ -1,5 +1,4 @@
-#ifndef DictUnitInterp_H
-#define DictUnitInterp_H
+#pragma once
 
 #include "dict_type.h"
 
@@ -46,4 +45,3 @@ struct CDictUnitInterp : public CRossInterp
 const CDictUnitInterp EmptyInterp = CDictUnitInterp(NoneRoss, ErrUnitNo);
 typedef std::vector<CDictUnitInterp> CDictUnitInterpVector;
 
-#endif

@@ -1,8 +1,7 @@
 // ==========  This file is under  LGPL, the GNU Lesser General Public License
 // ==========  Copyright by Alexey Sokirko (2000-2002)
 
-#ifndef __RmlThes_h__
-#define __RmlThes_h__
+#pragma once
 
 #ifndef __RML_THEs_CONSTS
 #define __RML_THEs_CONSTS
@@ -28,4 +27,3 @@ enum Domains
 
 #endif
 
-#endif

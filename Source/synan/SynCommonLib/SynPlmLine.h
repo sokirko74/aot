@@ -2,8 +2,7 @@
 // ==========  Dialing Syntax Analysis (www.aot.ru)
 // ==========  Copyright by Dmitry Pankratov, Igor Nozhov, Alexey Sokirko
 
-#ifndef plmline_h
-#define plmline_h
+#pragma once
 
 #include <stdio.h>
 #include <assert.h>
@@ -110,4 +109,3 @@ public:
 };
 
 typedef std::vector<CSynPlmLine> CPlmVector;
-#endif

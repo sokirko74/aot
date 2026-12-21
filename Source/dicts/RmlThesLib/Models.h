@@ -2,8 +2,7 @@
 // ==========  Dialing Thesaurus Browser (www.aot.ru)
 // ==========  Copyright by Alexey Sokirko (2000-2002)
 
-#ifndef __MODELS_H_
-#define __MODELS_H_
+#pragma once
 
 struct CThesSynRelation
 {
@@ -44,4 +43,3 @@ struct CInnerModel
     bool operator<(const CInnerModel& X) const { return m_ModelId < X.m_ModelId; };
     bool IsRussian() const;
 };
-#endif

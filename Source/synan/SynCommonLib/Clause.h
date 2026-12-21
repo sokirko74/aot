@@ -2,12 +2,7 @@
 // ==========  Dialing Syntax Analysis (www.aot.ru)
 // ==========  Copyright by Dmitry Pankratov, Igor Nozhov, Alexey Sokirko
 
-#ifndef clause_h
-#define clause_h
-
-#if _MSC_VER > 1000
 #pragma once
-#endif // _MSC_VER > 1000
 
 #include "stdafx.h"
 #include "Word.h"
@@ -280,4 +275,3 @@ public:
     int PassSubClauses(CPeriod ParentClause, int WordNo) const;
 };
 
-#endif

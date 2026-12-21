@@ -1,5 +1,4 @@
-#ifndef GLRTable_h
-#define GLRTable_h
+#pragma once
 
 #include "nlp_base/common/utilit.h"
 #include "LR-items.h"
@@ -59,10 +58,8 @@ public:
 
     void ConvertAndSaveGLRTable(std::string FileName);
     bool LoadGLRTable(std::string FileName);
-    bool SaveOldGLRTable(std::string FileName) const;
 
     const CSLRCellWork& GetCell(size_t StateNo, size_t SymbolNo) const;
     uint32_t GetReduceRuleEnd(size_t StateNo, size_t SymbolNo) const;
 };
 
-#endif

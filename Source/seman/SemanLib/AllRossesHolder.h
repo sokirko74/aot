@@ -1,5 +1,4 @@
-#ifndef AllRossHolder_H
-#define AllRossHolder_H
+#pragma once
 
 #include "struct_dict_holder.h"
 #include "HierarchyHolder.h"
@@ -39,4 +38,3 @@ public:
     virtual void Initialize();
 };
 
-#endif

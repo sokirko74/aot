@@ -1,5 +1,4 @@
-#ifndef CHUNK_PARSER_H
-#define CHUNK_PARSER_H
+#pragma once
 
 #include "nlp_base/common/utilit.h"
 #include <list>
@@ -37,4 +36,3 @@ public:
     void yyerror(const char* a);
 };
 
-#endif

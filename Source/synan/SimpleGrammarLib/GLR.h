@@ -1,5 +1,4 @@
-#ifndef GLR_h
-#define GLR_h
+#pragma once
 
 #include "GLRTable.h"
 #include "InputSymbol.h"
@@ -140,4 +139,3 @@ public:
     size_t GetMainWordRecursive(size_t SymbolNodeNo) const;
 };
 
-#endif

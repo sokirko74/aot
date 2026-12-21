@@ -3,8 +3,7 @@
 // are changed infrequently
 //
 
-#ifndef stdsynancommon_h
-#define stdsynancommon_h
+#pragma once
 
 #pragma warning(disable : 4267)
 
@@ -35,4 +34,3 @@ template <class II, class Pr> inline II microsoft_find_if(II F, II L, Pr P)
 typedef size_t EClauseType;
 typedef size_t EGroupType;
 
-#endif

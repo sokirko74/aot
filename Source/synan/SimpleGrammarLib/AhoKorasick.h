@@ -1,5 +1,4 @@
-#ifndef AhoKorasick_h
-#define AhoKorasick_h
+#pragma once
 
 #include "nlp_base/common/utilit.h"
 
@@ -89,4 +88,3 @@ public:
 
 extern void SolveAmbiguity(std::vector<COccurrence>& Occurrences);
 
-#endif

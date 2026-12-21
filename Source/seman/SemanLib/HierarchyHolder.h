@@ -1,5 +1,4 @@
-#ifndef HierarchyHolder_h
-#define HierarchyHolder_h
+#pragma once
 
 #include "struct_dict_holder.h"
 
@@ -93,4 +92,3 @@ extern void IncludeLowerInHierarchy(CHierarchyHolder* pHierarchyDoc, std::vector
 // добавляет в SemFets все SF, которые стоят выше по иерархии
 extern void IncludeHigherInHierarchy(CHierarchyHolder* pHierarchyDoc, std::vector<std::string>& SemFets);
 
-#endif

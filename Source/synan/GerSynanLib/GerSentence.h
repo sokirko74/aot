@@ -2,8 +2,7 @@
 // ==========  Dialing Syntax Analysis (www.aot.ru)
 // ==========  Copyright by Dmitry Pankratov, Igor Nozhov, Alexey Sokirko
 
-#ifndef ger_sentence_h
-#define ger_sentence_h
+#pragma once
 
 #include "GerSynan.h"
 #include "../SynCommonLib/Sentence.h"
@@ -73,4 +72,3 @@ public:
     void CloneHomonymsForOborots() override {};
 };
 
-#endif
