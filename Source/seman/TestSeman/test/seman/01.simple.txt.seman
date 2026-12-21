@@ -2029,5 +2029,110 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Столь важный вопрос решили быстро.",
+        "comments": "// статья РОСС \"столь\" имела GF \"Н\" (Unknown POS), каждое предложение со \"столь\" было ошибкой",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "СТОЛЬ",
+                            "lemma": "СТОЛЬ",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: столь 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВАЖНЫЙ",
+                            "lemma": "ВАЖНЫЙ",
+                            "inner_morph": "П кач,но,од,мр,вн,им,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "П кач,но,мр,вн,им,ед,",
+                    "interps": [
+                        " +  ROSS: важный 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВОПРОС",
+                            "lemma": "ВОПРОС",
+                            "inner_morph": "С но,мр,вн,им,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,мр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: вопрос 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РЕШИЛИ",
+                            "lemma": "РЕШИТЬ",
+                            "inner_morph": "Г дст,пе,св,прш,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "Г дст,пе,св,прш,мн,",
+                    "interps": [
+                        " +  ROSS: решать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "БЫСТРО",
+                            "lemma": "БЫСТРО",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: быстро 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "PROPERT",
+                    "source": "ВАЖНЫЙ",
+                    "target": "СТОЛЬ",
+                    "syntax_rel": "НАР_ПРИЛ"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ВОПРОС",
+                    "target": "ВАЖНЫЙ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "РЕШИЛИ",
+                    "target": "ВОПРОС",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "РЕШИЛИ",
+                    "target": "БЫСТРО",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

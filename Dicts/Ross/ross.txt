@@ -73172,10 +73172,10 @@ SENSE       = 1
 AUTHOR       = masha
 REDACT       = masha
 TIME_CREATE       = 26/2/1 16:52:30
-GF      = 1  Н
+GF      = 1  НАР:нар_опр
 VAL     =  PROPERT , C , A1
-GF1     = 1  Н
-          2  ПРИЛ:с_опр
+GF1     = 1  X! : ПРИЛ
+          2  X! : НАР
 ENG     =  so 1
 ============
 TITLE        = столько
