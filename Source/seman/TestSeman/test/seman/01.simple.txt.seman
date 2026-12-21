@@ -835,5 +835,134 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "В конце XX века правительство сделало ставку.",
+        "comments": "// римское число без окончания - ЧИСЛ-П, \"XX века\" - ПРИЛ_СУЩ",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "КОНЦЕ",
+                            "lemma": "КОНЕЦ",
+                            "inner_morph": "С но,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,мр,пр,ед,",
+                    "interps": [
+                        " +  ROSS: конец 1"
+                    ],
+                    "preposition": "В"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "XX",
+                            "lemma": "XX",
+                            "inner_morph": "ЧИСЛ-П но,од,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "ЧИСЛ-П но,од,мр,рд,ед,",
+                    "interps": [
+                        " + TimeRoss: пять_минут1 (ItemNo=1)"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВЕКА",
+                            "lemma": "ВЕК",
+                            "inner_morph": "С но,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,мр,рд,ед,",
+                    "interps": [
+                        " + TimeRoss: пять_минут1 (ItemNo=2)",
+                        " +  TimeRoss: век 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРАВИТЕЛЬСТВО",
+                            "lemma": "ПРАВИТЕЛЬСТВО",
+                            "inner_morph": "С но,ср,им,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,ср,им,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СДЕЛАЛО",
+                            "lemma": "СДЕЛАТЬ",
+                            "inner_morph": "Г дст,пе,св,прш,ср,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "Г дст,пе,св,прш,ср,ед,",
+                    "interps": [
+                        " +  ROSS: делать 1",
+                        " -  ROSS: делать 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СТАВКУ",
+                            "lemma": "СТАВКА",
+                            "inner_morph": "С но,жр,вн,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С но,жр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: ставка 1",
+                        " -  RML_THES_FIN: 154106 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "СДЕЛАЛО",
+                    "target": "ПРАВИТЕЛЬСТВО",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "СДЕЛАЛО",
+                    "target": "СТАВКУ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "TIME",
+                    "source": "ВЕКА",
+                    "target": "КОНЦЕ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "LOK",
+                    "source": "СДЕЛАЛО",
+                    "target": "КОНЦЕ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ВЕКА",
+                    "target": "XX",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

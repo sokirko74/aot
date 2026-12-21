@@ -1,3 +1,4 @@
+#include <algorithm>
 #include "MAPostMain.h"
 #include "nlp_base/lemmatizer_base_lib/rus_numerals.h"
 #include "nlp_base/agramtab/agramtab.h"
@@ -82,8 +83,13 @@ void CMAPost::Cifrdef()
         if (W.IsInOborot())
             continue;
 
+        // an upper case Roman number without an ending ("XX века", "глава IV") goes on as a number;
+        // a lower case one is not a number ("civil" has only Roman letters)
+        bool bUpperRoman = W.HasDes(ORoman) && !foundHyp &&
+                           std::all_of(W.m_strWord.begin(), W.m_strWord.end(), [](char c) { return isupper((BYTE)c); });
+
         // Доллары
-        if (!isdigit((BYTE)W.m_strWord[0]) && !(foundHyp && IsRussianWord(W.m_strWord.substr(hyp))))
+        if (!bUpperRoman && !isdigit((BYTE)W.m_strWord[0]) && !(foundHyp && IsRussianWord(W.m_strWord.substr(hyp))))
             if (dollar == prev_it) //$9,4 млрд
             {
                 if (is_russian_numeral(W.m_strWord))
@@ -181,8 +187,8 @@ void CMAPost::Cifrdef()
         {
             AnCodes = GetSimilarNumAncode(numeral->m_Ordinal, Flexia, numeral->m_bNoun);
         }
-        // a Roman number with an ending is ordinal: `Павла I-го`, `XX-го века`
-        if (W.HasDes(ORoman) && !Flexia.empty() && !AnCodes.empty())
+        // a Roman number is ordinal: `Павла I-го`, `XX-го века`, `XX века`
+        if (W.HasDes(ORoman) && !AnCodes.empty())
         {
             AnCodes0 = "";
         }
@@ -212,7 +218,10 @@ void CMAPost::Cifrdef()
         {
 
             W.AddDes(ORLE);
-            W.AddDes(OLw);
+            if (W.HasDes(ORoman))
+                W.DelDes(OLLE); // a Roman number is not a Latin word for Rule_ILE, its letters stay upper case
+            else
+                W.AddDes(OLw);
             W.DeleteAllHomonyms();
 
             if (!(AnCodes0.empty() || (next_it != m_Words.end() && (next_it->m_strUpperWord == "ГГ")))) // ЧИСЛ
