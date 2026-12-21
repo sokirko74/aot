@@ -2939,5 +2939,171 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Филиал компании \"LEDA Systems\", занимающийся разработкой продукции, работает.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ФИЛИАЛ",
+                            "lemma": "ФИЛИАЛ",
+                            "inner_morph": "С но,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,мр,им,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КОМПАНИИ",
+                            "lemma": "КОМПАНИЯ",
+                            "inner_morph": "С но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,жр,рд,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "LEDA",
+                            "lemma": "LEDA",
+                            "inner_morph": "С но,зв,пр,тв,вн,дт,рд,им,"
+                        },
+                        {
+                            "word": "SYSTEMS",
+                            "lemma": "SYSTEMS",
+                            "inner_morph": "С но,зв,пр,тв,вн,дт,рд,им,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,ср,жр,мр,рд,ед,мн,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ],
+                    "node_str": "LEDA SYSTEMS"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РАБОТАЕТ",
+                            "lemma": "РАБОТАТЬ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "Г дст,нп,нс,3л,нст,ед,",
+                    "interps": [
+                        " -  ROSS: работать 1",
+                        " +  ROSS: работать 2",
+                        " -  ROSS: работать 3"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЗАНИМАЮЩИЙСЯ",
+                            "lemma": "ЗАНИМАТЬСЯ",
+                            "inner_morph": "ПРИЧАСТИЕ дст,нп,нс,но,од,нст,мр,им,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "ПРИЧАСТИЕ дст,нп,нс,но,од,нст,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: заниматься 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РАЗРАБОТКОЙ",
+                            "lemma": "РАЗРАБОТКА",
+                            "inner_morph": "С но,жр,тв,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С но,жр,тв,ед,",
+                    "interps": [
+                        " +  ROSS: разработка 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРОДУКЦИИ",
+                            "lemma": "ПРОДУКЦИЯ",
+                            "inner_morph": "С но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "С но,жр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: продукция 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "BELNG",
+                    "source": "КОМПАНИИ",
+                    "target": "ФИЛИАЛ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "BELNG",
+                    "source": "LEDA SYSTEMS",
+                    "target": "КОМПАНИИ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "AGENT",
+                    "source": "РАБОТАЕТ",
+                    "target": "ФИЛИАЛ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ЗАНИМАЮЩИЙСЯ",
+                    "target": "РАЗРАБОТКОЙ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "РАЗРАБОТКОЙ",
+                    "target": "ПРОДУКЦИИ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ФИЛИАЛ",
+                    "target": "ЗАНИМАЮЩИЙСЯ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "SUB",
+                    "source": "ЗАНИМАЮЩИЙСЯ",
+                    "target": "ФИЛИАЛ",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": [
+                {
+                    "name": "SUB",
+                    "source": "ЗАНИМАЮЩИЙСЯ",
+                    "target": "ФИЛИАЛ",
+                    "syntax_rel": ""
+                }
+            ]
+        }
     }
 ]

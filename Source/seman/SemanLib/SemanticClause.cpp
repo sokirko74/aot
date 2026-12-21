@@ -1453,15 +1453,29 @@ bool CRusSemStructure::TryClausePrichastie(long ClauseRuleNo, long ClauseNo1, lo
     long NounNodeNo = -1;
     if (m_Clauses[ClauseNo2].m_ClauseType == PARTICIPLE_T)
     {
+        // an indeclinable noun agrees with any participle ("филиал компании "LEDA Systems", занимающийся"), it is
+        // the host only if no declinable noun agrees
+        const grammems_mask_t MainCases = _QM(rNominativ) | _QM(rGenitiv) | _QM(rDativ) | _QM(rAccusativ) |
+                                          _QM(rInstrumentalis) | _QM(rLocativ);
+        long IndeclinableNodeNo = -1;
         for (long i = m_Clauses[ClauseNo1].m_EndNodeNo - 1; i >= m_Clauses[ClauseNo1].m_BeginNodeNo; i--)
             if (m_Nodes[i].IsWordContainer() && m_Nodes[Nodes2[0]].IsWordContainer())
                 if (FullGleiche(i, Nodes2[0]) || NumeralNounGleiche(i, Nodes2[0]))
                     if ((m_Nodes[i].GetMinWordNo() < m_Nodes[Nodes2[0]].GetMinWordNo()) &&
                         CanHaveRightClauseRelation(i, Nodes2[0]))
                     {
+                        if (m_Nodes[i].m_MainWordNo != -1 &&
+                            (m_Nodes[i].m_Words[m_Nodes[i].m_MainWordNo].GetFormGrammems() & MainCases) == MainCases)
+                        {
+                            if (IndeclinableNodeNo == -1)
+                                IndeclinableNodeNo = i;
+                            continue;
+                        }
                         NounNodeNo = i;
                         break;
                     };
+        if (NounNodeNo == -1)
+            NounNodeNo = IndeclinableNodeNo;
     }
     else if (m_Clauses[ClauseNo2].m_ClauseType == UNDETACHED_ADJ_PATIC)
     {
