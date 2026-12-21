@@ -40,6 +40,32 @@ def align(sys_tokens, gold_tokens):
                 break
     return m
 
+def align_spans(sys_tokens, gold_tokens, m):
+    # one system token for several gold tokens: "ИТ-предприятий" of AOT and Natasha for "ИТ", "-", "предприятий" of
+    # SynTagRus; returns {system token: [gold tokens]}, the token is aligned to the first gold token
+    a = [t.lower().replace("ё", "е") for t in sys_tokens]
+    b = [t.lower().replace("ё", "е") for t in gold_tokens]
+    used, spans = set(m.values()), {}
+    for i in range(len(a)):
+        if i in m: continue
+        for j in range(len(b)):
+            if j in used or not a[i].startswith(b[j]): continue
+            k, cat = j, ""
+            while k < len(b) and k not in used and len(cat) < len(a[i]):
+                cat += b[k]; k += 1
+            if cat == a[i] and k - j > 1:
+                spans[i] = list(range(j, k))
+                m[i] = j
+                used |= set(spans[i])
+                break
+    return spans
+
+def token_sets(nos, m, spans):
+    out = set()
+    for x in nos:
+        out |= set(spans.get(x, [m[x]] if x in m else []))
+    return out
+
 def gold_edges(g):
     e = set()
     for d, (_, pos, h) in enumerate(g):
@@ -65,7 +91,7 @@ def score(pairs_per_sent, golds):
     p, r = tp_u / n_sys, cov / n_gold
     return {"relations": n_sys, "gold": n_gold, "P": p, "R": r, "F1": 2 * p * r / (p + r), "directed_P": tp_d / n_sys}
 
-def node_token_set(nd, syn_words, m):
+def node_token_set(nd, syn_words, m, spans):
     # an analytical form is one word of seman ("БЫЛИ-НАМЕЧЕНЫ") with the number of the first syntax word
     out = set()
     for w in nd["words"]:
@@ -78,7 +104,7 @@ def node_token_set(nd, syn_words, m):
                 if syn_words[k].upper() == parts[len(nos)]:
                     nos.append(k)
                 k += 1
-        out |= {m[x] for x in nos if x in m}
+        out |= token_sets(nos, m, spans)
     return out
 
 def convert_mua(r, node_tokens):
@@ -124,6 +150,19 @@ def convert_mua(r, node_tokens):
 
 
 
+MONTHS = {"ЯНВАРЬ", "ФЕВРАЛЬ", "МАРТ", "АПРЕЛЬ", "МАЙ", "ИЮНЬ", "ИЮЛЬ", "АВГУСТ", "СЕНТЯБРЬ", "ОКТЯБРЬ", "НОЯБРЬ",
+          "ДЕКАБРЬ"}
+
+def merge_dates(r, node_tokens):
+    # a date of seman is the month with its day ("PROPERT ИЮНЯ -> 13"); in UD the day is the head and the month is
+    # flat ("13 <- июня"): the month node covers the day
+    nodes = r["nodes"]
+    for x in r["relations"]:
+        a, b = x["source_node"], x["target_node"]
+        if len(nodes[a]["words"]) == 1 and nodes[a]["words"][0]["lemma"] in MONTHS and \
+                all(w["word"].isdigit() for w in nodes[b]["words"]) and nodes[b]["words"]:
+            node_tokens[a] |= node_tokens[b]
+
 def add_numeral_words(r, node_tokens, m):
     # a numeral of several words is one node of seman with the number of its last syntax word ("десять тысяч" is
     # "10000" at "тысяч", "830 тысяч" is "830000"); the free syntax words just before it belong to this node
@@ -150,8 +189,10 @@ def seman_pairs(sem, golds):
         if not isinstance(r, dict) or "syn_words" not in r:
             errors += 1; out.append(([], [])); continue
         m = align(r["syn_words"], [t[0] for t in g])
-        node_tokens = [node_token_set(nd, r["syn_words"], m) for nd in r["nodes"]]
+        spans = align_spans(r["syn_words"], [t[0] for t in g], m)
+        node_tokens = [node_token_set(nd, r["syn_words"], m, spans) for nd in r["nodes"]]
         add_numeral_words(r, node_tokens, m)
+        merge_dates(r, node_tokens)
         rels = convert_mua(r, node_tokens)
         out.append((rels, [t for t in node_tokens if len(t) > 1]))
     return out, errors
@@ -160,5 +201,7 @@ def natasha_pairs(nat, golds):
     out = []
     for s, g in zip(nat, golds):
         m = align(s["tokens"], [t[0] for t in g])
-        out.append(([({m[h]}, {m[d]}) for d, h in enumerate(s["heads"]) if h >= 0 and d in m and h in m], []))
+        spans = align_spans(s["tokens"], [t[0] for t in g], m)
+        out.append(([(token_sets([h], m, spans), token_sets([d], m, spans)) for d, h in enumerate(s["heads"])
+                     if h >= 0 and d in m and h in m], [set(v) for v in spans.values()]))
     return out

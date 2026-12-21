@@ -17,7 +17,8 @@ The metric (`evallib.py`): unlabeled relations between content words (NOUN PROPN
 undirected, because the direction of a semantic relation is often not syntactic. The conventions of seman are
 converted to UD: a coordination node (MUA) -> the first member heads the others; a copula node (Copul) -> the copula
 verb; an analytical form ("БЫЛИ-НАМЕЧЕНЫ") covers both words; the lexical functions (Oper1 РОЛЬ -> ИГРАЮТ) count
-as relations. The relation names are not compared.
+as relations. The relation names are not compared. A token of a system for several gold tokens ("ИТ-предприятий" for
+"ИТ", "-", "предприятий") covers all of them, for both systems.
 
 ## The deadline
 
