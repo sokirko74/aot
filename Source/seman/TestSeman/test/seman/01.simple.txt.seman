@@ -3259,5 +3259,70 @@
                 }
             ]
         }
+    },
+    {
+        "input": "Однако он ушел.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОДНАКО",
+                            "lemma": "ОДНАКО",
+                            "inner_morph": "СОЮЗ "
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "СОЮЗ ",
+                    "interps": [
+                        " +  RusOborots: однако 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УШЕЛ",
+                            "lemma": "УЙТИ",
+                            "inner_morph": "Г дст,нп,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "Г дст,нп,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: уходить 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "MODL",
+                    "source": "УШЕЛ",
+                    "target": "ОДНАКО",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "SUB",
+                    "source": "УШЕЛ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

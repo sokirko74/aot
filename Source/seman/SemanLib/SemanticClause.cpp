@@ -1975,6 +1975,10 @@ void CRusSemStructure::DeleteConjInTheBegining(long ClauseNo, CRusSemNode& First
         return;
     if (!m_pData->Oborottos[Conj->m_UnitNo].m_bRusSubConj && !m_pData->Oborottos[Conj->m_UnitNo].m_bRusCoordConj)
         return;
+    // a coordinating conjunction that is also parenthetical ("Однако он ушел") starts the sentence: there is nothing
+    // to coordinate, the node stays and fills its valency (MODL in the oborot dictionary)
+    if ((ClauseNo == 0) && m_pData->Oborottos[Conj->m_UnitNo].m_bRusIntrExpr)
+        return;
 
     if (CanBeDeleted(NodeNo))
     {
