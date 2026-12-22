@@ -551,6 +551,21 @@ void CRusSemStructure::ProcessEveryIdents(long ClauseNo)
             if (Prev != -1 && HasRichPOS(Prev, NOUN))
                 AddRelation(CRusSemRelation(CValency("IDENT", A_C), Prev, NodeNo, ""));
         };
+
+    // two adjacent common nouns in the nominative, the second is another name of the first: "газета еженедельник"
+    for (long NodeNo = m_Clauses[ClauseNo].m_BeginNodeNo + 1; NodeNo < m_Clauses[ClauseNo].m_EndNodeNo; NodeNo++)
+    {
+        long Prev = NodeNo - 1;
+        const CRusSemNode& N = m_Nodes[NodeNo];
+        const CRusSemNode& P = m_Nodes[Prev];
+        if (N.IsPrimitive() && P.IsPrimitive() && HasRichPOS(NodeNo, NOUN) && HasRichPOS(Prev, NOUN) &&
+            (P.GetMaxWordNo() + 1 == N.GetMinWordNo()) && P.m_Words[0].m_PostPuncts.empty() &&
+            (N.m_Words[0].m_CharCase == LowLow) && !N.HasSomePrep() && !P.HasSomePrep() &&
+            N.HasOneGrammem(rNominativ) && P.HasOneGrammem(rNominativ) &&
+            ((N.HasOneGrammem(rSingular) && P.HasOneGrammem(rSingular)) ||
+             (N.HasOneGrammem(rPlural) && P.HasOneGrammem(rPlural))))
+            AddRelation(CRusSemRelation(CValency("IDENT", A_C), Prev, NodeNo, ""));
+    };
 }
 
 void CRusSemStructure::BuildIZCHORelation(long ClauseNo)

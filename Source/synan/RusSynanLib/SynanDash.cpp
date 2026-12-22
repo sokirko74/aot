@@ -271,6 +271,17 @@ void CRusSentence::TryToRebuildDashInClause()
                 k++;
         }
 
+        // "газета еженедельник (Восточные известия) вышла": the clause is the subject of the verb clause after the brackets
+        if (ClauseNo + 2 < GetClausesCount())
+        {
+            const CClause& InBrackets = GetClause(ClauseNo + 1);
+            const CClause& Verb = GetClause(ClauseNo + 2);
+            if ((InBrackets.m_iFirstWord == pClause.m_iLastWord + 1) && m_Words[InBrackets.m_iFirstWord].m_strWord == "(" &&
+                m_Words[InBrackets.m_iLastWord].m_strWord == ")" && (Verb.m_iFirstWord == InBrackets.m_iLastWord + 1) &&
+                Verb.HasType(VERB_PERS_T))
+                continue;
+        }
+
         if (Noun_Nom.size() > 1)
         {
             if (!m_Words[Noun_Nom[1]].HasDes(OUpLw))

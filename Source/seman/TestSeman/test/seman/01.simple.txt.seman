@@ -3324,5 +3324,226 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Газета еженедельник вышла в 1815 году.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ГАЗЕТА",
+                            "lemma": "ГАЗЕТА",
+                            "inner_morph": "С но,жр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,жр,им,ед,",
+                    "interps": [
+                        " +  ROSS: газета 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЕЖЕНЕДЕЛЬНИК",
+                            "lemma": "ЕЖЕНЕДЕЛЬНИК",
+                            "inner_morph": "С но,мр,вн,им,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,мр,вн,им,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВЫШЛА",
+                            "lemma": "ВЫЙТИ",
+                            "inner_morph": "Г дст,нп,св,прш,жр,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "Г дст,нп,св,прш,жр,ед,",
+                    "interps": [
+                        " +  ROSS: выходить 1",
+                        " -  ROSS: выходить 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "1815",
+                            "lemma": "1815",
+                            "inner_morph": "ЧИСЛ-П но,од,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "ЧИСЛ-П но,од,мр,пр,ед,",
+                    "interps": [
+                        " + TimeRoss: 1999_год1 (ItemNo=2)"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ГОДУ",
+                            "lemma": "ГОД",
+                            "inner_morph": "С 2,но,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С 2,но,мр,пр,ед,",
+                    "interps": [
+                        " + TimeRoss: 1999_год1 (ItemNo=3) (m_PrepNoInArticle=6)",
+                        " +  TimeRoss: год 1"
+                    ],
+                    "preposition": "в"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ВЫШЛА",
+                    "target": "ГАЗЕТА",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "TIME",
+                    "source": "ВЫШЛА",
+                    "target": "ГОДУ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ГОДУ",
+                    "target": "1815",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "IDENT",
+                    "source": "ГАЗЕТА",
+                    "target": "ЕЖЕНЕДЕЛЬНИК",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": [],
+            "lex_functs": [
+                {
+                    "name": "Func0",
+                    "source": "ГАЗЕТА",
+                    "target": "ВЫШЛА"
+                }
+            ]
+        }
+    },
+    {
+        "input": "Мой брат врач (хирург) пришел.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "МОЙ",
+                            "lemma": "МОЙ",
+                            "inner_morph": "МС-П но,од,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС-П но,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: мой 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "БРАТ",
+                            "lemma": "БРАТ",
+                            "inner_morph": "С од,мр,им,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С од,мр,им,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВРАЧ",
+                            "lemma": "ВРАЧ",
+                            "inner_morph": "С од,мр,им,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С од,мр,им,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ХИРУРГ",
+                            "lemma": "ХИРУРГ",
+                            "inner_morph": "С од,мр,им,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С од,мр,им,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРИШЕЛ",
+                            "lemma": "ПРИЙТИ",
+                            "inner_morph": "Г дст,нп,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "Г дст,нп,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: приходить 1",
+                        " -  ROSS: приходить 2"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "PROPERT",
+                    "source": "БРАТ",
+                    "target": "МОЙ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ПРИШЕЛ",
+                    "target": "БРАТ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "IDENT",
+                    "source": "ВРАЧ",
+                    "target": "ХИРУРГ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "IDENT",
+                    "source": "БРАТ",
+                    "target": "ВРАЧ",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]
