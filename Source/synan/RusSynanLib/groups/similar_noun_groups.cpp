@@ -24,7 +24,8 @@ size_t CRusFormatCaller::search_for_similar_noun_groups(const CGroup& FirstGroup
     G.m_iFirstWord = FirstGroup.m_iFirstWord;
     G.m_iLastWord = FirstGroup.m_iLastWord;
     int CountOfCoordinators = 0;
-    bool bAtLeastOneCommaExists = true;
+    // a list joined by a conjunction is complete ("учреждений и лабораторий"), a comma does not continue it
+    bool bAtLeastOneCommaExists = !((FirstGroup.m_GroupType == SIMILAR_NOUN_GROUPS) && !FirstGroup.m_bCommaDelimited);
 
     // итератор k всегда указывает на "сочинитель"(запятая, союз)
     // если последующая за "сочинителем" группа не именная, то цикл прерывается
@@ -35,6 +36,11 @@ size_t CRusFormatCaller::search_for_similar_noun_groups(const CGroup& FirstGroup
     {
         //nim
         if (!bAtLeastOneCommaExists && !Wk.HasFlag(fl_comma) && G.m_GroupType == SIMILAR_NOUN_GROUPS)
+            break;
+
+        // a conjunction ends a list: "учреждений и лабораторий Азербайджана, Армении и Грузии" is two lists, the
+        // comma after "и" starts another one
+        if (!bAtLeastOneCommaExists && Wk.HasFlag(fl_comma))
             break;
 
         if (Wk.HasFlag(fl_comma))
@@ -54,6 +60,11 @@ size_t CRusFormatCaller::search_for_similar_noun_groups(const CGroup& FirstGroup
             if (Wi.has_grammem(rName) != Wj.has_grammem(rName))
                 break;
             if (Wi.has_grammem(rSurName) != Wj.has_grammem(rSurName))
+                break;
+            // a common noun and a capitalized name ("лабораторий Азербайджана, Армении") are not one list; the first
+            // word of the sentence and foreign words are not taken into account
+            auto name = [this](size_t w) { return (w > 0) && (sent[w].has_des(OUpLw) || sent[w].has_des(OUp)); };
+            if ((i > 0) && !sent[i].HasFlag(fl_ile) && !sent[j].HasFlag(fl_ile) && (name(i) != name(j)))
                 break;
             if (is_morph_pronoun(Wi) && !Wi.has_grammem(rNominativ))
                 break;

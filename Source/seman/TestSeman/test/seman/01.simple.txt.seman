@@ -4903,5 +4903,288 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Целью является обеспечение доступом научных учреждений и лабораторий Азербайджана, Армении, Грузии и Туркменистана.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ЦЕЛЬЮ",
+                            "lemma": "ЦЕЛЬ",
+                            "inner_morph": "С но,жр,тв,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,жр,тв,ед,",
+                    "interps": [
+                        " +  ROSS: цель 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЯВЛЯЕТСЯ",
+                            "lemma": "ЯВЛЯТЬСЯ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,нс,3л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: являться 1",
+                        " -  ROSS: являться 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОБЕСПЕЧЕНИЕ",
+                            "lemma": "ОБЕСПЕЧЕНИЕ",
+                            "inner_morph": "С но,ср,им,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,ср,им,ед,",
+                    "interps": [
+                        " +  ROSS: обеспечение 1",
+                        " -  ROSS: обеспечение 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДОСТУПОМ",
+                            "lemma": "ДОСТУП",
+                            "inner_morph": "С но,мр,тв,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,мр,тв,ед,",
+                    "interps": [
+                        " +  ROSS: доступ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "НАУЧНЫХ",
+                            "lemma": "НАУЧНЫЙ",
+                            "inner_morph": "П кач,но,од,рд,мн,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "П кач,но,рд,мн,",
+                    "interps": [
+                        " +  ROSS: +ПРИЛ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УЧРЕЖДЕНИЙ",
+                            "lemma": "УЧРЕЖДЕНИЕ",
+                            "inner_morph": "С но,ср,рд,мн,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С но,ср,рд,мн,",
+                    "interps": [
+                        " -  ROSS: учреждение 1",
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "И",
+                            "lemma": "И",
+                            "inner_morph": "СОЮЗ "
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "СОЮЗ рд,мн,",
+                    "interps": [
+                        " +  RusOborots: и 1"
+                    ],
+                    "node_str": "MUA: И"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЛАБОРАТОРИЙ",
+                            "lemma": "ЛАБОРАТОРИЯ",
+                            "inner_morph": "С но,жр,рд,мн,"
+                        }
+                    ],
+                    "index": 7,
+                    "morph": "С но,жр,рд,мн,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "АЗЕРБАЙДЖАНА",
+                            "lemma": "АЗЕРБАЙДЖАН",
+                            "inner_morph": "С дфст,лок,но,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 8,
+                    "morph": "С дфст,лок,но,мр,рд,ед,",
+                    "interps": [
+                        " +  RML_THES_LOC: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "АРМЕНИИ",
+                            "lemma": "АРМЕНИЯ",
+                            "inner_morph": "С дфст,лок,но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 9,
+                    "morph": "С дфст,лок,но,жр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ГРУЗИИ",
+                            "lemma": "ГРУЗИЯ",
+                            "inner_morph": "С дфст,лок,но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 10,
+                    "morph": "С дфст,лок,но,жр,рд,ед,",
+                    "interps": [
+                        " +  RML_THES_LOC: 177149 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "И",
+                            "lemma": "И",
+                            "inner_morph": "СОЮЗ "
+                        }
+                    ],
+                    "index": 11,
+                    "morph": "СОЮЗ дфст,лок,но,рд,ед,",
+                    "interps": [
+                        " +  RusOborots: и 1"
+                    ],
+                    "node_str": "MUA: И"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ТУРКМЕНИСТАНА",
+                            "lemma": "ТУРКМЕНИСТАН",
+                            "inner_morph": "С дфст,лок,но,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 12,
+                    "morph": "С дфст,лок,но,мр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [],
+                    "index": 13,
+                    "morph": "",
+                    "interps": [],
+                    "node_str": "Copul13"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "",
+                    "source": "MUA: И",
+                    "target": "АРМЕНИИ",
+                    "syntax_rel": "ОДНОР_ИГ"
+                },
+                {
+                    "name": "",
+                    "source": "MUA: И",
+                    "target": "ГРУЗИИ",
+                    "syntax_rel": "ОДНОР_ИГ"
+                },
+                {
+                    "name": "",
+                    "source": "MUA: И",
+                    "target": "ТУРКМЕНИСТАНА",
+                    "syntax_rel": "ОДНОР_ИГ"
+                },
+                {
+                    "name": "",
+                    "source": "MUA: И",
+                    "target": "АЗЕРБАЙДЖАНА",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "",
+                    "source": "MUA: И",
+                    "target": "УЧРЕЖДЕНИЙ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "",
+                    "source": "MUA: И",
+                    "target": "ЛАБОРАТОРИЙ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "AGENT",
+                    "source": "ОБЕСПЕЧЕНИЕ",
+                    "target": "ДОСТУПОМ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ЯВЛЯЕТСЯ",
+                    "target": "Copul13",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "F-ACT",
+                    "source": "Copul13",
+                    "target": "ОБЕСПЕЧЕНИЕ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "S-ACT",
+                    "source": "Copul13",
+                    "target": "ЦЕЛЬЮ",
+                    "syntax_rel": "отпредик"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "УЧРЕЖДЕНИЙ",
+                    "target": "НАУЧНЫХ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ДОСТУПОМ",
+                    "target": "MUA: И",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "BELNG",
+                    "source": "MUA: И",
+                    "target": "ЛАБОРАТОРИЙ",
+                    "syntax_rel": "к_доп"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]
