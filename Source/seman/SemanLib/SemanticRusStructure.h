@@ -1536,6 +1536,7 @@ public:
     void dfs_in_clause(size_t NodeNo, std::vector<long>& Nodes) const;
 
     // строит отношения между лок(темпор) узлами, которые идут друг за другом
+    void AttachParticleToTimeGroup(long ClauseNo);
     void BuildCircumsChains(long ClauseNo);
 
     // строит       учительница -> учитель

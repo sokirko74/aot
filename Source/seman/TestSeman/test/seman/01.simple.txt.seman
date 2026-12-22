@@ -4203,5 +4203,221 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Уже в 1512 году вышли книги.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "УЖЕ",
+                            "lemma": "УЖЕ",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  TimeRoss: уже 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "1512",
+                            "lemma": "1512",
+                            "inner_morph": "ЧИСЛ-П но,од,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "ЧИСЛ-П но,од,мр,пр,ед,",
+                    "interps": [
+                        " + TimeRoss: 1999_год1 (ItemNo=2)"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ГОДУ",
+                            "lemma": "ГОД",
+                            "inner_morph": "С 2,но,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С 2,но,мр,пр,ед,",
+                    "interps": [
+                        " + TimeRoss: 1999_год1 (ItemNo=3) (m_PrepNoInArticle=6)",
+                        " +  TimeRoss: год 1"
+                    ],
+                    "preposition": "в"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВЫШЛИ",
+                            "lemma": "ВЫЙТИ",
+                            "inner_morph": "Г дст,нп,св,прш,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "Г дст,нп,св,прш,мн,",
+                    "interps": [
+                        " -  ROSS: выходить 1",
+                        " +  ROSS: выходить 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КНИГИ",
+                            "lemma": "КНИГА",
+                            "inner_morph": "С но,жр,им,мн,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,жр,им,мн,",
+                    "interps": [
+                        " +  ROSS: книга 1",
+                        " -  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ВЫШЛИ",
+                    "target": "КНИГИ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "TIME",
+                    "source": "ВЫШЛИ",
+                    "target": "ГОДУ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ГОДУ",
+                    "target": "1512",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "TIME",
+                    "source": "ГОДУ",
+                    "target": "УЖЕ",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Еще в 1990 году он уехал.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ЕЩЕ",
+                            "lemma": "ЕЩЕ",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: +НАРЕЧИЕ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "1990",
+                            "lemma": "1990",
+                            "inner_morph": "ЧИСЛ-П но,од,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "ЧИСЛ-П но,од,мр,пр,ед,",
+                    "interps": [
+                        " + TimeRoss: 1999_год1 (ItemNo=2)"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ГОДУ",
+                            "lemma": "ГОД",
+                            "inner_morph": "С 2,но,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С 2,но,мр,пр,ед,",
+                    "interps": [
+                        " + TimeRoss: 1999_год1 (ItemNo=3) (m_PrepNoInArticle=6)",
+                        " +  TimeRoss: год 1"
+                    ],
+                    "preposition": "в"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УЕХАЛ",
+                            "lemma": "УЕХАТЬ",
+                            "inner_morph": "Г дст,нп,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "Г дст,нп,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: уезжать 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "УЕХАЛ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "TIME",
+                    "source": "УЕХАЛ",
+                    "target": "ГОДУ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ГОДУ",
+                    "target": "1990",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ГОДУ",
+                    "target": "ЕЩЕ",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

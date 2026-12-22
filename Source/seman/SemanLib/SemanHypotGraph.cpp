@@ -607,6 +607,38 @@ void CRusSemStructure::BuildIZCHORelation(long ClauseNo)
                 };
 };
 
+// A word that looks for its host by itself (a reverse valency X! in the dictionary: "уже", "еще") right before a time
+// group is a particle of the group, not a circumstance of the verb: "уже в 1512 году", "еще в 1990 году"
+void CRusSemStructure::AttachParticleToTimeGroup(long ClauseNo)
+{
+    long End = m_Clauses[ClauseNo].m_EndNodeNo;
+    for (long NodeNo = m_Clauses[ClauseNo].m_BeginNodeNo; NodeNo + 1 < End; NodeNo++)
+    {
+        if (!m_Nodes[NodeNo].IsPrimitive() || !m_Nodes[NodeNo + 1].IsWordContainer() ||
+            !(HasRichPOS(NodeNo, ADV) || HasRichPOS(NodeNo, PARTICLE)))
+            continue;
+        long Group = NodeNo + 1;
+        while ((Group < End) && m_Nodes[Group].IsTimeRossNode() && !m_Nodes[Group].IsMainTimeRossNode())
+            Group++;
+        if ((Group == End) || !m_Nodes[Group].IsMainTimeRossNode())
+            continue;
+        long FirstWordAfter = m_Nodes[NodeNo + 1].GetMinWordNo();
+        if (m_Nodes[Group].HasSomePrep())
+            FirstWordAfter = std::min(FirstWordAfter, (long)m_Nodes[Group].m_PrepWordNo);
+        if (FirstWordAfter != m_Nodes[NodeNo].GetMaxWordNo() + 1)
+            continue;
+        std::vector<long> Rels;
+        CSemanticStructure::GetIncomingRelations(NodeNo, Rels, false);
+        auto reverse = std::find_if(Rels.begin(), Rels.end(), [this](long r) { return m_Relations[r].m_bReverseRel; });
+        if (reverse == Rels.end())
+            continue;
+        CRusSemRelation R = m_Relations[*reverse];
+        R.m_SourceNodeNo = Group;
+        DeleteRelations(Rels, "AttachParticleToTimeGroup");
+        AddRelation(R);
+    }
+}
+
 /*
 функция ищет идущие подряд локативные или темпопоральны группы  и строит цепочку
  из SPECIF (вторая группа уточняет первую,  третяя уточняет вторую и т.д.)
@@ -662,6 +694,12 @@ void CRusSemStructure::BuildCircumsChains(long ClauseNo)
         std::vector<long> Rels;
         CSemanticStructure::GetIncomingRelations(NextNodeNo, Rels, false);
         if (Rels.size() == 0)
+            continue;
+        // the first member already depends on the next one ("уже" -> "в 1512 году", AttachParticleToTimeGroup)
+        std::vector<long> FirstRels;
+        CSemanticStructure::GetIncomingRelations(NodeNo, FirstRels, false);
+        if (std::any_of(FirstRels.begin(), FirstRels.end(),
+                        [&](long r) { return m_Relations[r].m_SourceNodeNo == NextNodeNo; }))
             continue;
         CSynRealization SynReal = m_Relations[Rels[0]].m_SynReal;
         DeleteRelations(Rels, "BuildCircumsChains cause");
@@ -1000,6 +1038,7 @@ bool CRusSemStructure::BuildHypotRelationsGraph(size_t ClauseNo)
             HeuristicsLocative(ClauseNo);
             DealUnboundModalCopul(ClauseNo);
             ProcessEveryIdents(ClauseNo);
+            AttachParticleToTimeGroup(ClauseNo);
             BuildCircumsChains(ClauseNo);
 
             // уничтожаю длинные отношения,  длина которых превышает указанную пользователем (MaxRelationLeapsCount)
