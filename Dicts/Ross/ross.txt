@@ -81886,10 +81886,11 @@ AUTHOR       = boris
 REDACT       = boris
 TIME_CREATE       = 16/2/1 18:21:30
 EXM     =  на фоне ослабления конкуренции импортных товаров..
+           на фоне других стран
 GF      = 1  СУЩ:ИГ
 RESTR   =  ед
 SF      = 1  ABSTR
-VAL     =  IDENT , A1 , C
+VAL     =  CONTEN , A1 , C
 GF1     = 1  к_доп : Р
           2  с_опр : ПРИТ_МЕСТМ
 ENG     =  background 2

@@ -615,12 +615,6 @@
                     "source": "ФИРМ",
                     "target": "ЗАНИМАЮЩИХСЯ",
                     "syntax_rel": ""
-                },
-                {
-                    "name": "SUB",
-                    "source": "ЗАНИМАЮЩИХСЯ",
-                    "target": "ФИРМ",
-                    "syntax_rel": ""
                 }
             ],
             "aux_relations": [
@@ -732,12 +726,6 @@
                     "name": "PROPERT",
                     "source": "ФИРМ",
                     "target": "ЗАНИМАЮЩИХСЯ",
-                    "syntax_rel": ""
-                },
-                {
-                    "name": "SUB",
-                    "source": "ЗАНИМАЮЩИХСЯ",
-                    "target": "ФИРМ",
                     "syntax_rel": ""
                 }
             ],
@@ -2197,12 +2185,6 @@
                     "source": "УДАЛОСЬ",
                     "target": "УЙТИ",
                     "syntax_rel": "подл"
-                },
-                {
-                    "name": "SUB",
-                    "source": "УЙТИ",
-                    "target": "ЕМУ",
-                    "syntax_rel": ""
                 }
             ],
             "aux_relations": [
@@ -3087,12 +3069,6 @@
                     "name": "PROPERT",
                     "source": "ФИЛИАЛ",
                     "target": "ЗАНИМАЮЩИЙСЯ",
-                    "syntax_rel": ""
-                },
-                {
-                    "name": "SUB",
-                    "source": "ЗАНИМАЮЩИЙСЯ",
-                    "target": "ФИЛИАЛ",
                     "syntax_rel": ""
                 }
             ],

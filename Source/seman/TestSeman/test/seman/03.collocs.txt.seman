@@ -426,12 +426,6 @@
                     "source": "СКАЗАТЬ",
                     "target": "ЭТОМ",
                     "syntax_rel": "к_доп"
-                },
-                {
-                    "name": "SUB",
-                    "source": "СКАЗАТЬ",
-                    "target": "КОГО",
-                    "syntax_rel": ""
                 }
             ],
             "aux_relations": [
@@ -531,12 +525,6 @@
                     "source": "ПОПЫТАТЬ СЧАСТЬЯ",
                     "target": "ЛОНДОНЕ",
                     "syntax_rel": ""
-                },
-                {
-                    "name": "SUB",
-                    "source": "ПОПЫТАТЬ СЧАСТЬЯ",
-                    "target": "ОН",
-                    "syntax_rel": ""
                 }
             ],
             "aux_relations": [
@@ -624,12 +612,6 @@
                     "source": "ИГРАЮТ",
                     "target": "ОРГАНИЗАЦИИ",
                     "syntax_rel": "подл"
-                },
-                {
-                    "name": "BELNG",
-                    "source": "ОРГАНИЗАЦИИ",
-                    "target": "РОЛЬ",
-                    "syntax_rel": ""
                 }
             ],
             "aux_relations": [

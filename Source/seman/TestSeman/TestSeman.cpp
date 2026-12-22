@@ -117,12 +117,25 @@ void SemStructureForText(const CRusSemStructure& semStr, CJsonObject& o)
     getNodes(semStr, nodes);
     o.move_to_member("nodes", nodes.get_value());
 
+    // the additional relations (the implied subject of an adverbial participle or an infinitive, "находясь -> Армения")
+    // are copied into m_Relations for the translation; they are not edges of the tree, they go to aux_relations
+    std::vector<CRusSemRelation> TreeRels, AuxRels = semStr.m_DopRelations;
+    for (const auto& rel : semStr.m_Relations)
+    {
+        if (!rel.m_bDopRelation)
+            TreeRels.push_back(rel);
+        else if (std::none_of(AuxRels.begin(), AuxRels.end(), [&](const CRusSemRelation& a) {
+                     return a.m_SourceNodeNo == rel.m_SourceNodeNo && a.m_TargetNodeNo == rel.m_TargetNodeNo &&
+                            a.m_Valency.m_RelationStr == rel.m_Valency.m_RelationStr;
+                 }))
+            AuxRels.push_back(rel);
+    }
     CJsonObject rels(o.get_doc(), rapidjson::kArrayType);
-    getRelations(semStr, semStr.m_Relations, rels);
+    getRelations(semStr, TreeRels, rels);
     o.move_to_member("relations", rels.get_value());
 
     CJsonObject aux_rels(o.get_doc(), rapidjson::kArrayType);
-    getRelations(semStr, semStr.m_DopRelations, aux_rels);
+    getRelations(semStr, AuxRels, aux_rels);
     o.move_to_member("aux_relations", aux_rels.get_value());
 
     // the lexical functions (Oper1 "играть" of "роль"): a relation of the structure that is not in m_Relations
