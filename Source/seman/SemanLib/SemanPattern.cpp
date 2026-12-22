@@ -882,6 +882,15 @@ bool CRusSemStructure::IsInBrackets(size_t NodeNo) const
     return Prev && Prev->HasPostPunct('(');
 }
 
+// all six cases in the morphology ("LEDA", "ОТЕ", "пальто"): such a noun agrees with anything
+bool CRusSemStructure::IsIndeclinableNoun(size_t NodeNo) const
+{
+    const grammems_mask_t MainCases = _QM(rNominativ) | _QM(rGenitiv) | _QM(rDativ) | _QM(rAccusativ) |
+                                      _QM(rInstrumentalis) | _QM(rLocativ);
+    const CRusSemNode& N = m_Nodes[NodeNo];
+    return N.m_MainWordNo != -1 && (N.m_Words[N.m_MainWordNo].GetFormGrammems() & MainCases) == MainCases;
+}
+
 bool CRusSemStructure::HaveOnlyPunctBetween(size_t NodeNo1, size_t NodeNo2, int punct_char) const
 {
     if (m_Nodes[NodeNo1].GetMaxWordNo() > m_Nodes[NodeNo2].GetMaxWordNo())

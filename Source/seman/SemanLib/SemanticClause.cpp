@@ -1455,8 +1455,6 @@ bool CRusSemStructure::TryClausePrichastie(long ClauseRuleNo, long ClauseNo1, lo
     {
         // an indeclinable noun agrees with any participle ("филиал компании "LEDA Systems", занимающийся"), it is
         // the host only if no declinable noun agrees
-        const grammems_mask_t MainCases = _QM(rNominativ) | _QM(rGenitiv) | _QM(rDativ) | _QM(rAccusativ) |
-                                          _QM(rInstrumentalis) | _QM(rLocativ);
         long IndeclinableNodeNo = -1;
         for (long i = m_Clauses[ClauseNo1].m_EndNodeNo - 1; i >= m_Clauses[ClauseNo1].m_BeginNodeNo; i--)
             if (m_Nodes[i].IsWordContainer() && m_Nodes[Nodes2[0]].IsWordContainer())
@@ -1464,8 +1462,7 @@ bool CRusSemStructure::TryClausePrichastie(long ClauseRuleNo, long ClauseNo1, lo
                     if ((m_Nodes[i].GetMinWordNo() < m_Nodes[Nodes2[0]].GetMinWordNo()) &&
                         CanHaveRightClauseRelation(i, Nodes2[0]))
                     {
-                        if (m_Nodes[i].m_MainWordNo != -1 &&
-                            (m_Nodes[i].m_Words[m_Nodes[i].m_MainWordNo].GetFormGrammems() & MainCases) == MainCases)
+                        if (IsIndeclinableNoun(i))
                         {
                             if (IndeclinableNodeNo == -1)
                                 IndeclinableNodeNo = i;
@@ -1546,13 +1543,22 @@ bool CRusSemStructure::TryClauseKOTORYJ(long ClauseRuleNo, long ClauseNo1, long 
     if (KOTORYJ_NodeNo == -1)
         return false;
 
+    // an indeclinable noun is the antecedent only if no declinable noun agrees ("компании "ОТЕ", которая")
+    long IndeclinableNodeNo = -1;
     long nd = FindLeftClosestNode(KOTORYJ_NodeNo);
     for (; nd != -1; nd = FindLeftClosestNode(nd))
         if (IsInClause(nd, ClauseNo1) && HasRichPOS(nd, NOUN) &&
             m_pData->GetRusGramTab()->GleicheGenderNumber(m_Nodes[nd].m_GramCodes.c_str(),
                                                           m_Nodes[KOTORYJ_NodeNo].m_GramCodes.c_str()))
-            break;
+        {
+            if (!IsIndeclinableNoun(nd))
+                break;
+            if (IndeclinableNodeNo == -1)
+                IndeclinableNodeNo = nd;
+        }
 
+    if (nd == -1)
+        nd = IndeclinableNodeNo;
     if (nd == -1)
         return false;
 

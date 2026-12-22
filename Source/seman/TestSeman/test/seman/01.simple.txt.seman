@@ -3105,5 +3105,183 @@
                 }
             ]
         }
+    },
+    {
+        "input": "Акции принадлежат компании \"ОТЕ\", которая приобрела их за год.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "АКЦИИ",
+                            "lemma": "АКЦИЯ",
+                            "inner_morph": "С но,жр,им,мн,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,жр,им,мн,",
+                    "interps": [
+                        " +  ROSS: акция 1",
+                        " -  RML_THES_FIN: @ModelId16 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРИНАДЛЕЖАТ",
+                            "lemma": "ПРИНАДЛЕЖАТЬ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,нс,3л,нст,мн,",
+                    "interps": [
+                        " +  ROSS: принадлежать 1",
+                        " -  ROSS: принадлежать 2",
+                        " -  ROSS: принадлежать 3"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КОМПАНИИ",
+                            "lemma": "КОМПАНИЯ",
+                            "inner_morph": "С но,жр,дт,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С жр,дт,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОТЕ",
+                            "lemma": "ОТЕ",
+                            "inner_morph": "С но,ср,жр,мр,пр,тв,вн,дт,рд,им,ед,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,ср,жр,мр,пр,тв,вн,дт,рд,им,ед,мн,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КОТОРАЯ",
+                            "lemma": "КОТОРЫЙ",
+                            "inner_morph": "МС-П но,од,жр,им,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "МС-П од,жр,им,ед,",
+                    "interps": [
+                        " +  ROSS: который 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРИОБРЕЛА",
+                            "lemma": "ПРИОБРЕСТИ",
+                            "inner_morph": "Г дст,пе,св,прш,жр,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "Г дст,пе,св,прш,жр,ед,",
+                    "interps": [
+                        " +  ROSS: приобретать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ИХ",
+                            "lemma": "ОНИ",
+                            "inner_morph": "МС 3л,вн,мн,"
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "МС 3л,вн,мн,",
+                    "interps": [
+                        " +  ROSS: они 1"
+                    ],
+                    "antecedent": "ОТЕ[4]"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ГОД",
+                            "lemma": "ГОД",
+                            "inner_morph": "С но,мр,вн,ед,"
+                        }
+                    ],
+                    "index": 7,
+                    "morph": "С но,мр,вн,ед,",
+                    "interps": [
+                        " + TimeRoss: неделя2 (ItemNo=2) (m_PrepNoInArticle=3)",
+                        " +  TimeRoss: год 1"
+                    ],
+                    "preposition": "за"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "F-ACT",
+                    "source": "ПРИНАДЛЕЖАТ",
+                    "target": "АКЦИИ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "S-ACT",
+                    "source": "ПРИНАДЛЕЖАТ",
+                    "target": "КОМПАНИИ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "IDENT",
+                    "source": "КОМПАНИИ",
+                    "target": "ОТЕ",
+                    "syntax_rel": "прим_опр"
+                },
+                {
+                    "name": "AGENT",
+                    "source": "ПРИОБРЕЛА",
+                    "target": "КОТОРАЯ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "ПРИОБРЕЛА",
+                    "target": "ИХ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "TIME",
+                    "source": "ПРИОБРЕЛА",
+                    "target": "ГОД",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "THESAME",
+                    "source": "КОТОРАЯ",
+                    "target": "КОМПАНИИ",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": [
+                {
+                    "name": "THESAME",
+                    "source": "ИХ",
+                    "target": "ОТЕ",
+                    "syntax_rel": "anaphora_relation"
+                }
+            ]
+        }
     }
 ]

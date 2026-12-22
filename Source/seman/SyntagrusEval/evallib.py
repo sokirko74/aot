@@ -271,7 +271,8 @@ def convert_selective(r):
             continue
         noun, num = x["source_node"], x["target_node"]
         for y in r["relations"]:
-            if y is not x and y["target_node"] == noun and y["source_node"] != num and y["name"] != "PROPERT":
+            # THESAME: seman has chosen the antecedent of a relative pronoun by agreement ("одну из стран, которые")
+            if y is not x and y["target_node"] == noun and y["source_node"] != num and y["name"] not in ("PROPERT", "THESAME"):
                 y["target_node"] = num
 
 def convert_specif(r):
