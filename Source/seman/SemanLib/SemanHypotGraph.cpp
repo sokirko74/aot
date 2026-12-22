@@ -552,6 +552,21 @@ void CRusSemStructure::ProcessEveryIdents(long ClauseNo)
                 AddRelation(CRusSemRelation(CValency("IDENT", A_C), Prev, NodeNo, ""));
         };
 
+    // capitalized nouns separated by a dash are a route or a range of names: "дороги Баку - Тбилиси - Батуми"
+    for (long NodeNo = m_Clauses[ClauseNo].m_BeginNodeNo + 1; NodeNo < m_Clauses[ClauseNo].m_EndNodeNo; NodeNo++)
+    {
+        if (!m_Nodes[NodeNo].IsWordContainer())
+            continue;
+        long Dash = FindLeftClosestNode(NodeNo);
+        if (Dash == -1 || !m_Nodes[Dash].IsPrimitive() || m_Nodes[Dash].m_Words[0].GetWord() != "-")
+            continue;
+        long Prev = FindLeftClosestNode(Dash);
+        auto capitalized = [this](long i)
+        { return m_Nodes[i].IsPrimitive() && (m_Nodes[i].m_Words[0].m_CharCase != LowLow) && HasRichPOS(i, NOUN); };
+        if (Prev != -1 && capitalized(Prev) && capitalized(NodeNo))
+            AddRelation(CRusSemRelation(CValency("IDENT", A_C), Prev, NodeNo, ""));
+    };
+
     // two adjacent common nouns in the nominative, the second is another name of the first: "газета еженедельник"
     for (long NodeNo = m_Clauses[ClauseNo].m_BeginNodeNo + 1; NodeNo < m_Clauses[ClauseNo].m_EndNodeNo; NodeNo++)
     {

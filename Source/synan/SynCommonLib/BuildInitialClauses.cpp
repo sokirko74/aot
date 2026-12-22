@@ -336,6 +336,16 @@ int CSentence::IsClauseBorder(int WordNo, int& iStartSearch, int& iPunctsCount, 
             return -1;
         }
 
+        // a dash between two capitalized words inside the sentence is a route or a range of names, not a clause border:
+        // "дороги Баку - Тбилиси - Батуми"
+        auto capitalized = [](const CSynWord& w) { return w.HasDes(OUpLw) || w.HasDes(OUp); };
+        if (pWord.HasDes(OHyp) && (WordNo > 1) && (WordNo + 1 < m_Words.size()) && capitalized(m_Words[WordNo - 1]) &&
+            capitalized(m_Words[WordNo + 1]))
+        {
+            iStartSearch = WordNo + 1;
+            return -1;
+        }
+
         //ignore these punctuation marks as clause borders
         if (pWord.m_strWord.find_first_of("%\\$#|*^") != std::string::npos)
         {
