@@ -40,6 +40,75 @@ PR(3)   = 1  in the middle of the
           2  by the end of the
           3  in the
 ============
+TITLE        = 1960_годы_прошлого_века
+SENSE       = 1
+AUTHOR       = user
+TIME_CREATE       = 22/12/26 12:00:00
+ROOT    =  2
+CONTENT =  _ год _ _
+EXM     =  в конце 30-х годов прошлого века
+           к середине 90-х годов прошлого столетия
+SYNREP  =  ПРИЛ_СУЩ ( 4 , 3 )
+GF(1)   = 1  ЦК_порядк
+GF(2)   = 1  мн
+GF(4)   = 1  ед , рд
+LEX(3)  = 1  прошлый
+          2  позапрошлый
+          3  нынешний
+          4  этот
+          5  текущий
+          6  минувший
+LEX(4)  = 1  век
+          2  столетие
+ENG     = 1  the [1] NOSP s of TR[3] century
+TR(3)   = 1  the last
+          2  the century before last
+          3  this
+          4  this
+          5  this
+          6  the last
+============
+TITLE        = в_1960_годы_прошлого_века
+SENSE       = 1
+AUTHOR       = user
+TIME_CREATE       = 22/12/26 12:00:00
+ROOT    =  3
+CONTENT =  _ _ год _ _
+EXM     =  в 90-х годах прошлого века
+           до 90-х годов прошлого столетия
+SYNREP  =  ПР_УПР ( 1 , 3 )
+           ПРИЛ_СУЩ ( 5 , 4 )
+GF(2)   = 1  ЦК_порядк
+GF(3)   = 1  мн
+GF(5)   = 1  ед , рд
+PREP1(3)= 1  в+П
+          2  к+Д
+          3  до+Р
+          4  с+Р
+          5  в_середине+Р
+          6  к_концу+Р
+PR(3)   = 1  in the
+          2  by the
+          3  until the
+          4  since the
+          5  in the middle of the
+          6  by the end of the
+LEX(4)  = 1  прошлый
+          2  позапрошлый
+          3  нынешний
+          4  этот
+          5  текущий
+          6  минувший
+LEX(5)  = 1  век
+          2  столетие
+ENG     = 1  PR[3] [2] NOSP s of TR[4] century
+TR(4)   = 1  the last
+          2  the century before last
+          3  this
+          4  this
+          5  this
+          6  the last
+============
 TITLE        = 1999_год
 SENSE       = 1
 TIME_CREATE       = 4/6/1 19:15:29

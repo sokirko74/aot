@@ -3849,5 +3849,359 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "В конце 30-х годов прошлого века Армения стала страной сплошной грамотности.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "КОНЦЕ",
+                            "lemma": "КОНЕЦ",
+                            "inner_morph": "С но,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,мр,пр,ед,",
+                    "interps": [
+                        " +  ROSS: конец 1"
+                    ],
+                    "preposition": "В"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "30-Х",
+                            "lemma": "30",
+                            "inner_morph": "ЧИСЛ-П но,од,рд,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "ЧИСЛ-П но,од,рд,мн,",
+                    "interps": [
+                        " + TimeRoss: 1960_годы_прошлого_века1 (ItemNo=1)"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ГОДОВ",
+                            "lemma": "ГОД",
+                            "inner_morph": "С но,мр,рд,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,мр,рд,мн,",
+                    "interps": [
+                        " + TimeRoss: 1960_годы_прошлого_века1 (ItemNo=2)",
+                        " +  TimeRoss: год 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРОШЛОГО",
+                            "lemma": "ПРОШЛЫЙ",
+                            "inner_morph": "П но,од,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "П но,мр,рд,ед,",
+                    "interps": [
+                        " + TimeRoss: 1960_годы_прошлого_века1 (ItemNo=3) (LexFetNo=1)",
+                        " +  ROSS: прошлый 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВЕКА",
+                            "lemma": "ВЕК",
+                            "inner_morph": "С но,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,мр,рд,ед,",
+                    "interps": [
+                        " + TimeRoss: 1960_годы_прошлого_века1 (ItemNo=4) (LexFetNo=1)",
+                        " +  TimeRoss: век 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "АРМЕНИЯ",
+                            "lemma": "АРМЕНИЯ",
+                            "inner_morph": "С дфст,лок,но,жр,им,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С дфст,лок,но,жр,им,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СТАЛА",
+                            "lemma": "СТАТЬ",
+                            "inner_morph": "Г дст,нп,св,прш,жр,ед,"
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "Г дст,нп,св,прш,жр,ед,",
+                    "interps": [
+                        " +  ROSS: становиться 1",
+                        " -  ROSS: становиться 2",
+                        " -  ROSS: становиться 3"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СТРАНОЙ",
+                            "lemma": "СТРАНА",
+                            "inner_morph": "С но,жр,тв,ед,"
+                        }
+                    ],
+                    "index": 7,
+                    "morph": "С но,жр,тв,ед,",
+                    "interps": [
+                        " +  RML_THES_LOC: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СПЛОШНОЙ",
+                            "lemma": "СПЛОШНОЙ",
+                            "inner_morph": "П но,од,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 8,
+                    "morph": "П но,жр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: +ПРИЛ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ГРАМОТНОСТИ",
+                            "lemma": "ГРАМОТНОСТЬ",
+                            "inner_morph": "С дфст,но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 9,
+                    "morph": "С дфст,но,жр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [],
+                    "index": 10,
+                    "morph": "",
+                    "interps": [],
+                    "node_str": "Copul10"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "TIME",
+                    "source": "ВЕКА",
+                    "target": "ПРОШЛОГО",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "BELNG",
+                    "source": "ГРАМОТНОСТИ",
+                    "target": "СТРАНОЙ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ГРАМОТНОСТИ",
+                    "target": "СПЛОШНОЙ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "TIME",
+                    "source": "ГОДОВ",
+                    "target": "КОНЦЕ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "СТАЛА",
+                    "target": "Copul10",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "F-ACT",
+                    "source": "Copul10",
+                    "target": "АРМЕНИЯ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "S-ACT",
+                    "source": "Copul10",
+                    "target": "СТРАНОЙ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "LOK",
+                    "source": "СТАЛА",
+                    "target": "КОНЦЕ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ГОДОВ",
+                    "target": "30-Х",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "",
+                    "source": "ГОДОВ",
+                    "target": "ВЕКА",
+                    "syntax_rel": "врем_группа"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "В 90-х годах прошлого века компания выросла.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "90-Х",
+                            "lemma": "90",
+                            "inner_morph": "ЧИСЛ-П но,од,пр,мн,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "ЧИСЛ-П но,од,пр,мн,",
+                    "interps": [
+                        " + TimeRoss: в_1960_годы_прошлого_века1 (ItemNo=2)"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ГОДАХ",
+                            "lemma": "ГОД",
+                            "inner_morph": "С но,мр,пр,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,мр,пр,мн,",
+                    "interps": [
+                        " + TimeRoss: в_1960_годы_прошлого_века1 (ItemNo=3) (m_PrepNoInArticle=1)",
+                        " +  TimeRoss: год 1"
+                    ],
+                    "preposition": "В"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРОШЛОГО",
+                            "lemma": "ПРОШЛЫЙ",
+                            "inner_morph": "П но,од,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "П но,мр,рд,ед,",
+                    "interps": [
+                        " + TimeRoss: в_1960_годы_прошлого_века1 (ItemNo=4) (LexFetNo=1)",
+                        " +  ROSS: прошлый 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВЕКА",
+                            "lemma": "ВЕК",
+                            "inner_morph": "С но,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,мр,рд,ед,",
+                    "interps": [
+                        " + TimeRoss: в_1960_годы_прошлого_века1 (ItemNo=5) (LexFetNo=1)",
+                        " +  TimeRoss: век 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КОМПАНИЯ",
+                            "lemma": "КОМПАНИЯ",
+                            "inner_morph": "С но,жр,им,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,жр,им,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВЫРОСЛА",
+                            "lemma": "ВЫРАСТИ",
+                            "inner_morph": "Г дст,нп,св,прш,жр,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "Г дст,нп,св,прш,жр,ед,",
+                    "interps": [
+                        " +  ROSS: вырасти 1",
+                        " -  ROSS: вырасти 2"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "TIME",
+                    "source": "ВЕКА",
+                    "target": "ПРОШЛОГО",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ВЫРОСЛА",
+                    "target": "КОМПАНИЯ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "TIME",
+                    "source": "ВЫРОСЛА",
+                    "target": "ГОДАХ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ГОДАХ",
+                    "target": "90-Х",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "",
+                    "source": "ГОДАХ",
+                    "target": "ВЕКА",
+                    "syntax_rel": "врем_группа"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

@@ -625,6 +625,9 @@ void CRusSemStructure::BuildCircumsChains(long ClauseNo)
             for (NextNodeNo = NodeNo + 1; NextNodeNo < m_Clauses[ClauseNo].m_EndNodeNo; NextNodeNo++)
                 if (m_Nodes[NextNodeNo].IsTimeRossNode())
                 {
+                    // a word of the same time group ("прошлого" in "30-х годов прошлого века") is not another circumstance
+                    if ((m_Nodes[NodeNo].m_CollocId != -1) && (m_Nodes[NextNodeNo].m_CollocId == m_Nodes[NodeNo].m_CollocId))
+                        continue;
                     if (CheckAllIncomingRelations(NextNodeNo, "TIME"))
                         break;
                 }
