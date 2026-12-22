@@ -3545,5 +3545,105 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Компания предоставляет услуги почты.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "КОМПАНИЯ",
+                            "lemma": "КОМПАНИЯ",
+                            "inner_morph": "С но,жр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,жр,им,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРЕДОСТАВЛЯЕТ",
+                            "lemma": "ПРЕДОСТАВЛЯТЬ",
+                            "inner_morph": "Г дст,пе,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,нс,3л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: предоставлять 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УСЛУГИ",
+                            "lemma": "УСЛУГА",
+                            "inner_morph": "С но,жр,вн,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,жр,вн,мн,",
+                    "interps": [
+                        " +  ROSS: услуга 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПОЧТЫ",
+                            "lemma": "ПОЧТА",
+                            "inner_morph": "С но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,жр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: почта 1",
+                        " -  RML_THES_LOC: @ModelId3 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ПРЕДОСТАВЛЯЕТ",
+                    "target": "КОМПАНИЯ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "ПРЕДОСТАВЛЯЕТ",
+                    "target": "УСЛУГИ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ПОЧТЫ",
+                    "target": "УСЛУГИ",
+                    "syntax_rel": "к_доп"
+                }
+            ],
+            "aux_relations": [
+                {
+                    "name": "SUB",
+                    "source": "УСЛУГИ",
+                    "target": "КОМПАНИЯ",
+                    "syntax_rel": ""
+                }
+            ],
+            "lex_functs": [
+                {
+                    "name": "Oper1",
+                    "source": "УСЛУГИ",
+                    "target": "ПРЕДОСТАВЛЯЕТ"
+                }
+            ]
+        }
     }
 ]
