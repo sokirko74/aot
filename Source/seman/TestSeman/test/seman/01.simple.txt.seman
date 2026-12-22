@@ -1743,7 +1743,7 @@
                     "index": 5,
                     "morph": "Г дст,нп,нс,3л,нст,ед,",
                     "interps": [
-                        " +  ROSS: +НП_ГЛАГ 1"
+                        " +  ROSS: восходить 1"
                     ]
                 },
                 {
@@ -1790,16 +1790,16 @@
                     "syntax_rel": "к_доп"
                 },
                 {
+                    "name": "TRG-PNT",
+                    "source": "ВОСХОДИТ",
+                    "target": "ПЕРИОДАМ",
+                    "syntax_rel": "к_доп"
+                },
+                {
                     "name": "PROPERT",
                     "source": "ПЕРИОДАМ",
                     "target": "ДРЕВНЕЙШИМ",
                     "syntax_rel": "ПРИЛ_СУЩ"
-                },
-                {
-                    "name": "TRG-PNT",
-                    "source": "ВОСХОДИТ",
-                    "target": "ПЕРИОДАМ",
-                    "syntax_rel": "X!"
                 },
                 {
                     "name": "OBJ",
@@ -4793,6 +4793,112 @@
                     "source": "НОМЕРОВ",
                     "target": "ЕМКОСТИ",
                     "syntax_rel": "к_доп"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Это отличало Армению от других регионов.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ЭТО",
+                            "lemma": "ЭТО",
+                            "inner_morph": "МС ср,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС ср,им,ед,",
+                    "interps": [
+                        " +  ROSS: это 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОТЛИЧАЛО",
+                            "lemma": "ОТЛИЧАТЬ",
+                            "inner_morph": "Г дст,пе,нс,прш,ср,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,нс,прш,ср,ед,",
+                    "interps": [
+                        " +  ROSS: отличать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "АРМЕНИЮ",
+                            "lemma": "АРМЕНИЯ",
+                            "inner_morph": "С дфст,лок,но,жр,вн,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С дфст,лок,но,жр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДРУГИХ",
+                            "lemma": "ДРУГОЙ",
+                            "inner_morph": "МС-П но,од,рд,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "МС-П но,рд,мн,",
+                    "interps": [
+                        " +  ROSS: другой 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РЕГИОНОВ",
+                            "lemma": "РЕГИОН",
+                            "inner_morph": "С но,мр,рд,мн,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,мр,рд,мн,",
+                    "interps": [
+                        " +  RML_THES_LOC: @ModelId3 1"
+                    ],
+                    "preposition": "от"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ОТЛИЧАЛО",
+                    "target": "ЭТО",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "F-ACT",
+                    "source": "ОТЛИЧАЛО",
+                    "target": "АРМЕНИЮ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "S-ACT",
+                    "source": "ОТЛИЧАЛО",
+                    "target": "РЕГИОНОВ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "РЕГИОНОВ",
+                    "target": "ДРУГИХ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
                 }
             ],
             "aux_relations": []

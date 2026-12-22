@@ -7694,6 +7694,22 @@ SF2     = 1  ANIM
           3  SITUAT
 ENG     =  admire 1
 ============
+TITLE        = восходить
+SENSE       = 1
+AUTHOR       = user
+TIME_CREATE       = 23/12/26 12:00:00
+EXM     =  Корни традиции восходят к древнейшим периодам.
+           Слово восходит к латинскому корню.
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           TRG-PNT , A2 , C
+           METHOD , A3 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : к+Д
+GF3     = 1  к_доп : Т
+ENG     =  go back 1
+============
 TITLE        = вот
 SENSE       = 1
 AUTHOR       = boris
@@ -42673,6 +42689,22 @@ SF      = 1  SRC-PNT
 VAL     =  SRC-PNT , A1 , C
 GF1     = 1  X! : ГГ
 ENG     =  wherefrom 1
+============
+TITLE        = отличать
+SENSE       = 1
+AUTHOR       = user
+TIME_CREATE       = 23/12/26 12:00:00
+EXM     =  Это отличало Армению от других регионов.
+           отличать добро от зла
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           F-ACT , A2 , C
+           S-ACT , A3 , C
+GF1     = 1  подл : И
+GF2     = 1  п_доп : В
+GF3     = 1  к_доп : от+Р
+ENG     =  distinguish 1
 ============
 TITLE        = отличаться
 SENSE       = 1
