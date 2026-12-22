@@ -273,6 +273,12 @@ bool CRusSemStructure::CheckPatternReverseGramFetLine(CSemPattern& P, CSynRealiz
             return false;
         }
     }
+    // a noun does not govern a prepositional group to its left ("в течение веков на территории": not территории)
+    if ((SynFetStr == "ИГ") && m_Nodes[P.m_SourceNo].HasSomePrep() &&
+        (HasRichPOS(P.m_SourceNo, NOUN) || HasRichPOS(P.m_SourceNo, PRONOUN)) && HasRichPOS(NodeNo, NOUN) &&
+        (NodeNo > P.m_SourceNo))
+        return false;
+
     if (m_Nodes[P.m_SourceNo].m_bFullGleiche || HasRichPOS(P.m_SourceNo, ADV))
         if (SynFetStr == "ПРИЛ" || SynFetStr == "ИГ")
         {
@@ -648,7 +654,7 @@ bool CRusSemStructure::CheckPatternGramFetLine(CSemPattern& P, CSynRealization& 
     if (((SynRelStr == "к_доп") || (SynRelStr == "ОБСТ_ГР")) && HasRichPOS(P.m_SourceNo, NOUN) &&
         (HasRichPOS(NodeNo, PRONOUN) || HasRichPOS(NodeNo, NOUN) || HasRichPOS(NodeNo, NUMERAL) ||
          HasRichPOS(NodeNo, NUMERAL_P) || HasRichPOS(NodeNo, PRONOUN_P)) &&
-        (!IsTimeAdverbial(NodeNo) || !(P.m_PatternValency.m_RelationStr == "TIME")) && (P.m_SourceNo > NodeNo))
+        (P.m_SourceNo > NodeNo))
         return false;
 
     // GF = с_опр : ПРИТ_МЕСТМ

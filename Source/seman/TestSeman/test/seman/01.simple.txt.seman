@@ -4419,5 +4419,259 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "В последнее время отношения начали ухудшаться.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ПОСЛЕДНЕЕ",
+                            "lemma": "ПОСЛЕДНИЙ",
+                            "inner_morph": "П но,од,ср,вн,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "П но,ср,вн,ед,",
+                    "interps": [
+                        " + TimeRoss: в_последнее_время1 (ItemNo=2) (LexFetNo=1)",
+                        " +  ROSS: последний 1",
+                        " -  ROSS: последний 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВРЕМЯ",
+                            "lemma": "ВРЕМЯ",
+                            "inner_morph": "С но,ср,вн,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,ср,вн,ед,",
+                    "interps": [
+                        " + TimeRoss: в_последнее_время1 (ItemNo=3) (m_PrepNoInArticle=1)",
+                        " +  ROSS: время 1",
+                        " -  ROSS: время 2",
+                        " -  ROSS: время 3",
+                        " -  ROSS: время 4"
+                    ],
+                    "preposition": "В"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОТНОШЕНИЯ",
+                            "lemma": "ОТНОШЕНИЕ",
+                            "inner_morph": "С но,ср,им,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,ср,им,мн,",
+                    "interps": [
+                        " +  ROSS: отношение 1",
+                        " -  ROSS: отношение 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "НАЧАЛИ",
+                            "lemma": "НАЧАТЬ",
+                            "inner_morph": "Г дст,пе,св,прш,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "Г дст,пе,св,прш,мн,",
+                    "interps": [
+                        " +  ROSS: начинать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УХУДШАТЬСЯ",
+                            "lemma": "УХУДШАТЬСЯ",
+                            "inner_morph": "ИНФИНИТИВ дст,нп,нс,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "ИНФИНИТИВ дст,нп,нс,",
+                    "interps": [
+                        " +  ROSS: ухудшать 1(passive)"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "TIME",
+                    "source": "ВРЕМЯ",
+                    "target": "ПОСЛЕДНЕЕ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "AGENT",
+                    "source": "НАЧАЛИ",
+                    "target": "ОТНОШЕНИЯ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "НАЧАЛИ",
+                    "target": "УХУДШАТЬСЯ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "TIME",
+                    "source": "НАЧАЛИ",
+                    "target": "ВРЕМЯ",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": [
+                {
+                    "name": "SUB",
+                    "source": "УХУДШАТЬСЯ",
+                    "target": "ОТНОШЕНИЯ",
+                    "syntax_rel": ""
+                }
+            ]
+        }
+    },
+    {
+        "input": "В течение последующих веков на территории Армении возникали государства.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ПОСЛЕДУЮЩИХ",
+                            "lemma": "ПОСЛЕДУЮЩИЙ",
+                            "inner_morph": "П но,од,рд,мн,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "П но,рд,мн,",
+                    "interps": [
+                        " +  ROSS: последующий 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВЕКОВ",
+                            "lemma": "ВЕК",
+                            "inner_morph": "С но,мр,рд,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,мр,рд,мн,",
+                    "interps": [
+                        " +  TimeRoss: век 1"
+                    ],
+                    "preposition": "В"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ТЕРРИТОРИИ",
+                            "lemma": "ТЕРРИТОРИЯ",
+                            "inner_morph": "С но,жр,пр,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,жр,пр,ед,",
+                    "interps": [
+                        " +  ROSS: территория 1"
+                    ],
+                    "preposition": "на"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "АРМЕНИИ",
+                            "lemma": "АРМЕНИЯ",
+                            "inner_morph": "С дфст,лок,но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С дфст,лок,но,жр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВОЗНИКАЛИ",
+                            "lemma": "ВОЗНИКАТЬ",
+                            "inner_morph": "Г дст,нп,нс,прш,мн,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "Г дст,нп,нс,прш,мн,",
+                    "interps": [
+                        " +  ROSS: возникать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ГОСУДАРСТВА",
+                            "lemma": "ГОСУДАРСТВО",
+                            "inner_morph": "С но,ср,им,мн,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С но,ср,им,мн,",
+                    "interps": [
+                        " +  ROSS: государство 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "PROPERT",
+                    "source": "ВЕКОВ",
+                    "target": "ПОСЛЕДУЮЩИХ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "BELNG",
+                    "source": "АРМЕНИИ",
+                    "target": "ТЕРРИТОРИИ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "ACT",
+                    "source": "ВОЗНИКАЛИ",
+                    "target": "ГОСУДАРСТВА",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "RESTR",
+                    "source": "ВОЗНИКАЛИ",
+                    "target": "ТЕРРИТОРИИ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "SIMULT",
+                    "source": "ВОЗНИКАЛИ",
+                    "target": "ВЕКОВ",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": [],
+            "lex_functs": [
+                {
+                    "name": "IncepFunc0",
+                    "source": "ГОСУДАРСТВА",
+                    "target": "ВОЗНИКАЛИ"
+                }
+            ]
+        }
     }
 ]
