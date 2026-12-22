@@ -130,6 +130,16 @@ def convert_mua(r, node_tokens):
     for x in r["relations"]:
         if x["target"].startswith("Copul") and not node_tokens[x["target_node"]]:
             node_tokens[x["target_node"]] = set(node_tokens[x["source_node"]])
+    # the copula "быть" and the zero copula (an empty node "ЕСТЬ") are function words in UD (cop): the nominal predicate
+    # (S-ACT) is the head of the clause and takes the subject and the circumstances ("ученые <- представителями")
+    # The existential "быть" ("есть примеры": only S-ACT, no F-ACT) is a verb in UD.
+    has_subject = {x["source_node"] for x in r["relations"] if x["name"] == "F-ACT"}
+    for x in r["relations"]:
+        n = x["source_node"]
+        words = r["nodes"][n]["words"]
+        if x["name"] == "S-ACT" and n in has_subject and \
+                (not node_tokens[n] or (len(words) == 1 and words[0]["lemma"] == "БЫТЬ")):
+            node_tokens[n] = set(node_tokens[x["target_node"]])
     rels = [(a, b) for a, b in rels if node_tokens[a] != node_tokens[b] or a == b]
     mua = {}
     # the node numbers of a relation may go in the other direction than its strings ("METHOD MUA: , -> НАЧАЛА" is 6 -> 1)

@@ -16,7 +16,8 @@ date, set, RML commit (`+` = uncommitted changes), seman P, R, F1, Natasha F1.
 The metric (`evallib.py`): unlabeled relations between content words (NOUN PROPN VERB ADJ ADV NUM PRON DET INTJ),
 undirected, because the direction of a semantic relation is often not syntactic. The conventions of seman are
 converted to UD: a coordination node (MUA) -> the first member heads the others; a copula node (Copul) -> the copula
-verb; an analytical form ("БЫЛИ-НАМЕЧЕНЫ") covers both words; the lexical functions (Oper1 РОЛЬ -> ИГРАЮТ) count
+verb; the copula "быть" and the zero copula ("ЕСТЬ" with F-ACT and S-ACT) -> the nominal predicate (S-ACT), as "cop" of
+UD (the existential "быть" has no F-ACT and stays a verb); an analytical form ("БЫЛИ-НАМЕЧЕНЫ") covers both words; the lexical functions (Oper1 РОЛЬ -> ИГРАЮТ) count
 as relations. The relation names are not compared. A token of a system for several gold tokens ("ИТ-предприятий" for
 "ИТ", "-", "предприятий") covers all of them, for both systems. A prepositional oborot of AOT that is a free phrase
 in SynTagRus ("в середине века": TIME ПАЛО -> ВЕКА with the preposition "в середине") is converted to UD: the head word
