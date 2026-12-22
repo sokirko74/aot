@@ -648,6 +648,22 @@ bool CRusSemStructure::CheckPatternGramFetLine(CSemPattern& P, CSynRealization& 
     if (SynFet == P.m_pRossDoc->GenitivNo && IsInBrackets(NodeNo))
         return false;
 
+    // a genitive does not jump over a noun without a preposition to a farther noun ("рынков сбыта продукции"); a
+    // prepositional group between does not count ("развитие в Армении интернета"), nor a member of a coordination,
+    // the genitive may belong to the whole group ("министерство транспорта и связи России")
+    if (SynFet == P.m_pRossDoc->GenitivNo && HasRichPOS(P.m_SourceNo, NOUN) && !m_Nodes[NodeNo].HasSomePrep() &&
+        (P.m_SourceNo < NodeNo))
+        for (long i = P.m_SourceNo + 1; i < NodeNo; i++)
+            if (m_Nodes[i].IsWordContainer() && HasRichPOS(i, NOUN) && !m_Nodes[i].HasSomePrep() &&
+                (m_Nodes[i].m_ClauseNo == m_Nodes[NodeNo].m_ClauseNo))
+            {
+                std::vector<long> Rels;
+                CSemanticStructure::GetIncomingRelations(i, Rels, false);
+                if (std::none_of(Rels.begin(), Rels.end(), [this](long r)
+                                 { return m_Nodes[m_Relations[r].m_SourceNodeNo].m_NodeType == MNA; }))
+                    return false;
+            }
+
     // существительное не может управлять  стоящим от него слева существительным
     // Если отноешение не является реверсивным, тогда это же касается
     // прилагательных или местоимений, а реверсивные отношения были выше.

@@ -4673,5 +4673,129 @@
                 }
             ]
         }
+    },
+    {
+        "input": "Станция работает с увеличением емкости номеров.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "СТАНЦИЯ",
+                            "lemma": "СТАНЦИЯ",
+                            "inner_morph": "С но,жр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,жр,им,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РАБОТАЕТ",
+                            "lemma": "РАБОТАТЬ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,нс,3л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: работать 1",
+                        " -  ROSS: работать 2",
+                        " -  ROSS: работать 3"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УВЕЛИЧЕНИЕМ",
+                            "lemma": "УВЕЛИЧЕНИЕ",
+                            "inner_morph": "С но,ср,тв,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,ср,тв,ед,",
+                    "interps": [
+                        " +  ROSS: увеличение 1"
+                    ],
+                    "preposition": "с"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЕМКОСТИ",
+                            "lemma": "ЕМКОСТЬ",
+                            "inner_morph": "С но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,жр,рд,ед,",
+                    "interps": [
+                        " -  ROSS: емкость 1",
+                        " +  ROSS: емкость 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "НОМЕРОВ",
+                            "lemma": "НОМЕР",
+                            "inner_morph": "С но,мр,рд,мн,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,мр,рд,мн,",
+                    "interps": [
+                        " +  ROSS: номер 1",
+                        " -  ROSS: номер 2",
+                        " -  ROSS: номер 3"
+                    ]
+                },
+                {
+                    "words": [],
+                    "index": 5,
+                    "morph": "",
+                    "interps": [],
+                    "node_str": "Copul5"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "ACT",
+                    "source": "РАБОТАЕТ",
+                    "target": "УВЕЛИЧЕНИЕМ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "SUB",
+                    "source": "РАБОТАЕТ",
+                    "target": "Copul5",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "F-ACT",
+                    "source": "Copul5",
+                    "target": "СТАНЦИЯ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "УВЕЛИЧЕНИЕМ",
+                    "target": "ЕМКОСТИ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "PARAM",
+                    "source": "НОМЕРОВ",
+                    "target": "ЕМКОСТИ",
+                    "syntax_rel": "к_доп"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]
