@@ -6685,5 +6685,82 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Доход на душу населения вырос.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ДОХОД",
+                            "lemma": "ДОХОД",
+                            "inner_morph": "С но,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: доход 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "НА",
+                            "lemma": "НА",
+                            "inner_morph": ""
+                        },
+                        {
+                            "word": "ДУШУ",
+                            "lemma": "ДУША",
+                            "inner_morph": "но,"
+                        },
+                        {
+                            "word": "НАСЕЛЕНИЯ",
+                            "lemma": "НАСЕЛЕНИЕ",
+                            "inner_morph": "но,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "но,",
+                    "interps": [
+                        " +  RusOborots: на_душу_населения 1"
+                    ],
+                    "node_str": "НА ДУШУ НАСЕЛЕНИЯ"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВЫРОС",
+                            "lemma": "ВЫРАСТИ",
+                            "inner_morph": "Г дст,нп,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "Г дст,нп,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: вырасти 1",
+                        " -  ROSS: вырасти 2"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "RESTR",
+                    "source": "ДОХОД",
+                    "target": "НА ДУШУ НАСЕЛЕНИЯ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ВЫРОС",
+                    "target": "ДОХОД",
+                    "syntax_rel": "подл"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]
