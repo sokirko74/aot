@@ -36400,6 +36400,7 @@ SF1     = 1  ANIM
 GF2     = 1  к_доп : Р
           2  с_опр : ПРИТ_МЕСТМ
 SF2     = 1  EMPL
+          2  ANIM
 SF3     = 1  THINGN
           2  SUBST
           3  FIN
@@ -36465,6 +36466,7 @@ GF1     = 1  подл : И
 SF1     = 1  ANIM
 GF2     = 1  п_доп : В
 SF2     = 1  EMPL
+          2  ANIM
 GF3     = 1  к_доп : Т
 SF3     = 1  THINGN
           2  FIN

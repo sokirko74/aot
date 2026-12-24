@@ -1014,6 +1014,7 @@ public:
 
     // проходит по всем значениям GFi и запускает CheckPatternGramFetLine
     bool IsPattern(CSemPattern& P, size_t NodeNo, std::string& SyntacticRelation, CSynRealization& SynRealization);
+    bool FillsOtherValency(const CSemPattern& P, size_t NodeNo);
 
     // загружаем пассивную валентность слова (с учетом только помет ("стр"))
     bool LoadFromDictForPassive(uint16_t UnitNo, BYTE LeafId, BYTE BracketLeafId, CSemPattern& P);

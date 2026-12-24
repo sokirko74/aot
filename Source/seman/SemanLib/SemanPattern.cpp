@@ -651,7 +651,8 @@ bool CRusSemStructure::CheckPatternGramFetLine(CSemPattern& P, CSynRealization& 
     // a genitive does not jump over a noun to a farther noun ("рынков сбыта продукции", "в пересчете на душу
     // населения"); a prepositional group of a proper name between does not count ("развитие в Армении интернета",
     // SynTagRus: after a common noun with a preposition the genitive depends on it in 96%, after a proper name in a
-    // half of the cases), nor a member of a coordination ("министерство транспорта и связи России")
+    // half of the cases), nor a member of a coordination ("министерство транспорта и связи России"), nor an actant of the
+    // same host without a preposition with its group ("обеспечение доступом в интернет учреждений": OBJ доступом)
     auto is_proper = [this](long i)
     { return m_Nodes[i].m_bProper || m_Nodes[i].HasGrammems(_QM(rToponym)) || m_Nodes[i].HasGrammems(_QM(rName)); };
     if (SynFet == P.m_pRossDoc->GenitivNo && HasRichPOS(P.m_SourceNo, NOUN) && !m_Nodes[NodeNo].HasSomePrep() &&
@@ -660,6 +661,8 @@ bool CRusSemStructure::CheckPatternGramFetLine(CSemPattern& P, CSynRealization& 
             if (m_Nodes[i].IsWordContainer() && HasRichPOS(i, NOUN) && (!m_Nodes[i].HasSomePrep() || !is_proper(i)) &&
                 (m_Nodes[i].m_ClauseNo == m_Nodes[NodeNo].m_ClauseNo))
             {
+                if (!m_Nodes[i].HasSomePrep() && FillsOtherValency(P, i))
+                    break;
                 std::vector<long> Rels;
                 CSemanticStructure::GetIncomingRelations(i, Rels, false);
                 if (std::none_of(Rels.begin(), Rels.end(), [this](long r)
@@ -1093,6 +1096,28 @@ void CRusSemStructure::InitGrammarMatrix2(long ClauseNo)
                 C.AddFlagToGramMatrix(i, k, OldNodesOfTheSameCase);
             }
 };
+
+// NodeNo can fill another (not genitive) valency of the source of P ("обеспечение доступом": OBJ)
+bool CRusSemStructure::FillsOtherValency(const CSemPattern& P, size_t NodeNo)
+{
+    for (BYTE v = 0; v < m_Nodes[P.m_SourceNo].m_Vals.size(); v++)
+    {
+        if (m_Nodes[P.m_SourceNo].m_Vals[v] == P.m_PatternValency)
+            continue;
+        CSemPattern P2;
+        GetActantPattern(P.m_SourceNo, v, P2);
+        bool bGenitive = false;
+        for (long c = 0; c < P2.GetGramCorteges().size(); c++)
+            bGenitive |= (P2.GetSynFet(c) == P2.m_pRossDoc->GenitivNo);
+        if (bGenitive || P2.GetGramCorteges().empty())
+            continue;
+        std::string SynRel;
+        CSynRealization SynReal;
+        if (IsPattern(P2, NodeNo, SynRel, SynReal))
+            return true;
+    }
+    return false;
+}
 
 bool CRusSemStructure::IsPattern(CSemPattern& P, size_t NodeNo, std::string& SyntacticRelation,
                                  CSynRealization& SynRealization)

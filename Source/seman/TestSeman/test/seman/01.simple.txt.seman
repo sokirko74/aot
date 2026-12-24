@@ -6762,5 +6762,199 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Обеспечение доступом в интернет учреждений началось.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОБЕСПЕЧЕНИЕ",
+                            "lemma": "ОБЕСПЕЧЕНИЕ",
+                            "inner_morph": "С но,ср,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,ср,им,ед,",
+                    "interps": [
+                        " +  ROSS: обеспечение 1",
+                        " -  ROSS: обеспечение 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДОСТУПОМ",
+                            "lemma": "ДОСТУП",
+                            "inner_morph": "С но,мр,тв,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,мр,тв,ед,",
+                    "interps": [
+                        " +  ROSS: доступ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ИНТЕРНЕТ",
+                            "lemma": "ИНТЕРНЕТ",
+                            "inner_morph": "С но,мр,вн,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,мр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: интернет 1"
+                    ],
+                    "preposition": "в"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УЧРЕЖДЕНИЙ",
+                            "lemma": "УЧРЕЖДЕНИЕ",
+                            "inner_morph": "С но,ср,рд,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,ср,рд,мн,",
+                    "interps": [
+                        " -  ROSS: учреждение 1",
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "НАЧАЛОСЬ",
+                            "lemma": "НАЧАТЬСЯ",
+                            "inner_morph": "Г дст,нп,св,прш,ср,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "Г дст,нп,св,прш,ср,ед,",
+                    "interps": [
+                        " +  ROSS: начинаться 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "OBJ",
+                    "source": "ОБЕСПЕЧЕНИЕ",
+                    "target": "ДОСТУПОМ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "TRG-PNT",
+                    "source": "ДОСТУПОМ",
+                    "target": "ИНТЕРНЕТ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "SUB",
+                    "source": "НАЧАЛОСЬ",
+                    "target": "ОБЕСПЕЧЕНИЕ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "ADR",
+                    "source": "ОБЕСПЕЧЕНИЕ",
+                    "target": "УЧРЕЖДЕНИЙ",
+                    "syntax_rel": "к_доп"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Обеспечение продуктами пенсионеров началось.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОБЕСПЕЧЕНИЕ",
+                            "lemma": "ОБЕСПЕЧЕНИЕ",
+                            "inner_morph": "С но,ср,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,ср,им,ед,",
+                    "interps": [
+                        " +  ROSS: обеспечение 1",
+                        " -  ROSS: обеспечение 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРОДУКТАМИ",
+                            "lemma": "ПРОДУКТ",
+                            "inner_morph": "С но,мр,тв,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,мр,тв,мн,",
+                    "interps": [
+                        " +  ROSS: продукт 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПЕНСИОНЕРОВ",
+                            "lemma": "ПЕНСИОНЕР",
+                            "inner_morph": "С од,мр,рд,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С од,мр,рд,мн,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "НАЧАЛОСЬ",
+                            "lemma": "НАЧАТЬСЯ",
+                            "inner_morph": "Г дст,нп,св,прш,ср,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "Г дст,нп,св,прш,ср,ед,",
+                    "interps": [
+                        " +  ROSS: начинаться 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "ADR",
+                    "source": "ОБЕСПЕЧЕНИЕ",
+                    "target": "ПЕНСИОНЕРОВ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "ОБЕСПЕЧЕНИЕ",
+                    "target": "ПРОДУКТАМИ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "SUB",
+                    "source": "НАЧАЛОСЬ",
+                    "target": "ОБЕСПЕЧЕНИЕ",
+                    "syntax_rel": "подл"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]
