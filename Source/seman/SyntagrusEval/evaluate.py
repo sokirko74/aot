@@ -3,7 +3,7 @@ import sys, os, json, datetime, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from evallib import read_gold, seman_pairs, natasha_pairs, score
 here = os.path.dirname(os.path.abspath(__file__))
-DATA = os.environ.get("SYNTAGRUS_EVAL_DATA", os.path.expanduser("~/data/syntagrus_eval"))
+DATA = os.environ.get("SYNTAGRUS_EVAL_DATA", os.path.expanduser("~/data/syntag_rus/eval"))
 name = sys.argv[1]
 sem_path = sys.argv[2] if len(sys.argv) > 2 else os.path.join(DATA, name + ".seman.json")
 golds = read_gold(os.path.join(DATA, name + ".conllu"))

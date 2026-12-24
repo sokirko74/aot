@@ -1,6 +1,6 @@
 # AOT seman vs Natasha on SynTagRus
 
-The scripts are here, the data are in `$SYNTAGRUS_EVAL_DATA` (`~/data/syntagrus_eval`): the sets, the outputs of
+The scripts are here, the data are in `$SYNTAGRUS_EVAL_DATA` (`~/data/syntag_rus/eval`): the sets, the outputs of
 seman and Natasha, the venv of Natasha (`python3 -m venv natenv; natenv/bin/pip install natasha`).
 
 The sets (`make_sets.py`, from `~/data/UD_Russian-SynTagRus/ru_syntagrus-ud-test.conllu`):

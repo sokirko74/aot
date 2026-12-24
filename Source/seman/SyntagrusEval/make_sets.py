@@ -4,7 +4,7 @@ import os
 SRC = os.path.expanduser("~/data/UD_Russian-SynTagRus/ru_syntagrus-ud-test.conllu")
 SETS = {"dev": (0, 200), "heldout": (200, 1200)}
 blocks = open(SRC, encoding="utf-8").read().strip().split("\n\n")
-DATA = os.environ.get("SYNTAGRUS_EVAL_DATA", os.path.expanduser("~/data/syntagrus_eval"))
+DATA = os.environ.get("SYNTAGRUS_EVAL_DATA", os.path.expanduser("~/data/syntag_rus/eval"))
 os.makedirs(DATA, exist_ok=True)
 for name, (a, b) in SETS.items():
     part = blocks[a:b]

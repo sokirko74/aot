@@ -2,7 +2,7 @@
 import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from evallib import read_gold, seman_pairs, natasha_pairs, gold_edges
-DATA = os.environ.get("SYNTAGRUS_EVAL_DATA", os.path.expanduser("~/data/syntagrus_eval"))
+DATA = os.environ.get("SYNTAGRUS_EVAL_DATA", os.path.expanduser("~/data/syntag_rus/eval"))
 maxlen = int(sys.argv[1]) if len(sys.argv) > 1 else 18
 golds = read_gold(os.path.join(DATA, "dev.conllu"))
 sem = json.load(open(os.path.join(DATA, "dev.seman.json")))
