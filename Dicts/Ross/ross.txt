@@ -64497,6 +64497,27 @@ DOMAIN  =  общ
            фин
 ENG     =  rouble
 ============
+TITLE        = ругаться
+SENSE       = 1
+EXM     =  прима-балерина ругалась с костюмершей
+           мать ругалась на сына
+GF      = 1  ГЛ:ГГ
+SF      = 1  COMMUNIC
+VAL     =  ACT , A1 , C
+           F-ACT , A2 , C
+           S-ACT , A3 , C
+           OBJ , A4 , C
+GF1     = 1  подл : И_мн
+SF1     = 1  ANIM
+GF2     = 1  подл : И
+SF2     = 1  ANIM
+GF3     = 1  к_доп : с+Т
+SF3     = 1  ANIM
+GF4     = 1  к_доп : на+В
+INCONS  =  A1 , A2
+           A1 , A3
+ENG     =  quarrel 1
+============
 TITLE        = руководить
 SENSE       = 1
 REDACT       = masha

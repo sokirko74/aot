@@ -7064,5 +7064,372 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Армения получает газ посредством трубы.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "АРМЕНИЯ",
+                            "lemma": "АРМЕНИЯ",
+                            "inner_morph": "С дфст,лок,но,жр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С дфст,лок,но,жр,им,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПОЛУЧАЕТ",
+                            "lemma": "ПОЛУЧАТЬ",
+                            "inner_morph": "Г дст,пе,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,нс,3л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: получать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ГАЗ",
+                            "lemma": "ГАЗ",
+                            "inner_morph": "С но,мр,вн,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,мр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ТРУБЫ",
+                            "lemma": "ТРУБА",
+                            "inner_morph": "С но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,жр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ],
+                    "preposition": "посредством"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ПОЛУЧАЕТ",
+                    "target": "АРМЕНИЯ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "ПОЛУЧАЕТ",
+                    "target": "ГАЗ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "ACT",
+                    "source": "ПОЛУЧАЕТ",
+                    "target": "ТРУБЫ",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Прима-балерина истерически ругалась с костюмершей из-за лопнувшего шва.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ПРИМА-БАЛЕРИНА",
+                            "lemma": "ПРИМА-БАЛЕРИНА",
+                            "inner_morph": "С од,жр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С од,жр,им,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_одуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ИСТЕРИЧЕСКИ",
+                            "lemma": "ИСТЕРИЧЕСКИ",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: +НАРЕЧИЕ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РУГАЛАСЬ",
+                            "lemma": "РУГАТЬСЯ",
+                            "inner_morph": "Г дст,нп,нс,прш,жр,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "Г дст,нп,нс,прш,жр,ед,",
+                    "interps": [
+                        " +  ROSS: ругаться 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КОСТЮМЕРШЕЙ",
+                            "lemma": "КОСТЮМЕРША",
+                            "inner_morph": "С од,жр,тв,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С од,жр,тв,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_одуш 1"
+                    ],
+                    "preposition": "с"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЛОПНУВШЕГО",
+                            "lemma": "ЛОПНУТЬ",
+                            "inner_morph": "ПРИЧАСТИЕ дст,нп,св,но,од,прш,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "ПРИЧАСТИЕ дст,нп,св,но,прш,мр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: +НП_ГЛАГ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ШВА",
+                            "lemma": "ШОВ",
+                            "inner_morph": "С но,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С но,мр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ],
+                    "preposition": "из-за"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "PROPERT",
+                    "source": "РУГАЛАСЬ",
+                    "target": "ИСТЕРИЧЕСКИ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "F-ACT",
+                    "source": "РУГАЛАСЬ",
+                    "target": "ПРИМА-БАЛЕРИНА",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "S-ACT",
+                    "source": "РУГАЛАСЬ",
+                    "target": "КОСТЮМЕРШЕЙ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ШВА",
+                    "target": "ЛОПНУВШЕГО",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "SRC-PNT",
+                    "source": "РУГАЛАСЬ",
+                    "target": "ШВА",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Во второй половине второго тысячелетия до нашей эры существовали образования.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "2",
+                            "lemma": "",
+                            "inner_morph": "ЧИСЛ-П но,од,жр,пр,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "ЧИСЛ-П но,од,жр,пр,ед,",
+                    "interps": []
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПОЛОВИНЕ",
+                            "lemma": "ПОЛОВИНА",
+                            "inner_morph": "С но,жр,пр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,жр,пр,ед,",
+                    "interps": [
+                        " +  ROSS: половина 1"
+                    ],
+                    "preposition": "Во"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "2",
+                            "lemma": "",
+                            "inner_morph": "ЧИСЛ-П но,од,ср,рд,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "ЧИСЛ-П но,од,ср,рд,ед,",
+                    "interps": []
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ТЫСЯЧЕЛЕТИЯ",
+                            "lemma": "ТЫСЯЧЕЛЕТИЕ",
+                            "inner_morph": "С но,ср,рд,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,ср,рд,ед,",
+                    "interps": [
+                        " +  TimeRoss: тысячелетие 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДО",
+                            "lemma": "ДО",
+                            "inner_morph": ""
+                        },
+                        {
+                            "word": "НАШЕЙ",
+                            "lemma": "НАШ",
+                            "inner_morph": ""
+                        },
+                        {
+                            "word": "ЭРЫ",
+                            "lemma": "ЭРА",
+                            "inner_morph": "но,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "но,",
+                    "interps": [
+                        " +  RusOborots: до_нашей_эры 1"
+                    ],
+                    "node_str": "ДО НАШЕЙ ЭРЫ"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СУЩЕСТВОВАЛИ",
+                            "lemma": "СУЩЕСТВОВАТЬ",
+                            "inner_morph": "Г дст,нп,нс,прш,мн,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "Г дст,нп,нс,прш,мн,",
+                    "interps": [
+                        " +  ROSS: существовать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОБРАЗОВАНИЯ",
+                            "lemma": "ОБРАЗОВАНИЕ",
+                            "inner_morph": "С но,ср,им,мн,"
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "С но,ср,им,мн,",
+                    "interps": [
+                        " +  ROSS: образование 1",
+                        " -  ROSS: образование 2"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "PART",
+                    "source": "ТЫСЯЧЕЛЕТИЯ",
+                    "target": "ПОЛОВИНЕ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "RESTR",
+                    "source": "ТЫСЯЧЕЛЕТИЯ",
+                    "target": "ДО НАШЕЙ ЭРЫ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "SUB",
+                    "source": "СУЩЕСТВОВАЛИ",
+                    "target": "ОБРАЗОВАНИЯ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "LOK",
+                    "source": "СУЩЕСТВОВАЛИ",
+                    "target": "ПОЛОВИНЕ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ПОЛОВИНЕ",
+                    "target": "2",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ТЫСЯЧЕЛЕТИЯ",
+                    "target": "2",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

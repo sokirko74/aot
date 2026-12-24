@@ -1027,6 +1027,20 @@ long CRusSemStructure::GetGenitGroupBrokenByObjectCount(long Tag) const
     return Result;
 }
 
+// the relation goes from a host to a prepositional oborot whose article has RESTR = глаг: the oborot attaches
+// to a verb more often than to a noun before it (SynTagRus train: "после", "через", "из-за", "посредством")
+bool CRusSemStructure::IsVerbPreferringOborot(const CRusSemRelation& R) const
+{
+    // the relations to a prepositional oborot have no dictionary (m_RossHolder = 0, see FindReverseActantForPreps),
+    // the preposition is the last item of m_SynReal.m_Preps
+    if (!R.m_bReverseRel || R.m_SynReal.m_Preps.empty())
+        return false;
+    const CRossInterp& Prep = R.m_SynReal.m_Preps.back();
+    if (Prep.m_DictType != OborRoss || Prep.m_UnitNo == ErrUnitNo)
+        return false;
+    return GetRossHolder(OborRoss)->HasItem(Prep.m_UnitNo, "RESTR", "глаг", "D_VP_SPECIF", 0, 0);
+}
+
 // a free adjunct (an optional valency of an addition article, "? LOK" of +СУЩ "недвижимость в Москве") taken by a noun
 // while the clause has a predicate that is not a noun: such adjuncts usually belong to the predicate, the length of
 // the relations alone attached them to the nearest noun
@@ -1038,9 +1052,11 @@ long CRusSemStructure::GetAdjunctNotAtPredicateCount(long Tag) const
         const CRusSemRelation& R = m_Relations[i];
         if (!HasTag(R.m_SourceNodeNo, Tag) || !R.m_bRelUse)
             continue;
-        // only an optional valency of an addition article; the relations of prepositional oborots with any host (X!)
-        // are often right at a noun ("книги на армянском языке"), counting them made SynTagRus dev worse
-        if (!R.m_Valency.m_IsAddition || !IsOptional(i))
+        // an optional valency of an addition article or a prepositional oborot marked RESTR "глаг" in the oborot
+        // dictionary ("получает газ посредством трубы", "ругалась с костюмершей из-за шва"); the oborots with any
+        // host (X!) are often right at a noun ("книги на армянском языке"), counting them all made SynTagRus dev worse
+        bool bAddition = R.m_Valency.m_IsAddition && IsOptional(i);
+        if (!bAddition && !IsVerbPreferringOborot(R))
             continue;
         long Top = m_Clauses[m_Nodes[R.m_SourceNodeNo].m_ClauseNo].m_ClauseSyntaxTop;
         if (Top == -1 || Top == R.m_SourceNodeNo || HasRichPOS(Top, NOUN))

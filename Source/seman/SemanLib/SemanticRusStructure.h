@@ -1101,6 +1101,7 @@ public:
     // выдает число причастий у которых нет актантов
     long GetPrichastieWithoutActants(long Tag) const;
     long GetGenitGroupBrokenByObjectCount(long Tag) const;
+    bool IsVerbPreferringOborot(const CRusSemRelation& R) const;
     long GetAdjunctNotAtPredicateCount(long Tag) const;
 
     // проверяет некоторое семантическое согласование
