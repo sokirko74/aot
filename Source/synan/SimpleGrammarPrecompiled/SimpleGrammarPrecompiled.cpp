@@ -4,7 +4,6 @@
 
 void initArgParser(int argc, const char** argv, ArgumentParser& parser)
 {
-    parser.AddOption("--help");
     parser.AddArgument("--input", "input file");
     parser.AddArgument("--language", "language");
     parser.AddArgument("--log-level", "log level", true);

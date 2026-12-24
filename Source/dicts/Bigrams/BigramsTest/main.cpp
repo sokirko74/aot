@@ -4,7 +4,6 @@
 
 void initArgParser(int argc, const char** argv, ArgumentParser& parser)
 {
-    parser.AddOption("--help");
     parser.AddArgument("--data-folder", "directory with  indexed files");
     parser.AddArgument("--input-word", "input file in utf8");
     parser.AddArgument("--language", "language");

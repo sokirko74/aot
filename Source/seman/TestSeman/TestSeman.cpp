@@ -184,15 +184,22 @@ std::string PrintRelationsAsToJavascript(const CSemStructureBuilder& SemBuilder)
 
 void initArgParser(int argc, const char** argv, ArgumentParser& parser)
 {
-    parser.AddOption("--help");
-    parser.AddArgument("--input-file", "input file", true);
-    parser.AddArgument("--log-level", "log level", true);
-    parser.AddArgument("--output-file", "output file", true);
-    parser.AddArgument("--input-file-mask", "c:/*.txt", true);
+    parser.AddArgument("--input-file", "input file: one sentence per line (with --output-file)", true);
+    parser.AddArgument("--output-file", "output file (json)", true);
+    parser.AddArgument("--input-file-mask",
+                       "process all files matching the mask (\"test/*.txt\"), the output of a file is <file>.seman",
+                       true);
+    parser.AddArgument("--log-level", "log level of test_seman.log: fatal, error, warning, info (default), debug, verbose",
+                       true);
     parser.AddOption("--visual", "print visual graph (for javascript)");
     parser.AddOption("--word-numbers", "print the numbers of the syntax words and the nodes of the relations");
     parser.AddOption("--translate", "print English translation");
     parser.Parse(argc, argv);
+    if (!parser.Exists("input-file-mask") && (!parser.Exists("input-file") || !parser.Exists("output-file")))
+    {
+        std::cerr << "specify --input-file and --output-file, or --input-file-mask\n" << parser.Usage() << std::endl;
+        exit(1);
+    }
 }
 
 void processText(CSemStructureBuilder& SemBuilder, bool printVisual, bool printTranslation, std::string inputText,

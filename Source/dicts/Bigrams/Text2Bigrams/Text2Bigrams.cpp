@@ -243,7 +243,6 @@ void CBigramsCreator::BuildBigrams()
 
 void initArgParser(int argc, const char** argv, ArgumentParser& parser)
 {
-    parser.AddOption("--help");
     parser.AddArgument("--language", "language");
     parser.AddArgument("--input-file-list", "test.con, each line contains a file");
     parser.AddArgument("--output-folder", "output folder");

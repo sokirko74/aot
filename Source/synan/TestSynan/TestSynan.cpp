@@ -196,7 +196,6 @@ void GetResultBySyntax(const CSentencesCollection& SC, CJsonObject& sents)
 
 void initArgParser(int argc, const char** argv, ArgumentParser& parser)
 {
-    parser.AddOption("--help");
     parser.AddArgument("--input-file", "input file", true);
     parser.AddArgument("--output-file", "output file", true);
     parser.AddArgument("--input-file-mask", "c:/*.txt", true);
