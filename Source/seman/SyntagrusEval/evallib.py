@@ -304,6 +304,24 @@ def convert_specif(r):
                 break
             src = h["source_node"]
 
+COORD_RELS = {"AND", "ISCONNECTED"}
+
+def convert_coord_chains(r):
+    # seman links coordinated clauses in a chain ("сбит, взлетели и рассыпались": AND СБИТ -> ВЗЛЕТЕЛИ,
+    # AND ВЗЛЕТЕЛИ -> РАССЫПАЛИ); in UD every conjunct depends on the first one (conj сбит -> рассыпались)
+    for x in r["relations"]:
+        if x["name"] not in COORD_RELS:
+            continue
+        src, seen = x["source_node"], set()
+        while src not in seen:
+            seen.add(src)
+            h = next((y for y in r["relations"] if y["target_node"] == src and y is not x and y["name"] in COORD_RELS),
+                     None)
+            if h is None:
+                break
+            src = h["source_node"]
+        x["source_node"] = src
+
 def convert_free_oborots(r, rels, m):
     # seman makes "в середине" the preposition of the next node (TIME ПАЛО -> ВЕКА); in UD the head word of the oborot
     # takes the relation of the host and heads the node
@@ -363,6 +381,7 @@ def seman_pairs(sem, golds):
         merge_dates(r, node_tokens)
         convert_selective(r)
         convert_specif(r)
+        convert_coord_chains(r)
         rels = convert_mua(r, node_tokens)
         rels = convert_free_oborots(r, rels, m)
         out.append((rels, [t for t in node_tokens if len(t) > 1]))

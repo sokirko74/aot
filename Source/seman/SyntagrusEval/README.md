@@ -24,7 +24,9 @@ in SynTagRus ("в середине века": TIME ПАЛО -> ВЕКА with the
 of the oborot ("середине") takes the relation of the host and heads the node; the closed list `FREE_OBOROTS` (92
 oborots) is taken from the train part of SynTagRus (free in at least 80% of the uses). A chain of adjacent
 circumstances (SPECIF of BuildCircumsChains, "в 1794 году в Мадрасе") is converted to UD: every member depends on the
-host of the first one; a chain started by an adverb ("уже в 1512 году") is kept, UD attaches it either way. The
+host of the first one; a chain started by an adverb ("уже в 1512 году") is kept, UD attaches it either way. A chain
+of coordinated clauses (AND, ISCONNECTED: "сбит, взлетели и рассыпались") is converted in the same way: every conjunct
+depends on the first one, as "conj" of UD. The
 additional relations of seman (the implied subject of an adverbial participle, a participle or an infinitive:
 "находясь -> Армения", "предоставлять -> компания") are printed in `aux_relations` by TestSeman, they are not edges
 of the tree and are not counted.
