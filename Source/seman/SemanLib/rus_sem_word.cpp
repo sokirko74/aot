@@ -27,9 +27,6 @@ part_of_speech_mask_t CRusSemWord::GetRusRichPoses() const
 {
     part_of_speech_mask_t Poses = m_Poses;
 
-    if (m_Lemma == "ЛИ")
-        Poses &= ~(1 << CONJ);
-
     if ((m_Lemma == "ПЕРВОЕ") || (m_Lemma == "ВТОРОЕ") || (m_Lemma == "ТРЕТЬЕ") || (m_Lemma == "ЧЕТВЕРТОЕ"))
         Poses |= (1 << NUMERAL_P);
 

@@ -2753,56 +2753,6 @@
                                     }
                                 ],
                                 "clause_type": "ГЛ_ЛИЧН"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": "ОН",
-                                        "morph_info": "МС 3л,мр,дт,ед,; ",
-                                        "modified_grammems": "3л,мр,дт,ед,"
-                                    },
-                                    {
-                                        "lemma": "УЖ",
-                                        "morph_info": "Н ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ТЕМ",
-                                        "morph_info": " ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "БОЛЕЕ",
-                                        "morph_info": " ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "БЫТЬ",
-                                        "morph_info": "Г дст,прш,ср,ед,; ",
-                                        "modified_grammems": "дст,прш,ср,ед,"
-                                    },
-                                    {
-                                        "lemma": "НЕ",
-                                        "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ДОЕХАТЬ",
-                                        "morph_info": "ИНФИНИТИВ дст,; ",
-                                        "modified_grammems": "дст,"
-                                    }
-                                ],
-                                "groups": [
-                                    {
-                                        "type": "ОБОРОТ",
-                                        "words": "тем более"
-                                    },
-                                    {
-                                        "type": "ОТР_ФОРМА",
-                                        "words": "не доехать"
-                                    }
-                                ],
-                                "clause_type": "ГЛ_ЛИЧН"
                             }
                         ]
                     }
@@ -3079,145 +3029,7 @@
                                 "syn_units": [
                                     {
                                         "lemma": "ТАК",
-                                        "morph_info": "Н указат,; ",
-                                        "modified_grammems": "указат,"
-                                    },
-                                    {
-                                        "lemma": "ЛИ",
                                         "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "УЖ",
-                                        "morph_info": "Н ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "НЕЗЫБЛЕМЫЙ",
-                                        "morph_info": "КР_ПРИЛ но,од,мр,ед,; ",
-                                        "modified_grammems": "но,од,мр,ед,"
-                                    },
-                                    {
-                                        "lemma": "ЭТОТ",
-                                        "morph_info": "МС-П но,од,мр,им,ед,; ",
-                                        "modified_grammems": "но,од,мр,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "ФУНДАМЕНТ",
-                                        "morph_info": "С мр,им,ед,; ",
-                                        "modified_grammems": "мр,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "?",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    }
-                                ],
-                                "groups": [
-                                    {
-                                        "type": "ПРИЛ_СУЩ",
-                                        "words": "этот фундамент"
-                                    }
-                                ],
-                                "clause_type": "КР_ПРИЛ"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": "ТАК",
-                                        "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ЛИ",
-                                        "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "УЖ",
-                                        "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "НЕЗЫБЛЕМЫЙ",
-                                        "morph_info": "КР_ПРИЛ но,од,мр,ед,; ",
-                                        "modified_grammems": "но,од,мр,ед,"
-                                    },
-                                    {
-                                        "lemma": "ЭТОТ",
-                                        "morph_info": "МС-П но,од,мр,им,ед,; ",
-                                        "modified_grammems": "но,од,мр,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "ФУНДАМЕНТ",
-                                        "morph_info": "С мр,им,ед,; ",
-                                        "modified_grammems": "мр,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "?",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    }
-                                ],
-                                "groups": [
-                                    {
-                                        "type": "ПРИЛ_СУЩ",
-                                        "words": "этот фундамент"
-                                    }
-                                ],
-                                "clause_type": "КР_ПРИЛ"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": "ТАК",
-                                        "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ЛИ",
-                                        "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "УЖ",
-                                        "morph_info": "Н ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "НЕЗЫБЛЕМЫЙ",
-                                        "morph_info": "КР_ПРИЛ но,од,мр,ед,; ",
-                                        "modified_grammems": "но,од,мр,ед,"
-                                    },
-                                    {
-                                        "lemma": "ЭТОТ",
-                                        "morph_info": "МС-П но,од,мр,им,ед,; ",
-                                        "modified_grammems": "но,од,мр,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "ФУНДАМЕНТ",
-                                        "morph_info": "С мр,им,ед,; ",
-                                        "modified_grammems": "мр,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "?",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    }
-                                ],
-                                "groups": [
-                                    {
-                                        "type": "ПРИЛ_СУЩ",
-                                        "words": "этот фундамент"
-                                    }
-                                ],
-                                "clause_type": "КР_ПРИЛ"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": "ТАК",
-                                        "morph_info": "СОЮЗ ; ",
                                         "modified_grammems": ""
                                     },
                                     {
@@ -3273,7 +3085,7 @@
                                     },
                                     {
                                         "lemma": "УЖ",
-                                        "morph_info": "Н ; ",
+                                        "morph_info": "ЧАСТ ; ",
                                         "modified_grammems": ""
                                     },
                                     {

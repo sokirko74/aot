@@ -407,41 +407,6 @@
                                 "syn_units": [
                                     {
                                         "lemma": "УЖ",
-                                        "morph_info": "Н ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ОЧЕНЬ",
-                                        "morph_info": "Н ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ЖЕ",
-                                        "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "МНОГО",
-                                        "morph_info": "ПРЕДК нст,; ",
-                                        "modified_grammems": "нст,"
-                                    }
-                                ],
-                                "groups": [
-                                    {
-                                        "type": "НАР_НАР_ЧИСЛ",
-                                        "words": "очень же много"
-                                    },
-                                    {
-                                        "type": "НАР_ПРЕДИК",
-                                        "words": "уж очень же много"
-                                    }
-                                ],
-                                "clause_type": "ПРЕДК"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": "УЖ",
                                         "morph_info": "ЧАСТ ; ",
                                         "modified_grammems": ""
                                     },
