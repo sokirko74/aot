@@ -210,6 +210,15 @@ void GetRootsWithoutDeletedOrSyntaxTop(const CRusSemStructure& R, long ClauseNo,
     };
 };
 
+// the root of a clause which is not connected: the syntax top of the clause if it is a root, otherwise the last root
+static long GetMainRoot(const CRusSemStructure& R, long ClauseNo, const std::vector<long>& Nodes)
+{
+    long top = R.m_Clauses[ClauseNo].m_ClauseSyntaxTop;
+    if ((Nodes.size() > 1) && (top != -1) && (std::find(Nodes.begin(), Nodes.end(), top) != Nodes.end()))
+        return top;
+    return Nodes.empty() ? -1 : Nodes.back();
+}
+
 // ============ Правила соединения клауз ==================
 
 bool CRusSemStructure::TryClauseSubordConj(long ClauseRuleNo, long ClauseNo1, long ClauseNo2)
@@ -1162,22 +1171,29 @@ bool CRusSemStructure::TryClauseSimpleComma(long ClauseRuleNo, long ClauseNo1, l
     if (!m_Nodes[NodeNo1].HasPostPunct(','))
         return false;
 
-    std::vector<long> Nodes1;
+    // a subordinate clause is not joined by a comma ("Считается, что сфера ...")
+    if ((GetSubordConjFromTheBegining(ClauseNo2) != 0) || IsConjWord(NodeNo2))
+        return false;
+
+    // a clause with several roots ("развивается телефонная и радиосвязь") is joined by its syntax top
+    std::vector<long> Nodes1, Nodes2;
     GetClauseRootsWithoutDeleted(ClauseNo1, Nodes1);
-    if ((Nodes1.size() != 1))
-        return false;
-
-    std::vector<long> Nodes2;
     GetClauseRootsWithoutDeleted(ClauseNo2, Nodes2);
-    if ((Nodes2.size() != 1))
+    long Root1 = GetMainRoot(*this, ClauseNo1, Nodes1);
+    long Root2 = GetMainRoot(*this, ClauseNo2, Nodes2);
+    if ((Root1 == -1) || (Root2 == -1))
+        return false;
+    if ((Nodes1.size() != 1) && (Root1 != m_Clauses[ClauseNo1].m_ClauseSyntaxTop))
+        return false;
+    if ((Nodes2.size() != 1) && (Root2 != m_Clauses[ClauseNo2].m_ClauseSyntaxTop))
         return false;
 
-    if (m_Nodes[Nodes1[0]].HasPOS(ADVERB_PARTICIPLE) != m_Nodes[Nodes2[0]].HasPOS(ADVERB_PARTICIPLE))
+    if (m_Nodes[Root1].HasPOS(ADVERB_PARTICIPLE) != m_Nodes[Root2].HasPOS(ADVERB_PARTICIPLE))
         return false;
-    if (m_Nodes[Nodes1[0]].HasPOS(PARTICIPLE) != m_Nodes[Nodes2[0]].HasPOS(PARTICIPLE))
+    if (m_Nodes[Root1].HasPOS(PARTICIPLE) != m_Nodes[Root2].HasPOS(PARTICIPLE))
         return false;
 
-    AddRelation(CRusSemRelation(CValency("AND", A_C), Nodes1[0], Nodes2[0], "примык"));
+    AddRelation(CRusSemRelation(CValency("AND", A_C), Root1, Root2, "примык"));
     m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
     return true;
 };

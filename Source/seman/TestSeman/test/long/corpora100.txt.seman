@@ -582,7 +582,7 @@
     {
         "input": "Вот уже несколько лет как она потеряла мужа-алкоголика, отравившегося на производстве метанолом.",
         "comments": "",
-        "result": "The several years have already passed, how she lost the husband-alcoholic who was poisoned by methanol on factory."
+        "result": "Already, the several years have passed, like she lost the husband-alcoholic, who was poisoned on factory by methanol."
     },
     {
         "input": "Она мечтала побыстрее его женить.",
@@ -672,7 +672,7 @@
     {
         "input": "Требование следователя о вызове специалиста обязательно для руководителя предприятия, учреждения или организации, где работает специалист.",
         "comments": "",
-        "result": "Coroner's request for the call to the specialist for enterprise's head, institution or organization is bound, where specialist works."
+        "result": "Request coroner's for the call to the specialist for head enterprise's, institution or organization is bound, where works specialist."
     },
     {
         "input": "Перед началом следственного действия, в котором участвует специалист, следователь удостоверяется в личности и компетентности специалиста, выясняет его отношение к обвиняемому и потерпевшему.",
