@@ -1124,15 +1124,63 @@ void CSemanticStructure::FindAbstractAdditionArticle(DictTypeEnum type, const CS
         };
 };
 
+// the grammatical features (the case of "к_доп : Т") of a valency; bAdjacent: some realization has the position ">>"
+static std::set<std::string> GetValencySynFets(const CStructDictHolder* Ross, uint16_t UnitNo, const CValency& V,
+                                               bool* bAdjacent = nullptr)
+{
+    std::set<std::string> Result;
+    CSemPattern P;
+    P.InitSemPattern(Ross, UnitNo, V.m_LeafId, V.m_BracketLeafId);
+    if (P.LoadGramFromDict())
+        for (long c = 0; c < P.GetGramCorteges().size(); c++)
+        {
+            Result.insert(P.GetSynFetStr(c));
+            const TCortege& C = P.GetGramCorteges()[c];
+            if (bAdjacent && Ross->IsPosition(C.GetItem(0)) && (Ross->GetDomItemStrWrapper(C.GetItem(0)) == ">>"))
+                *bAdjacent = true;
+        }
+    return Result;
+}
+
 void CSemanticStructure::AddAbstractAdditionVals(DictTypeEnum type, CSemNode& Node, const std::vector<long>& Articles)
 {
     const std::vector<CAbstractArticle>& AbstractArticles = *m_pData->GetAbstractArticles(type);
+
+    // an addition valency with the position ">>" (a group right after the word, "взлетели золотым фонтаном")
+    // is not added if some sense of the word has its own valency with the same grammatical features
+    // ("является страной", "будет бизнесом", "руководит компанией" have their own instrumental)
+    // (all interpretations of the node: "стал" is "стать" and "становиться")
+    std::set<std::string> OwnSynFets;
+    for (const auto& interp : Node.GetInterps())
+        if (interp.m_DictType == type && interp.m_UnitNo != ErrUnitNo)
+        {
+            std::string Entry = GetRoss(type)->GetEntryStr(interp.m_UnitNo);
+            for (int Sense = 1; Sense < 30; Sense++)
+            {
+                uint16_t UnitNo = GetRoss(type)->LocateUnit(Entry.c_str(), Sense);
+                if (UnitNo == ErrUnitNo)
+                    break;
+                for (BYTE LeafId = 1; LeafId < MaxValsCount; LeafId++)
+                    for (BYTE BracketLeafId = 0; BracketLeafId < 4; BracketLeafId++) // GF1(2) of "становиться"
+                    {
+                        auto f = GetValencySynFets(GetRossHolder(type), UnitNo,
+                                                   CValency("", A_C, 0, LeafId, BracketLeafId));
+                        OwnSynFets.insert(f.begin(), f.end());
+                    }
+            }
+        }
+
     for (const auto& article : Articles)
     {
         long ArtNo = article;
         for (const auto& val : AbstractArticles[ArtNo].m_Vals)
             if (Node.m_Vals.size() + 1 < MaxValsCount)
             {
+                bool bAdjacent = false;
+                auto AddFets = GetValencySynFets(GetRossHolder(type), AbstractArticles[ArtNo].m_UnitNo, val, &bAdjacent);
+                if (bAdjacent && std::all_of(AddFets.begin(), AddFets.end(),
+                                                    [&](const std::string& f) { return OwnSynFets.count(f) > 0; }))
+                    continue;
                 CValency V = val;
                 V.m_IsAddition = true;
                 V.m_UnitNo = AbstractArticles[ArtNo].m_UnitNo;

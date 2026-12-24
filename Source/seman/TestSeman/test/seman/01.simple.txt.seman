@@ -6317,5 +6317,155 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Кубки взлетели золотым фонтаном.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "КУБКИ",
+                            "lemma": "КУБОК",
+                            "inner_morph": "С но,мр,им,мн,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,мр,им,мн,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВЗЛЕТЕЛИ",
+                            "lemma": "ВЗЛЕТЕТЬ",
+                            "inner_morph": "Г дст,нп,св,прш,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,св,прш,мн,",
+                    "interps": [
+                        " +  ROSS: +НП_ГЛАГ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЗОЛОТЫМ",
+                            "lemma": "ЗОЛОТОЙ",
+                            "inner_morph": "П но,од,мр,тв,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "П но,мр,тв,ед,",
+                    "interps": [
+                        " +  ROSS: +ПРИЛ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ФОНТАНОМ",
+                            "lemma": "ФОНТАН",
+                            "inner_morph": "С но,мр,тв,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,мр,тв,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ВЗЛЕТЕЛИ",
+                    "target": "КУБКИ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "METHOD",
+                    "source": "ВЗЛЕТЕЛИ",
+                    "target": "ФОНТАНОМ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ФОНТАНОМ",
+                    "target": "ЗОЛОТЫМ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Он руководит компанией.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РУКОВОДИТ",
+                            "lemma": "РУКОВОДИТЬ",
+                            "inner_morph": "Г дст,пе,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,нс,3л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: руководить 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КОМПАНИЕЙ",
+                            "lemma": "КОМПАНИЯ",
+                            "inner_morph": "С но,жр,тв,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,жр,тв,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "РУКОВОДИТ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "РУКОВОДИТ",
+                    "target": "КОМПАНИЕЙ",
+                    "syntax_rel": "к_доп"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]
