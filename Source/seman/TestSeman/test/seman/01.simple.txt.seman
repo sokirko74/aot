@@ -5480,5 +5480,426 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Он ушел за кулисы - и увидел скандал.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УШЕЛ",
+                            "lemma": "УЙТИ",
+                            "inner_morph": "Г дст,нп,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: уходить 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КУЛИСЫ",
+                            "lemma": "КУЛИСА",
+                            "inner_morph": "С но,жр,вн,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,жр,вн,мн,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ],
+                    "preposition": "за"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УВИДЕЛ",
+                            "lemma": "УВИДЕТЬ",
+                            "inner_morph": "Г дст,пе,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "Г дст,пе,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: увидеть 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СКАНДАЛ",
+                            "lemma": "СКАНДАЛ",
+                            "inner_morph": "С но,мр,вн,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С но,мр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "УШЕЛ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "TRG-PNT",
+                    "source": "УШЕЛ",
+                    "target": "КУЛИСЫ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "УВИДЕЛ",
+                    "target": "СКАНДАЛ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "AND",
+                    "source": "УШЕЛ",
+                    "target": "УВИДЕЛ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "SUB",
+                    "source": "УВИДЕЛ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Балетмейстер распинал начальника; все начальники стояли вокруг.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "БАЛЕТМЕЙСТЕР",
+                            "lemma": "БАЛЕТМЕЙСТЕР",
+                            "inner_morph": "С од,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С од,мр,им,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РАСПИНАЛ",
+                            "lemma": "РАСПИНАТЬ",
+                            "inner_morph": "Г дст,пе,нс,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,нс,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: +ПЕР_ГЛАГ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "НАЧАЛЬНИКА",
+                            "lemma": "НАЧАЛЬНИК",
+                            "inner_morph": "С од,мр,вн,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С од,мр,вн,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВСЕ",
+                            "lemma": "ВЕСЬ",
+                            "inner_morph": "МС-П но,од,им,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "МС-П но,им,мн,",
+                    "interps": [
+                        " -  ROSS: весь 1",
+                        " +  ROSS: весь 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "НАЧАЛЬНИКИ",
+                            "lemma": "НАЧАЛЬНИК",
+                            "inner_morph": "С од,мр,им,мн,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С од,мр,им,мн,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СТОЯЛИ",
+                            "lemma": "СТОЯТЬ",
+                            "inner_morph": "Г дст,нп,нс,прш,мн,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "Г дст,нп,нс,прш,мн,",
+                    "interps": [
+                        " +  ROSS: стоять 1",
+                        " -  ROSS: стоять 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВОКРУГ",
+                            "lemma": "ВОКРУГ",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: +НАРЕЧИЕ 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "РАСПИНАЛ",
+                    "target": "БАЛЕТМЕЙСТЕР",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "РАСПИНАЛ",
+                    "target": "НАЧАЛЬНИКА",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "SUB",
+                    "source": "СТОЯЛИ",
+                    "target": "НАЧАЛЬНИКИ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "СТОЯЛИ",
+                    "target": "ВОКРУГ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "НАЧАЛЬНИКИ",
+                    "target": "ВСЕ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "AND",
+                    "source": "РАСПИНАЛ",
+                    "target": "СТОЯЛИ",
+                    "syntax_rel": "примык"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Он юркнул вдоль ряда и подал балеринам кубки.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЮРКНУЛ",
+                            "lemma": "ЮРКНУТЬ",
+                            "inner_morph": "Г дст,нп,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: +НП_ГЛАГ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РЯДА",
+                            "lemma": "РЯД",
+                            "inner_morph": "С но,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,мр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ],
+                    "preposition": "вдоль"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПОДАЛ",
+                            "lemma": "ПОДАТЬ",
+                            "inner_morph": "Г дст,пе,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "Г дст,пе,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: подавать 1",
+                        " -  ROSS: подавать 2",
+                        " -  ROSS: подавать 3"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "БАЛЕРИНАМ",
+                            "lemma": "БАЛЕРИНА",
+                            "inner_morph": "С од,жр,дт,мн,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С од,жр,дт,мн,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КУБКИ",
+                            "lemma": "КУБОК",
+                            "inner_morph": "С но,мр,вн,мн,"
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "С но,мр,вн,мн,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ЮРКНУЛ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "LOK",
+                    "source": "ЮРКНУЛ",
+                    "target": "РЯДА",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ПОДАЛ",
+                    "target": "КУБКИ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "ADR",
+                    "source": "ПОДАЛ",
+                    "target": "БАЛЕРИНАМ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "AND",
+                    "source": "ЮРКНУЛ",
+                    "target": "ПОДАЛ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "SUB",
+                    "source": "ПОДАЛ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

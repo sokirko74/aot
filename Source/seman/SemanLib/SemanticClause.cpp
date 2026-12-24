@@ -1168,7 +1168,12 @@ bool CRusSemStructure::TryClauseSimpleComma(long ClauseRuleNo, long ClauseNo1, l
 
     if (m_Nodes[NodeNo1].GetMinWordNo() > m_Nodes[NodeNo2].GetMinWordNo())
         return false;
-    if (!m_Nodes[NodeNo1].HasPostPunct(','))
+    // a semicolon ("распинал начальника; все начальники стояли"), but a clause with a coordinating conjunction
+    // is joined by the conjunction rule ("ругнулся, потому что ушибся; но засиял")
+    bool bSemicolon = m_Nodes[NodeNo1].HasPostPunct(';');
+    if (!m_Nodes[NodeNo1].HasPostPunct(',') && !bSemicolon)
+        return false;
+    if (bSemicolon && (GetClauseCoordSimpleConj(ClauseNo2) != -1))
         return false;
 
     // a subordinate clause is not joined by a comma ("Считается, что сфера ...")

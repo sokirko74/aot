@@ -1269,7 +1269,10 @@ void CRusSemStructure::CreateSimilarInfinitives()
 {
     for (size_t i = 0; i < m_Nodes.size(); i++)
     {
-        if (!m_Nodes[i].IsOneDash()) // тире обрабатывает ProcessDashClauses
+        // тире обрабатывает ProcessDashClauses, but a dash at the beginning of a clause which is not a dash clause
+        // is a punctuation mark ("он ушел за кулисы - и увидел")
+        if (!m_Nodes[i].IsOneDash() || ((m_Clauses[m_Nodes[i].m_ClauseNo].m_BeginNodeNo == i) &&
+                                        (m_Clauses[m_Nodes[i].m_ClauseNo].m_ClauseType != DASH_T)))
             if (m_Nodes[i].IsPrimitive() && CanBeDeleted(i))
                 if (m_Nodes[i].m_Words[0].m_IsPunct)
                     if (GetSynRelationsCount(i) == 0)
