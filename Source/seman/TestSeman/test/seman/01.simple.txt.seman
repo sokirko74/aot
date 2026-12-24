@@ -5307,5 +5307,178 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Сфера будет достаточно привлекательным бизнесом.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "СФЕРА",
+                            "lemma": "СФЕРА",
+                            "inner_morph": "С но,жр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,жр,им,ед,",
+                    "interps": [
+                        " +  ROSS: сфера 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "БУДЕТ",
+                            "lemma": "БЫТЬ",
+                            "inner_morph": "Г дст,нп,нс,3л,буд,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,нс,3л,буд,ед,",
+                    "interps": [
+                        " +  ROSS: быть 1",
+                        " -  ROSS: быть 2",
+                        " -  ROSS: быть 3",
+                        " -  ROSS: быть 4"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДОСТАТОЧНО",
+                            "lemma": "ДОСТАТОЧНО",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: достаточно 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРИВЛЕКАТЕЛЬНЫМ",
+                            "lemma": "ПРИВЛЕКАТЕЛЬНЫЙ",
+                            "inner_morph": "П кач,но,од,мр,тв,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "П кач,но,мр,тв,ед,",
+                    "interps": [
+                        " +  ROSS: +ПРИЛ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "БИЗНЕСОМ",
+                            "lemma": "БИЗНЕС",
+                            "inner_morph": "С но,мр,тв,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,мр,тв,ед,",
+                    "interps": [
+                        " +  ROSS: бизнес 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "F-ACT",
+                    "source": "БУДЕТ",
+                    "target": "СФЕРА",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "S-ACT",
+                    "source": "БУДЕТ",
+                    "target": "БИЗНЕСОМ",
+                    "syntax_rel": "отпредик"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ПРИВЛЕКАТЕЛЬНЫМ",
+                    "target": "ДОСТАТОЧНО",
+                    "syntax_rel": "НАР_ПРИЛ"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "БИЗНЕСОМ",
+                    "target": "ПРИВЛЕКАТЕЛЬНЫМ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Нам будет достаточно трудно.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "НАМ",
+                            "lemma": "МЫ",
+                            "inner_morph": "МС 1л,дт,мн,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС 1л,дт,мн,",
+                    "interps": [
+                        " +  ROSS: мы 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "БУДЕТ-ТРУДНО",
+                            "lemma": "ТРУДНО",
+                            "inner_morph": "ПРЕДК нп,нс,3л,буд,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "ПРЕДК 3л,буд,ед,",
+                    "interps": [
+                        " +  ROSS: трудно 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДОСТАТОЧНО",
+                            "lemma": "ДОСТАТОЧНО",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: достаточно 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "БУДЕТ-ТРУДНО",
+                    "target": "НАМ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "БУДЕТ-ТРУДНО",
+                    "target": "ДОСТАТОЧНО",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

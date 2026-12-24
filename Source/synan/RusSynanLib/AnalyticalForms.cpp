@@ -132,6 +132,24 @@ bool HasPredik(const CSynWord& W)
     return false;
 }
 
+// "сфера будет достаточно привлекательным бизнесом": a degree adverb (the list AdvAdj) before a full adjective
+// or a participle is not a predicative
+bool IsDegreeAdverbBeforeAdj(const CRusSentence& S, int WordNo, int LastWordNo)
+{
+    if (WordNo + 1 > LastWordNo)
+        return false;
+    const CSynWord& W = S.m_Words[WordNo];
+    bool bAdvAdj = false;
+    for (const auto& h : W.m_Homonyms)
+        bAdvAdj |= h.HasPos(ADV) && h.m_bAdvAdj;
+    if (!bAdvAdj)
+        return false;
+    for (const auto& h : S.m_Words[WordNo + 1].m_Homonyms)
+        if ((h.HasPos(ADJ_FULL) || h.HasPos(PARTICIPLE)) && !h.HasGrammem(rComparative))
+            return true;
+    return false;
+}
+
 bool HasInfinitive(const CSynWord& W)
 {
     for (int i = 0; i < W.m_Homonyms.size(); i++)
@@ -177,7 +195,7 @@ void CRusSentence::BuildAnalyticalVerbForms()
                     continue;
                 }
 
-                if (HasPredik(m_Words[WordNo]))
+                if (HasPredik(m_Words[WordNo]) && !IsDegreeAdverbBeforeAdj(*this, WordNo, PrCl.m_iLastWord))
                 {
                     v_AnalyticalFormVars.push_back(SAnalyticalFormVariant(WordNo, m_Words[WordNo].GetHomonymsCount(),
                                                                           SAnalyticalFormVariant::Predikative, s_lem,
