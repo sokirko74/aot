@@ -403,6 +403,12 @@ void CRusSemStructure::BuildMNAOutcoming(long ClauseNo)
             if (IsInClause(NodeNo, ClauseNo) && (m_Nodes[NodeNo].m_NodeType == MNA) &&
                 (m_Nodes[NodeNo].m_MNAType != CHEMOborot))
             {
+                // a prepositional oborot is not a member: "В составе СССР, в конце 30-х годов Армения стала ..."
+                long RightNodeNo = FindRightClosestNode(NodeNo);
+                if ((RightNodeNo != -1) && (m_Nodes[RightNodeNo].GetType() == OborRoss) &&
+                    m_pData->Oborottos[m_Nodes[RightNodeNo].GetUnitNo()].m_bRusOborPrep)
+                    continue;
+
                 long PatternPoses;
                 uint64_t Grammems;
                 GetMNAPattern(NodeNo, PatternPoses, Grammems);

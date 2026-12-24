@@ -6168,5 +6168,154 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "К середине 90-х годов прошлого столетия появился интернет.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "СЕРЕДИНЕ",
+                            "lemma": "СЕРЕДИНА",
+                            "inner_morph": "С но,жр,дт,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,жр,дт,ед,",
+                    "interps": [
+                        " +  ROSS: середина 1"
+                    ],
+                    "preposition": "К"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "90-Х",
+                            "lemma": "90",
+                            "inner_morph": "ЧИСЛ-П но,од,рд,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "ЧИСЛ-П но,од,рд,мн,",
+                    "interps": [
+                        " + TimeRoss: 1960_годы_прошлого_века1 (ItemNo=1)"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ГОДОВ",
+                            "lemma": "ГОД",
+                            "inner_morph": "С но,мр,рд,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,мр,рд,мн,",
+                    "interps": [
+                        " + TimeRoss: 1960_годы_прошлого_века1 (ItemNo=2)",
+                        " +  TimeRoss: год 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРОШЛОГО",
+                            "lemma": "ПРОШЛЫЙ",
+                            "inner_morph": "П но,од,ср,рд,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "П но,ср,рд,ед,",
+                    "interps": [
+                        " + TimeRoss: 1960_годы_прошлого_века1 (ItemNo=3) (LexFetNo=1)",
+                        " +  ROSS: прошлый 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СТОЛЕТИЯ",
+                            "lemma": "СТОЛЕТИЕ",
+                            "inner_morph": "С но,ср,рд,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,ср,рд,ед,",
+                    "interps": [
+                        " + TimeRoss: 1960_годы_прошлого_века1 (ItemNo=4) (LexFetNo=2)",
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПОЯВИЛСЯ",
+                            "lemma": "ПОЯВИТЬСЯ",
+                            "inner_morph": "Г дст,нп,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "Г дст,нп,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: появляться 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ИНТЕРНЕТ",
+                            "lemma": "ИНТЕРНЕТ",
+                            "inner_morph": "С но,мр,им,ед,"
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "С но,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "TIME",
+                    "source": "ГОДОВ",
+                    "target": "СЕРЕДИНЕ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "TIME",
+                    "source": "СТОЛЕТИЯ",
+                    "target": "ПРОШЛОГО",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ПОЯВИЛСЯ",
+                    "target": "ИНТЕРНЕТ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "TRG-PNT",
+                    "source": "ПОЯВИЛСЯ",
+                    "target": "СЕРЕДИНЕ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ГОДОВ",
+                    "target": "90-Х",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "",
+                    "source": "ГОДОВ",
+                    "target": "СТОЛЕТИЯ",
+                    "syntax_rel": "врем_группа"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

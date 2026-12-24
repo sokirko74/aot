@@ -66260,11 +66260,12 @@ TIME_CREATE       = 26/1/1 13:11:6
 CAT     = 1  LABL
 GF      = 1  СУЩ:ИГ
 SF      = 1  PART
-VAL     =  PART , C , A1
+VAL     =  TIME , C , A1
 GF1     = 1  к_доп : Р
           2  с_опр : ПРИТ_МЕСТМ
 SF1     = 1  THINGN
           2  LOK
+          3  SITUAT
 ENG     =  middle 1
 ============
 TITLE        = серийный
