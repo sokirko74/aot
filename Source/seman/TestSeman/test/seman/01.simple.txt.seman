@@ -5142,7 +5142,7 @@
                     "syntax_rel": ""
                 },
                 {
-                    "name": "AGENT",
+                    "name": "OBJ",
                     "source": "ОБЕСПЕЧЕНИЕ",
                     "target": "ДОСТУПОМ",
                     "syntax_rel": "к_доп"

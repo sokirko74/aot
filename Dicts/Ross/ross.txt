@@ -36391,6 +36391,7 @@ SF3     = 1  THINGN
           2  SUBST
           3  FIN
           4  INF
+          5  SITUAT
 GF3     = 1  к_доп : Т
 LF      =  Oper1 : заниматься
            Oper1 : предоставлять
@@ -36456,6 +36457,7 @@ SF3     = 1  THINGN
           2  FIN
           3  INF
           4  SUBST
+          5  SITUAT
 LF      =  S0 : обеспечение
 ENG     =  provide 1
 ============
