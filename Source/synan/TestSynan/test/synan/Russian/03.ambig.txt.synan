@@ -142,15 +142,20 @@
                 "groups": [
                     {
                         "start": 0,
-                        "last": 1,
-                        "words": "все лишнее",
+                        "last": 2,
+                        "words": "все - лишнее",
                         "good_synvars": [
                             {
                                 "syn_units": [
                                     {
-                                        "lemma": "ВЕСЬ",
-                                        "morph_info": "МС-П но,од,ср,им,ед,; ",
-                                        "modified_grammems": "но,од,ср,им,ед,"
+                                        "lemma": "ВСЕ",
+                                        "morph_info": "МС ср,им,ед,; ср,вн,ед,; им,мн,; вн,мн,; ",
+                                        "modified_grammems": "ср,вн,им,ед,мн,"
+                                    },
+                                    {
+                                        "lemma": "-",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
                                     },
                                     {
                                         "lemma": "ЛИШНИЙ",
@@ -158,29 +163,13 @@
                                         "modified_grammems": "но,од,ср,им,ед,"
                                     }
                                 ],
-                                "groups": [
-                                    {
-                                        "type": "ПРИЛ_СУЩ",
-                                        "words": "все лишнее"
-                                    }
-                                ],
-                                "clause_type": "EMPTY"
+                                "groups": [],
+                                "clause_type": "ТИРЕ"
                             }
                         ]
                     }
                 ],
-                "relations": [
-                    {
-                        "src": "лишнее",
-                        "trg": "все",
-                        "name": "ПРИЛ_СУЩ",
-                        "gramrel": "но,од,ср,им,ед,",
-                        "src_lemma": "ЛИШНИЙ",
-                        "src_grm": "но,од,ср,им,ед,",
-                        "trg_lemma": "ВЕСЬ",
-                        "trg_grm": "но,од,ср,им,ед,"
-                    }
-                ],
+                "relations": [],
                 "terms": []
             }
         ]

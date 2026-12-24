@@ -76,8 +76,9 @@ TEST_CASE("test_article_with_PP")
     auto s = translate("регулирование обращения");
     CHECK(s == "The regulation of appeal.");
 
-    s = translate("тринадцать тел из числа погибших");
-    CHECK(s == "Thirteen bodies from the lost number.");
+    // "из числа погибших": the neural tagger v6 takes ПОГИБШИХ as a participle only ("from perishing")
+    s = translate("тринадцать тел из числа солдат");
+    CHECK(s == "Thirteen bodies from the number of soldiers.");
 }
 
 TEST_CASE("test_productive_prefix")

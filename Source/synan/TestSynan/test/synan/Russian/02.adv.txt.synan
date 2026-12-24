@@ -582,29 +582,8 @@
                                     },
                                     {
                                         "lemma": "ЗЛО",
-                                        "morph_info": "С ср,им,ед,; ср,вн,ед,; ",
-                                        "modified_grammems": "ср,вн,им,ед,"
-                                    }
-                                ],
-                                "groups": [],
-                                "clause_type": "EMPTY"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": "ОТТОГО",
-                                        "morph_info": "Н указат,; ",
-                                        "modified_grammems": "указат,"
-                                    },
-                                    {
-                                        "lemma": "И",
-                                        "morph_info": "СОЮЗ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ЗЛО",
-                                        "morph_info": "Н ; ",
-                                        "modified_grammems": ""
+                                        "morph_info": "С ср,им,ед,; ",
+                                        "modified_grammems": "ср,им,ед,"
                                     }
                                 ],
                                 "groups": [],

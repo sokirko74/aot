@@ -1264,8 +1264,8 @@
                                 "syn_units": [
                                     {
                                         "lemma": "ДВАДЦАТЬ",
-                                        "morph_info": "ЧИСЛ им,; вн,; ",
-                                        "modified_grammems": "вн,им,"
+                                        "morph_info": "ЧИСЛ им,; ",
+                                        "modified_grammems": "им,"
                                     },
                                     {
                                         "lemma": "ПЯТЬ",
@@ -1325,8 +1325,8 @@
                                     },
                                     {
                                         "lemma": "ТРИ",
-                                        "morph_info": "ЧИСЛ вн,; ",
-                                        "modified_grammems": "вн,"
+                                        "morph_info": "ЧИСЛ им,; вн,; ",
+                                        "modified_grammems": "вн,им,"
                                     }
                                 ],
                                 "groups": [
@@ -1365,8 +1365,8 @@
                                     },
                                     {
                                         "lemma": "ТРИ",
-                                        "morph_info": "ЧИСЛ вн,; ",
-                                        "modified_grammems": "вн,"
+                                        "morph_info": "ЧИСЛ им,; вн,; ",
+                                        "modified_grammems": "вн,им,"
                                     }
                                 ],
                                 "groups": [
@@ -1401,8 +1401,8 @@
                                     },
                                     {
                                         "lemma": "ТРИ",
-                                        "morph_info": "ЧИСЛ вн,; ",
-                                        "modified_grammems": "вн,"
+                                        "morph_info": "ЧИСЛ им,; вн,; ",
+                                        "modified_grammems": "вн,им,"
                                     }
                                 ],
                                 "groups": [
@@ -1437,8 +1437,8 @@
                                     },
                                     {
                                         "lemma": "ТРИ",
-                                        "morph_info": "ЧИСЛ вн,; ",
-                                        "modified_grammems": "вн,"
+                                        "morph_info": "ЧИСЛ им,; вн,; ",
+                                        "modified_grammems": "вн,им,"
                                     }
                                 ],
                                 "groups": [
@@ -1461,7 +1461,7 @@
                         "src": "или",
                         "trg": "2 , 3",
                         "name": "ОДНОР_ЧИСЛ",
-                        "gramrel": "вн,",
+                        "gramrel": "вн,им,",
                         "src_lemma": "ИЛИ",
                         "src_grm": "",
                         "trg_lemma": "",
@@ -1471,11 +1471,11 @@
                         "src": "или",
                         "trg": "три",
                         "name": "ОДНОР_ЧИСЛ",
-                        "gramrel": "вн,",
+                        "gramrel": "вн,им,",
                         "src_lemma": "ИЛИ",
                         "src_grm": "",
                         "trg_lemma": "ТРИ",
-                        "trg_grm": "вн,"
+                        "trg_grm": "вн,им,"
                     }
                 ],
                 "terms": []
@@ -1754,8 +1754,8 @@
                                 "syn_units": [
                                     {
                                         "lemma": "СТО",
-                                        "morph_info": "ЧИСЛ рд,; дт,; тв,; пр,; ",
-                                        "modified_grammems": "пр,тв,дт,рд,"
+                                        "morph_info": "ЧИСЛ рд,; ",
+                                        "modified_grammems": "рд,"
                                     },
                                     {
                                         "lemma": "ПЯТЬ",
@@ -2543,12 +2543,12 @@
                                     },
                                     {
                                         "lemma": "КРАСИВЫЙ",
-                                        "morph_info": "П но,од,им,мн,; но,вн,мн,; ",
+                                        "morph_info": "П но,од,им,мн,; ",
                                         "modified_grammems": "но,од,им,мн,"
                                     },
                                     {
                                         "lemma": "ЗАПЯТАЯ",
-                                        "morph_info": "С жр,им,мн,; жр,вн,мн,; ",
+                                        "morph_info": "С жр,им,мн,; ",
                                         "modified_grammems": "жр,им,мн,"
                                     }
                                 ],
@@ -3767,8 +3767,8 @@
                                     },
                                     {
                                         "lemma": "ПЯТЬСОТ",
-                                        "morph_info": "ЧИСЛ им,; вн,; ",
-                                        "modified_grammems": "вн,им,"
+                                        "morph_info": "ЧИСЛ им,; ",
+                                        "modified_grammems": "им,"
                                     },
                                     {
                                         "lemma": "ДЕВЯНОСТО",
@@ -5878,8 +5878,8 @@
                                     },
                                     {
                                         "lemma": "ДВА",
-                                        "morph_info": "ЧИСЛ мр,вн,; ",
-                                        "modified_grammems": "мр,вн,"
+                                        "morph_info": "ЧИСЛ мр,рд,; мр,вн,; мр,пр,; жр,рд,; жр,вн,; жр,пр,; ср,рд,; ср,пр,; ",
+                                        "modified_grammems": "ср,жр,мр,пр,вн,рд,"
                                     },
                                     {
                                         "lemma": "МАЛЬЧИК",
@@ -5911,7 +5911,7 @@
                         "src_lemma": "МАЛЬЧИК",
                         "src_grm": "од,мр,вн,мн,",
                         "trg_lemma": "ДВА",
-                        "trg_grm": "мр,вн,"
+                        "trg_grm": "ср,жр,мр,пр,вн,рд,"
                     },
                     {
                         "src": "вижу",

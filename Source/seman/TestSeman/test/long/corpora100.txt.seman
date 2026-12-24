@@ -337,7 +337,7 @@
     {
         "input": "Между ним и этой девушкой ничего не было, но он знал, что будет скучать по ней",
         "comments": "// Довольно тонкая игра весов, когда SemFetDisagree - RelationsLength должен оказаться больше, чем  ObligatoryValencyViolation + RelationsLength/2, раньше  (git checkout  ad234f98eba60887915e96a7d2e70a4c16ca8394) правильно переводилось в that, теперь ошибочно  в what, todo надо исправлять",
-        "result": "There was nothing between him and this girl, but he knew what would miss her."
+        "result": "There was nothing between him and this girl, but he knew that he would miss her."
     },
     {
         "input": "Разрыв с отцом никогда не будет окончательным",
@@ -672,7 +672,7 @@
     {
         "input": "Требование следователя о вызове специалиста обязательно для руководителя предприятия, учреждения или организации, где работает специалист.",
         "comments": "",
-        "result": "Request coroner's for the call to the specialist for head enterprise's, institution or organization is bound, where works specialist."
+        "result": "Coroner's request for the call to the specialist is bound for enterprise's head, an institution or an organization where specialist works."
     },
     {
         "input": "Перед началом следственного действия, в котором участвует специалист, следователь удостоверяется в личности и компетентности специалиста, выясняет его отношение к обвиняемому и потерпевшему.",
