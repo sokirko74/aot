@@ -5901,5 +5901,272 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Он стоял внутри дома.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СТОЯЛ",
+                            "lemma": "СТОЯТЬ",
+                            "inner_morph": "Г дст,нп,нс,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,нс,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: стоять 1",
+                        " -  ROSS: стоять 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДОМА",
+                            "lemma": "ДОМ",
+                            "inner_morph": "С но,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,мр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: дом 1",
+                        " -  RML_THES_LOC: 177110 1"
+                    ],
+                    "preposition": "внутри"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "СТОЯЛ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "LOK",
+                    "source": "СТОЯЛ",
+                    "target": "ДОМА",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Вследствие аварии поезд опоздал.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "АВАРИИ",
+                            "lemma": "АВАРИЯ",
+                            "inner_morph": "С но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,жр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: авария 1"
+                    ],
+                    "preposition": "Вследствие"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПОЕЗД",
+                            "lemma": "ПОЕЗД",
+                            "inner_morph": "С но,мр,им,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОПОЗДАЛ",
+                            "lemma": "ОПОЗДАТЬ",
+                            "inner_morph": "Г дст,нп,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "Г дст,нп,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: +НП_ГЛАГ 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ОПОЗДАЛ",
+                    "target": "ПОЕЗД",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "CAUSE",
+                    "source": "ОПОЗДАЛ",
+                    "target": "АВАРИИ",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Спустя год он вернулся.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ГОД",
+                            "lemma": "ГОД",
+                            "inner_morph": "С но,мр,вн,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,мр,вн,ед,",
+                    "interps": [
+                        " +  TimeRoss: год 1"
+                    ],
+                    "preposition": "Спустя"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВЕРНУЛСЯ",
+                            "lemma": "ВЕРНУТЬСЯ",
+                            "inner_morph": "Г дст,нп,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "Г дст,нп,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: возвращаться 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ВЕРНУЛСЯ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "TIME",
+                    "source": "ВЕРНУЛСЯ",
+                    "target": "ГОД",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Он шел чрез лес.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ШЕЛ",
+                            "lemma": "ИДТИ",
+                            "inner_morph": "Г дст,нп,нс,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,нс,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: идти 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЛЕС",
+                            "lemma": "ЛЕС",
+                            "inner_morph": "С но,мр,вн,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,мр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: лес 1",
+                        " -  RML_THES_LOC: 176728 1"
+                    ],
+                    "preposition": "чрез"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ШЕЛ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "LOK",
+                    "source": "ШЕЛ",
+                    "target": "ЛЕС",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]
