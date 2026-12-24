@@ -71,7 +71,11 @@ bool CRusFormatCaller::format_for_gen_chains(CGroup& G)
         return false;
 
     change_group_grammems((CGroup&)RightGroup, _QM(rGenitiv), rAllCases);
-    sent[RightGroup.m_MainWordNo].SetGrammems(sent[RightGroup.m_MainWordNo].GetGrammems() & ~rAllCases | _QM(rGenitiv));
+    // an indeclinable word ("долларов США") gets the genitive, a declinable word keeps its other cases for semantics,
+    // which knows the valencies ("обеспечит доступом в интернет учреждения": the accusative of the verb)
+    if (sent[RightGroup.m_MainWordNo].has_grammem(rIndeclinable))
+        sent[RightGroup.m_MainWordNo].SetGrammems(sent[RightGroup.m_MainWordNo].GetGrammems() & ~rAllCases |
+                                                  _QM(rGenitiv));
     if (Wk.HasFlag(fl_ambiguous))
         return false;
 

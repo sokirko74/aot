@@ -792,7 +792,7 @@
                         {
                             "word": "БРАТА",
                             "lemma": "БРАТ",
-                            "inner_morph": "С од,мр,рд,ед,"
+                            "inner_morph": "С од,мр,вн,рд,ед,"
                         }
                     ],
                     "index": 3,
@@ -2946,7 +2946,7 @@
                         {
                             "word": "КОМПАНИИ",
                             "lemma": "КОМПАНИЯ",
-                            "inner_morph": "С но,жр,рд,ед,"
+                            "inner_morph": "С но,жр,пр,вн,дт,рд,им,ед,мн,"
                         }
                     ],
                     "index": 1,
@@ -6952,6 +6952,114 @@
                     "source": "НАЧАЛОСЬ",
                     "target": "ОБЕСПЕЧЕНИЕ",
                     "syntax_rel": "подл"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Проект обеспечит доступом в интернет учреждения.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ПРОЕКТ",
+                            "lemma": "ПРОЕКТ",
+                            "inner_morph": "С но,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,мр,им,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: 179795 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОБЕСПЕЧИТ",
+                            "lemma": "ОБЕСПЕЧИТЬ",
+                            "inner_morph": "Г дст,пе,св,3л,буд,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,св,3л,буд,ед,",
+                    "interps": [
+                        " +  ROSS: обеспечивать 1",
+                        " -  ROSS: обеспечивать 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДОСТУПОМ",
+                            "lemma": "ДОСТУП",
+                            "inner_morph": "С но,мр,тв,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,мр,тв,ед,",
+                    "interps": [
+                        " +  ROSS: доступ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ИНТЕРНЕТ",
+                            "lemma": "ИНТЕРНЕТ",
+                            "inner_morph": "С но,мр,вн,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,мр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: интернет 1"
+                    ],
+                    "preposition": "в"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УЧРЕЖДЕНИЯ",
+                            "lemma": "УЧРЕЖДЕНИЕ",
+                            "inner_morph": "С но,ср,вн,рд,им,ед,мн,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,ср,вн,мн,",
+                    "interps": [
+                        " -  ROSS: учреждение 1",
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "AGENT",
+                    "source": "ОБЕСПЕЧИТ",
+                    "target": "ПРОЕКТ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ОБЕСПЕЧИТ",
+                    "target": "ДОСТУПОМ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "TRG-PNT",
+                    "source": "ДОСТУПОМ",
+                    "target": "ИНТЕРНЕТ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "C-AGENT",
+                    "source": "ОБЕСПЕЧИТ",
+                    "target": "УЧРЕЖДЕНИЯ",
+                    "syntax_rel": "п_доп"
                 }
             ],
             "aux_relations": []
