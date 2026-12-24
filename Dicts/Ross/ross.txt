@@ -22185,6 +22185,19 @@ SF2     = 1  ANIM
 GF2     = 1  п_доп : В
 ENG     =  interest 1
 ============
+TITLE        = интернет
+SENSE       = 1
+CAT     = 1  LABL
+GF      = 1  СУЩ:ИГ
+RESTR   =  ед
+SF      = 1  MEDINF
+             COMMUNIC
+VAL     =  ? IDENT , A1 , C
+GF1     = 1  прим_опр : И
+          2  к_доп : квч
+EXM     =  доступ в интернет
+ENG     =  Internet 1
+============
 TITLE        = информатизация
 SENSE       = 1
 REDACT       = user
