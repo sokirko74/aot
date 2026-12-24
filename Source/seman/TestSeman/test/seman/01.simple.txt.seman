@@ -7431,5 +7431,226 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Принц ругнулся, потому что сам ушибся; но он тут же засиял улыбкой.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ПРИНЦ",
+                            "lemma": "ПРИНЦ",
+                            "inner_morph": "С од,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С од,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_одуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РУГНУЛ",
+                            "lemma": "РУГНУТЬ",
+                            "inner_morph": "Г дст,нп,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: +ПЕР_ГЛАГ 1(passive)"
+                    ]
+                },
+                {
+                    "words": [],
+                    "index": 2,
+                    "morph": "",
+                    "interps": [],
+                    "node_str": "СЯ2"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "САМ",
+                            "lemma": "САМ",
+                            "inner_morph": "МС-П но,од,мр,им,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "МС-П но,од,мр,им,ед,",
+                    "interps": [
+                        " -  ROSS: сам 1",
+                        " +  ROSS: сам 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "МС 3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УШИБ",
+                            "lemma": "УШИБИТЬ",
+                            "inner_morph": "Г дст,нп,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "Г дст,нп,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: +ПЕР_ГЛАГ 1(passive)"
+                    ]
+                },
+                {
+                    "words": [],
+                    "index": 6,
+                    "morph": "",
+                    "interps": [],
+                    "node_str": "СЯ6"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 7,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ],
+                    "antecedent": "ПРИНЦ[9]"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ТУТ",
+                            "lemma": "ТУТ",
+                            "inner_morph": "Н указат,"
+                        }
+                    ],
+                    "index": 8,
+                    "morph": "Н указат,",
+                    "interps": [
+                        " +  ROSS: тут 1"
+                    ],
+                    "node_str": "ТУТ (ЖЕ)"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЗАСИЯЛ",
+                            "lemma": "ЗАСИЯТЬ",
+                            "inner_morph": "Г дст,нп,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 9,
+                    "morph": "Г дст,нп,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: +НП_ГЛАГ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УЛЫБКОЙ",
+                            "lemma": "УЛЫБКА",
+                            "inner_morph": "С но,жр,тв,ед,"
+                        }
+                    ],
+                    "index": 10,
+                    "morph": "С но,жр,тв,ед,",
+                    "interps": [
+                        " +  ROSS: улыбка 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "OBJ",
+                    "source": "РУГНУЛ",
+                    "target": "ПРИНЦ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "ASPECT",
+                    "source": "УШИБ",
+                    "target": "САМ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "LOK",
+                    "source": "ОН",
+                    "target": "ТУТ (ЖЕ)",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ЗАСИЯЛ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "METHOD",
+                    "source": "ЗАСИЯЛ",
+                    "target": "УЛЫБКОЙ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "CAUSE",
+                    "source": "РУГНУЛ",
+                    "target": "УШИБ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "ISCONNECTED",
+                    "source": "РУГНУЛ",
+                    "target": "ЗАСИЯЛ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "SUB",
+                    "source": "РУГНУЛ",
+                    "target": "СЯ2",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "SUB",
+                    "source": "УШИБ",
+                    "target": "СЯ6",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "SUB",
+                    "source": "УШИБ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                }
+            ],
+            "aux_relations": [
+                {
+                    "name": "THESAME",
+                    "source": "ОН",
+                    "target": "ПРИНЦ",
+                    "syntax_rel": "anaphora_relation"
+                }
+            ]
+        }
     }
 ]

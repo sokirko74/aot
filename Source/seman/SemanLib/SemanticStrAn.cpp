@@ -226,6 +226,39 @@ bool CRusSemStructure::InsertSAMNode(long ClauseNo, CRusSemNode& SamNode)
                     };
         };
 
+    // the subject is omitted ("потому что сам ушибся", "сам пришел"): "сам" is the subject itself, it goes to the
+    // predicate of the clause that agrees with it; otherwise the clause had two components and lost its connection
+    // to the main clause
+    if (!bResult)
+    {
+        std::vector<long> Roots;
+        GetClauseRootsWithoutDeleted(ClauseNo, Roots);
+        long Predicate = -1;
+        for (long r : Roots)
+        {
+            if (r == SamNodeNo || !m_Nodes[r].IsWordContainer())
+                continue;
+            if (!HasRichPOS(r, VERB) && !HasRichPOS(r, ADJ_SHORT) && !HasRichPOS(r, PARTICIPLE_SHORT))
+                continue;
+            if (HasRichPOS(r, INFINITIVE) || HasRichPOS(r, ADVERB_PARTICIPLE))
+                continue;
+            uint64_t g = m_Nodes[r].GetGrammems();
+            if ((SamNode.GetGrammems() & g & (_QM(rPlural) | _QM(rSingular))) == 0)
+                continue;
+            if ((g & rAllGenders) != 0 && (SamNode.GetGrammems() & g & rAllGenders) == 0)
+                continue;
+            if (Predicate != -1)
+                return false; // two candidates
+            Predicate = r;
+        }
+        if (Predicate != -1)
+        {
+            AddRelation(CRusSemRelation(CValency("ASPECT", A_C), Predicate, SamNodeNo, ""));
+            m_Relations.back().m_bReverseRel = true;
+            bResult = true;
+        }
+    }
+
     return bResult;
 };
 

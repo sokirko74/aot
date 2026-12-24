@@ -805,6 +805,39 @@ bool CRusSemStructure::TryClauseCoordSimpleConj(long ClauseRuleNo, long ClauseNo
     long PredicNodeNo1 = Nodes1.back();
     long PredicNodeNo2 = Nodes2.back();
 
+    // the left clause is subordinate ("ругнулся, добавив покрепче, потому что ушибся; но засиял"): the coordinated
+    // clause goes to the nearest clause on the left that is not subordinate, not a participle or gerund clause (the
+    // subordinate clauses are joined to their hosts later)
+    auto IsDependentClause = [&](long Clause, long Root) {
+        long FirstNode = FindFirstNode(Clause);
+        return (FirstNode != -1 && (GetSubordConjFromTheBegining(Clause) != 0 || IsConjWord(FirstNode))) ||
+               m_Nodes[Root].HasPOS(ADVERB_PARTICIPLE) || m_Nodes[Root].HasPOS(PARTICIPLE);
+    };
+    // not after a clause with a conjunctive word: the coordination usually goes on inside it ("регионов, где доминировали
+    // отрасли, а экономика строилась")
+    long FirstNode1 = FindFirstNode(ClauseNo1);
+    // and only a clause with its own subject: without it the clause goes on the subordinate one ("что они остановились
+    // и поглядели друг на друга")
+    if (FirstNode1 != -1 && !IsConjWord(FirstNode1) && IsDependentClause(ClauseNo1, PredicNodeNo1) &&
+        GetRusSubj(PredicNodeNo2) != -1 &&
+        !m_Nodes[PredicNodeNo2].HasPOS(ADVERB_PARTICIPLE) &&
+        !m_Nodes[PredicNodeNo2].HasPOS(PARTICIPLE))
+    {
+        for (long Clause = ClauseNo1 - 1; Clause >= 0; Clause--)
+        {
+            if (m_Clauses[Clause].m_BeginNodeNo >= m_Clauses[ClauseNo1].m_BeginNodeNo)
+                continue;
+            std::vector<long> Roots;
+            GetRootsWithoutDeletedOrSyntaxTop(*this, Clause, Roots);
+            if (Roots.empty())
+                break;
+            if (IsDependentClause(Clause, Roots.back()))
+                continue;
+            PredicNodeNo1 = Roots.back();
+            break;
+        }
+    }
+
     if (m_Nodes[PredicNodeNo1].HasPOS(ADVERB_PARTICIPLE) != m_Nodes[PredicNodeNo2].HasPOS(ADVERB_PARTICIPLE))
         return false;
     if (m_Nodes[PredicNodeNo1].HasPOS(PARTICIPLE) != m_Nodes[PredicNodeNo2].HasPOS(PARTICIPLE))
