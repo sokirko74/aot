@@ -6467,5 +6467,223 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "В ответ на претензии правительства компания ответила.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОТВЕТ",
+                            "lemma": "ОТВЕТ",
+                            "inner_morph": "С но,мр,вн,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,мр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: ответ 1"
+                    ],
+                    "preposition": "В"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРЕТЕНЗИИ",
+                            "lemma": "ПРЕТЕНЗИЯ",
+                            "inner_morph": "С но,жр,вн,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,жр,вн,мн,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ],
+                    "preposition": "на"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРАВИТЕЛЬСТВА",
+                            "lemma": "ПРАВИТЕЛЬСТВО",
+                            "inner_morph": "С но,ср,рд,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,ср,рд,ед,",
+                    "interps": [
+                        " +  ROSS: правительство 1",
+                        " -  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КОМПАНИЯ",
+                            "lemma": "КОМПАНИЯ",
+                            "inner_morph": "С но,жр,им,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,жр,им,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОТВЕТИЛА",
+                            "lemma": "ОТВЕТИТЬ",
+                            "inner_morph": "Г дст,нп,св,прш,жр,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "Г дст,нп,св,прш,жр,ед,",
+                    "interps": [
+                        " +  ROSS: отвечать 1",
+                        " -  ROSS: отвечать 2",
+                        " -  ROSS: отвечать 3"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ОТВЕТИЛА",
+                    "target": "КОМПАНИЯ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "RESTR",
+                    "source": "ОТВЕТ",
+                    "target": "ПРЕТЕНЗИИ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "BELNG",
+                    "source": "ПРАВИТЕЛЬСТВА",
+                    "target": "ПРЕТЕНЗИИ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "TRG-PNT",
+                    "source": "ОТВЕТИЛА",
+                    "target": "ОТВЕТ",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Развитие в Армении интернета идет быстро.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "РАЗВИТИЕ",
+                            "lemma": "РАЗВИТИЕ",
+                            "inner_morph": "С но,ср,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,ср,им,ед,",
+                    "interps": [
+                        " +  ROSS: развитие 1",
+                        " -  ROSS: развитие 2",
+                        " -  ROSS: развитие 3"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "АРМЕНИИ",
+                            "lemma": "АРМЕНИЯ",
+                            "inner_morph": "С дфст,лок,но,жр,пр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С дфст,лок,но,жр,пр,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ],
+                    "preposition": "в"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ИНТЕРНЕТА",
+                            "lemma": "ИНТЕРНЕТ",
+                            "inner_morph": "С но,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,мр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ИДЕТ",
+                            "lemma": "ИДТИ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "Г дст,нп,нс,3л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: идти 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "БЫСТРО",
+                            "lemma": "БЫСТРО",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: быстро 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "OBJ",
+                    "source": "РАЗВИТИЕ",
+                    "target": "ИНТЕРНЕТА",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "RESTR",
+                    "source": "РАЗВИТИЕ",
+                    "target": "АРМЕНИИ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "SUB",
+                    "source": "ИДЕТ",
+                    "target": "РАЗВИТИЕ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ИДЕТ",
+                    "target": "БЫСТРО",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

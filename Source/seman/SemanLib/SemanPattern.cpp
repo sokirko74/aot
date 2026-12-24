@@ -648,13 +648,16 @@ bool CRusSemStructure::CheckPatternGramFetLine(CSemPattern& P, CSynRealization& 
     if (SynFet == P.m_pRossDoc->GenitivNo && IsInBrackets(NodeNo))
         return false;
 
-    // a genitive does not jump over a noun without a preposition to a farther noun ("рынков сбыта продукции"); a
-    // prepositional group between does not count ("развитие в Армении интернета"), nor a member of a coordination,
-    // the genitive may belong to the whole group ("министерство транспорта и связи России")
+    // a genitive does not jump over a noun to a farther noun ("рынков сбыта продукции", "в пересчете на душу
+    // населения"); a prepositional group of a proper name between does not count ("развитие в Армении интернета",
+    // SynTagRus: after a common noun with a preposition the genitive depends on it in 96%, after a proper name in a
+    // half of the cases), nor a member of a coordination ("министерство транспорта и связи России")
+    auto is_proper = [this](long i)
+    { return m_Nodes[i].m_bProper || m_Nodes[i].HasGrammems(_QM(rToponym)) || m_Nodes[i].HasGrammems(_QM(rName)); };
     if (SynFet == P.m_pRossDoc->GenitivNo && HasRichPOS(P.m_SourceNo, NOUN) && !m_Nodes[NodeNo].HasSomePrep() &&
         (P.m_SourceNo < NodeNo))
         for (long i = P.m_SourceNo + 1; i < NodeNo; i++)
-            if (m_Nodes[i].IsWordContainer() && HasRichPOS(i, NOUN) && !m_Nodes[i].HasSomePrep() &&
+            if (m_Nodes[i].IsWordContainer() && HasRichPOS(i, NOUN) && (!m_Nodes[i].HasSomePrep() || !is_proper(i)) &&
                 (m_Nodes[i].m_ClauseNo == m_Nodes[NodeNo].m_ClauseNo))
             {
                 std::vector<long> Rels;
