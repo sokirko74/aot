@@ -7,8 +7,48 @@
 
 #include <onnxruntime_cxx_api.h>
 
+#ifndef _WIN32
+#include <fcntl.h>
+#include <unistd.h>
+#endif
+
 namespace
 {
+
+// The Ubuntu build of ONNX Runtime registers the ONNX schemas again when it loads a model and prints about 600 lines
+// "Schema error: Trying to register schema ... already registered" to stderr (the repeated registration is skipped).
+// stderr is silenced while the session is created; real errors come as Ort::Exception after it is restored.
+class CSilentStderr
+{
+#ifndef _WIN32
+    int m_Saved = -1;
+#endif
+public:
+    CSilentStderr()
+    {
+#ifndef _WIN32
+        fflush(stderr);
+        m_Saved = dup(STDERR_FILENO);
+        int null = open("/dev/null", O_WRONLY);
+        if (null != -1)
+        {
+            dup2(null, STDERR_FILENO);
+            close(null);
+        }
+#endif
+    }
+    ~CSilentStderr()
+    {
+#ifndef _WIN32
+        if (m_Saved != -1)
+        {
+            fflush(stderr);
+            dup2(m_Saved, STDERR_FILENO);
+            close(m_Saved);
+        }
+#endif
+    }
+};
 
 std::unordered_map<std::string, int> read_list(const std::string& path)
 {
@@ -74,6 +114,7 @@ void CNeuralTagger::Load(const std::string& dir, int threads)
     opts.SetIntraOpNumThreads(threads);
     opts.SetInterOpNumThreads(1);
     opts.SetGraphOptimizationLevel(GraphOptimizationLevel::ORT_ENABLE_ALL);
+    CSilentStderr silent;
     m_pImpl->m_Session = std::make_unique<Ort::Session>(m_pImpl->m_Env, (dir + "/encoder.onnx").c_str(), opts);
 }
 
