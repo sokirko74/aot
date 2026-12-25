@@ -267,7 +267,10 @@ void CRusSemStructure::InitInterps(CRusSemWord& W, bool PassiveForm, long Clause
                 ++j;
             };
 
-            InitInterps(W, true, ClauseNo, N);
+            // the passive only by a real article of the verb without -СЯ, not by a plug article: "догадаться",
+            // "накинуться" have no article, "догадать", "накинуть" exist in the morphology; a plug article of a
+            // transitive verb made the subject an object ("OBJ ДОГАДАЛ ОН") and added a node СЯ
+            InitInterps(W, true, ClauseNo, N, false);
             // ... обратно
             W.SetTypeGrammems((W.GetTypeGrammems() & ~_QM(rTransitive)) | _QM(rNonTransitive));
 
@@ -278,7 +281,8 @@ void CRusSemStructure::InitInterps(CRusSemWord& W, bool PassiveForm, long Clause
             for (long j = 0; j < W.m_WordEquals.size(); j++)
                 W.m_WordEquals[j] += SuffixAspVerb[j];
 
-            return;
+            if (!N.GetInterps().empty())
+                return;
         };
 
         //==================================================================

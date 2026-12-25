@@ -13889,6 +13889,23 @@ LF      =  Func0 : существовать
            S1 : сторона
 ENG     =  convention 1
 ============
+TITLE        = догадаться
+SENSE       = 1
+EXM     =  наконец он догадался ретироваться
+           он догадался, что его обманули
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+SF      = 1  INTEL
+VAL     =  AGENT , A1 , C
+           CONTEN , A2 , C
+GF1     = 1  подл : И
+SF1     = 1  ANIM
+GF2     = 1  к_доп : инф
+           2  ПРИД_ПР : что+ГГ
+           3  к_доп : о+П
+SF2     = 1  SITUAT
+ENG     =  guess 1
+============
 TITLE        = доза
 SENSE       = 1
 TIME_CREATE       = 18/1/1 13:49:50
@@ -31590,6 +31607,19 @@ SF1     = 1  ANIM
 GF2     = 1  к_доп : инф
 SF2     = 1  SITUAT
 ENG     =  pay_a_pretty_penny_for 1
+============
+TITLE        = накинуться
+SENSE       = 1
+EXM     =  на Илью Ильича накинулся помреж
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  AGENT , A1 , C
+           OBJ , A2 , C
+GF1     = 1  подл : И
+SF1     = 1  ANIM
+GF2     = 1  к_доп : на+В
+SF2     = 1  ANIM
+ENG     =  attack 1
 ============
 TITLE        = накопить
 SENSE       = 1
@@ -71971,6 +72001,34 @@ DOMAIN  =  общ
 WEIGHT  = 1  3
 SYN     =  содействовать
            помогать
+============
+TITLE        = споткнуться
+SENSE       = 1
+EXM     =  он споткнулся о камень
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+SF      = 1  MOV
+VAL     =  SUB , A1 , C
+           TRG-PNT , A2 , C
+GF1     = 1  подл : И
+SF1     = 1  ANIM
+GF2     = 1  к_доп : о+В
+SF2     = 1  THINGN
+ENG     =  stumble 1
+============
+TITLE        = спотыкаться
+SENSE       = 1
+EXM     =  все спотыкались о кабели
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+SF      = 1  MOV
+VAL     =  SUB , A1 , C
+           TRG-PNT , A2 , C
+GF1     = 1  подл : И
+SF1     = 1  ANIM
+GF2     = 1  к_доп : о+В
+SF2     = 1  THINGN
+ENG     =  stumble 1
 ============
 TITLE        = справедливость
 SENSE       = 1

@@ -7454,23 +7454,16 @@
                 {
                     "words": [
                         {
-                            "word": "РУГНУЛ",
-                            "lemma": "РУГНУТЬ",
+                            "word": "РУГНУЛСЯ",
+                            "lemma": "РУГНУТЬСЯ",
                             "inner_morph": "Г дст,нп,св,прш,мр,ед,"
                         }
                     ],
                     "index": 1,
                     "morph": "Г дст,нп,св,прш,мр,ед,",
                     "interps": [
-                        " +  ROSS: +ПЕР_ГЛАГ 1(passive)"
+                        " +  ROSS: +НП_ГЛАГ 1"
                     ]
-                },
-                {
-                    "words": [],
-                    "index": 2,
-                    "morph": "",
-                    "interps": [],
-                    "node_str": "СЯ2"
                 },
                 {
                     "words": [
@@ -7480,7 +7473,7 @@
                             "inner_morph": "МС-П но,од,мр,им,ед,"
                         }
                     ],
-                    "index": 3,
+                    "index": 2,
                     "morph": "МС-П но,од,мр,им,ед,",
                     "interps": [
                         " -  ROSS: сам 1",
@@ -7495,7 +7488,7 @@
                             "inner_morph": "МС 3л,мр,им,ед,"
                         }
                     ],
-                    "index": 4,
+                    "index": 3,
                     "morph": "МС 3л,мр,им,ед,",
                     "interps": [
                         " +  ROSS: он 1"
@@ -7504,23 +7497,16 @@
                 {
                     "words": [
                         {
-                            "word": "УШИБ",
-                            "lemma": "УШИБИТЬ",
+                            "word": "УШИБСЯ",
+                            "lemma": "УШИБИТЬСЯ",
                             "inner_morph": "Г дст,нп,св,прш,мр,ед,"
                         }
                     ],
-                    "index": 5,
+                    "index": 4,
                     "morph": "Г дст,нп,св,прш,мр,ед,",
                     "interps": [
-                        " +  ROSS: +ПЕР_ГЛАГ 1(passive)"
+                        " +  ROSS: +НП_ГЛАГ 1"
                     ]
-                },
-                {
-                    "words": [],
-                    "index": 6,
-                    "morph": "",
-                    "interps": [],
-                    "node_str": "СЯ6"
                 },
                 {
                     "words": [
@@ -7530,7 +7516,7 @@
                             "inner_morph": "МС 3л,мр,им,ед,"
                         }
                     ],
-                    "index": 7,
+                    "index": 5,
                     "morph": "МС од,3л,мр,им,ед,",
                     "interps": [
                         " +  ROSS: он 1"
@@ -7545,7 +7531,7 @@
                             "inner_morph": "Н указат,"
                         }
                     ],
-                    "index": 8,
+                    "index": 6,
                     "morph": "Н указат,",
                     "interps": [
                         " +  ROSS: тут 1"
@@ -7560,7 +7546,7 @@
                             "inner_morph": "Г дст,нп,св,прш,мр,ед,"
                         }
                     ],
-                    "index": 9,
+                    "index": 7,
                     "morph": "Г дст,нп,св,прш,мр,ед,",
                     "interps": [
                         " +  ROSS: +НП_ГЛАГ 1"
@@ -7574,7 +7560,7 @@
                             "inner_morph": "С но,жр,тв,ед,"
                         }
                     ],
-                    "index": 10,
+                    "index": 8,
                     "morph": "С но,жр,тв,ед,",
                     "interps": [
                         " +  ROSS: улыбка 1"
@@ -7583,14 +7569,14 @@
             ],
             "relations": [
                 {
-                    "name": "OBJ",
-                    "source": "РУГНУЛ",
+                    "name": "SUB",
+                    "source": "РУГНУЛСЯ",
                     "target": "ПРИНЦ",
                     "syntax_rel": "подл"
                 },
                 {
                     "name": "ASPECT",
-                    "source": "УШИБ",
+                    "source": "УШИБСЯ",
                     "target": "САМ",
                     "syntax_rel": ""
                 },
@@ -7614,31 +7600,19 @@
                 },
                 {
                     "name": "CAUSE",
-                    "source": "РУГНУЛ",
-                    "target": "УШИБ",
+                    "source": "РУГНУЛСЯ",
+                    "target": "УШИБСЯ",
                     "syntax_rel": ""
                 },
                 {
                     "name": "ISCONNECTED",
-                    "source": "РУГНУЛ",
+                    "source": "РУГНУЛСЯ",
                     "target": "ЗАСИЯЛ",
                     "syntax_rel": ""
                 },
                 {
                     "name": "SUB",
-                    "source": "РУГНУЛ",
-                    "target": "СЯ2",
-                    "syntax_rel": ""
-                },
-                {
-                    "name": "SUB",
-                    "source": "УШИБ",
-                    "target": "СЯ6",
-                    "syntax_rel": ""
-                },
-                {
-                    "name": "SUB",
-                    "source": "УШИБ",
+                    "source": "УШИБСЯ",
                     "target": "ОН",
                     "syntax_rel": "подл"
                 }
@@ -7677,6 +7651,245 @@
                 }
             ],
             "relations": [],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Наконец он догадался ретироваться.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "НАКОНЕЦ",
+                            "lemma": "НАКОНЕЦ",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: +НАРЕЧИЕ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДОГАДАЛСЯ",
+                            "lemma": "ДОГАДАТЬСЯ",
+                            "inner_morph": "Г дст,нп,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "Г дст,нп,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: догадаться 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РЕТИРОВАТЬСЯ",
+                            "lemma": "РЕТИРОВАТЬСЯ",
+                            "inner_morph": "ИНФИНИТИВ дст,нп,нс,св,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "ИНФИНИТИВ дст,нп,нс,св,",
+                    "interps": [
+                        " +  ROSS: +НП_ГЛАГ 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "PROPERT",
+                    "source": "ДОГАДАЛСЯ",
+                    "target": "НАКОНЕЦ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "AGENT",
+                    "source": "ДОГАДАЛСЯ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ДОГАДАЛСЯ",
+                    "target": "РЕТИРОВАТЬСЯ",
+                    "syntax_rel": "к_доп"
+                }
+            ],
+            "aux_relations": [
+                {
+                    "name": "SUB",
+                    "source": "РЕТИРОВАТЬСЯ",
+                    "target": "ОН",
+                    "syntax_rel": ""
+                }
+            ]
+        }
+    },
+    {
+        "input": "Осветители флегматично тянули кабели, о которые все спотыкались.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОСВЕТИТЕЛИ",
+                            "lemma": "ОСВЕТИТЕЛЬ",
+                            "inner_morph": "С од,мр,им,мн,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С од,мр,им,мн,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_одуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ФЛЕГМАТИЧНО",
+                            "lemma": "ФЛЕГМАТИЧНО",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: +НАРЕЧИЕ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ТЯНУЛИ",
+                            "lemma": "ТЯНУТЬ",
+                            "inner_morph": "Г дст,пе,нс,прш,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "Г дст,пе,нс,прш,мн,",
+                    "interps": [
+                        " +  ROSS: тянуть 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КАБЕЛИ",
+                            "lemma": "КАБЕЛЬ",
+                            "inner_morph": "С но,мр,вн,им,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С мр,вн,мн,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КОТОРЫЕ",
+                            "lemma": "КОТОРЫЙ",
+                            "inner_morph": "МС-П но,вн,мн,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "МС-П но,вн,мн,",
+                    "interps": [
+                        " +  ROSS: который 1"
+                    ],
+                    "preposition": "о"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВСЕ",
+                            "lemma": "ВСЕ",
+                            "inner_morph": "МС им,мн,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "МС им,мн,",
+                    "interps": [
+                        " -  ROSS: все 1",
+                        " +  ROSS: все 3"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СПОТЫКАЛИСЬ",
+                            "lemma": "СПОТЫКАТЬСЯ",
+                            "inner_morph": "Г дст,нп,нс,прш,мн,"
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "Г дст,нп,нс,прш,мн,",
+                    "interps": [
+                        " +  ROSS: спотыкаться 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "PROPERT",
+                    "source": "ТЯНУЛИ",
+                    "target": "ФЛЕГМАТИЧНО",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ТЯНУЛИ",
+                    "target": "ОСВЕТИТЕЛИ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "ТЯНУЛИ",
+                    "target": "КАБЕЛИ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "TRG-PNT",
+                    "source": "СПОТЫКАЛИСЬ",
+                    "target": "КОТОРЫЕ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "SUB",
+                    "source": "СПОТЫКАЛИСЬ",
+                    "target": "ВСЕ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "THESAME",
+                    "source": "КОТОРЫЕ",
+                    "target": "КАБЕЛИ",
+                    "syntax_rel": ""
+                }
+            ],
             "aux_relations": []
         }
     }
