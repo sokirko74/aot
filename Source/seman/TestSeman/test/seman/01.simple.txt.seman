@@ -7892,5 +7892,175 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Часть студентов ушли домой.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ЧАСТЬ",
+                            "lemma": "ЧАСТЬ",
+                            "inner_morph": "С но,жр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,жр,им,ед,",
+                    "interps": [
+                        " +  ROSS: часть 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СТУДЕНТОВ",
+                            "lemma": "СТУДЕНТ",
+                            "inner_morph": "С од,мр,рд,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С од,мр,рд,мн,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УШЛИ",
+                            "lemma": "УЙТИ",
+                            "inner_morph": "Г дст,нп,св,прш,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "Г дст,нп,св,прш,мн,",
+                    "interps": [
+                        " +  ROSS: уходить 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДОМОЙ",
+                            "lemma": "ДОМОЙ",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  RML_THES_LOC: 177038 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "PART",
+                    "source": "СТУДЕНТОВ",
+                    "target": "ЧАСТЬ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "SUB",
+                    "source": "УШЛИ",
+                    "target": "ЧАСТЬ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "TRG-PNT",
+                    "source": "УШЛИ",
+                    "target": "ДОМОЙ",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Большинство депутатов проголосовали против.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "БОЛЬШИНСТВО",
+                            "lemma": "БОЛЬШИНСТВО",
+                            "inner_morph": "С дфст,но,ср,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С дфст,но,ср,им,ед,",
+                    "interps": [
+                        " +  ROSS: большинство 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДЕПУТАТОВ",
+                            "lemma": "ДЕПУТАТ",
+                            "inner_morph": "С од,мр,рд,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С од,мр,рд,мн,",
+                    "interps": [
+                        " +  ROSS: депутат 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРОГОЛОСОВАЛИ",
+                            "lemma": "ПРОГОЛОСОВАТЬ",
+                            "inner_morph": "Г дст,пе,св,прш,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "Г дст,пе,св,прш,мн,",
+                    "interps": [
+                        " +  ROSS: голосовать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРОТИВ",
+                            "lemma": "ПРОТИВ",
+                            "inner_morph": "ПРЕДЛ "
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "ПРЕДЛ ",
+                    "interps": [
+                        " +  RusOborots: против+Р 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "PART",
+                    "source": "ДЕПУТАТОВ",
+                    "target": "БОЛЬШИНСТВО",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ПРОГОЛОСОВАЛИ",
+                    "target": "БОЛЬШИНСТВО",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "ACT",
+                    "source": "ПРОГОЛОСОВАЛИ",
+                    "target": "ПРОТИВ",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

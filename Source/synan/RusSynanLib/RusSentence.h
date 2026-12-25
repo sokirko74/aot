@@ -168,6 +168,7 @@ public:
                         bool bCanBeWhatAsSubj) const;
     bool GleicheSubjPredForNumeralAndSimilar(const CMorphVariant& synVariant, int WordNo, int iGroup) const;
     bool gleiche_subj_pred_for_numerals_as_nouns(const CMorphVariant& synVariant, int i_predk, int i_subj) const;
+    bool gleiche_subj_pred_for_quantity_nouns(const CMorphVariant& synVariant, int i_predk, int i_subj) const;
     bool check_verb_subj_coordination(const CMorphVariant& synVariant, int predk, int SubjGroupFirstWordNo,
                                       int& SubjWordNo) const;
     bool check_adj_subj_coordination(const CMorphVariant& synVariant, int predk, int SubjGroupFirstWordNo,

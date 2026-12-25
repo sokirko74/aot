@@ -395,6 +395,38 @@ bool CRusSentence::gleiche_subj_pred_for_numerals_as_nouns(const CMorphVariant& 
 }
 
 /*
+ a noun of quantity (quant_nouns.txt) in the nominative singular with a plural genitive (ГЕНИТ_ИГ) agrees with a plural
+ predicate of the third person: "часть студентов пришли", "большинство депутатов проголосовали"
+*/
+bool CRusSentence::gleiche_subj_pred_for_quantity_nouns(const CMorphVariant& synVariant, int predk, int i_subj) const
+{
+    const CSynUnit& PredUnit = synVariant.m_SynUnits[predk];
+    const CSynHomonym& PredHom = m_Words[PredUnit.m_SentPeriod.m_iFirstWord].m_Homonyms[PredUnit.m_iHomonymNum];
+    if (!PredHom.HasGrammem(rPlural) || PredHom.HasGrammem(rFirstPerson) || PredHom.HasGrammem(rSecondPerson) ||
+        PredHom.HasGrammem(rImperative))
+        return false;
+    const CSynUnit& SubjUnit = synVariant.m_SynUnits[i_subj];
+    const CSynHomonym& SubjHom = m_Words[SubjUnit.m_SentPeriod.m_iFirstWord].m_Homonyms[SubjUnit.m_iHomonymNum];
+    if (!SubjHom.HasPos(NOUN) || !SubjHom.HasGrammem(rNominativ) || !SubjHom.HasGrammem(rSingular) ||
+        !GetOpt()->m_QuantityNouns.has_lemma(SubjHom.GetLemma()))
+        return false;
+    for (const auto& G : synVariant.m_vectorGroups.GetGroups())
+    {
+        if (G.m_GroupType != GetOpt()->m_GenNounGroupType || G.m_MainWordNo != i_subj)
+            continue;
+        // the genitive is after the main subgroup
+        for (int u = G.m_MainGroup.m_iLastWord + 1; u <= G.m_iLastWord; u++)
+        {
+            const CSynUnit& U = synVariant.m_SynUnits[u];
+            const CSynHomonym& H = m_Words[U.m_SentPeriod.m_iFirstWord].m_Homonyms[U.m_iHomonymNum];
+            if ((H.HasPos(NOUN) || H.HasPos(PRONOUN)) && H.HasGrammem(rGenitiv) && H.HasGrammem(rPlural))
+                return true;
+        }
+    }
+    return false;
+}
+
+/*
  проверяет согласование, когда сказуемое  - личная форма глагола
  SubjGroupFirstWordNo - первое слово субъектной группы
  SubjWordNo - главное слово субъектной группы (результат)
@@ -412,7 +444,8 @@ bool CRusSentence::check_verb_subj_coordination(const CMorphVariant& synVariant,
 
     if (GetOpt()->GetGramTab()->GleicheSubjectPredicate(SubjHom.GetGramCodes().c_str(),
                                                         PredUnit.GetGramCodes().c_str()) ||
-        gleiche_subj_pred_for_numerals_as_nouns(synVariant, predk, main_word))
+        gleiche_subj_pred_for_numerals_as_nouns(synVariant, predk, main_word) ||
+        gleiche_subj_pred_for_quantity_nouns(synVariant, predk, main_word))
     {
         SubjWordNo = main_word;
         return true;

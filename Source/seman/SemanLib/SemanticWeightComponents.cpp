@@ -835,6 +835,11 @@ bool CRusSemStructure::CheckSubjectPredicateRelation(long SubjNodeNo, long PredN
             (atoi(m_Nodes[NodeNo].m_Words[0].GetWord().c_str()) > 1))
             return true;
     };
+    // "часть студентов пришли": checked by the syntax (Dicts/SynAn/quant_nouns.txt)
+    if (m_Nodes[SubjNodeNo].HasPOS(NOUN) && HasSynRelation(PredNodeNo, SubjNodeNo, "ПОДЛ") &&
+        !m_pData->GetRusGramTab()->GleicheSubjectPredicate(m_Nodes[SubjNodeNo].m_GramCodes.c_str(),
+                                                           m_Nodes[PredNodeNo].m_GramCodes.c_str()))
+        return true;
     auto target_gram_codes = m_Nodes[PredNodeNo].m_GramCodes;
     if (target_gram_codes.empty() && m_Nodes[PredNodeNo].GetWordsSize() > 0)
     {

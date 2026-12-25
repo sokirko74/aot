@@ -24,6 +24,8 @@ public:
     CLemmaList m_CompAdvList;
     CLemmaList m_NounNumList;
     CLemmaList m_NumberAdverbsList;
+    // "часть", "большинство": a plural predicate with a plural genitive ("часть студентов пришли")
+    CLemmaList m_QuantityNouns;
 
     CRusSyntaxOpt(MorphLanguageEnum langua);
     void DestroyOptions();

@@ -146,6 +146,7 @@ void CRusSyntaxOpt::InitOptionsLanguageSpecific()
     m_CompAdvList.read_from_file(MakePath(Path, "comp_adv.dat"));
     m_NounNumList.read_from_file(MakePath(Path, "noun_num.dat"));
     m_NumberAdverbsList.read_from_file(MakePath(Path, "num_pr.dat"));
+    m_QuantityNouns.read_from_file(MakePath(Path, "quant_nouns.txt"));
     m_VerbsThatCanSubdueInfinitive.set_poses(_QM(VERB) | _QM(INFINITIVE) | _QM(ADVERB_PARTICIPLE) |
                                              _QM(PARTICIPLE_SHORT) | _QM(PARTICIPLE));
     m_VerbsThatCanSubdueInfinitive.read_from_file(MakePath(Path, "verbs_with_inf.txt"));

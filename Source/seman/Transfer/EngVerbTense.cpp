@@ -84,7 +84,11 @@ void CEngVerbTense::make_verb_form()
             m_Grammems &= ~eAllNumbers;
             m_Grammems |= _QM(ePlural);
         }
-        else if (eAllNumbers & E.m_Nodes[m_SubjNodeNo].GetGrammemsRich())
+        // "Большинство систем имеют": "The majority of systems have", a plural Russian verb with a singular subject
+        // (a noun of quantity, Dicts/SynAn/quant_nouns.txt) stays plural
+        else if ((eAllNumbers & E.m_Nodes[m_SubjNodeNo].GetGrammemsRich()) &&
+                 !((m_Grammems & eAllNumbers) == _QM(ePlural) &&
+                   (eAllNumbers & E.m_Nodes[m_SubjNodeNo].GetGrammemsRich()) == _QM(eSingular)))
         {
             m_Grammems &= ~eAllNumbers;
             m_Grammems |= (eAllNumbers & E.m_Nodes[m_SubjNodeNo].GetGrammemsRich());

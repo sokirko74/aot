@@ -118,6 +118,15 @@ void CRusSemStructure::MoveIncomingSynRelations(long FromNode, long ToNode)
     };
 };
 
+bool CRusSemStructure::HasSynRelation(long SourceNodeNo, long TargetNodeNo, const std::string& RelationStr) const
+{
+    for (const auto& synRelation : m_SynRelations)
+        if (synRelation.m_SourceNodeNo == SourceNodeNo && synRelation.m_TargetNodeNo == TargetNodeNo &&
+            synRelation.m_SynRelName == RelationStr)
+            return true;
+    return false;
+}
+
 bool CRusSemStructure::HasSynRelation(long NodeNo, std::string RelationStr) const
 {
     for (const auto& synRelation : m_SynRelations)

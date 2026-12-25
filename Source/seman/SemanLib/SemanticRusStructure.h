@@ -658,6 +658,7 @@ public:
 
     // проверяет, что  у узла NodeNo есть входящее или исходящее отношение RelationStr
     bool HasSynRelation(long NodeNo, std::string RelationStr) const;
+    bool HasSynRelation(long SourceNodeNo, long TargetNodeNo, const std::string& RelationStr) const;
 
     // проверяет, что  у узла NodeNo есть исходящее отношение RelationStr
     bool HasOutcomingSynRelation(long NodeNo, std::string RelationStr, long NodeNo2 = -1) const;

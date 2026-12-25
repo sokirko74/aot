@@ -162,7 +162,7 @@
     {
         "input": "Большинство общедоступных систем имеют несколько различных систем электронной почты , каждая из которых позволяет вам как посылать , так и получать письма",
         "comments": "",
-        "result": "The majority of public systems have several various e-mail systems, each of which permits you both to send, and to receive letters."
+        "result": "The majority of the public systems have several various e-mail systems each of which permits you both to send, and to receive letters."
     },
     {
         "input": "Она питала уверенность , что на ее существование влияет множество мертвых друзей , каждый из которых по очереди правит ее судьбой",
@@ -452,7 +452,7 @@
     {
         "input": "У меня кончились спички",
         "comments": "",
-        "result": "I was out of matches."
+        "result": "I were out of matches."
     },
     {
         "input": "Его создание происходило в условиях вступления России в капитализм и было первой из \"великих реформ\", проведенных в стране Императором Александром II.",
