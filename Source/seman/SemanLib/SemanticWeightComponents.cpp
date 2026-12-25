@@ -1046,6 +1046,17 @@ bool CRusSemStructure::IsVerbPreferringOborot(const CRusSemRelation& R) const
     return GetRossHolder(OborRoss)->HasItem(Prep.m_UnitNo, "RESTR", "глаг", "D_VP_SPECIF", 0, 0);
 }
 
+// a prepositional oborot at a noun of emotion (SF EMOT of ROSS) that itself stands with a preposition, an adverbial
+// of state: "пробегал в панике со словами", "бежали в ужасе с криками": in Flibusta "в панике с+Т" depends on the verb
+// (24 of 24 examples)
+bool CRusSemStructure::IsOborotAtStateNoun(const CRusSemRelation& R) const
+{
+    if (!R.m_bReverseRel || R.m_SynReal.m_Preps.empty())
+        return false;
+    const CSemNode& N = m_Nodes[R.m_SourceNodeNo];
+    return N.HasSomePrep() && HasSemFetPro(N, "EMOT");
+}
+
 // a free adjunct (an optional valency of an addition article, "? LOK" of +СУЩ "недвижимость в Москве") taken by a noun
 // while the clause has a predicate that is not a noun: such adjuncts usually belong to the predicate, the length of
 // the relations alone attached them to the nearest noun
@@ -1061,7 +1072,7 @@ long CRusSemStructure::GetAdjunctNotAtPredicateCount(long Tag) const
         // dictionary ("получает газ посредством трубы", "ругалась с костюмершей из-за шва"); the oborots with any
         // host (X!) are often right at a noun ("книги на армянском языке"), counting them all made SynTagRus dev worse
         bool bAddition = R.m_Valency.m_IsAddition && IsOptional(i);
-        if (!bAddition && !IsVerbPreferringOborot(R))
+        if (!bAddition && !IsVerbPreferringOborot(R) && !IsOborotAtStateNoun(R))
             continue;
         long Top = m_Clauses[m_Nodes[R.m_SourceNodeNo].m_ClauseNo].m_ClauseSyntaxTop;
         if (Top == -1 || Top == R.m_SourceNodeNo || HasRichPOS(Top, NOUN))

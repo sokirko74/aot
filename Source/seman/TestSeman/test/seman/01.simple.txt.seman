@@ -8062,5 +8062,223 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Ведущий пробегал в панике со словами: \"Королева на выход!\"",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ВЕДУЩИЙ",
+                            "lemma": "ВЕДУЩИЙ",
+                            "inner_morph": "С од,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С од,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_одуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРОБЕГАЛ",
+                            "lemma": "ПРОБЕГАТЬ",
+                            "inner_morph": "Г дст,пе,нс,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,нс,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: +ПЕР_ГЛАГ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПАНИКЕ",
+                            "lemma": "ПАНИКА",
+                            "inner_morph": "С но,жр,пр,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,жр,пр,ед,",
+                    "interps": [
+                        " +  ROSS: паника 1"
+                    ],
+                    "preposition": "в"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СЛОВАМИ",
+                            "lemma": "СЛОВО",
+                            "inner_morph": "С но,ср,тв,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,ср,тв,мн,",
+                    "interps": [
+                        " +  ROSS: слово 1"
+                    ],
+                    "preposition": "со"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КОРОЛЕВА",
+                            "lemma": "КОРОЛЕВА",
+                            "inner_morph": "С од,жр,им,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С од,жр,им,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_одуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВЫХОД",
+                            "lemma": "ВЫХОД",
+                            "inner_morph": "С но,мр,вн,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С но,мр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: выход 1",
+                        " -  ROSS: выход 2",
+                        " -  ROSS: выход 3",
+                        " -  ROSS: выход 4"
+                    ],
+                    "preposition": "на"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ПРОБЕГАЛ",
+                    "target": "ВЕДУЩИЙ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "LOK",
+                    "source": "ПРОБЕГАЛ",
+                    "target": "ПАНИКЕ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "IDENT",
+                    "source": "СЛОВАМИ",
+                    "target": "КОРОЛЕВА",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "ACT",
+                    "source": "ПРОБЕГАЛ",
+                    "target": "СЛОВАМИ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "TRG-PNT",
+                    "source": "КОРОЛЕВА",
+                    "target": "ВЫХОД",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Они бежали в страхе с криками.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОНИ",
+                            "lemma": "ОНИ",
+                            "inner_morph": "МС 3л,им,мн,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС 3л,им,мн,",
+                    "interps": [
+                        " +  ROSS: они 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "БЕЖАЛИ",
+                            "lemma": "БЕЖАТЬ",
+                            "inner_morph": "Г дст,нп,св,прш,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,св,прш,мн,",
+                    "interps": [
+                        " +  ROSS: бежать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СТРАХЕ",
+                            "lemma": "СТРАХ",
+                            "inner_morph": "С но,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,мр,пр,ед,",
+                    "interps": [
+                        " +  ROSS: страх 1"
+                    ],
+                    "preposition": "в"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КРИКАМИ",
+                            "lemma": "КРИК",
+                            "inner_morph": "С но,мр,тв,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,мр,тв,мн,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ],
+                    "preposition": "с"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "БЕЖАЛИ",
+                    "target": "ОНИ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "LOK",
+                    "source": "БЕЖАЛИ",
+                    "target": "СТРАХЕ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "ACT",
+                    "source": "БЕЖАЛИ",
+                    "target": "КРИКАМИ",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

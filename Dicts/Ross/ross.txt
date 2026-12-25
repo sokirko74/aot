@@ -2559,6 +2559,17 @@ SF1     = 1  ANIM
 GF2     = 1  к_доп : что+ГГ
 ENG     =  no_doubt
 ============
+TITLE        = бешенство
+SENSE       = 1
+EXM     =  в бешенство
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  EMOT
+VAL     =  SUB , A1 , C
+GF1     = 1  к_доп : Р
+SF1     = 1  ANIM
+ENG     =  fury 1
+============
 TITLE        = бизнес
 SENSE       = 1
 TIME_CREATE       = 18/1/1 13:49:47
@@ -7676,6 +7687,17 @@ LF      =  Oper1 : заниматься
 ENG     =  reconstruction 1
            restoration 1
 ============
+TITLE        = восторг
+SENSE       = 1
+EXM     =  в восторг
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  EMOT
+VAL     =  SUB , A1 , C
+GF1     = 1  к_доп : Р
+SF1     = 1  ANIM
+ENG     =  delight 1
+============
 TITLE        = восхититься
 SENSE       = 1
 AUTHOR       = boris
@@ -11484,6 +11506,17 @@ TIME_CREATE       = 18/1/1 13:49:49
 CAT     = 1  LABL.SIT
 REF     =  смотреть . # 2
 GF      = 1  ГЛ:ГГ
+============
+TITLE        = гнев
+SENSE       = 1
+EXM     =  в гнев
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  EMOT
+VAL     =  SUB , A1 , C
+GF1     = 1  к_доп : Р
+SF1     = 1  ANIM
+ENG     =  anger 1
 ============
 TITLE        = говорить
 SENSE       = 1
@@ -18252,6 +18285,17 @@ GF3     = 1  к_доп : Д
 ENG     =  remark
            observe
 ============
+TITLE        = замешательство
+SENSE       = 1
+EXM     =  в замешательство
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  EMOT
+VAL     =  SUB , A1 , C
+GF1     = 1  к_доп : Р
+SF1     = 1  ANIM
+ENG     =  embarrassment 1
+============
 TITLE        = замещать
 SENSE       = 1
 REDACT       = user
@@ -21192,6 +21236,17 @@ SF1     = 1  SITUAT
           2  PHENOM
 ENG     =  occasionally 1
 ============
+TITLE        = изумление
+SENSE       = 1
+EXM     =  в изумление
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  EMOT
+VAL     =  SUB , A1 , C
+GF1     = 1  к_доп : Р
+SF1     = 1  ANIM
+ENG     =  amazement 1
+============
 TITLE        = изучать
 SENSE       = 1
 REDACT       = user
@@ -22771,6 +22826,17 @@ GF4     = 1  к_доп : для+Р
 LF      =  S0 : использование
 ENG     =  use 1
 ============
+TITLE        = испуг
+SENSE       = 1
+EXM     =  в испуг
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  EMOT
+VAL     =  SUB , A1 , C
+GF1     = 1  к_доп : Р
+SF1     = 1  ANIM
+ENG     =  fright 1
+============
 TITLE        = испускание
 SENSE       = 1
 REDACT       = boris
@@ -22962,6 +23028,17 @@ LF      =  Bon : глубоко
            Bon : тщательно
            Bon : успешно
 ENG     =  investigate 1
+============
+TITLE        = истерика
+SENSE       = 1
+EXM     =  в истерика
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  EMOT
+VAL     =  SUB , A1 , C
+GF1     = 1  к_доп : Р
+SF1     = 1  ANIM
+ENG     =  hysterics 1
 ============
 TITLE        = истинно
 SENSE       = 1
@@ -34182,6 +34259,17 @@ SF2     = 1  SITUAT
 SYN     =  некогда 1
 ENG     =  have_no_time
 ============
+TITLE        = недоумение
+SENSE       = 1
+EXM     =  в недоумение
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  EMOT
+VAL     =  SUB , A1 , C
+GF1     = 1  к_доп : Р
+SF1     = 1  ANIM
+ENG     =  perplexity 1
+============
 TITLE        = недра
 SENSE       = 1
 REDACT       = boris
@@ -43659,6 +43747,17 @@ SF1     = 1  EMPL
           2  DEV
 ENG     =  waste 1
 ============
+TITLE        = отчаяние
+SENSE       = 1
+EXM     =  в отчаяние
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  EMOT
+VAL     =  SUB , A1 , C
+GF1     = 1  к_доп : Р
+SF1     = 1  ANIM
+ENG     =  despair 1
+============
 TITLE        = отчаянно
 SENSE       = 1
 AUTHOR       = _maria
@@ -44587,6 +44686,18 @@ SF2     = 1  SITUAT
 LF      =  Oper1 : хранить
            Bon : светлый
 ENG     =  memory 1
+============
+TITLE        = паника
+SENSE       = 1
+EXM     =  паника жителей
+           в панике
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  EMOT
+VAL     =  SUB , A1 , C
+GF1     = 1  к_доп : Р
+SF1     = 1  ANIM
+ENG     =  panic 1
 ============
 TITLE        = парафирование
 SENSE       = 1
@@ -46979,6 +47090,7 @@ TIME_CREATE       = 27/3/1 13:23:20
 EXM     =  и неизбывная печаль об ушедших
 CAT     = 1  LABL.OBJ
 GF      = 1  СУЩ:ИГ
+SF      = 1  EMOT
 VAL     =  BELNG , C , A1
            RESTR , A2 , C
 GF1     = 1  ПРИТ_МЕСТМ:с_опр
@@ -62528,6 +62640,17 @@ DOMAIN  =  общ
 EXM     =  Маша растерянно улыбалась Пете
            Смерть растерянно отступила
 ============
+TITLE        = растерянность
+SENSE       = 1
+EXM     =  в растерянность
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  EMOT
+VAL     =  SUB , A1 , C
+GF1     = 1  к_доп : Р
+SF1     = 1  ANIM
+ENG     =  bewilderment 1
+============
 TITLE        = растерянный
 SENSE       = 1
 AUTHOR       = oleg
@@ -68392,6 +68515,17 @@ ENG     =  liberalize
            soften
            relax 1
 ============
+TITLE        = смятение
+SENSE       = 1
+EXM     =  в смятение
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  EMOT
+VAL     =  SUB , A1 , C
+GF1     = 1  к_доп : Р
+SF1     = 1  ANIM
+ENG     =  confusion 1
+============
 TITLE        = снабжение
 SENSE       = 1
 TIME_CREATE       = 26/1/1 13:11:7
@@ -73498,6 +73632,17 @@ DOMAIN  =  полит
            эконом
 WEIGHT  = 1  4
 ============
+TITLE        = страх
+SENSE       = 1
+EXM     =  в страх
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  EMOT
+VAL     =  SUB , A1 , C
+GF1     = 1  к_доп : Р
+SF1     = 1  ANIM
+ENG     =  fear 1
+============
 TITLE        = страхование
 SENSE       = 1
 TIME_CREATE       = 26/1/1 13:11:9
@@ -76302,6 +76447,7 @@ TIME_CREATE       = 27/3/1 13:23:56
 EXM     =  их тоска по утраченной молодости меня веселит
 CAT     = 1  LABL.OBJ
 GF      = 1  СУЩ:ИГ
+SF      = 1  EMOT
 VAL     =  BELNG , C , A1
            RESTR , A2 , C
 GF1     = 1  ПРИТ_МЕСТМ:с_опр
@@ -78508,6 +78654,17 @@ SF2     = 1  LOK
 GF3     = 1  к_доп : на+В
           2  к_доп : в+В
 ENG     =  leave 1
+============
+TITLE        = ужас
+SENSE       = 1
+EXM     =  в ужас
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  EMOT
+VAL     =  SUB , A1 , C
+GF1     = 1  к_доп : Р
+SF1     = 1  ANIM
+ENG     =  horror 1
 ============
 TITLE        = ужасный
 SENSE       = 1
@@ -84613,6 +84770,17 @@ ENG     =  school 1
 DOMAIN  =  общ
            социо
 ============
+TITLE        = шок
+SENSE       = 1
+EXM     =  в шок
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  EMOT
+VAL     =  SUB , A1 , C
+GF1     = 1  к_доп : Р
+SF1     = 1  ANIM
+ENG     =  shock 1
+============
 TITLE        = штат
 SENSE       = 1
 REDACT       = alex
@@ -85804,6 +85972,17 @@ GF1     = 1  к_доп : Р
 SF1     = 1  ANIM
           2  DEV
 ENG     =  tongue 1
+============
+TITLE        = ярость
+SENSE       = 1
+EXM     =  в ярость
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  EMOT
+VAL     =  SUB , A1 , C
+GF1     = 1  к_доп : Р
+SF1     = 1  ANIM
+ENG     =  rage 1
 ============
 TITLE        = ясно
 SENSE       = 1

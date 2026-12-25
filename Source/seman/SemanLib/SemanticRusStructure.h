@@ -1103,6 +1103,7 @@ public:
     long GetPrichastieWithoutActants(long Tag) const;
     long GetGenitGroupBrokenByObjectCount(long Tag) const;
     bool IsVerbPreferringOborot(const CRusSemRelation& R) const;
+    bool IsOborotAtStateNoun(const CRusSemRelation& R) const;
     long GetAdjunctNotAtPredicateCount(long Tag) const;
 
     // проверяет некоторое семантическое согласование
