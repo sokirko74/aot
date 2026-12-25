@@ -9553,5 +9553,244 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Армения стала седьмой постсоветской республикой-членом ВТО.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "АРМЕНИЯ",
+                            "lemma": "АРМЕНИЯ",
+                            "inner_morph": "С дфст,лок,но,жр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С дфст,лок,но,жр,им,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СТАЛА",
+                            "lemma": "СТАТЬ",
+                            "inner_morph": "Г дст,нп,св,прш,жр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,св,прш,жр,ед,",
+                    "interps": [
+                        " +  ROSS: становиться 1",
+                        " -  ROSS: становиться 2",
+                        " -  ROSS: становиться 3"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "7",
+                            "lemma": "",
+                            "inner_morph": "ЧИСЛ-П но,од,жр,тв,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "ЧИСЛ-П но,од,жр,тв,ед,",
+                    "interps": []
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПОСТСОВЕТСКОЙ",
+                            "lemma": "ПОСТСОВЕТСКИЙ",
+                            "inner_morph": "П но,од,жр,тв,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "П но,жр,тв,ед,",
+                    "interps": [
+                        " +  ROSS: +ПРИЛ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РЕСПУБЛИКОЙ-ЧЛЕНОМ",
+                            "lemma": "РЕСПУБЛИКА-ЧЛЕН",
+                            "inner_morph": "С но,жр,тв,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,жр,тв,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: 177980 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВТО",
+                            "lemma": "ВТО",
+                            "inner_morph": "С аббр,0,но,жр,зв,пр,тв,вн,дт,рд,им,ед,мн,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С аббр,0,но,жр,рд,ед,мн,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [],
+                    "index": 6,
+                    "morph": "",
+                    "interps": [],
+                    "node_str": "Copul6"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "CONTEN",
+                    "source": "СТАЛА",
+                    "target": "Copul6",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "F-ACT",
+                    "source": "Copul6",
+                    "target": "АРМЕНИЯ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "S-ACT",
+                    "source": "Copul6",
+                    "target": "РЕСПУБЛИКОЙ-ЧЛЕНОМ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "РЕСПУБЛИКОЙ-ЧЛЕНОМ",
+                    "target": "ПОСТСОВЕТСКОЙ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "BELNG",
+                    "source": "ВТО",
+                    "target": "РЕСПУБЛИКОЙ-ЧЛЕНОМ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "РЕСПУБЛИКОЙ-ЧЛЕНОМ",
+                    "target": "7",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Она стала опытной женщиной-врачом.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОНА",
+                            "lemma": "ОНА",
+                            "inner_morph": "МС 3л,жр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС од,3л,жр,им,ед,",
+                    "interps": [
+                        " +  ROSS: она 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СТАЛА",
+                            "lemma": "СТАТЬ",
+                            "inner_morph": "Г дст,нп,св,прш,жр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,св,прш,жр,ед,",
+                    "interps": [
+                        " +  ROSS: становиться 1",
+                        " -  ROSS: становиться 2",
+                        " -  ROSS: становиться 3"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОПЫТНОЙ",
+                            "lemma": "ОПЫТНЫЙ",
+                            "inner_morph": "П кач,но,од,жр,тв,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "П кач,но,жр,тв,ед,",
+                    "interps": [
+                        " +  ROSS: опытный 1",
+                        " -  ROSS: опытный 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЖЕНЩИНОЙ-ВРАЧОМ",
+                            "lemma": "ЖЕНЩИНА-ВРАЧ",
+                            "inner_morph": "С од,жр,тв,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С од,жр,тв,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [],
+                    "index": 4,
+                    "morph": "",
+                    "interps": [],
+                    "node_str": "Copul4"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "CONTEN",
+                    "source": "СТАЛА",
+                    "target": "Copul4",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "F-ACT",
+                    "source": "Copul4",
+                    "target": "ОНА",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "S-ACT",
+                    "source": "Copul4",
+                    "target": "ЖЕНЩИНОЙ-ВРАЧОМ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ЖЕНЩИНОЙ-ВРАЧОМ",
+                    "target": "ОПЫТНОЙ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]
