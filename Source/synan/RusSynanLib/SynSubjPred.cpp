@@ -146,6 +146,12 @@ bool CRusSentence::can_be_subject(const CMorphVariant& synVariant, int SubjWordN
     if (gr_num != -1)
         if (synVariant.m_vectorGroups.GetGroups()[gr_num].m_GroupType == PREP_NOUN)
             return false;
+
+    // an ordinal written by digits only ("60" as "60-е") is not a subject: "около 60 сегодня занято" is
+    // "около 60" (a numeral), not "60-е занято"
+    if (SubjHom.HasPos(NUMERAL_P) && !strWord.empty() &&
+        std::all_of(strWord.begin(), strWord.end(), [](unsigned char c) { return isdigit(c); }))
+        return false;
     /*
 		Если между подлежащим и  сказуемым нет подч. калуз, тогда
 		между подлежащим и сказуемым не может быть только одной запятой, 

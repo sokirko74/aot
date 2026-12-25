@@ -877,6 +877,10 @@ bool CRusFormatCaller::format_for_approx_noun_prep(CGroup& G)
         return false;
     if (i_noun == sent.size() - 1)
         return false;
+    // after a noun the genitive depends on it ("из общего числа ИТ-предприятий около 60", "высота потолка около
+    // 120 см"): in SynTagRus train no such genitive heads the numeral
+    if (i_noun > 0 && sent[i_noun - 1].HasPOS(NOUN))
+        return false;
     i_prep = i_noun + 1;
     if (get_maximal_group_no(i_prep) != -1)
         return false;

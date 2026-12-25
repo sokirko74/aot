@@ -419,6 +419,19 @@ void CRusSemStructure::BuildMNAOutcoming(long ClauseNo)
                 bool bAdjMNA = HasOutcomingSynRelation(NodeNo, "ОДНОР_ПРИЛ");
                 bool bCommaMNA = m_Nodes[NodeNo].IsPrimitive() && (m_Nodes[NodeNo].m_Words[0].GetWord() == ",");
 
+                // a comma list of a prepositional group has members with prepositions or time groups
+                // ("В составе СССР, в конце 30-х годов", "9 мая, на праздник Победы"), not
+                // "Республики Армения, из общего числа предприятий"
+                bool bCommaPrepMNA = false;
+                if (bCommaMNA)
+                {
+                    std::vector<long> RightMembers;
+                    GetMNAMembers(NodeNo, RightMembers, false);
+                    for (auto m : RightMembers)
+                        if (m_Nodes[m].HasSomePrep())
+                            bCommaPrepMNA = true;
+                }
+
                 // мы начинаем поиск левых потомков от оператора однородности
                 // (единственный правый потомок уже был присоединен в процедуре, которая ищет оператор однородности )
                 for (long LeftChildNo = NodeNo; LeftChildNo >= m_Clauses[ClauseNo].m_BeginNodeNo; LeftChildNo--)
@@ -453,7 +466,9 @@ void CRusSemStructure::BuildMNAOutcoming(long ClauseNo)
                                   (m_Nodes[LeftChildNo].GetGrammems() & Grammems & _QM(rComparative)) ||
                                   (HasSynRelation(LeftChildNo, "АНАТ_СРАВН") && (Grammems & _QM(rComparative)))) &&
                                  (!bAdjMNA ||
-                                  (m_Nodes[LeftChildNo].HasPOS(ADJ_FULL) || m_Nodes[LeftChildNo].HasPOS(ADJ_SHORT))))
+                                  (m_Nodes[LeftChildNo].HasPOS(ADJ_FULL) || m_Nodes[LeftChildNo].HasPOS(ADJ_SHORT))) &&
+                                 (!bCommaPrepMNA || m_Nodes[LeftChildNo].HasSomePrep() ||
+                                  m_Nodes[LeftChildNo].IsMainTimeRossNode()))
                             break;
                     if (LeftChildNo < m_Clauses[ClauseNo].m_BeginNodeNo)
                         break;
