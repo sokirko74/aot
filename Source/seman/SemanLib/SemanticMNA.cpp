@@ -252,6 +252,10 @@ void CRusSemStructure::ConvertFreeCoordConjToMNA(long ClauseNo)
         for (long i = m_Clauses[ClauseNo].m_BeginNodeNo + 1; i < m_Clauses[ClauseNo].m_EndNodeNo - 1; i++)
             if (IsCoordConj(i) && (m_Nodes[i].m_NodeType != MNA))
             {
+                // a finite verb right before the conjunction: no left member, "и" is "also" ("Пришел и брат",
+                // "Поддерживается и институт", PART advmod in SynTagRus)
+                if (IsFiniteVerb(i - 1))
+                    continue;
                 long NodeNo = GetDefiniteRightHostByNotWeakSynRelation(i + 1);
                 if (NodeNo == -1)
                     continue;

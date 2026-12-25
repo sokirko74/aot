@@ -8703,5 +8703,110 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Пришел и брат.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ПРИШЕЛ",
+                            "lemma": "ПРИЙТИ",
+                            "inner_morph": "Г дст,нп,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "Г дст,нп,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: приходить 1",
+                        " -  ROSS: приходить 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "БРАТ",
+                            "lemma": "БРАТ",
+                            "inner_morph": "С од,мр,им,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С од,мр,им,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ПРИШЕЛ",
+                    "target": "БРАТ",
+                    "syntax_rel": "подл"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Поддерживается и институт.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ПОДДЕРЖИВАЕТ",
+                            "lemma": "ПОДДЕРЖИВАТЬ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "Г дст,нп,нс,3л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: поддерживать 1(passive)"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ИНСТИТУТ",
+                            "lemma": "ИНСТИТУТ",
+                            "inner_morph": "С но,мр,им,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: институт 1",
+                        " -  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [],
+                    "index": 2,
+                    "morph": "",
+                    "interps": [],
+                    "node_str": "СЯ2"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "OBJ",
+                    "source": "ПОДДЕРЖИВАЕТ",
+                    "target": "ИНСТИТУТ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ПОДДЕРЖИВАЕТ",
+                    "target": "СЯ2",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

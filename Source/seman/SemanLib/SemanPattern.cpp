@@ -1061,8 +1061,12 @@ void CRusSemStructure::InitGrammarMatrix1(long ClauseNo)
                         }
 
                     // инициализируем флаг наличия только одного союза
+                    // "и" between a finite verb and a noun is a particle ("also"), the verb governs the noun:
+                    // "Пришел и брат", "Поддерживается и институт" (PART advmod in SynTagRus)
                     if (k == i + 2)
-                        if (m_Nodes[i + 1].IsLemmaList({"И", "ИЛИ", "НО", "А"}))
+                        if (m_Nodes[i + 1].IsLemmaList({"И", "ИЛИ", "НО", "А"}) &&
+                            !(m_Nodes[i + 1].IsLemma("И") && IsFiniteVerb(i) &&
+                              (HasRichPOS(k, NOUN) || HasRichPOS(k, PRONOUN))))
                         {
                             C.AddFlagToGramMatrix(i, k, HaveOnlyConjBetween);
                         };
