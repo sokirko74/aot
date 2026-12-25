@@ -123,6 +123,15 @@ bool CRusSemStructure::GetAgreeWithSyntaxTop(long Tag) const
     long SubjectNodeNo = (m_Clauses[ClauseNo].m_SubjectWordNo == -1)
                              ? -1
                              : FindNodeByWordNo(m_Clauses[ClauseNo].m_SubjectWordNo, ClauseNo);
+    // the clause of the syntax can be split by an embedded clause ("отсталость, усугубленная ..., препятствует"):
+    // the subject by the syntax relation ПОДЛ
+    if (SubjectNodeNo == -1)
+        for (const auto& s : m_SynRelations)
+            if (s.m_SynRelName == "ПОДЛ" && HasTag(s.m_SourceNodeNo, Tag) && HasTag(s.m_TargetNodeNo, Tag))
+            {
+                SubjectNodeNo = s.m_TargetNodeNo;
+                break;
+            }
 
     if (SubjectNodeNo != -1)
     {
@@ -138,6 +147,22 @@ bool CRusSemStructure::GetAgreeWithSyntaxTop(long Tag) const
                         return false;
                     }
         };
+        // another node is the subject while the syntax subject is left without one: "отсталость ... препятствует
+        // развитию интернет" (the undeclined "интернет" is not the subject)
+        bool bSyntaxSubject = false, bOtherSubject = false;
+        for (const auto& R : m_Relations)
+            if (R.m_bRelUse && HasTag(R.m_SourceNodeNo, Tag) && R.m_SyntacticRelation == "подл")
+            {
+                if (R.m_TargetNodeNo == SubjectNodeNo)
+                    bSyntaxSubject = true;
+                else
+                    bOtherSubject = true;
+            }
+        if (bOtherSubject && !bSyntaxSubject)
+        {
+            LOGV << "another node is the subject";
+            return false;
+        }
     }
 
     return true;
