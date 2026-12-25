@@ -9082,5 +9082,157 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Это следует учитывать при оценке рынка в широком смысле.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ЭТО",
+                            "lemma": "ЭТО",
+                            "inner_morph": "МС ср,вн,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС ср,вн,ед,",
+                    "interps": [
+                        " +  ROSS: это 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СЛЕДУЕТ",
+                            "lemma": "СЛЕДОВАТЬ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,нс,3л,нст,ед,",
+                    "interps": [
+                        " -  ROSS: следовать 1",
+                        " +  ROSS: следовать 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УЧИТЫВАТЬ",
+                            "lemma": "УЧИТЫВАТЬ",
+                            "inner_morph": "ИНФИНИТИВ дст,пе,нс,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "ИНФИНИТИВ дст,пе,нс,",
+                    "interps": [
+                        " +  ROSS: учитывать 1",
+                        " -  ROSS: учитывать 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОЦЕНКЕ",
+                            "lemma": "ОЦЕНКА",
+                            "inner_morph": "С но,жр,пр,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,жр,пр,ед,",
+                    "interps": [
+                        " +  ROSS: оценка 1",
+                        " -  ROSS: оценка 2"
+                    ],
+                    "preposition": "при"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РЫНКА",
+                            "lemma": "РЫНОК",
+                            "inner_morph": "С но,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,мр,рд,ед,",
+                    "interps": [
+                        " +  RML_THES_FIN: 177665 1",
+                        " -  RML_THES_LOC: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ШИРОКОМ",
+                            "lemma": "ШИРОКИЙ",
+                            "inner_morph": "П кач,но,од,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "П кач,но,мр,пр,ед,",
+                    "interps": [
+                        " +  ROSS: широкий 1",
+                        " -  ROSS: широкий 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СМЫСЛЕ",
+                            "lemma": "СМЫСЛ",
+                            "inner_morph": "С но,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "С но,мр,пр,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ],
+                    "preposition": "в"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "OBJ",
+                    "source": "УЧИТЫВАТЬ",
+                    "target": "ЭТО",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "ОЦЕНКЕ",
+                    "target": "РЫНКА",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "СМЫСЛЕ",
+                    "target": "ШИРОКОМ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "ACT",
+                    "source": "УЧИТЫВАТЬ",
+                    "target": "ОЦЕНКЕ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "LOK",
+                    "source": "РЫНКА",
+                    "target": "СМЫСЛЕ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "СЛЕДУЕТ",
+                    "target": "УЧИТЫВАТЬ",
+                    "syntax_rel": "к_доп"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

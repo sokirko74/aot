@@ -828,6 +828,8 @@ bool CRusSemStructure::CheckPatternGramFetLine(CSemPattern& P, CSynRealization& 
                 P.m_pRossDoc
                     ->HyphenNo) // //GF* = *  прим_опр:ДЕФ должно разбираться отдельно, так как морфология  соединяет в одно слово
                 // комплексы типа "врач-терапевт", "студент-заочник"
+                // у приложения нет своего предлога ("при оценке ... в широком смысле": не приложение)
+                if (!m_Nodes[NodeNo].HasSomePrep())
                 if (m_pData->GetRusGramTab()->GleicheCaseNumber(m_Nodes[P.m_SourceNo].m_GramCodes.c_str(),
                                                                 m_Nodes[NodeNo].m_GramCodes.c_str()) ||
                     SynMainWord.m_ILE)

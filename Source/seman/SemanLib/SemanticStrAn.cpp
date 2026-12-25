@@ -95,6 +95,20 @@ StartPoint:
     std::vector<CDictUnitInterpVector> Variants; // все возможные варианты
     GetLexVariants(Parents, V_curr, Variants, 0);
 
+    // сначала варианты, в которых меньше слов с не первой интерпретацией: перебор вариантов
+    // ограничен (panic exit), и до него должны дойти самые вероятные варианты
+    auto NotFirstCount = [&Parents](const CDictUnitInterpVector& V) {
+        size_t c = 0;
+        for (size_t i = 0; i < V.size(); i++)
+            if (!(V[i] == Parents[i][0]))
+                c++;
+        return c;
+    };
+    std::stable_sort(Variants.begin(), Variants.end(),
+                     [&NotFirstCount](const CDictUnitInterpVector& a, const CDictUnitInterpVector& b) {
+                         return NotFirstCount(a) < NotFirstCount(b);
+                     });
+
     // если текущий вариант последний для текущего C.m_SetCollocHyps[m_CurrSetCollocHypNo],
     // перейти к следующему множеству словосочетаний
     if (LexVariantInCurrSetCollocNo >= Variants.size())
