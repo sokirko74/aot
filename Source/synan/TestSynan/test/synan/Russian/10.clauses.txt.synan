@@ -1028,8 +1028,8 @@
                                 "syn_units": [
                                     {
                                         "lemma": "ПОЙТИ",
-                                        "morph_info": "Г дст,1л,буд,мн,; дст,пвл,1л,мн,; ",
-                                        "modified_grammems": "дст,пвл,1л,буд,мн,"
+                                        "morph_info": "Г дст,пвл,1л,мн,; ",
+                                        "modified_grammems": "дст,пвл,1л,мн,"
                                     },
                                     {
                                         "lemma": "ДОМОЙ",
@@ -4564,90 +4564,40 @@
                     },
                     {
                         "start": 0,
-                        "last": 8,
-                        "words": "Да нет , конечно , -- вздохнул Зафод .",
+                        "last": 3,
+                        "words": "Да нет , конечно",
                         "good_synvars": [
                             {
                                 "syn_units": [
                                     {
                                         "lemma": "ДА",
-                                        "morph_info": "СОЮЗ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "НЕТ",
                                         "morph_info": "ЧАСТ ; ",
                                         "modified_grammems": ""
                                     },
                                     {
-                                        "lemma": ",",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "--",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ВЗДОХНУТЬ",
-                                        "morph_info": "Г дст,прш,мр,ед,; ",
-                                        "modified_grammems": "дст,прш,мр,ед,"
-                                    },
-                                    {
-                                        "lemma": "ЗАФОД",
-                                        "morph_info": "С ср,жр,мр,пр,тв,вн,дт,рд,им,ед,мн,; ",
-                                        "modified_grammems": "ср,жр,мр,пр,тв,вн,дт,рд,им,ед,мн,"
-                                    },
-                                    {
-                                        "lemma": ".",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
+                                        "lemma": "НЕТ",
+                                        "morph_info": "ПРЕДК 0,; ",
+                                        "modified_grammems": "0,"
                                     }
                                 ],
                                 "groups": [],
-                                "clause_type": "ГЛ_ЛИЧН"
+                                "clause_type": "ПРЕДК"
                             },
                             {
                                 "syn_units": [
                                     {
                                         "lemma": "ДА",
-                                        "morph_info": "СОЮЗ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "НЕТ",
                                         "morph_info": "ЧАСТ ; ",
                                         "modified_grammems": ""
                                     },
                                     {
-                                        "lemma": ",",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "--",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ВЗДОХНУТЬ",
-                                        "morph_info": "Г дст,прш,мр,ед,; ",
-                                        "modified_grammems": "дст,прш,мр,ед,"
-                                    },
-                                    {
-                                        "lemma": "ЗАФОД",
-                                        "morph_info": "С ср,жр,мр,пр,тв,вн,дт,рд,им,ед,мн,; ",
-                                        "modified_grammems": "ср,жр,мр,пр,тв,вн,дт,рд,им,ед,мн,"
-                                    },
-                                    {
-                                        "lemma": ".",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
+                                        "lemma": "НЕТ",
+                                        "morph_info": "ПРЕДК 0,; ",
+                                        "modified_grammems": "0,"
                                     }
                                 ],
                                 "groups": [],
-                                "clause_type": "ГЛ_ЛИЧН"
+                                "clause_type": "ПРЕДК"
                             },
                             {
                                 "syn_units": [
@@ -4660,35 +4610,10 @@
                                         "lemma": "НЕТ",
                                         "morph_info": "ЧАСТ ; ",
                                         "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": ",",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "--",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ВЗДОХНУТЬ",
-                                        "morph_info": "Г дст,прш,мр,ед,; ",
-                                        "modified_grammems": "дст,прш,мр,ед,"
-                                    },
-                                    {
-                                        "lemma": "ЗАФОД",
-                                        "morph_info": "С ср,жр,мр,пр,тв,вн,дт,рд,им,ед,мн,; ",
-                                        "modified_grammems": "ср,жр,мр,пр,тв,вн,дт,рд,им,ед,мн,"
-                                    },
-                                    {
-                                        "lemma": ".",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
                                     }
                                 ],
                                 "groups": [],
-                                "clause_type": "ГЛ_ЛИЧН"
+                                "clause_type": "EMPTY"
                             },
                             {
                                 "syn_units": [
@@ -4701,7 +4626,20 @@
                                         "lemma": "НЕТ",
                                         "morph_info": "ЧАСТ ; ",
                                         "modified_grammems": ""
-                                    },
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "EMPTY"
+                            }
+                        ]
+                    },
+                    {
+                        "start": 4,
+                        "last": 8,
+                        "words": ", -- вздохнул Зафод .",
+                        "good_synvars": [
+                            {
+                                "syn_units": [
                                     {
                                         "lemma": ",",
                                         "morph_info": " ",
@@ -4746,12 +4684,12 @@
                         "trg_grm": "но,ср,жр,мр,пр,тв,вн,дт,рд,им,ед,мн,"
                     },
                     {
-                        "src": "вздохнул",
+                        "src": "нет",
                         "trg": "конечно",
                         "name": "ВВОДН_КЛАУЗА",
                         "gramrel": "",
-                        "src_lemma": "ВЗДОХНУТЬ",
-                        "src_grm": "дст,нп,св,прш,мр,ед,",
+                        "src_lemma": "НЕТ",
+                        "src_grm": "0,",
                         "trg_lemma": "КОНЕЧНО",
                         "trg_grm": ""
                     }

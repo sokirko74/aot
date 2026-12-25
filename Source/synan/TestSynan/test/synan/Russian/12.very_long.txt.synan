@@ -308,47 +308,6 @@
                                     }
                                 ],
                                 "clause_type": "ГЛ_ЛИЧН"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": "НЕТ",
-                                        "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": ",",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ХВАТИТЬ",
-                                        "morph_info": "Г дст,3л,буд,ед,; ",
-                                        "modified_grammems": "дст,3л,буд,ед,"
-                                    },
-                                    {
-                                        "lemma": "С",
-                                        "morph_info": "ПРЕДЛ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "Я",
-                                        "morph_info": "МС 1л,рд,ед,; ",
-                                        "modified_grammems": "1л,рд,ед,"
-                                    },
-                                    {
-                                        "lemma": "ЭТО",
-                                        "morph_info": "МС ср,рд,ед,; ",
-                                        "modified_grammems": "ср,рд,ед,"
-                                    }
-                                ],
-                                "groups": [
-                                    {
-                                        "type": "ПГ",
-                                        "words": "с меня"
-                                    }
-                                ],
-                                "clause_type": "ГЛ_ЛИЧН"
                             }
                         ]
                     },
@@ -2868,8 +2827,8 @@
                                     },
                                     {
                                         "lemma": "НИКТО",
-                                        "morph_info": "МС мр,рд,ед,; мр,вн,ед,; ",
-                                        "modified_grammems": "мр,вн,рд,ед,"
+                                        "morph_info": "МС мр,рд,ед,; ",
+                                        "modified_grammems": "мр,рд,ед,"
                                     },
                                     {
                                         "lemma": "ПОСТОРОННИЙ",
@@ -2933,8 +2892,8 @@
                                     },
                                     {
                                         "lemma": "НИКТО",
-                                        "morph_info": "МС мр,рд,ед,; мр,вн,ед,; ",
-                                        "modified_grammems": "мр,вн,рд,ед,"
+                                        "morph_info": "МС мр,рд,ед,; ",
+                                        "modified_grammems": "мр,рд,ед,"
                                     },
                                     {
                                         "lemma": "ПОСТОРОННИЙ",
@@ -2998,8 +2957,8 @@
                                     },
                                     {
                                         "lemma": "НИКТО",
-                                        "morph_info": "МС мр,рд,ед,; мр,вн,ед,; ",
-                                        "modified_grammems": "мр,вн,рд,ед,"
+                                        "morph_info": "МС мр,рд,ед,; ",
+                                        "modified_grammems": "мр,рд,ед,"
                                     },
                                     {
                                         "lemma": "ПОСТОРОННИЙ",
@@ -3063,8 +3022,8 @@
                                     },
                                     {
                                         "lemma": "НИКТО",
-                                        "morph_info": "МС мр,рд,ед,; мр,вн,ед,; ",
-                                        "modified_grammems": "мр,вн,рд,ед,"
+                                        "morph_info": "МС мр,рд,ед,; ",
+                                        "modified_grammems": "мр,рд,ед,"
                                     },
                                     {
                                         "lemma": "ПОСТОРОННИЙ",
@@ -3128,8 +3087,8 @@
                                     },
                                     {
                                         "lemma": "НИКТО",
-                                        "morph_info": "МС мр,рд,ед,; мр,вн,ед,; ",
-                                        "modified_grammems": "мр,вн,рд,ед,"
+                                        "morph_info": "МС мр,рд,ед,; ",
+                                        "modified_grammems": "мр,рд,ед,"
                                     },
                                     {
                                         "lemma": "ПОСТОРОННИЙ",
@@ -3193,8 +3152,8 @@
                                     },
                                     {
                                         "lemma": "НИКТО",
-                                        "morph_info": "МС мр,рд,ед,; мр,вн,ед,; ",
-                                        "modified_grammems": "мр,вн,рд,ед,"
+                                        "morph_info": "МС мр,рд,ед,; ",
+                                        "modified_grammems": "мр,рд,ед,"
                                     },
                                     {
                                         "lemma": "ПОСТОРОННИЙ",
@@ -3258,8 +3217,8 @@
                                     },
                                     {
                                         "lemma": "НИКТО",
-                                        "morph_info": "МС мр,рд,ед,; мр,вн,ед,; ",
-                                        "modified_grammems": "мр,вн,рд,ед,"
+                                        "morph_info": "МС мр,рд,ед,; ",
+                                        "modified_grammems": "мр,рд,ед,"
                                     },
                                     {
                                         "lemma": "ПОСТОРОННИЙ",
@@ -3323,8 +3282,8 @@
                                     },
                                     {
                                         "lemma": "НИКТО",
-                                        "morph_info": "МС мр,рд,ед,; мр,вн,ед,; ",
-                                        "modified_grammems": "мр,вн,рд,ед,"
+                                        "morph_info": "МС мр,рд,ед,; ",
+                                        "modified_grammems": "мр,рд,ед,"
                                     },
                                     {
                                         "lemma": "ПОСТОРОННИЙ",
@@ -6646,7 +6605,7 @@
                                     },
                                     {
                                         "lemma": "КАК",
-                                        "morph_info": " ; ",
+                                        "morph_info": " вопр,; ",
                                         "modified_grammems": ""
                                     },
                                     {
@@ -6671,8 +6630,8 @@
                                     },
                                     {
                                         "lemma": "ОН",
-                                        "morph_info": "МС 3л,мр,рд,ед,; 3л,мр,вн,ед,; ",
-                                        "modified_grammems": "3л,мр,вн,рд,ед,"
+                                        "morph_info": "МС 3л,мр,вн,ед,; ",
+                                        "modified_grammems": "3л,мр,вн,ед,"
                                     },
                                     {
                                         "lemma": "ПЕРЕЙТИ",
@@ -6725,7 +6684,7 @@
                                     },
                                     {
                                         "lemma": "КАК",
-                                        "morph_info": " ; ",
+                                        "morph_info": " вопр,; ",
                                         "modified_grammems": ""
                                     },
                                     {
@@ -6750,316 +6709,8 @@
                                     },
                                     {
                                         "lemma": "ОН",
-                                        "morph_info": "МС 3л,мр,рд,ед,; 3л,мр,вн,ед,; ",
-                                        "modified_grammems": "3л,мр,вн,рд,ед,"
-                                    },
-                                    {
-                                        "lemma": "ПЕРЕЙТИ",
-                                        "morph_info": "ИНФИНИТИВ дст,; ",
-                                        "modified_grammems": "дст,"
-                                    },
-                                    {
-                                        "lemma": "ПЕНИЕ",
-                                        "morph_info": "С ср,им,ед,; ср,вн,ед,; ",
-                                        "modified_grammems": "ср,вн,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "СИРЕНА",
-                                        "morph_info": "С жр,рд,мн,; жр,вн,мн,; ",
-                                        "modified_grammems": "жр,вн,рд,мн,"
-                                    },
-                                    {
-                                        "lemma": ".",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    }
-                                ],
-                                "groups": [
-                                    {
-                                        "type": "ОБОРОТ",
-                                        "words": "как раз"
-                                    },
-                                    {
-                                        "type": "ПРЯМ_ДОП",
-                                        "words": "призывает его"
-                                    },
-                                    {
-                                        "type": "ПРЯМ_ДОП",
-                                        "words": "перейти Пение"
-                                    }
-                                ],
-                                "clause_type": "ГЛ_ЛИЧН"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": ",",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "КОТОРЫЙ",
-                                        "morph_info": "МС-П но,од,мр,им,ед,; ",
-                                        "modified_grammems": "но,од,мр,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "КАК",
-                                        "morph_info": " ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "РАЗ",
-                                        "morph_info": " ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ТАКИ",
-                                        "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "И",
-                                        "morph_info": "СОЮЗ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ПРИЗЫВАТЬ",
-                                        "morph_info": "Г дст,3л,нст,ед,; ",
-                                        "modified_grammems": "дст,3л,нст,ед,"
-                                    },
-                                    {
-                                        "lemma": "ЕГО",
-                                        "morph_info": "МС-П 0,но,од,ср,жр,мр,зв,пр,тв,вн,дт,рд,им,ед,мн,; ",
-                                        "modified_grammems": "0,но,од,ср,жр,мр,зв,пр,тв,вн,дт,рд,им,ед,мн,"
-                                    },
-                                    {
-                                        "lemma": "ПЕРЕЙТИ",
-                                        "morph_info": "ИНФИНИТИВ дст,; ",
-                                        "modified_grammems": "дст,"
-                                    },
-                                    {
-                                        "lemma": "ПЕНИЕ",
-                                        "morph_info": "С ср,им,ед,; ср,вн,ед,; ",
-                                        "modified_grammems": "ср,вн,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "СИРЕНА",
-                                        "morph_info": "С жр,рд,мн,; ",
-                                        "modified_grammems": "жр,рд,мн,"
-                                    },
-                                    {
-                                        "lemma": ".",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    }
-                                ],
-                                "groups": [
-                                    {
-                                        "type": "ОБОРОТ",
-                                        "words": "как раз"
-                                    },
-                                    {
-                                        "type": "ПРЯМ_ДОП",
-                                        "words": "перейти Пение"
-                                    }
-                                ],
-                                "clause_type": "ГЛ_ЛИЧН"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": ",",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "КОТОРЫЙ",
-                                        "morph_info": "МС-П но,од,мр,им,ед,; ",
-                                        "modified_grammems": "но,од,мр,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "КАК",
-                                        "morph_info": " ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "РАЗ",
-                                        "morph_info": " ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ТАКИ",
-                                        "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "И",
-                                        "morph_info": "СОЮЗ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ПРИЗЫВАТЬ",
-                                        "morph_info": "Г дст,3л,нст,ед,; ",
-                                        "modified_grammems": "дст,3л,нст,ед,"
-                                    },
-                                    {
-                                        "lemma": "ЕГО",
-                                        "morph_info": "МС-П 0,но,од,ср,жр,мр,зв,пр,тв,вн,дт,рд,им,ед,мн,; ",
-                                        "modified_grammems": "0,но,од,ср,жр,мр,зв,пр,тв,вн,дт,рд,им,ед,мн,"
-                                    },
-                                    {
-                                        "lemma": "ПЕРЕЙТИ",
-                                        "morph_info": "ИНФИНИТИВ дст,; ",
-                                        "modified_grammems": "дст,"
-                                    },
-                                    {
-                                        "lemma": "ПЕНИЕ",
-                                        "morph_info": "С ср,им,ед,; ср,вн,ед,; ",
-                                        "modified_grammems": "ср,вн,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "СИРЕНА",
-                                        "morph_info": "С жр,рд,мн,; жр,вн,мн,; ",
-                                        "modified_grammems": "жр,вн,рд,мн,"
-                                    },
-                                    {
-                                        "lemma": ".",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    }
-                                ],
-                                "groups": [
-                                    {
-                                        "type": "ОБОРОТ",
-                                        "words": "как раз"
-                                    },
-                                    {
-                                        "type": "ПРЯМ_ДОП",
-                                        "words": "перейти Пение"
-                                    }
-                                ],
-                                "clause_type": "ГЛ_ЛИЧН"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": ",",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "КОТОРЫЙ",
-                                        "morph_info": "МС-П но,од,мр,им,ед,; ",
-                                        "modified_grammems": "но,од,мр,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "КАК",
-                                        "morph_info": " ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "РАЗ",
-                                        "morph_info": " ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ТАКИ",
-                                        "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "И",
-                                        "morph_info": "СОЮЗ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ПРИЗЫВАТЬ",
-                                        "morph_info": "Г дст,3л,нст,ед,; ",
-                                        "modified_grammems": "дст,3л,нст,ед,"
-                                    },
-                                    {
-                                        "lemma": "ОНО",
-                                        "morph_info": "МС 3л,ср,рд,ед,; 3л,ср,вн,ед,; ",
-                                        "modified_grammems": "3л,ср,вн,рд,ед,"
-                                    },
-                                    {
-                                        "lemma": "ПЕРЕЙТИ",
-                                        "morph_info": "ИНФИНИТИВ дст,; ",
-                                        "modified_grammems": "дст,"
-                                    },
-                                    {
-                                        "lemma": "ПЕНИЕ",
-                                        "morph_info": "С ср,им,ед,; ср,вн,ед,; ",
-                                        "modified_grammems": "ср,вн,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "СИРЕНА",
-                                        "morph_info": "С жр,рд,мн,; ",
-                                        "modified_grammems": "жр,рд,мн,"
-                                    },
-                                    {
-                                        "lemma": ".",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    }
-                                ],
-                                "groups": [
-                                    {
-                                        "type": "ОБОРОТ",
-                                        "words": "как раз"
-                                    },
-                                    {
-                                        "type": "ПРЯМ_ДОП",
-                                        "words": "призывает его"
-                                    },
-                                    {
-                                        "type": "ПРЯМ_ДОП",
-                                        "words": "перейти Пение"
-                                    }
-                                ],
-                                "clause_type": "ГЛ_ЛИЧН"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": ",",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "КОТОРЫЙ",
-                                        "morph_info": "МС-П но,од,мр,им,ед,; ",
-                                        "modified_grammems": "но,од,мр,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "КАК",
-                                        "morph_info": " ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "РАЗ",
-                                        "morph_info": " ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ТАКИ",
-                                        "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "И",
-                                        "morph_info": "СОЮЗ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ПРИЗЫВАТЬ",
-                                        "morph_info": "Г дст,3л,нст,ед,; ",
-                                        "modified_grammems": "дст,3л,нст,ед,"
-                                    },
-                                    {
-                                        "lemma": "ОНО",
-                                        "morph_info": "МС 3л,ср,рд,ед,; 3л,ср,вн,ед,; ",
-                                        "modified_grammems": "3л,ср,вн,рд,ед,"
+                                        "morph_info": "МС 3л,мр,вн,ед,; ",
+                                        "modified_grammems": "3л,мр,вн,ед,"
                                     },
                                     {
                                         "lemma": "ПЕРЕЙТИ",
@@ -7248,7 +6899,7 @@
                         "src_lemma": "ПРИЗЫВАТЬ",
                         "src_grm": "дст,пе,нс,3л,нст,ед,",
                         "trg_lemma": "ОН",
-                        "trg_grm": "3л,мр,вн,рд,ед,"
+                        "trg_grm": "3л,мр,вн,ед,"
                     },
                     {
                         "src": "перейти",
@@ -9566,207 +9217,9 @@
                                         "modified_grammems": ""
                                     },
                                     {
-                                        "lemma": "ДЕТЬ",
-                                        "morph_info": "Г дст,прш,жр,ед,; ",
-                                        "modified_grammems": "дст,прш,жр,ед,"
-                                    },
-                                    {
-                                        "lemma": "О",
-                                        "morph_info": "ПРЕДЛ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "КРАЖА",
-                                        "morph_info": "С жр,пр,ед,; ",
-                                        "modified_grammems": "жр,пр,ед,"
-                                    },
-                                    {
-                                        "lemma": "ДЕНЬГИ",
-                                        "morph_info": "С рд,мн,; ",
-                                        "modified_grammems": "рд,мн,"
-                                    },
-                                    {
-                                        "lemma": "ИЗ",
-                                        "morph_info": "ПРЕДЛ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "БРОНИРОВАННЫЙ",
-                                        "morph_info": "П но,од,жр,рд,ед,; но,од,жр,дт,ед,; но,од,жр,тв,ед,; но,од,жр,пр,ед,; ",
-                                        "modified_grammems": "но,од,жр,рд,ед,"
-                                    },
-                                    {
-                                        "lemma": "МАШИНА",
-                                        "morph_info": "С жр,рд,ед,; ",
-                                        "modified_grammems": "жр,рд,ед,"
-                                    },
-                                    {
-                                        "lemma": "КОММЕРЧЕСКИЙ",
-                                        "morph_info": "П но,од,мр,рд,ед,; ",
-                                        "modified_grammems": "но,од,мр,рд,ед,"
-                                    },
-                                    {
-                                        "lemma": "БАНК",
-                                        "morph_info": "С мр,рд,ед,; ",
-                                        "modified_grammems": "мр,рд,ед,"
-                                    }
-                                ],
-                                "groups": [
-                                    {
-                                        "type": "ОТР_ФОРМА",
-                                        "words": "не дела"
-                                    },
-                                    {
-                                        "type": "ГЕНИТ_ИГ",
-                                        "words": "краже денег"
-                                    },
-                                    {
-                                        "type": "ПГ",
-                                        "words": "о краже денег"
-                                    },
-                                    {
-                                        "type": "ПРИЛ_СУЩ",
-                                        "words": "бронированной машины"
-                                    },
-                                    {
-                                        "type": "ПРИЛ_СУЩ",
-                                        "words": "Коммерческого банка"
-                                    },
-                                    {
-                                        "type": "ГЕНИТ_ИГ",
-                                        "words": "бронированной машины Коммерческого банка"
-                                    },
-                                    {
-                                        "type": "ПРИДАТ_ОПР",
-                                        "words": "бронированной машины Коммерческого банка , которая приписывается ее отцу ."
-                                    },
-                                    {
-                                        "type": "ПГ",
-                                        "words": "из бронированной машины Коммерческого банка , которая приписывается ее отцу ."
-                                    }
-                                ],
-                                "clause_type": "ГЛ_ЛИЧН"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": ",",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "А",
-                                        "morph_info": "СОЮЗ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "НЕ",
-                                        "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ДЕТЬ",
-                                        "morph_info": "Г дст,прш,жр,ед,; ",
-                                        "modified_grammems": "дст,прш,жр,ед,"
-                                    },
-                                    {
-                                        "lemma": "О",
-                                        "morph_info": "ПРЕДЛ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "КРАЖА",
-                                        "morph_info": "С жр,пр,ед,; ",
-                                        "modified_grammems": "жр,пр,ед,"
-                                    },
-                                    {
-                                        "lemma": "ДЕНЬГИ",
-                                        "morph_info": "С рд,мн,; ",
-                                        "modified_grammems": "рд,мн,"
-                                    },
-                                    {
-                                        "lemma": "ИЗ",
-                                        "morph_info": "ПРЕДЛ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "БРОНИРОВАТЬ",
-                                        "morph_info": "ПРИЧАСТИЕ стр,но,од,прш,жр,рд,ед,; стр,но,од,прш,жр,рд,ед,; стр,но,од,прш,жр,дт,ед,; стр,но,од,прш,жр,дт,ед,; стр,но,од,прш,жр,тв,ед,; стр,но,од,прш,жр,тв,ед,; стр,но,од,прш,жр,пр,ед,; стр,но,од,прш,жр,пр,ед,; ",
-                                        "modified_grammems": "стр,но,од,прш,жр,рд,ед,"
-                                    },
-                                    {
-                                        "lemma": "МАШИНА",
-                                        "morph_info": "С жр,рд,ед,; ",
-                                        "modified_grammems": "жр,рд,ед,"
-                                    },
-                                    {
-                                        "lemma": "КОММЕРЧЕСКИЙ",
-                                        "morph_info": "П но,од,мр,рд,ед,; ",
-                                        "modified_grammems": "но,од,мр,рд,ед,"
-                                    },
-                                    {
-                                        "lemma": "БАНК",
-                                        "morph_info": "С мр,рд,ед,; ",
-                                        "modified_grammems": "мр,рд,ед,"
-                                    }
-                                ],
-                                "groups": [
-                                    {
-                                        "type": "ОТР_ФОРМА",
-                                        "words": "не дела"
-                                    },
-                                    {
-                                        "type": "ГЕНИТ_ИГ",
-                                        "words": "краже денег"
-                                    },
-                                    {
-                                        "type": "ПГ",
-                                        "words": "о краже денег"
-                                    },
-                                    {
-                                        "type": "ПРИЛ_СУЩ",
-                                        "words": "бронированной машины"
-                                    },
-                                    {
-                                        "type": "ПРИЛ_СУЩ",
-                                        "words": "Коммерческого банка"
-                                    },
-                                    {
-                                        "type": "ГЕНИТ_ИГ",
-                                        "words": "бронированной машины Коммерческого банка"
-                                    },
-                                    {
-                                        "type": "ПРИДАТ_ОПР",
-                                        "words": "бронированной машины Коммерческого банка , которая приписывается ее отцу ."
-                                    },
-                                    {
-                                        "type": "ПГ",
-                                        "words": "из бронированной машины Коммерческого банка , которая приписывается ее отцу ."
-                                    }
-                                ],
-                                "clause_type": "ГЛ_ЛИЧН"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": ",",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "А",
-                                        "morph_info": "СОЮЗ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "НЕ",
-                                        "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
                                         "lemma": "ДЕЛО",
-                                        "morph_info": "С ср,рд,ед,; ср,им,мн,; ср,вн,мн,; ",
-                                        "modified_grammems": "ср,вн,рд,им,ед,мн,"
+                                        "morph_info": "С ср,рд,ед,; ",
+                                        "modified_grammems": "ср,рд,ед,"
                                     },
                                     {
                                         "lemma": "О",
@@ -9860,8 +9313,8 @@
                                     },
                                     {
                                         "lemma": "ДЕЛО",
-                                        "morph_info": "С ср,рд,ед,; ср,им,мн,; ср,вн,мн,; ",
-                                        "modified_grammems": "ср,вн,рд,им,ед,мн,"
+                                        "morph_info": "С ср,рд,ед,; ",
+                                        "modified_grammems": "ср,рд,ед,"
                                     },
                                     {
                                         "lemma": "О",
@@ -10021,16 +9474,6 @@
                         "trg_grm": "но,од,жр,рд,ед,"
                     },
                     {
-                        "src": "дела",
-                        "trg": "не",
-                        "name": "ОТР_ФОРМА",
-                        "gramrel": "",
-                        "src_lemma": "ДЕТЬ",
-                        "src_grm": "дст,пе,св,прш,жр,ед,",
-                        "trg_lemma": "НЕ",
-                        "trg_grm": ""
-                    },
-                    {
                         "src": "краже",
                         "trg": "денег",
                         "name": "ГЕНИТ_ИГ",
@@ -10099,47 +9542,6 @@
                         "last": 21,
                         "words": ", будто тронулся лед на реке",
                         "good_synvars": [
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": ",",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "БУДТО",
-                                        "morph_info": "ЧАСТ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ТРОНУТЬСЯ",
-                                        "morph_info": "Г дст,прш,мр,ед,; ",
-                                        "modified_grammems": "дст,прш,мр,ед,"
-                                    },
-                                    {
-                                        "lemma": "ЛЕД",
-                                        "morph_info": "С мр,им,ед,; ",
-                                        "modified_grammems": "мр,им,ед,"
-                                    },
-                                    {
-                                        "lemma": "НА",
-                                        "morph_info": "ПРЕДЛ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "РЕКА",
-                                        "morph_info": "С жр,пр,ед,; ",
-                                        "modified_grammems": "жр,пр,ед,"
-                                    }
-                                ],
-                                "groups": [
-                                    {
-                                        "type": "ПГ",
-                                        "words": "на реке"
-                                    }
-                                ],
-                                "clause_type": "ГЛ_ЛИЧН"
-                            },
                             {
                                 "syn_units": [
                                     {

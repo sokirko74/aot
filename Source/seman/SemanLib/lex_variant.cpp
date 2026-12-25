@@ -887,6 +887,26 @@ void CRusSemStructure::DealInvitatoryMoodBeforeTree(long ClauseNo)
 
     // конец цикла используется как метка выхода из обработки этого случая
 
+    // the hortative ДАВАЙ with an infinitive and without a subject in the clause ("Давай работать": let's work);
+    // with a subject it means "began" ("А он давай кричать") and is not invitatory
+    if (DAVAI_NodeNo < m_Clauses[ClauseNo].m_EndNodeNo && DAVAI_NodeNo != RootNodeNo && HasRichPOS(RootNodeNo, INFINITIVE)
+        && CanBeDeleted(DAVAI_NodeNo))
+    {
+        bool bSubject = false;
+        for (long NodeNo = m_Clauses[ClauseNo].m_BeginNodeNo; NodeNo < m_Clauses[ClauseNo].m_EndNodeNo; NodeNo++)
+            if (NodeNo != DAVAI_NodeNo && m_Nodes[NodeNo].HasOneGrammem(rNominativ) &&
+                (m_Nodes[NodeNo].HasPOS(NOUN) || m_Nodes[NodeNo].HasPOS(PRONOUN)))
+                bSubject = true;
+        if (!bSubject)
+        {
+            if (!m_Nodes[RootNodeNo].HasRelOperator("_пригласит_наклонение"))
+                m_Nodes[RootNodeNo].m_RelOperators.push_back("_пригласит_наклонение");
+            MoveSynRelations(DAVAI_NodeNo, RootNodeNo);
+            DelNode(DAVAI_NodeNo);
+            return;
+        }
+    }
+
     // третий случаq: мягкая пригласительная конструкция
     for (;;)
     {

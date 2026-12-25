@@ -81,6 +81,18 @@ TEST_CASE("test_article_with_PP")
     CHECK(s == "Thirteen bodies from the number of soldiers.");
 }
 
+TEST_CASE("test_invitatory")
+{
+    // the hortative ДАВАЙ ЧАСТ (the neural tagger v7) with an infinitive (seman: DealInvitatoryMoodBeforeTree),
+    // a 1st person plural, an imperative
+    auto s = translate("Давай работать.");
+    CHECK(s == "Let's work.");
+    s = translate("Давайте уточним значение термина.");
+    CHECK(s == "Let's elaborate value term.");
+    s = translate("Давай приходи ко мне.");
+    CHECK(s == "Come on, arrive at me.");
+}
+
 TEST_CASE("test_productive_prefix")
 {
     auto s = translate("авиакатастрофа");
