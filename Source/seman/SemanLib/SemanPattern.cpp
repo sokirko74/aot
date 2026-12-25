@@ -723,8 +723,18 @@ bool CRusSemStructure::CheckPatternGramFetLine(CSemPattern& P, CSynRealization& 
 
     //примыкающее определение должно стоять только справа
     if (SynRelStr == "прим_опр")
+    {
         if (m_Nodes[NodeNo].GetMinWordNo() - m_Nodes[P.m_SourceNo].GetMinWordNo() <= 0)
             return false;
+        // no prepositional group between the host and the apposition ("сети связи посредством линии связи ТАЕ
+        // Китай": not "сети Китай")
+        for (long i = 0; i < m_Nodes.size(); i++)
+            if (m_Nodes[i].IsWordContainer() && m_Nodes[i].m_NodeType != MNA && m_Nodes[i].HasSomePrep() &&
+                m_Nodes[i].m_ClauseNo == m_Nodes[NodeNo].m_ClauseNo &&
+                m_Nodes[i].GetMinWordNo() > m_Nodes[P.m_SourceNo].GetMaxWordNo() &&
+                m_Nodes[i].GetMaxWordNo() < m_Nodes[NodeNo].GetMinWordNo())
+                return false;
+    }
 
     long PrepNo = -1;
 

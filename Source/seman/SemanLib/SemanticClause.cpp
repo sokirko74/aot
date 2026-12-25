@@ -1525,7 +1525,8 @@ bool CRusSemStructure::TryClausePrichastie(long ClauseRuleNo, long ClauseNo1, lo
                         NounNodeNo = i;
                         break;
                     };
-        if (NounNodeNo == -1)
+        // only an indeclinable noun in brackets ("линии ТАЕ (ВОЛС ТАЕ), проходящей"): the host is before the brackets
+        if (NounNodeNo == -1 && !m_Clauses[ClauseNo1].m_bBracketed)
             NounNodeNo = IndeclinableNodeNo;
     }
     else if (m_Clauses[ClauseNo2].m_ClauseType == UNDETACHED_ADJ_PATIC)

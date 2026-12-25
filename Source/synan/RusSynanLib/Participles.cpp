@@ -77,6 +77,13 @@ int CRusSentence::FindNounFromTheLeftOfParticiple(const CClause* pClauseWithPart
     // (причастный оборот должен быть отделен запятой)
     bool bFoundComma = m_Words[pClauseWithParticiple->m_iFirstWord].m_bComma;
 
+    // the first word of the clauses to the right of the host clause: the participle clause or a clause in brackets
+    // before it without a declinable noun ("линии связи ТАЕ (ВОЛС ТАЕ), проходящей": an indeclinable abbreviation
+    // in brackets agrees with any participle, the host is before the brackets)
+    int RightFirstWord = pClauseWithParticiple->m_iFirstWord;
+    const uint64_t IndeclinableCases = _QM(rNominativ) | _QM(rGenitiv) | _QM(rDativ) | _QM(rAccusativ) |
+                                       _QM(rInstrumentalis) | _QM(rLocativ);
+
     // начинаем идти по клаузе налево
     for (int WordNo = pClauseWithParticiple->m_iFirstWord; WordNo >= 0; WordNo--)
     {
@@ -87,7 +94,8 @@ int CRusSentence::FindNounFromTheLeftOfParticiple(const CClause* pClauseWithPart
 
         int CurrentClauseNum = GetMinClauseByWordNo(WordNo);
         assert(CurrentClauseNum != -1);
-        if (m_Clauses[CurrentClauseNum].m_iLastWord + 1 != pClauseWithParticiple->m_iFirstWord)
+        const CClause& C = m_Clauses[CurrentClauseNum];
+        if (C.m_iLastWord + 1 != RightFirstWord)
             continue;
 
         // должны пройти хотя бы одну запятую ()
@@ -96,11 +104,18 @@ int CRusSentence::FindNounFromTheLeftOfParticiple(const CClause* pClauseWithPart
             {
                 const CSynHomonym& Noun = pWord.m_Homonyms[j];
                 if (Noun.IsSynNoun())
-                    if (CheckCoordinationOfNounAndParticiple(Participle, &m_Clauses[CurrentClauseNum], WordNo, j))
+                    if (CheckCoordinationOfNounAndParticiple(Participle, &C, WordNo, j))
                     {
-                        return CurrentClauseNum;
+                        bool bIndeclinableInBrackets = m_Words[C.m_iFirstWord].HasDes(OOpn) &&
+                                                       m_Words[C.m_iLastWord].HasDes(OCls) &&
+                                                       ((Noun.m_iGrammems & IndeclinableCases) == IndeclinableCases);
+                        if (!bIndeclinableInBrackets)
+                            return CurrentClauseNum;
                     };
             }
+
+        if (WordNo == C.m_iFirstWord && m_Words[C.m_iFirstWord].HasDes(OOpn) && m_Words[C.m_iLastWord].HasDes(OCls))
+            RightFirstWord = C.m_iFirstWord;
     };
 
     return -1;

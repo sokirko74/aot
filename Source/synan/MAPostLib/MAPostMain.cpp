@@ -21,6 +21,8 @@ void CMAPost::RunRules()
 
         Rule_AdverbFromAdjectives();
 
+        Rule_UpperCaseFirstNames();
+
         Odnobuk();
 
         if (m_bCanChangeInputText)
@@ -1292,6 +1294,50 @@ void CMAPost::Rule_AdverbFromAdjectives()
         for (int i = 0; i < W.GetHomonymsCount(); i++)
             if (W.GetHomonym(i)->HasPos(ADV))
                 W.GetHomonym(i)->m_AdjectiveParadigmId = AdjectiveParadigmId;
+    }
+};
+
+/*
+	A word in capitals among words not in capitals is an abbreviation or a foreign name, not a form of a first name:
+	"линии связи ТАЕ Китай Германия" (not the dative of Тая), "ВОЛС ТАЕ". If all its homonyms are first names, it gets
+	the homonym of an unknown indeclinable noun (as an unknown word in capitals, "ВОЛС").
+*/
+void CMAPost::Rule_UpperCaseFirstNames()
+{
+    auto is_upper_word = [](const CLemWord& W) { return W.HasDes(ORLE) && W.HasDes(OUp) && CountLettersInUtf8(W.m_strUpperWord) > 2; };
+    for (CLineIter it = m_Words.begin(); it != m_Words.end(); it++)
+    {
+        CLemWord& W = *it;
+        if (!is_upper_word(W) || W.GetHomonymsCount() == 0)
+            continue;
+        bool bAllNames = true;
+        for (int i = 0; i < W.GetHomonymsCount(); i++)
+            bAllNames &= ((W.GetHomonym(i)->m_iGrammems | W.GetHomonym(i)->m_TypeGrammems) & _QM(rName)) > 0;
+        if (!bAllNames)
+            continue;
+        // the nearest words with letters are not in capitals (not a headline)
+        bool bLowerNeighbour = false;
+        for (CLineIter p = it; p != m_Words.begin();)
+        {
+            --p;
+            if (p->HasDes(ORLE) || p->HasDes(OLLE))
+            {
+                bLowerNeighbour |= !p->HasDes(OUp);
+                break;
+            }
+        }
+        for (CLineIter n = std::next(it); n != m_Words.end(); ++n)
+            if (n->HasDes(ORLE) || n->HasDes(OLLE))
+            {
+                bLowerNeighbour |= !n->HasDes(OUp);
+                break;
+            }
+        if (!bLowerNeighbour)
+            continue;
+        W.DeleteAllHomonyms();
+        CHomonym* pH = W.AddNewHomonym();
+        pH->SetLemma(W.m_strUpperWord);
+        pH->SetPredictedWord(m_DURNOVOGramCode);
     }
 };
 

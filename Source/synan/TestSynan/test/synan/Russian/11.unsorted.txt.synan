@@ -5940,6 +5940,114 @@
                             {
                                 "syn_units": [
                                     {
+                                        "lemma": "МНОГО",
+                                        "morph_info": "ЧИСЛ сравн,; ",
+                                        "modified_grammems": "сравн,"
+                                    },
+                                    {
+                                        "lemma": "СИЛЬНЫЙ",
+                                        "morph_info": "П но,од,мр,им,ед,; ",
+                                        "modified_grammems": "но,од,мр,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "ВОИН",
+                                        "morph_info": "С мр,им,ед,; ",
+                                        "modified_grammems": "мр,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "ОКАЗЫВАТЬСЯ",
+                                        "morph_info": "Г дст,3л,нст,ед,; ",
+                                        "modified_grammems": "дст,3л,нст,ед,"
+                                    },
+                                    {
+                                        "lemma": "МЕНЕЕ",
+                                        "morph_info": "Н ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ПОДВИЖНЫЙ",
+                                        "morph_info": "П но,од,мр,тв,ед,; но,од,ср,тв,ед,; но,од,дт,мн,; ",
+                                        "modified_grammems": "но,од,ср,мр,тв,дт,ед,мн,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "АНАТ_СРАВН",
+                                        "words": "Более сильный"
+                                    },
+                                    {
+                                        "type": "ПРИЛ_СУЩ",
+                                        "words": "Более сильный воин"
+                                    },
+                                    {
+                                        "type": "АНАТ_СРАВН",
+                                        "words": "менее подвижным"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "МНОГО",
+                                        "morph_info": "ЧИСЛ сравн,; ",
+                                        "modified_grammems": "сравн,"
+                                    },
+                                    {
+                                        "lemma": "СИЛЬНЫЙ",
+                                        "morph_info": "П но,од,мр,им,ед,; ",
+                                        "modified_grammems": "но,од,мр,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "ВОИН",
+                                        "morph_info": "С мр,им,ед,; ",
+                                        "modified_grammems": "мр,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "ОКАЗЫВАТЬСЯ",
+                                        "morph_info": "Г дст,3л,нст,ед,; ",
+                                        "modified_grammems": "дст,3л,нст,ед,"
+                                    },
+                                    {
+                                        "lemma": "МЕНЕЕ",
+                                        "morph_info": "Н ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ПОДВИЖНОЙ",
+                                        "morph_info": "П но,од,мр,тв,ед,; но,од,ср,тв,ед,; но,од,дт,мн,; ",
+                                        "modified_grammems": "но,од,ср,мр,тв,дт,ед,мн,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "АНАТ_СРАВН",
+                                        "words": "Более сильный"
+                                    },
+                                    {
+                                        "type": "ПРИЛ_СУЩ",
+                                        "words": "Более сильный воин"
+                                    },
+                                    {
+                                        "type": "АНАТ_СРАВН",
+                                        "words": "менее подвижным"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
                                         "lemma": "БОЛЕЕ",
                                         "morph_info": "Н ; ",
                                         "modified_grammems": ""
@@ -6056,8 +6164,8 @@
                         "gramrel": "кач,но,од,мр,им,ед,",
                         "src_lemma": "СИЛЬНЫЙ",
                         "src_grm": "кач,но,од,мр,им,ед,",
-                        "trg_lemma": "БОЛЕЕ",
-                        "trg_grm": ""
+                        "trg_lemma": "МНОГО",
+                        "trg_grm": "сравн,"
                     },
                     {
                         "src": "подвижным",
@@ -21526,6 +21634,59 @@
                                         "modified_grammems": "дст,3л,нст,ед,"
                                     },
                                     {
+                                        "lemma": "МНОГО",
+                                        "morph_info": "ЧИСЛ сравн,; ",
+                                        "modified_grammems": "сравн,"
+                                    },
+                                    {
+                                        "lemma": "ИНТЕРЕСНЫЙ",
+                                        "morph_info": "П но,од,жр,вн,ед,; ",
+                                        "modified_grammems": "но,од,жр,вн,ед,"
+                                    },
+                                    {
+                                        "lemma": "ЛИНИЯ",
+                                        "morph_info": "С жр,вн,ед,; ",
+                                        "modified_grammems": "жр,вн,ед,"
+                                    },
+                                    {
+                                        "lemma": "ПРИЧЕСКА",
+                                        "morph_info": "С жр,рд,ед,; ",
+                                        "modified_grammems": "жр,рд,ед,"
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "АНАТ_СРАВН",
+                                        "words": "более интересную"
+                                    },
+                                    {
+                                        "type": "ПРИЛ_СУЩ",
+                                        "words": "более интересную линию"
+                                    },
+                                    {
+                                        "type": "ГЕНИТ_ИГ",
+                                        "words": "более интересную линию прически"
+                                    },
+                                    {
+                                        "type": "ПРЯМ_ДОП",
+                                        "words": "дает более интересную линию прически"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "ХИМИЯ",
+                                        "morph_info": "С жр,им,ед,; ",
+                                        "modified_grammems": "жр,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "ДАВАТЬ",
+                                        "morph_info": "Г дст,3л,нст,ед,; ",
+                                        "modified_grammems": "дст,3л,нст,ед,"
+                                    },
+                                    {
                                         "lemma": "БОЛЕЕ",
                                         "morph_info": "Н ; ",
                                         "modified_grammems": ""
@@ -21597,8 +21758,8 @@
                         "gramrel": "кач,но,од,жр,вн,ед,",
                         "src_lemma": "ИНТЕРЕСНЫЙ",
                         "src_grm": "кач,но,од,жр,вн,ед,",
-                        "trg_lemma": "БОЛЕЕ",
-                        "trg_grm": ""
+                        "trg_lemma": "МНОГО",
+                        "trg_grm": "сравн,"
                     },
                     {
                         "src": "линию",
