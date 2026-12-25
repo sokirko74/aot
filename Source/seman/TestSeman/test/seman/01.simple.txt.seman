@@ -8520,5 +8520,188 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "В стране имелось 556 тысяч линий связи.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "СТРАНЕ",
+                            "lemma": "СТРАНА",
+                            "inner_morph": "С но,жр,пр,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,жр,пр,ед,",
+                    "interps": [
+                        " +  RML_THES_LOC: @ModelId3 1"
+                    ],
+                    "preposition": "В"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ИМЕЛОСЬ",
+                            "lemma": "ИМЕТЬСЯ",
+                            "inner_morph": "Г дст,нп,нс,прш,ср,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,нс,прш,ср,ед,",
+                    "interps": [
+                        " +  ROSS: иметься 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "556000",
+                            "lemma": "",
+                            "inner_morph": "ЧИСЛ но,ср,жр,им,ед,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "ЧИСЛ но,ср,жр,им,ед,мн,",
+                    "interps": []
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЛИНИЙ",
+                            "lemma": "ЛИНИЯ",
+                            "inner_morph": "С но,жр,рд,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,ср,жр,им,ед,мн,",
+                    "interps": [
+                        " +  ROSS: линия 1",
+                        " -  ROSS: линия 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СВЯЗИ",
+                            "lemma": "СВЯЗЬ",
+                            "inner_morph": "С но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,жр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: связь 1",
+                        " -  ROSS: связь 2"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ИМЕЛОСЬ",
+                    "target": "ЛИНИЙ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "LOK",
+                    "source": "ИМЕЛОСЬ",
+                    "target": "СТРАНЕ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "BELNG",
+                    "source": "ЛИНИЙ",
+                    "target": "СВЯЗИ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "QUANTIT",
+                    "source": "ЛИНИЙ",
+                    "target": "556000",
+                    "syntax_rel": "ЧИСЛ_СУЩ"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Поднято тринадцать тел.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ПОДНЯТО",
+                            "lemma": "ПОДНЯТЬ",
+                            "inner_morph": "КР_ПРИЧАСТИЕ стр,пе,св,но,од,нст,ср,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "КР_ПРИЧАСТИЕ стр,пе,св,но,од,нст,ср,ед,",
+                    "interps": [
+                        " +  ROSS: поднимать 1(passive)",
+                        " -  ROSS: поднимать 2(passive)"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "13",
+                            "lemma": "",
+                            "inner_morph": "ЧИСЛ им,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "ЧИСЛ им,",
+                    "interps": []
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ТЕЛ",
+                            "lemma": "ТЕЛО",
+                            "inner_morph": "С но,ср,рд,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,ср,им,ед,мн,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [],
+                    "index": 3,
+                    "morph": "",
+                    "interps": [],
+                    "node_str": "СЯ3"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "OBJ",
+                    "source": "ПОДНЯТО",
+                    "target": "ТЕЛ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "QUANTIT",
+                    "source": "ТЕЛ",
+                    "target": "13",
+                    "syntax_rel": "ЧИСЛ_СУЩ"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ПОДНЯТО",
+                    "target": "СЯ3",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

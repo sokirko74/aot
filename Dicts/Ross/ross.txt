@@ -21469,6 +21469,23 @@ AUX     =  BELNG ( A2 , A1 )
 ENG     =  have 1
            carry 2
 ============
+TITLE        = иметься
+SENSE       = 1
+EXM     =  в стране имелось 556 тысяч линий связи
+           у нас имеются данные
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+SF      = 1  EXISTE
+VAL     =  SUB , A1 , C
+           LOK , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  ОБСТ_ГР : в+П
+          2  ОБСТ_ГР : на+П
+          3  ОБСТ_ГР : у+Р
+SF2     = 1  ANIM
+          2  LOK
+ENG     =  exist 1
+============
 TITLE        = иммиграционный
 SENSE       = 1
 TIME_CREATE       = 18/1/1 13:49:53

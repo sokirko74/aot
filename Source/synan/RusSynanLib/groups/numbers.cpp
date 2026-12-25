@@ -385,7 +385,9 @@ bool CRusFormatCaller::gleiche_for_big_numbers(int i_noun, int i_number, uint64_
     {
         return false; //пять девочка
     }
-    auto noun_gram_codes = sent[i_first_noun].GetGramCodes();
+    // the main word of the noun group, not its last word: "556 тысяч [линий связи]" (ГЕНИТ_ИГ), not "связи"
+    int i_main_noun = (NP.m_MainWordNo >= 0 && NP.m_MainWordNo < (int)sent.size()) ? NP.m_MainWordNo : i_first_noun;
+    auto noun_gram_codes = sent[i_main_noun].GetGramCodes();
     bool noun_can_be_pl_gen =
         GetOpt()->GetGramTab()->FindGrammems(noun_gram_codes.c_str(), _QM(rGenitiv) | _QM(rPlural));
 

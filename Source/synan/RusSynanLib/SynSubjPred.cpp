@@ -533,6 +533,15 @@ bool CRusSentence::check_adj_subj_coordination(const CMorphVariant& synVariant, 
                     return true;
                     ;
                 }
+            // a numeral group with a short form of the neuter singular, as with a verb ("несколько мальчиков пришло"):
+            // "поднято тринадцать тел"
+            if (GroupType == NUMERAL_NOUN || GroupType == NUMERAL_ADVERB || GroupType == NOUN_NUMERAL_APPROX)
+                if (PredHom.HasGrammem(rNeutrum) && PredHom.HasGrammem(rSingular) &&
+                    (synVariant.m_vectorGroups.GetGroups()[gr_num].GetGrammems() & _QM(rNominativ)))
+                {
+                    SubjWordNo = main_word;
+                    return true;
+                }
         };
     }
 
