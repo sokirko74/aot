@@ -129,6 +129,7 @@ void CRusSemStructure::InitInterps(CRusSemWord& W, bool PassiveForm, long Clause
     try
     {
         N.DelAllInterps();
+        W.m_CompoundPrefix.clear();
 
         if (W.m_IsPunct)
             return;
@@ -299,6 +300,26 @@ void CRusSemStructure::InitInterps(CRusSemWord& W, bool PassiveForm, long Clause
         /*запустим эту функцию перед статьями заглушками*/
         DelProhibitedInterps(N);
 
+        // составное слово через дефис (ISP-компания, ИТ-предприятие): интерпретация по последней части
+        if (N.GetInterps().empty())
+        {
+            auto hyphen = UnitStr.rfind('-');
+            if (hyphen != std::string::npos && hyphen > 0 && hyphen + 1 < UnitStr.length())
+            {
+                UnitStr = UnitStr.substr(hyphen + 1);
+                // та же часть в лемме ("манипуляторами-официантами" -> "МАНИПУЛЯТОР-ОФИЦИАНТ")
+                size_t rest_hyphens = std::count(UnitStr.begin(), UnitStr.end(), '-');
+                const std::string& word = W.m_Lemma;
+                size_t pos = word.length();
+                for (size_t k = 0; k <= rest_hyphens && pos != std::string::npos && pos > 0; k++)
+                    pos = word.rfind('-', pos - 1);
+                if (pos != std::string::npos && pos > 0)
+                    W.m_CompoundPrefix = word.substr(0, pos);
+                UnitNo = ErrUnitNo;
+                goto TryWithoutFeminSuffix;
+            }
+        }
+
         if (N.GetInterps().empty())
             if (bHasSuffixFemine && W.HasPOS(NOUN) && W.HasOneGrammem(rFeminum) && W.HasOneGrammem(rAnimative))
             {
@@ -313,6 +334,11 @@ void CRusSemStructure::InitInterps(CRusSemWord& W, bool PassiveForm, long Clause
                     goto TryWithoutFeminSuffix;
                 };
             };
+
+        // по последней части ничего не нашлось: заглушка для всего слова
+        // ("муж-алкоголик" переводится по обеим частям в translate_binary)
+        if (N.GetInterps().empty())
+            W.m_CompoundPrefix.clear();
 
         if (UsePlugArticle)
             if (N.GetInterps().empty())

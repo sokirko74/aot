@@ -142,6 +142,9 @@ bool CEngSemStructure::set_multiword_termin(int NodeNo, const CInnerTermin* eng_
     }
 
     m_Nodes[NodeNo].m_Words.resize(1);
+    // "ISP-компания" (термин "компания"): "ISP-company"
+    if (!m_Nodes[NodeNo].m_Words[0].m_NumeralPrefix.empty())
+        result = m_Nodes[NodeNo].m_Words[0].m_NumeralPrefix + "-" + result;
     m_Nodes[NodeNo].m_Words[0].SetWord(result);
     m_Nodes[NodeNo].m_Words[0].m_bDoNotChangeForm = true;
     m_Nodes[NodeNo].m_Words[0].m_Poses = 1 << MainPos;

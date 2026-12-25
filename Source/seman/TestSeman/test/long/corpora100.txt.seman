@@ -547,7 +547,7 @@
     {
         "input": "\"Он - начинающий президент\", - заявил экс-вице-премьер, глава думской фракции СПС Борис Немцов.",
         "comments": "",
-        "result": "\"He is an unexperienced president\", eks-vitse-prem'yer, head of parliamentary group Union of Right Forces Boris Nemtsov stated."
+        "result": "\"He is an unexperienced president\", ex-vice-premier, head of parliamentary group Union of Right Forces Boris Nemtsov stated."
     },
     {
         "input": "В каждой четвертой российской семье женщина подвергается насилию.",

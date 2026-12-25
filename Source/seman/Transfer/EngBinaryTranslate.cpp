@@ -621,6 +621,44 @@ void translate_helper::transliterate(CEngSemWord& W)
     W.SetWord(res, true);
 }
 
+std::string translate_helper::translate_compound_prefix(const std::string& rus_prefix) const
+{
+    std::string res;
+    for (auto& part : split_string(rus_prefix, '-'))
+    {
+        std::string eng;
+        if (part.empty())
+            continue;
+        if (std::all_of(part.begin(), part.end(), [](unsigned char c) { return c < 0x80; }))
+            eng = part; // ISP, IT
+        else
+        {
+            std::string upper = part;
+            MakeUpper(upper);
+            if (upper == "ЭКС")
+                eng = "ex";
+            else if (upper == "ВИЦЕ")
+                eng = "vice";
+            else
+            {
+                std::vector<long> EngIds;
+                uint32_t ParadigmId = GetParadigmIdByLemma(morphRussian, upper, NOUN);
+                if (ParadigmId != UnknownParadigmId)
+                    translate_id(ParadigmId, EngIds, 1 << NOUN);
+                if (!EngIds.empty())
+                    eng = create_norm_by_id(EngIds[0]);
+                else
+                    eng = RusEngTransliteration.transliterate(upper);
+            }
+            MakeLower(eng);
+        }
+        if (!res.empty())
+            res += "-";
+        res += eng;
+    }
+    return res;
+}
+
 // загружает перечень слов из РОСС
 void translate_helper::init_list_from_ross(const CStructDictHolder* RossHolder, const std::string& list_name,
                                            StringVector& res)

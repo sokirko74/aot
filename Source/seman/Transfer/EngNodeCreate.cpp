@@ -184,6 +184,8 @@ void CEngSemStructure::CreateEnglNode(CEngInterp UnitInterp, CEngSemNode& engNod
 
             ReadMorphFromMainGF(UnitInterp.m_UnitNo, Aoss, semWord);
             semWord.m_NumeralPrefix = rusNode.GetWord(i).m_NumeralPrefix;
+            if (semWord.m_NumeralPrefix.empty() && !rusNode.GetWord(i).m_CompoundPrefix.empty())
+                semWord.m_NumeralPrefix = helper.translate_compound_prefix(rusNode.GetWord(i).m_CompoundPrefix);
 
             semWord.m_pData = m_pData;
             if (semWord.m_Poses == 0)

@@ -75,6 +75,9 @@ public:
 
     void transliterate(CEngSemWord& EngWord);
 
+    // перевод первых частей составного слова ("ISP", "ИТ", "манипулятор", "экс-вице")
+    std::string translate_compound_prefix(const std::string& rus_prefix) const;
+
     uint32_t GetParadigmIdByLemma(MorphLanguageEnum langua, std::string str, part_of_speech_t pos,
                                   bool bProper = false) const;
     grammems_mask_t GetFixedGrammemsByLemma(MorphLanguageEnum langua, std::string str, part_of_speech_t pos,

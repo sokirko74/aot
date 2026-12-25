@@ -7167,7 +7167,7 @@
                     "index": 0,
                     "morph": "С од,жр,им,ед,",
                     "interps": [
-                        " +  ROSS: +СУЩЕСТВ_одуш 1"
+                        " +  RML_THES_OMNI: @ModelId3 1"
                     ]
                 },
                 {
@@ -8967,6 +8967,117 @@
                     "source": "ПРЕПЯТСТВУЕТ",
                     "target": "АРМЕНИИ",
                     "syntax_rel": "к_доп"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "В 2003 году ISP-компания создала центр",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "2003",
+                            "lemma": "2003",
+                            "inner_morph": "ЧИСЛ-П но,од,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "ЧИСЛ-П но,од,мр,пр,ед,",
+                    "interps": [
+                        " + TimeRoss: 1999_год1 (ItemNo=2)"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ГОДУ",
+                            "lemma": "ГОД",
+                            "inner_morph": "С 2,но,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С 2,но,мр,пр,ед,",
+                    "interps": [
+                        " + TimeRoss: 1999_год1 (ItemNo=3) (m_PrepNoInArticle=6)",
+                        " +  TimeRoss: год 1"
+                    ],
+                    "preposition": "В"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ISP-КОМПАНИЯ",
+                            "lemma": "ISP-КОМПАНИЯ",
+                            "inner_morph": "С но,жр,им,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,жр,им,ед,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СОЗДАЛА",
+                            "lemma": "СОЗДАТЬ",
+                            "inner_morph": "Г дст,пе,св,прш,жр,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "Г дст,пе,св,прш,жр,ед,",
+                    "interps": [
+                        " +  ROSS: создавать 1",
+                        " -  ROSS: создавать 2",
+                        " -  ROSS: создавать 3"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЦЕНТР",
+                            "lemma": "ЦЕНТР",
+                            "inner_morph": "С но,мр,вн,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,мр,вн,ед,",
+                    "interps": [
+                        " -  ROSS: центр 1",
+                        " -  ROSS: центр 3",
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "AGENT",
+                    "source": "СОЗДАЛА",
+                    "target": "ISP-КОМПАНИЯ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "RESLT",
+                    "source": "СОЗДАЛА",
+                    "target": "ЦЕНТР",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "TIME",
+                    "source": "СОЗДАЛА",
+                    "target": "ГОДУ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ГОДУ",
+                    "target": "2003",
+                    "syntax_rel": "ПРИЛ_СУЩ"
                 }
             ],
             "aux_relations": []
