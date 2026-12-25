@@ -460,13 +460,15 @@ bool CEngSemStructure::CompareCortegeItems(const CStructDictHolder* RossHolder, 
     while (RossHolder->IsPosition(Y.GetItem(iY)) && iY < 10)
         iY++;
 
+    // the end of X is checked first: the items of Y after its end are not defined (a position shifts them,
+    // "> X! : Р_мн" of мало 1 against "X! : Р_мн" of EGF1)
     while (iX < 10 && iY < 10)
     {
-        if (X.GetItem(iX) != Y.GetItem(iY))
-            return false;
-
         if (X.is_null(iX))
             break;
+
+        if (X.GetItem(iX) != Y.GetItem(iY))
+            return false;
 
         iX++;
         iY++;

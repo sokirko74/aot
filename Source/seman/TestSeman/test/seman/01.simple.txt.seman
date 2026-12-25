@@ -8280,5 +8280,179 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "В Армении примеров мало.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "АРМЕНИИ",
+                            "lemma": "АРМЕНИЯ",
+                            "inner_morph": "С дфст,лок,но,жр,пр,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С дфст,лок,но,жр,пр,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ],
+                    "preposition": "В"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРИМЕРОВ",
+                            "lemma": "ПРИМЕР",
+                            "inner_morph": "С но,мр,рд,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,мр,рд,мн,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "МАЛО",
+                            "lemma": "МАЛО",
+                            "inner_morph": "ПРЕДК нст,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "ПРЕДК нст,",
+                    "interps": [
+                        " +  ROSS: мало 3"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "CONTEN",
+                    "source": "МАЛО",
+                    "target": "ПРИМЕРОВ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "LOK",
+                    "source": "МАЛО",
+                    "target": "АРМЕНИИ",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Он взял с собой мало книг.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВЗЯЛ",
+                            "lemma": "ВЗЯТЬ",
+                            "inner_morph": "Г дст,пе,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: брать 1",
+                        " -  ROSS: брать 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СОБОЙ",
+                            "lemma": "СЕБЯ",
+                            "inner_morph": "МС тв,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "МС тв,ед,мн,",
+                    "interps": [
+                        " +  ROSS: себя 1"
+                    ],
+                    "preposition": "с"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "МАЛО",
+                            "lemma": "МАЛО",
+                            "inner_morph": "ЧИСЛ вн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "ЧИСЛ жр,рд,мн,",
+                    "interps": [
+                        " +  ROSS: мало 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КНИГ",
+                            "lemma": "КНИГА",
+                            "inner_morph": "С но,жр,рд,мн,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С жр,вн,мн,",
+                    "interps": [
+                        " +  ROSS: книга 1",
+                        " -  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ВЗЯЛ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "ВЗЯЛ",
+                    "target": "КНИГ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "QUANTIT",
+                    "source": "КНИГ",
+                    "target": "МАЛО",
+                    "syntax_rel": "НАР_ЧИСЛ_СУЩ"
+                },
+                {
+                    "name": "ACT",
+                    "source": "ВЗЯЛ",
+                    "target": "СОБОЙ",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]
