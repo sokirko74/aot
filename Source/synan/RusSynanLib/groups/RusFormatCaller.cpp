@@ -51,6 +51,8 @@ CRusFormatCaller::CRusFormatCaller(const CSyntaxOpt* Opt) : CFormatCaller(Opt)
          {(CFormatFunc)&CRusFormatCaller::format_for_adv_number_adverb, "НАР_НАР_ЧИСЛ", FROM_LEFT}},
         {rule_for_approx_prep_noun,
          {(CFormatFunc)&CRusFormatCaller::format_for_approx_noun_prep, "АППРОКС_ПГ", FROM_LEFT}},
+        {rule_for_approx_numeral,
+         {(CFormatFunc)&CRusFormatCaller::format_for_approx_numeral, "ПРИБЛ_ЧИСЛ", FROM_LEFT}},
         {rule_for_partic_clause, {(CFormatFunc)&CRusFormatCaller::format_for_partic_clause, "ПРИЧ_СУЩ", FROM_RIGHT}},
         {rule_for_whose_clause, {(CFormatFunc)&CRusFormatCaller::format_for_whose_clause, "ПРИДАТ_ОПР", FROM_RIGHT}},
         {rule_for_adj_in_commas_preposition,
@@ -153,6 +155,7 @@ void CRusFormatCaller::AddAllRules()
     m_vectorRulesNumbers.push_back(rule_for_number_noun);   // "совершила более 40 тяжких преступлений"
     m_vectorRulesNumbers.push_back(rule_for_number_adverb); /**/
     m_vectorRulesNumbers.push_back(rule_for_number_noun);
+    m_vectorRulesNumbers.push_back(rule_for_approx_numeral); // "около ста человек", before the prepositional groups
     m_vectorRulesNumbers.push_back(rule_for_rank_surname);
     m_vectorRulesNumbers.push_back(rule_for_gen_chains);
     m_vectorRulesNumbers.push_back(rule_for_from_compar);
@@ -225,6 +228,7 @@ void CRusFormatCaller::AddRulesBeforeSimClauses()
     m_vectorRulesNumbers.push_back(rule_for_number_noun);   // "совершила более 40 тяжких преступлений"
     m_vectorRulesNumbers.push_back(rule_for_number_adverb); /**/
     m_vectorRulesNumbers.push_back(rule_for_number_noun);
+    m_vectorRulesNumbers.push_back(rule_for_approx_numeral); // "около ста человек", before the prepositional groups
     m_vectorRulesNumbers.push_back(rule_for_rank_surname);
     m_vectorRulesNumbers.push_back(rule_for_gen_chains);
     m_vectorRulesNumbers.push_back(rule_for_from_compar);

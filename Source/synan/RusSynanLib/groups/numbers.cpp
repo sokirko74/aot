@@ -1018,3 +1018,43 @@ bool CRusFormatCaller::gleiche_noun_numeral_for_approx(int i_noun, int i_number)
 
     return false;
 }
+
+// "около ста человек пришли", "около 60 сегодня занято", "имела свыше 300 пользователей": a preposition of an
+// approximate quantity (около, свыше) with a numeral (group) in the genitive is a numeral group in the nominative
+// or the accusative, not a prepositional group (nsubj or obj in SynTagRus); the preposition depends on the numeral
+bool CRusFormatCaller::format_for_approx_numeral(CGroup& G)
+{
+    int i_prep = G.m_iFirstWord;
+    if (get_maximal_group_no(i_prep) != -1)
+        return false;
+    if (!sent[i_prep].HasPOS(PREP) || (sent[i_prep].get_lemma() != "ОКОЛО" && sent[i_prep].get_lemma() != "СВЫШЕ"))
+        return false;
+    int i_num = i_prep + 1;
+    if (i_num >= sent.size())
+        return false;
+    const CGroup& H = get_maximal_group(i_num);
+    if (H.m_iFirstWord != i_num)
+        return false;
+    int i_main = get_main_word(i_num);
+    if (get_maximal_group_no(i_num) == -1)
+    {
+        if (!is_numeral(sent[i_num]))
+            return false;
+    }
+    else if (H.m_GroupType != NUMERAL_NOUN && H.m_GroupType != NUMERALS && H.m_GroupType != C_NUMERALS)
+        return false;
+    // the numeral is in the genitive ("около ста", "около 60")
+    if (!is_numeral(sent[i_num]) || !sent[i_num].has_grammem(rGenitiv))
+        return false;
+
+    G.m_iLastWord = H.m_iLastWord;
+    G.m_GroupType = APPROX_NUMERAL;
+    G.m_MainGroup = H;
+    uint64_t grammems = sent[i_main].GetGrammems() & ~rAllCases;
+    if ((grammems & rAllNumbers) == 0)
+        grammems |= _QM(rPlural);
+    G.SetGrammems(grammems | _QM(rNominativ) | _QM(rAccusativ));
+    G.m_Cause = "approximate quantity";
+    create_syn_rel(G, i_main, i_prep, APPROX_NUMERAL);
+    return true;
+}

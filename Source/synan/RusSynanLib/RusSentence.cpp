@@ -407,7 +407,7 @@ void ChangeSubjAndItsGroupGrammemsInClause(CClause& C, SVI pSynVar)
         new_subj_grammems |= rAllNumbers;
     int GT = GrpWithSubj ? GrpWithSubj->m_GroupType : -1;
     bool numeral = (GT == NUMERAL_NOUN || GT == NOUN_NUMERAL || GT == NUMERAL_ADVERB || GT == NUMERALS ||
-                    GT == NOUN_NUMERAL_APPROX);
+                    GT == NOUN_NUMERAL_APPROX || GT == APPROX_NUMERAL);
     if (numeral)
         isubj_gram |=
             _QM(rSingular) | _QM(rNeutrum); //группа, вводимая количественным наречием: В углу стояло 5 стульев

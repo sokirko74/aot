@@ -59,6 +59,7 @@ public:
     bool format_for_num_complex(CGroup& G);
     bool format_for_noun_num(CGroup& G);
     bool format_for_approx_noun_prep(CGroup& G);
+    bool format_for_approx_numeral(CGroup& G);
     bool is_small_number_group(size_t WordNo);
 
     bool format_for_number_adverb(CGroup& G);

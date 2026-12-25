@@ -530,8 +530,8 @@
                     "index": 0,
                     "morph": "Г дст,нп,нс,3л,нст,мн,",
                     "interps": [
-                        " +  ROSS: работать 1",
-                        " -  ROSS: работать 2",
+                        " -  ROSS: работать 1",
+                        " +  ROSS: работать 2",
                         " -  ROSS: работать 3"
                     ]
                 },
@@ -540,12 +540,13 @@
                         {
                             "word": "15",
                             "lemma": "15",
-                            "inner_morph": "ЧИСЛ рд,"
+                            "inner_morph": "ЧИСЛ им,"
                         }
                     ],
                     "index": 1,
-                    "morph": "ЧИСЛ рд,",
-                    "interps": []
+                    "morph": "ЧИСЛ им,",
+                    "interps": [],
+                    "node_str": "15 (ОКОЛО)"
                 },
                 {
                     "words": [
@@ -556,11 +557,10 @@
                         }
                     ],
                     "index": 2,
-                    "morph": "С но,жр,рд,мн,",
+                    "morph": "С но,ср,жр,им,мн,",
                     "interps": [
                         " +  RML_THES_OMNI: @ModelId3 1"
-                    ],
-                    "preposition": "около"
+                    ]
                 },
                 {
                     "words": [
@@ -595,14 +595,14 @@
                 {
                     "name": "QUANTIT",
                     "source": "ФИРМ",
-                    "target": "15",
+                    "target": "15 (ОКОЛО)",
                     "syntax_rel": "ЧИСЛ_СУЩ"
                 },
                 {
-                    "name": "ACT",
+                    "name": "AGENT",
                     "source": "РАБОТАЮТ",
                     "target": "ФИРМ",
-                    "syntax_rel": "X!"
+                    "syntax_rel": "подл"
                 },
                 {
                     "name": "CONTEN",
@@ -9273,27 +9273,27 @@
                         {
                             "word": "120",
                             "lemma": "120",
-                            "inner_morph": "ЧИСЛ рд,"
+                            "inner_morph": "ЧИСЛ им,"
                         }
                     ],
                     "index": 2,
-                    "morph": "ЧИСЛ аббр,0,рд,",
-                    "interps": []
+                    "morph": "ЧИСЛ аббр,0,им,",
+                    "interps": [],
+                    "node_str": "120 (ОКОЛО)"
                 },
                 {
                     "words": [
                         {
                             "word": "СМ",
                             "lemma": "САНТИМЕТР",
-                            "inner_morph": "С аббр,0,но,мр,рд,ед,мн,"
+                            "inner_morph": "С аббр,0,но,мр,им,ед,мн,"
                         }
                     ],
                     "index": 3,
-                    "morph": "С аббр,0,но,мр,рд,ед,мн,",
+                    "morph": "С аббр,0,но,мр,им,ед,мн,",
                     "interps": [
                         " +  RML_THES_OMNI: @ModelId3 1"
-                    ],
-                    "preposition": "около"
+                    ]
                 }
             ],
             "relations": [
@@ -9304,16 +9304,16 @@
                     "syntax_rel": "к_доп"
                 },
                 {
-                    "name": "QUANTIT",
-                    "source": "СМ",
-                    "target": "120",
-                    "syntax_rel": "ЧИСЛ_СУЩ"
+                    "name": "VALUE",
+                    "source": "ВЫСОТА",
+                    "target": "СМ",
+                    "syntax_rel": "прим_опр"
                 },
                 {
-                    "name": "ACT",
-                    "source": "ПОТОЛКА",
-                    "target": "СМ",
-                    "syntax_rel": "X!"
+                    "name": "QUANTIT",
+                    "source": "СМ",
+                    "target": "120 (ОКОЛО)",
+                    "syntax_rel": "ЧИСЛ_СУЩ"
                 }
             ],
             "aux_relations": []
@@ -9329,13 +9329,13 @@
                         {
                             "word": "60",
                             "lemma": "60",
-                            "inner_morph": "ЧИСЛ рд,"
+                            "inner_morph": "ЧИСЛ им,"
                         }
                     ],
                     "index": 0,
-                    "morph": "ЧИСЛ рд,",
+                    "morph": "ЧИСЛ ср,им,ед,мн,",
                     "interps": [],
-                    "preposition": "Около"
+                    "node_str": "60 (ОКОЛО)"
                 },
                 {
                     "words": [
@@ -9360,9 +9360,10 @@
                         }
                     ],
                     "index": 2,
-                    "morph": "КР_ПРИЧАСТИЕ стр,пе,св,но,прш,нст,ср,ед,",
+                    "morph": "КР_ПРИЧАСТИЕ стр,пе,св,но,од,прш,нст,ср,ед,",
                     "interps": [
-                        " +  ROSS: занятый 1"
+                        " -  ROSS: занятый 1",
+                        " +  ROSS: занятый 2"
                     ]
                 },
                 {
@@ -9389,16 +9390,165 @@
                     "syntax_rel": "X!"
                 },
                 {
-                    "name": "PROPERT",
-                    "source": "РАЗРАБОТКЕ",
-                    "target": "ЗАНЯТО",
-                    "syntax_rel": "X!"
+                    "name": "SUB",
+                    "source": "ЗАНЯТО",
+                    "target": "60 (ОКОЛО)",
+                    "syntax_rel": "подл"
                 },
                 {
-                    "name": "ACT",
+                    "name": "SPHERE",
                     "source": "ЗАНЯТО",
-                    "target": "60",
-                    "syntax_rel": "X!"
+                    "target": "РАЗРАБОТКЕ",
+                    "syntax_rel": "к_доп"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Пришло около ста человек.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ПРИШЛО",
+                            "lemma": "ПРИЙТИ",
+                            "inner_morph": "Г дст,нп,св,прш,ср,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "Г дст,нп,св,прш,ср,ед,",
+                    "interps": [
+                        " +  ROSS: приходить 1",
+                        " -  ROSS: приходить 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "100",
+                            "lemma": "",
+                            "inner_morph": "ЧИСЛ рд,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "ЧИСЛ од,ср,мр,им,ед,мн,",
+                    "interps": [],
+                    "node_str": "100 (ОКОЛО)"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЧЕЛОВЕК",
+                            "lemma": "ЧЕЛОВЕК",
+                            "inner_morph": "С од,мр,рд,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С од,ср,мр,им,ед,мн,",
+                    "interps": [
+                        " +  ROSS: человек 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ПРИШЛО",
+                    "target": "ЧЕЛОВЕК",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "QUANTIT",
+                    "source": "ЧЕЛОВЕК",
+                    "target": "100 (ОКОЛО)",
+                    "syntax_rel": "ЧИСЛ_СУЩ"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Arminco имела около 300 пользователей.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ARMINCO",
+                            "lemma": "ARMINCO",
+                            "inner_morph": "С но,зв,пр,тв,вн,дт,рд,им,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,ср,жр,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ИМЕЛА",
+                            "lemma": "ИМЕТЬ",
+                            "inner_morph": "Г дст,пе,нс,прш,жр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,нс,прш,жр,ед,",
+                    "interps": [
+                        " +  ROSS: иметь 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "300",
+                            "lemma": "300",
+                            "inner_morph": "ЧИСЛ вн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "ЧИСЛ вн,",
+                    "interps": [],
+                    "node_str": "300 (ОКОЛО)"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПОЛЬЗОВАТЕЛЕЙ",
+                            "lemma": "ПОЛЬЗОВАТЕЛЬ",
+                            "inner_morph": "С од,мр,рд,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С од,мр,вн,мн,",
+                    "interps": [
+                        " +  ROSS: пользователь 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "F-ACT",
+                    "source": "ИМЕЛА",
+                    "target": "ARMINCO",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "S-ACT",
+                    "source": "ИМЕЛА",
+                    "target": "ПОЛЬЗОВАТЕЛЕЙ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "QUANTIT",
+                    "source": "ПОЛЬЗОВАТЕЛЕЙ",
+                    "target": "300 (ОКОЛО)",
+                    "syntax_rel": "ЧИСЛ_СУЩ"
                 }
             ],
             "aux_relations": []

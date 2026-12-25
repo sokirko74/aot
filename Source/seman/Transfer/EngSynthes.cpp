@@ -245,6 +245,11 @@ bool CEngSynthes::try_numeral_node(int node_no)
 
     if ((W.m_Poses != 1 << eNUMERAL) && (W.m_Poses != 1 << eORDNUM))
         return false;
+    // "около ста человек": "about one hundred people"
+    if (Node(node_no).HasRelOperator("ОКОЛО"))
+        Res(node_no).m_WordForms.push_back("about");
+    else if (Node(node_no).HasRelOperator("СВЫШЕ"))
+        Res(node_no).m_WordForms.push_back("over");
     Res(node_no).m_WordForms.push_back(spellout_number(W.GetWord(), W.HasPOS(eNUMERAL)));
 
     /*

@@ -35,6 +35,7 @@ enum ESynRules
     rule_for_noun_adjuncts,
     rule_adv_number_adverb,
     rule_for_approx_prep_noun,
+    rule_for_approx_numeral,
     rule_for_partic_clause,
     rule_for_adj_in_commas_preposition,
     rule_for_plural_noun_adj,

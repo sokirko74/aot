@@ -192,6 +192,10 @@ void add_rel_operators(CEngSemNode& Node)
                 Node.m_Words[WordNo].AddPrefix("vice-");
             else if (Node.m_RelOperators[i] == "ЭКС-")
                 Node.m_Words[WordNo].AddPrefix("ex-");
+            else if (Node.m_RelOperators[i] == "ОКОЛО")
+                Node.m_Words[WordNo].AddPrefix("about ");
+            else if (Node.m_RelOperators[i] == "СВЫШЕ")
+                Node.m_Words[WordNo].AddPrefix("over ");
             else if (Node.m_RelOperators[i] == "ПОЛУ")
             {
                 if (Node.GetPos() == eADJ)

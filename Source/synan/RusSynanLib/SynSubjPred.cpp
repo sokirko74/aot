@@ -303,8 +303,10 @@ bool CRusSentence::can_be_subject(const CMorphVariant& synVariant, int SubjWordN
                     // "несколько человек"
                     || (GroupType == NUMERAL_NOUN)
                     // "два человека"
-                    || (GroupType == NOUN_NUMERAL_APPROX))
+                    || (GroupType == NOUN_NUMERAL_APPROX)
                     // "человека два"
+                    || (GroupType == APPROX_NUMERAL))
+                    // "около ста человек"
                     return true;
             }
             else
@@ -339,6 +341,7 @@ bool CRusSentence::GleicheSubjPredForNumeralAndSimilar(const CMorphVariant& synV
     switch (group.m_GroupType)
     {
     case NOUN_NUMERAL_APPROX:
+    case APPROX_NUMERAL:
     case NUMERAL_NOUN:
     case NUMERAL_ADVERB:
 
@@ -532,7 +535,7 @@ bool CRusSentence::check_adj_subj_coordination(const CMorphVariant& synVariant, 
         {
             int GroupType = synVariant.m_vectorGroups.GetGroups()[gr_num].m_GroupType;
             if (GroupType == SIMILAR_NOUN_GROUPS || GroupType == NUMERAL_ADVERB || GroupType == NOUN_ADJ ||
-                GroupType == NUMERAL_NOUN)
+                GroupType == NUMERAL_NOUN || GroupType == APPROX_NUMERAL)
                 if (PredHom.m_iGrammems & _QM(rPlural))
                 {
                     SubjWordNo = main_word;
@@ -541,7 +544,8 @@ bool CRusSentence::check_adj_subj_coordination(const CMorphVariant& synVariant, 
                 }
             // a numeral group with a short form of the neuter singular, as with a verb ("несколько мальчиков пришло"):
             // "поднято тринадцать тел"
-            if (GroupType == NUMERAL_NOUN || GroupType == NUMERAL_ADVERB || GroupType == NOUN_NUMERAL_APPROX)
+            if (GroupType == NUMERAL_NOUN || GroupType == NUMERAL_ADVERB || GroupType == NOUN_NUMERAL_APPROX ||
+                GroupType == APPROX_NUMERAL)
                 if (PredHom.HasGrammem(rNeutrum) && PredHom.HasGrammem(rSingular) &&
                     (synVariant.m_vectorGroups.GetGroups()[gr_num].GetGrammems() & _QM(rNominativ)))
                 {

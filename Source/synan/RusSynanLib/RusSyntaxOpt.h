@@ -91,6 +91,7 @@ typedef enum
     FOREIGN_TERM,
     FROM_COMPAR,
     DIR_OBJ_REV,
-    INSTR_OBJ
+    INSTR_OBJ,
+    APPROX_NUMERAL
 
 } rGroupTypeEnum;

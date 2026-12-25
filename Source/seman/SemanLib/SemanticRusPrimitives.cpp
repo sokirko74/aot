@@ -127,7 +127,9 @@ bool CRusSemStructure::CanBePrefixRelationOperator(long NodeNo) const
 {
     return m_Nodes[NodeNo].IsPrimitive() &&
            ((m_Nodes[NodeNo].m_Words[0].m_Lemma == "НЕ") || (m_Nodes[NodeNo].m_Words[0].m_Lemma == "ТОЛЬКО") ||
-            (m_Nodes[NodeNo].m_Words[0].m_Lemma == "ДАЖЕ") || (m_Nodes[NodeNo].m_Words[0].m_Lemma == "НИ"));
+            (m_Nodes[NodeNo].m_Words[0].m_Lemma == "ДАЖЕ") || (m_Nodes[NodeNo].m_Words[0].m_Lemma == "НИ") ||
+            // the preposition of an approximate quantity ("около ста человек", synan ПРИБЛ_ЧИСЛ)
+            (m_Nodes[NodeNo].HasPOS(PREP) && HasSynRelation(NodeNo, "ПРИБЛ_ЧИСЛ")));
 }
 
 bool CRusSemStructure::CanBePostfixRelationOperator(long NodeNo) const
