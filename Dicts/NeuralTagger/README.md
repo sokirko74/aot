@@ -13,9 +13,12 @@ labels 96.42% / 93.86%); at the threshold 0.95 17.4% of the ambiguous words unre
 0.85%). SynTagRus dev of seman F1 0.879 (v6 0.879). The agreement (nkrya2005 README, 2026-12-24/25): уж, ли, даже, же
 ЧАСТ only; как, просто, да, только, чего, то, равно, давай, там, это, когда, его/их by the conventions of aot in both
 corpora; the frequent words of SynTagRus without a reading. Won against v6: "Его отца" ПРИЛ_СУЩ, "печь хлеб, который
-посеял", "Давай работать" ДАВАЙ ЧАСТ; lost (corpora100): "Ощущение, что за нами следят" (ЧТО МС), "лица, не
+посеял", "Давай работать" ДАВАЙ ЧАСТ; lost (corpora100): "лица, не
 заинтересованные" (an adjective), "обязательно для руководителя" (Н), "то у этого начальства" (ТОТ МС-П).
 (v6: int8 96.42% / 93.93% on the old labels; v5 96.13% / 93.43%; v4 96.10% / 93.37%.)
+
+ЧТО is not touched by the model (HomonymFixList.txt: KEEP for all its homonyms, MAPostNeural.cpp), seman chooses
+between СОЮЗ and МС ("Ощущение, что за нами следят", "он знал, что будет скучать по ней": that).
 
 MAPost does not let the model choose the gender of КОТОРЫЙ (the syntax checks the agreement with the antecedent).
 The model disambiguates the words of the oborots too; if it is not sure (< 0.95), it still deletes a homonym 1000 times

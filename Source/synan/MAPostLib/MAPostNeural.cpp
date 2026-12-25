@@ -252,6 +252,12 @@ void CMAPost::SetNeuralHomonymWeights(CLemWord& w, const std::vector<std::vector
     for (size_t h = 0; h < w.GetHomonymsCount(); h++)
         if (w.GetHomonym(h)->m_lFreqHom > MaxNeuralHomonymWeight)
             return;
+    // all the homonyms have KEEP of HomonymFixList.txt: the model does not touch the word (no weights either)
+    bool all_keep = true;
+    for (size_t h = 0; h < w.GetHomonymsCount(); h++)
+        all_keep = all_keep && w.GetHomonym(h)->m_bNeuralKeep;
+    if (all_keep)
+        return;
     std::vector<double> p(w.GetHomonymsCount(), 0);
     double best = 0;
     for (size_t h = 0; h < w.GetHomonymsCount(); h++)

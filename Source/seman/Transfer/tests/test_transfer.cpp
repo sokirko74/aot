@@ -93,6 +93,15 @@ TEST_CASE("test_invitatory")
     CHECK(s == "Come on, arrive at me.");
 }
 
+TEST_CASE("test_chto_conjunction")
+{
+    // ЧТО is not disambiguated by the neural tagger (HomonymFixList.txt: KEEP for all its homonyms), seman chooses;
+    // the subject restored from the main clause compensates the obligatory valency counted twice
+    CHECK(translate("Он сказал, что придет.") == "He said that he would arrive.");
+    CHECK(translate("Он знал, что будет скучать по ней.") == "He knew that he would miss it.");
+    CHECK(translate("Я знаю, что ты придешь.") == "I know that you will arrive.");
+}
+
 TEST_CASE("test_productive_prefix")
 {
     auto s = translate("авиакатастрофа");

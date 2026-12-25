@@ -443,8 +443,101 @@
                                     },
                                     {
                                         "lemma": "ЧТО",
+                                        "morph_info": "СОЮЗ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ТЫ",
+                                        "morph_info": "МС 2л,им,ед,; ",
+                                        "modified_grammems": "2л,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "СКАЗАТЬ",
+                                        "morph_info": "Г дст,прш,мр,ед,; ",
+                                        "modified_grammems": "дст,прш,мр,ед,"
+                                    },
+                                    {
+                                        "lemma": "?",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "ТАК",
+                                        "morph_info": "Н указат,; ",
+                                        "modified_grammems": "указат,"
+                                    },
+                                    {
+                                        "lemma": "ЧТО",
                                         "morph_info": "МС ср,им,ед,; ср,вн,ед,; ",
                                         "modified_grammems": "ср,вн,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "ТЫ",
+                                        "morph_info": "МС 2л,им,ед,; ",
+                                        "modified_grammems": "2л,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "СКАЗАТЬ",
+                                        "morph_info": "Г дст,прш,мр,ед,; ",
+                                        "modified_grammems": "дст,прш,мр,ед,"
+                                    },
+                                    {
+                                        "lemma": "?",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "ТАК",
+                                        "morph_info": "Н указат,; ",
+                                        "modified_grammems": "указат,"
+                                    },
+                                    {
+                                        "lemma": "ЧТО",
+                                        "morph_info": "Н вопр,; ",
+                                        "modified_grammems": "вопр,"
+                                    },
+                                    {
+                                        "lemma": "ТЫ",
+                                        "morph_info": "МС 2л,им,ед,; ",
+                                        "modified_grammems": "2л,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "СКАЗАТЬ",
+                                        "morph_info": "Г дст,прш,мр,ед,; ",
+                                        "modified_grammems": "дст,прш,мр,ед,"
+                                    },
+                                    {
+                                        "lemma": "?",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "ТАК",
+                                        "morph_info": "Н указат,; ",
+                                        "modified_grammems": "указат,"
+                                    },
+                                    {
+                                        "lemma": "ЧТО",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
                                     },
                                     {
                                         "lemma": "ТЫ",
@@ -5653,6 +5746,79 @@
                                         "lemma": "ЧТО",
                                         "morph_info": "СОЮЗ ; ",
                                         "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "КРУПНЫЙ",
+                                        "morph_info": "П но,од,им,мн,; ",
+                                        "modified_grammems": "но,од,им,мн,"
+                                    },
+                                    {
+                                        "lemma": "ПЕРЛ",
+                                        "morph_info": "С мр,им,мн,; ",
+                                        "modified_grammems": "мр,им,мн,"
+                                    },
+                                    {
+                                        "lemma": "У",
+                                        "morph_info": "ПРЕДЛ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ОНА",
+                                        "morph_info": "МС 3л,жр,рд,ед,; ",
+                                        "modified_grammems": "3л,жр,рд,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ОДНОР_ПРИЛ",
+                                        "words": "Красивые , ровные"
+                                    },
+                                    {
+                                        "type": "ПРИЛ_СУЩ",
+                                        "words": "Красивые , ровные зубы"
+                                    },
+                                    {
+                                        "type": "ПРИЛ_СУЩ",
+                                        "words": "крупные перлы"
+                                    },
+                                    {
+                                        "type": "ПГ",
+                                        "words": "у ней"
+                                    }
+                                ],
+                                "clause_type": "КОПУЛ"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": "КРАСИВЫЙ",
+                                        "morph_info": "П но,од,им,мн,; ",
+                                        "modified_grammems": "но,од,им,мн,"
+                                    },
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "РОВНЫЙ",
+                                        "morph_info": "П но,од,им,мн,; ",
+                                        "modified_grammems": "но,од,им,мн,"
+                                    },
+                                    {
+                                        "lemma": "ЗУБ",
+                                        "morph_info": "С мр,им,мн,; ",
+                                        "modified_grammems": "мр,им,мн,"
+                                    },
+                                    {
+                                        "lemma": "ЧТО",
+                                        "morph_info": "МС ср,им,ед,; ср,вн,ед,; ",
+                                        "modified_grammems": "ср,вн,им,ед,"
                                     },
                                     {
                                         "lemma": "КРУПНЫЙ",
@@ -11720,8 +11886,101 @@
                                     },
                                     {
                                         "lemma": "ЧТО",
+                                        "morph_info": "СОЮЗ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ДО",
+                                        "morph_info": "ПРЕДЛ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "МАНЕРА",
+                                        "morph_info": "С жр,рд,мн,; ",
+                                        "modified_grammems": "жр,рд,мн,"
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПГ",
+                                        "words": "до манер"
+                                    }
+                                ],
+                                "clause_type": "EMPTY"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЧТО",
                                         "morph_info": "МС ср,им,ед,; ср,вн,ед,; ",
                                         "modified_grammems": "ср,вн,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "ДО",
+                                        "morph_info": "ПРЕДЛ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "МАНЕРА",
+                                        "morph_info": "С жр,рд,мн,; ",
+                                        "modified_grammems": "жр,рд,мн,"
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПГ",
+                                        "words": "до манер"
+                                    }
+                                ],
+                                "clause_type": "EMPTY"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЧТО",
+                                        "morph_info": "Н вопр,; ",
+                                        "modified_grammems": "вопр,"
+                                    },
+                                    {
+                                        "lemma": "ДО",
+                                        "morph_info": "ПРЕДЛ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "МАНЕРА",
+                                        "morph_info": "С жр,рд,мн,; ",
+                                        "modified_grammems": "жр,рд,мн,"
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПГ",
+                                        "words": "до манер"
+                                    }
+                                ],
+                                "clause_type": "EMPTY"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЧТО",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
                                     },
                                     {
                                         "lemma": "ДО",
@@ -12122,6 +12381,42 @@
                                         "lemma": "ЧТО",
                                         "morph_info": "СОЮЗ ; ",
                                         "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "УМЕРЕТЬ",
+                                        "morph_info": "Г дст,2л,буд,ед,; ",
+                                        "modified_grammems": "дст,2л,буд,ед,"
+                                    },
+                                    {
+                                        "lemma": "ВЕСЬ",
+                                        "morph_info": "МС-П но,од,ср,им,ед,; но,од,ср,вн,ед,; но,од,им,мн,; но,вн,мн,; ",
+                                        "modified_grammems": "но,од,вн,им,мн,"
+                                    },
+                                    {
+                                        "lemma": "ТВОЙ",
+                                        "morph_info": "МС-П но,од,им,мн,; но,вн,мн,; ",
+                                        "modified_grammems": "но,од,вн,им,мн,"
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРИЛ_СУЩ",
+                                        "words": "все твои"
+                                    }
+                                ],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЧТО",
+                                        "morph_info": "МС ср,им,ед,; ср,вн,ед,; ",
+                                        "modified_grammems": "ср,вн,им,ед,"
                                     },
                                     {
                                         "lemma": "УМЕРЕТЬ",
@@ -14249,8 +14544,116 @@
                                     },
                                     {
                                         "lemma": "ЧТО",
+                                        "morph_info": "СОЮЗ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "БЫТЬ",
+                                        "morph_info": "Г дст,прш,жр,ед,; ",
+                                        "modified_grammems": "дст,прш,жр,ед,"
+                                    },
+                                    {
+                                        "lemma": "ТОГДА",
+                                        "morph_info": "Н указат,; ",
+                                        "modified_grammems": "указат,"
+                                    },
+                                    {
+                                        "lemma": "РАССКАЗАТЬ",
+                                        "morph_info": "КР_ПРИЧАСТИЕ стр,но,од,прш,жр,ед,; ",
+                                        "modified_grammems": "стр,но,од,прш,жр,ед,"
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "НАРЕЧ_ГЛАГОЛ",
+                                        "words": "тогда рассказана"
+                                    }
+                                ],
+                                "clause_type": "КР_ПРЧ"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЧТО",
                                         "morph_info": "МС ср,им,ед,; ср,вн,ед,; ",
                                         "modified_grammems": "ср,вн,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "БЫТЬ",
+                                        "morph_info": "Г дст,прш,жр,ед,; ",
+                                        "modified_grammems": "дст,прш,жр,ед,"
+                                    },
+                                    {
+                                        "lemma": "ТОГДА",
+                                        "morph_info": "Н указат,; ",
+                                        "modified_grammems": "указат,"
+                                    },
+                                    {
+                                        "lemma": "РАССКАЗАТЬ",
+                                        "morph_info": "КР_ПРИЧАСТИЕ стр,но,од,прш,жр,ед,; ",
+                                        "modified_grammems": "стр,но,од,прш,жр,ед,"
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "НАРЕЧ_ГЛАГОЛ",
+                                        "words": "тогда рассказана"
+                                    }
+                                ],
+                                "clause_type": "КР_ПРЧ"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЧТО",
+                                        "morph_info": "Н вопр,; ",
+                                        "modified_grammems": "вопр,"
+                                    },
+                                    {
+                                        "lemma": "БЫТЬ",
+                                        "morph_info": "Г дст,прш,жр,ед,; ",
+                                        "modified_grammems": "дст,прш,жр,ед,"
+                                    },
+                                    {
+                                        "lemma": "ТОГДА",
+                                        "morph_info": "Н указат,; ",
+                                        "modified_grammems": "указат,"
+                                    },
+                                    {
+                                        "lemma": "РАССКАЗАТЬ",
+                                        "morph_info": "КР_ПРИЧАСТИЕ стр,но,од,прш,жр,ед,; ",
+                                        "modified_grammems": "стр,но,од,прш,жр,ед,"
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "НАРЕЧ_ГЛАГОЛ",
+                                        "words": "тогда рассказана"
+                                    }
+                                ],
+                                "clause_type": "КР_ПРЧ"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЧТО",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
                                     },
                                     {
                                         "lemma": "БЫТЬ",
@@ -22340,6 +22743,71 @@
                                     }
                                 ],
                                 "clause_type": "КР_ПРЧ"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЧТО",
+                                        "morph_info": "МС ср,им,ед,; ср,вн,ед,; ",
+                                        "modified_grammems": "ср,вн,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "НА",
+                                        "morph_info": "ПРЕДЛ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "СТОЛ",
+                                        "morph_info": "С мр,пр,ед,; ",
+                                        "modified_grammems": "мр,пр,ед,"
+                                    },
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "БЫТЬ",
+                                        "morph_info": "Г дст,прш,мн,; ",
+                                        "modified_grammems": "дст,прш,мн,"
+                                    },
+                                    {
+                                        "lemma": "ГОРА",
+                                        "morph_info": "С жр,тв,ед,; ",
+                                        "modified_grammems": "жр,тв,ед,"
+                                    },
+                                    {
+                                        "lemma": "НАВАЛИТЬ",
+                                        "morph_info": "КР_ПРИЧАСТИЕ стр,но,од,прш,мн,; ",
+                                        "modified_grammems": "стр,но,од,прш,мн,"
+                                    },
+                                    {
+                                        "lemma": "УЧЕБНИК",
+                                        "morph_info": "С мр,им,мн,; ",
+                                        "modified_grammems": "мр,им,мн,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРИДАТ_ОПР",
+                                        "words": "столе , над которым висела лампа"
+                                    },
+                                    {
+                                        "type": "ПГ",
+                                        "words": "на столе , над которым висела лампа"
+                                    }
+                                ],
+                                "clause_type": "КР_ПРЧ"
                             }
                         ]
                     }
@@ -22503,6 +22971,71 @@
                                         "lemma": "ЧТО",
                                         "morph_info": "СОЮЗ ; ",
                                         "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "НА",
+                                        "morph_info": "ПРЕДЛ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "СТОЛ",
+                                        "morph_info": "С мр,пр,ед,; ",
+                                        "modified_grammems": "мр,пр,ед,"
+                                    },
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "БЫТЬ",
+                                        "morph_info": "Г дст,прш,мн,; ",
+                                        "modified_grammems": "дст,прш,мн,"
+                                    },
+                                    {
+                                        "lemma": "ГОРА",
+                                        "morph_info": "С жр,тв,ед,; ",
+                                        "modified_grammems": "жр,тв,ед,"
+                                    },
+                                    {
+                                        "lemma": "НАВАЛИТЬ",
+                                        "morph_info": "КР_ПРИЧАСТИЕ стр,но,од,прш,мн,; ",
+                                        "modified_grammems": "стр,но,од,прш,мн,"
+                                    },
+                                    {
+                                        "lemma": "УЧЕБНИК",
+                                        "morph_info": "С мр,им,мн,; ",
+                                        "modified_grammems": "мр,им,мн,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [
+                                    {
+                                        "type": "ПРИДАТ_ОПР",
+                                        "words": "столе , над которым висела лампа"
+                                    },
+                                    {
+                                        "type": "ПГ",
+                                        "words": "на столе , над которым висела лампа"
+                                    }
+                                ],
+                                "clause_type": "КР_ПРЧ"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЧТО",
+                                        "morph_info": "МС ср,им,ед,; ср,вн,ед,; ",
+                                        "modified_grammems": "ср,вн,им,ед,"
                                     },
                                     {
                                         "lemma": "НА",
@@ -23307,8 +23840,101 @@
                                     },
                                     {
                                         "lemma": "ЧТО",
+                                        "morph_info": "СОЮЗ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ИЗ",
+                                        "morph_info": "ПРЕДЛ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЗАИНТЕРЕСОВАТЬ",
+                                        "morph_info": "Г дст,прш,ср,ед,; ",
+                                        "modified_grammems": "дст,прш,ср,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЧТО",
                                         "morph_info": "МС ср,им,ед,; ср,вн,ед,; ",
                                         "modified_grammems": "ср,вн,им,ед,"
+                                    },
+                                    {
+                                        "lemma": "ИЗ",
+                                        "morph_info": "ПРЕДЛ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЗАИНТЕРЕСОВАТЬ",
+                                        "morph_info": "Г дст,прш,ср,ед,; ",
+                                        "modified_grammems": "дст,прш,ср,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЧТО",
+                                        "morph_info": "Н вопр,; ",
+                                        "modified_grammems": "вопр,"
+                                    },
+                                    {
+                                        "lemma": "ИЗ",
+                                        "morph_info": "ПРЕДЛ ; ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЗАИНТЕРЕСОВАТЬ",
+                                        "morph_info": "Г дст,прш,ср,ед,; ",
+                                        "modified_grammems": "дст,прш,ср,ед,"
+                                    },
+                                    {
+                                        "lemma": ".",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    }
+                                ],
+                                "groups": [],
+                                "clause_type": "ГЛ_ЛИЧН"
+                            },
+                            {
+                                "syn_units": [
+                                    {
+                                        "lemma": ",",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
+                                        "lemma": "ЧТО",
+                                        "morph_info": "ЧАСТ ; ",
+                                        "modified_grammems": ""
                                     },
                                     {
                                         "lemma": "ИЗ",

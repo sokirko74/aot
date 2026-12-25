@@ -2404,9 +2404,11 @@ long CRusSemStructure::CreateDefaultSubjectFromPreviousClause()
         {
             InsertNodeAsSubject(Roots[0], CreateAnaphoricPronoun(PrevSubjNodeNo));
 
-            // уменьшаем вес этого варианта предложения, поскольку мы нанли подлежащее
+            // уменьшаем вес этого варианта предложения, поскольку мы нанли подлежащее; the missing subject was counted
+            // twice: in the weight of the clause and by GetStructureWeight for the whole sentence ("он знал, что будет
+            // скучать по ней": ЧТО СОЮЗ with the restored subject must beat ЧТО МС as the subject of СКУЧАТЬ)
             if (!m_AlreadyBuiltClauseVariants.empty() && !m_AlreadyBuiltClauseVariants[0].m_BestLexVariants.empty())
-                Bonus -= m_AlreadyBuiltClauseVariants[0].m_BestLexVariants[0].m_BestValue.GetWeightCoef(
+                Bonus -= 2 * m_AlreadyBuiltClauseVariants[0].m_BestLexVariants[0].m_BestValue.GetWeightCoef(
                     ObligatoryValencyViolation);
         };
         PrevSubjNodeNo = SubjNodeNo;
