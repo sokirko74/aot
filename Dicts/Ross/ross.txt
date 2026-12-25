@@ -29935,8 +29935,8 @@ EXM     =  он много раз возвращался в горы
 CAT     = 1  OPER
 GF      = 1  ЧИСЛ:нар
 VAL     =  QUANTIT , C , A1
-GF1     = 1  X! : Р_ед
-          2  X! : Р_мн
+GF1     = 1  > X! : Р_ед
+          2  > X! : Р_мн
 EGF1(1) = 1  X! : Р_ед
 EGF1(2) = 1  X! : Р_мн
 ENG     =  much 2
@@ -29955,6 +29955,24 @@ SF      = 1  Magn
 VAL     =  PROPERT , C , A1
 GF1     = 1  X! : ГГ
 ENG     =  much 1
+============
+TITLE        = много
+SENSE       = 3
+EXM     =  людей было много
+           у нас много работы
+           мне много не надо
+CAT     = 1  LABL.SIT
+GF      = 1  ПРЕДК:ГГ
+SF      = 1  Magn
+VAL     =  SUB , A1 , C
+           CONTEN , A2 , C
+GF1     = 1  к_доп : Д
+          2  к_доп : у+Р
+SF1     = 1  ANIM
+          2  ORG
+GF2     = 1  к_доп : Р
+ENG     =  many 1
+           much 1
 ============
 TITLE        = многовато
 SENSE       = 1

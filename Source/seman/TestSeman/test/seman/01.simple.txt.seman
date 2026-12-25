@@ -8454,5 +8454,71 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "В городе машин много.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ГОРОДЕ",
+                            "lemma": "ГОРОД",
+                            "inner_morph": "С но,мр,пр,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,мр,пр,ед,",
+                    "interps": [
+                        " +  RML_THES_LOC: 176827 1"
+                    ],
+                    "preposition": "В"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "МАШИН",
+                            "lemma": "МАШИНА",
+                            "inner_morph": "С но,жр,рд,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,жр,рд,мн,",
+                    "interps": [
+                        " +  ROSS: машина 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "МНОГО",
+                            "lemma": "МНОГО",
+                            "inner_morph": "ПРЕДК нст,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "ПРЕДК нст,",
+                    "interps": [
+                        " +  ROSS: много 3"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "CONTEN",
+                    "source": "МНОГО",
+                    "target": "МАШИН",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "LOK",
+                    "source": "МНОГО",
+                    "target": "ГОРОДЕ",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]
