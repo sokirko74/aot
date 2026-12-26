@@ -14,7 +14,8 @@ The sets (`make_sets.py`, from `~/data/UD_Russian-SynTagRus/ru_syntagrus-ud-test
 - `dev2`: the next 200 sentences (2670 words), since 2026-12-26. We look at its errors (`losses.py`).
   At RML 907388bf: seman P 0.819 R 0.726 F1 0.769, Natasha 0.808.
 
-Run: `./run.sh dev2`, `./run.sh dev1`, `./run.sh heldout` (seman of the `build` folder of this RML, `TestSeman --word-numbers`; Natasha only if
+Run: `./run.sh dev2`, `./run.sh dev1`, `./run.sh heldout` (seman of the `build` folder of this RML, `TestSeman --word-numbers`
+in `$JOBS` processes, 8 by default, `parallel_seman.py`: the same output as one process; Natasha only if
 `SET.natasha.json` is missing, its venv is `natenv`). Every run appends a line to `results.tsv`:
 date, set, RML commit (`+` = uncommitted changes), seman P, R, F1, Natasha F1.
 
