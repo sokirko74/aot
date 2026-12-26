@@ -3312,6 +3312,19 @@ ENG     =  capture 1
 SYN     =  захватывать
            занимать
 ============
+TITLE        = браться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  взяться решить задачу; взяться за дело
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           CONTEN , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : инф
+          2  к_доп : за+В
+ENG     =  undertake 1
+============
 TITLE        = бригада
 SENSE       = 1
 AUTHOR       = boris
@@ -3406,6 +3419,7 @@ SF      = 1  CAUS
 VAL     =  SUB , A1 , C
            ! OBJ , A2 , C
            TRG-PNT , A3 , C
+           ADR , A4 , C
 GF1     = 1  подл : И
 SF1     = 1  ANIM
 GF2     = 1  п_доп : В
@@ -3422,6 +3436,7 @@ EGF2(3) = 1  к_доп : инф
 GF3     = 1  к_доп : в+В
           2  к_доп : на+В
           3  ОБСТ_ГР
+GF4     = 1  к_доп : Д
 SF3     = 1  LOK
           2  DIREC
           3  ORG
@@ -7233,6 +7248,21 @@ GF1     = 1  подл : И
 SF1     = 1  SITUAT
 GF2     = 1  к_доп : после+Р
 ENG     =  recommence 1
+============
+TITLE        = возражать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  возразить оппоненту; возражать против решения
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           ADR , A2 , C
+           CONTEN , A3 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Д
+GF3     = 1  ПРИД_ПР : что+ГГ
+          2  к_доп : против+Р
+ENG     =  object 1
 ============
 TITLE        = возраст
 SENSE       = 1
@@ -11167,6 +11197,17 @@ GF3     = 1  п_доп : В
           3  ПРИД_ПР
 ENG     =  learn 1
 ============
+TITLE        = выясняться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  выяснилось, что он уехал
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  CONTEN , A1 , C
+GF1     = 1  подл : И
+          2  ПРИД_ПР : что+ГГ
+ENG     =  turn_out 1
+============
 TITLE        = габарит
 SENSE       = 1
 TIME_CREATE       = 18/1/1 13:49:49
@@ -11882,6 +11923,19 @@ SF2     = 1  ANIM
 LEX2    =  #ЕДА
 ENG     =  cook 1
 ============
+TITLE        = готовиться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  готовиться сдать экзамен; готовиться к экзамену
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           CONTEN , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : инф
+          2  к_доп : к+Д
+ENG     =  prepare 1
+============
 TITLE        = готовность
 SENSE       = 1
 TIME_CREATE       = 18/1/1 13:49:49
@@ -12090,6 +12144,23 @@ VAL     =  CONTEN , A1 , C
 GF1     = 1  к_доп : инф
 SF1     = 1  SITUAT
 ENG     =  sin 1
+============
+TITLE        = грозить
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  мошенникам могут грозить штрафы
+           разделение оппозиции ничем серьезным партии не грозило
+           вопрос грозит приобрести идеологическую основу
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           ADR , A2 , C
+           CONTEN , A3 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Д
+GF3     = 1  к_доп : Т
+          2  к_доп : инф
+ENG     =  threaten 1
 ============
 TITLE        = громадный
 SENSE       = 1
@@ -13121,6 +13192,21 @@ LF      =  S1 : участник
            Func0 : состояться
 ENG     =  demonstration 1
 ============
+TITLE        = демонстрировать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  продемонстрировать гостям коллекцию
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           OBJ , A2 , C
+           ADR , A3 , C
+GF1     = 1  подл : И
+GF2     = 1  п_доп : В
+          2  ПРИД_ПР : что+ГГ
+GF3     = 1  к_доп : Д
+ENG     =  demonstrate 1
+============
 TITLE        = денонсировать
 SENSE       = 1
 TIME_CREATE       = 18/1/1 13:49:50
@@ -13379,6 +13465,20 @@ SF1     = 1  THINGN
           2  DEV
 LEX1    =  #ОДЕЖДА
 ENG     =  designer 1
+============
+TITLE        = диктовать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  диктовать секретарю письмо
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           ADR , A2 , C
+           OBJ , A3 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Д
+GF3     = 1  п_доп : В
+ENG     =  dictate 1
 ============
 TITLE        = дипломатия
 SENSE       = 1
@@ -13787,6 +13887,18 @@ ENG     =  lead 1
            drive 2
 ESF2(1) = 1  LOK
 ============
+TITLE        = доводиться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  мне довелось увидеть это
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  CONTEN , A1 , C
+           ADR , A2 , C
+GF1     = 1  подл : инф
+GF2     = 1  к_доп : Д
+ENG     =  happen 1
+============
 TITLE        = довольно
 SENSE       = 1
 REDACT       = boris
@@ -13846,6 +13958,7 @@ GF3     = 1  к_доп : с+Т
 GF4     = 1  к_доп : о+П
           2  ПРИД_ПР : что+ГГ
           3  ПРИД_ПР
+          4  к_доп : инф
 INCONS  =  A1 , A2
            A1 , A3
 LF      =  S_res : договор
@@ -13938,6 +14051,19 @@ GF2     = 1  к_доп : инф
            3  к_доп : о+П
 SF2     = 1  SITUAT
 ENG     =  guess 1
+============
+TITLE        = дожидаться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  дожидаться душевного равновесия
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           OBJ , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Р
+          2  п_доп : В
+ENG     =  wait 1
 ============
 TITLE        = доза
 SENSE       = 1
@@ -14872,6 +14998,7 @@ VAL     =  SUB , A1 , C
 GF1     = 1  подл : И
 SF1     = 1  ANIM
 GF2     = 1  к_доп : Р
+          2  п_доп : В
 SF2     = 1  PARAM
           2  ABSTR
           3  SITUAT
@@ -15835,6 +15962,19 @@ ENG     =  more 1
            yet 1
            already 1
            even 1
+============
+TITLE        = жаждать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  жаждать мести
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           OBJ , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Р
+          2  к_доп : инф
+ENG     =  crave 1
 ============
 TITLE        = жаловаться
 SENSE       = 1
@@ -18918,6 +19058,18 @@ ENG     =  fill 2
 DOMAIN  =  общ
 WEIGHT  = 1  3
 ============
+TITLE        = запоминаться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  этот день запомнился мне
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           ADR , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Д
+ENG     =  be_remembered 1
+============
 TITLE        = запрашивать
 SENSE       = 1
 REDACT       = user
@@ -20519,6 +20671,19 @@ GF1     = 1  подл : И
 GF2     = 1  к_доп : от+Р
 LF      =  S0 : избавление
 ENG     =  get_rid 1
+============
+TITLE        = избегать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  помогают избежать дорогостоящих экспериментов
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           OBJ , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Р
+          2  к_доп : инф
+ENG     =  avoid 1
 ============
 TITLE        = избивать
 SENSE       = 1
@@ -22519,6 +22684,7 @@ VAL     =  SUB , A1 , C
 GF1     = 1  подл : И
 SF1     = 1  ANIM
 GF2     = 1  п_доп : В
+          2  п_доп : Р
 SF2     = 1  THINGN
           2  ABSTR
 LEX2    =  правда
@@ -22537,6 +22703,7 @@ SF      = 1  CAUS
 VAL     =  AGENT , A1 , C
            OBJ , A2 , C
            SRC-PNT , A3 , C
+           CONTEN , A4 , C
 GF1     = 1  подл : И
 SF1     = 1  ANIM
           2  COLLEC
@@ -22548,6 +22715,7 @@ SF2     = 1  NAME
           4  SITUAT
 ESF2(2) = 1  SITUAT
 GF3     = 1  к_доп : из+Р
+GF4     = 1  ПРИД_ПР : что+ГГ
 SF3     = 1  ORG
           2  MEDINF
 LF      =  S0 : исключение 1
@@ -22826,6 +22994,18 @@ ENG     =  comply 1
            perform 1
 ELEX2(2)=  роль
            танец
+============
+TITLE        = исполняться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  ему исполнилось сорок лет
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           ADR , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Д
+ENG     =  turn 1
 ============
 TITLE        = использование
 SENSE       = 1
@@ -24402,6 +24582,7 @@ SF      = 1  CAUS
 VAL     =  SUB , A1 , C
            OBJ , A2 , C
            TRG-PNT , A3 , C
+           ADR , A4 , C
 GF1     = 1  подл : И
 SF1     = 1  ANIM
 GF2     = 1  п_доп : В
@@ -24409,6 +24590,7 @@ SF2     = 1  THINGN
 GF3     = 1  к_доп : в+В
           2  к_доп : на+В
           3  ОБСТ_ГР
+GF4     = 1  к_доп : Д
 SF3     = 1  LOK
 ENG     =  lay 1
 EXM     =  класть книгу на полку
@@ -25641,6 +25823,19 @@ SF1     = 1  ANIM
 SF2     = 1  SITUAT
 ENG     =  consolidation 1
 ============
+TITLE        = констатировать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  констатировать, что ситуация ухудшилась
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           CONTEN , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  ПРИД_ПР : что+ГГ
+          2  п_доп : В
+ENG     =  state 1
+============
 TITLE        = конституция
 SENSE       = 1
 REDACT       = boris
@@ -26360,6 +26555,7 @@ VAL     =  AGENT , A1 , C
 GF1     = 1  подл : И
 SF1     = 1  ANIM
 GF2     = 1  п_доп
+          2  п_доп : В
 SF2     = 1  MEDINF
           2  SITUAT
 GF3     = 1  к_доп : в+В
@@ -30673,6 +30869,9 @@ VAL     =  AGENT , A1 , C
 GF1     = 1  подл : И
 SF1     = 1  ANIM
 GF2     = 1  к_доп : за+Т
+          2  п_доп : В
+          3  ПРИД_ПР : что+ГГ
+          4  ПРИД_ПР
 SF2     = 1  SITUAT
           2  PARAM
           3  THINGN
@@ -30809,6 +31008,20 @@ GF1     = 1  ОБСТ_ГР : в+П
 SF1     = 1  LOK
           2  STAT
 ENG     =  flood 1
+============
+TITLE        = навязывать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  навязывать покупателю товар
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           ADR , A2 , C
+           OBJ , A3 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Д
+GF3     = 1  п_доп : В
+ENG     =  impose 1
 ============
 TITLE        = награда
 SENSE       = 1
@@ -33600,9 +33813,11 @@ CAT     = 1  LABL.SIT
 GF      = 1  ГЛ:ГГ
 VAL     =  SUB , A1 , C
            OBJ , A2 , C
+           ADR , A3 , C
 GF1     = 1  подл : И
 SF1     = 1  ANIM
 GF2     = 1  п_доп : В
+GF3     = 1  к_доп : Д
 LEX2    =  выход
 LF      =  S0 : нахождение
            S2 : находка
@@ -36326,6 +36541,21 @@ GF2     = 1  к_доп : Р
 SF2     = 1  THINGN
 ENG     =  carrying 1
 ============
+TITLE        = нравиться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  ему все нравилось
+           мне не нравилось, что ему все приходится разжевывать
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  OBJ , A1 , C
+           ADR , A2 , C
+GF1     = 1  подл : И
+          2  ПРИД_ПР : что+ГГ
+          3  подл : инф
+GF2     = 1  к_доп : Д
+ENG     =  please 1
+============
 TITLE        = нужда
 SENSE       = 1
 REDACT       = boris
@@ -38254,6 +38484,20 @@ LF      =  Oper1 : заниматься
            S2 : учащийся
 ENG     =  teaching 1
 ============
+TITLE        = обходиться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  это обошлось ему в сто рублей; обойтись без помощи
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           ADR , A2 , C
+           VALUE , A3 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Д
+GF3     = 1  к_доп : в+В
+ENG     =  cost 1
+============
 TITLE        = обширный
 SENSE       = 1
 REDACT       = masha
@@ -39385,6 +39629,7 @@ SF2     = 1  STAT
 GF3     = 1  п_доп : В
           2  ПРИД_ПР : что+ГГ
           3  ПРИД_ПР : когда+ГГ
+          4  п_доп : Р
 SF3     = 1  PARAM
           2  PHENOM
           3  RESLT
@@ -39757,6 +40002,21 @@ GF      = 1  МЕСТОИМ:с_опр
 VAL     =  PROPERT , C , A1
 GF1     = 1  X! : ИГ
 ENG     =  this 1
+============
+TITLE        = опасаться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  можно не опасаться физических нагрузок
+           не опасаясь, что его разбудят
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           OBJ , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Р
+          2  ПРИД_ПР : что+ГГ
+          3  к_доп : инф
+ENG     =  fear 1
 ============
 TITLE        = опасно
 SENSE       = 1
@@ -40326,6 +40586,8 @@ GF1     = 1  подл : И
 SF1     = 1  ANIM
           2  LEGISL
 GF2     = 1  п_доп : В
+          2  ПРИД_ПР : что+ГГ
+          3  ПРИД_ПР
 SF2     = 1  TIME
           2  PARAM
           3  LOK
@@ -42362,6 +42624,20 @@ SF3     = 1  PARAM
           2  PROPERT
 ENG     =  meet 3
 ============
+TITLE        = отводить
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  отвести ему роль
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           ADR , A2 , C
+           OBJ , A3 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Д
+GF3     = 1  п_доп : В
+ENG     =  allot 1
+============
 TITLE        = отвратительный
 SENSE       = 1
 AUTHOR       = oleg
@@ -42419,6 +42695,25 @@ SF2     = 1  THINGN
           2  SUBST
           3  COLLEC
 ENG     =  dispatch 2
+============
+TITLE        = отдавать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  бумаги, которые я отдал соседям
+           отдала дочку в секцию
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           OBJ , A2 , C
+           ADR , A3 , C
+           TRG-PNT , A4 , C
+GF1     = 1  подл : И
+GF2     = 1  п_доп : В
+GF3     = 1  к_доп : Д
+GF4     = 1  к_доп : в+В
+          2  к_доп : на+В
+          3  к_доп : под+В
+ENG     =  give 1
 ============
 TITLE        = отдаленный
 SENSE       = 1
@@ -47274,6 +47569,8 @@ SF1     = 1  ANIM
           2  STAT
           3  ORG
 GF2     = 1  п_доп : В
+          2  ПРИД_ПР : что+ГГ
+          3  ПРИД_ПР
 SF2     = 1  MEDINF
           2  ABSTR
           3  LEGISL
@@ -48587,6 +48884,18 @@ GF2     = 1  к_доп : к+Д
 LF      =  Oper1 : иметь
 ENG     =  readiness 1
 ============
+TITLE        = поддаваться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  поведение ледников не поддается логике
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           OBJ , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Д
+ENG     =  yield 1
+============
 TITLE        = подданство
 SENSE       = 1
 REDACT       = boris
@@ -48972,6 +49281,21 @@ DOMAIN  =  общ
 WEIGHT  = 1  3
 SYN     =  аналогичный
 ============
+TITLE        = подозревать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  подозревать, что он лжет; подозревать его в краже
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           OBJ , A2 , C
+           CONTEN , A3 , C
+GF1     = 1  подл : И
+GF2     = 1  п_доп : В
+GF3     = 1  ПРИД_ПР : что+ГГ
+          2  к_доп : в+П
+ENG     =  suspect 1
+============
 TITLE        = подорожание
 SENSE       = 1
 REDACT       = boris
@@ -49237,6 +49561,21 @@ GF3     = 1  к_доп : Т
 SF3     = 1  SITUAT
 ENG     =  undermine 1
 ============
+TITLE        = подсказывать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  подсказать ему ответ
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           ADR , A2 , C
+           CONTEN , A3 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Д
+GF3     = 1  п_доп : В
+          2  ПРИД_ПР : что+ГГ
+ENG     =  prompt 1
+============
 TITLE        = подсобный
 SENSE       = 1
 TIME_CREATE       = 26/1/1 13:10:57
@@ -49297,6 +49636,8 @@ GF1     = 1  подл : И
 SF1     = 1  ANIM
           2  ORG
 GF2     = 1  п_доп : В
+          2  ПРИД_ПР : что+ГГ
+          3  ПРИД_ПР
 SF2     = 1  QUANTIT
           2  MEDINF
 ENG     =  calculate 1
@@ -50147,6 +50488,7 @@ VAL     =  SUB , A1 , C
            OBJ , A2 , C
            SRC-PNT , A3 , C
            RESTR , A4 , C
+           ADR , A5 , C
 GF1     = 1  подл : И
 SF1     = 1  ANIM
 GF2     = 1  п_доп : В
@@ -50156,6 +50498,7 @@ SF2     = 1  THINGN
 GF3     = 1  к_доп : у+Р
           2  к_доп : в+П
 GF4     = 1  к_доп : за+В
+GF5     = 1  к_доп : Д
 SF4     = 1  QUANTIT
 AUX     =  BELNG ( A2 , A3 )
            BELNG ( A2 , A1 )
@@ -50729,6 +51072,17 @@ LF      =  S0 : получение 1
            S1 : получатель
 ENG     =  receive 1
 ============
+TITLE        = получаться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  получается, что мы имеем шансы получить хорошие прибыли
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  CONTEN , A1 , C
+GF1     = 1  подл : И
+          2  ПРИД_ПР : что+ГГ
+ENG     =  turn_out 1
+============
 TITLE        = получение
 SENSE       = 1
 REDACT       = boris
@@ -51010,6 +51364,19 @@ LF      =  Oper1 : оказывать
            Oper2 : получать
            Bon : действенный
 ENG     =  help 2
+============
+TITLE        = понадобиться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  им понадобилась помощь
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  OBJ , A1 , C
+           ADR , A2 , C
+GF1     = 1  подл : И
+          2  подл : инф
+GF2     = 1  к_доп : Д
+ENG     =  be_needed 1
 ============
 TITLE        = понижать
 SENSE       = 1
@@ -52279,6 +52646,18 @@ SF1     = 1  ANIM
 LF      =  Oper1 : совершать
 ENG     =  act 3
 ============
+TITLE        = посчастливиться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  мне посчастливилось увидеть это
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  CONTEN , A1 , C
+           ADR , A2 , C
+GF1     = 1  подл : инф
+GF2     = 1  к_доп : Д
+ENG     =  be_lucky 1
+============
 TITLE        = посылать
 SENSE       = 1
 REDACT       = boris
@@ -52777,6 +53156,21 @@ SF2     = 1  SITUAT
           2  INF
           3  INTEL
 ENG     =  clarification 1
+============
+TITLE        = пояснять
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  он пояснил, что опоздал
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           ADR , A2 , C
+           CONTEN , A3 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Д
+GF3     = 1  ПРИД_ПР : что+ГГ
+          2  п_доп : В
+ENG     =  explain 1
 ============
 TITLE        = правда
 SENSE       = 1
@@ -53675,6 +54069,21 @@ LF      =  Oper1 : давать
            Oper2 : следовать
 ENG     =  instruction 1
 ============
+TITLE        = предписывать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  закон предписывает гражданам платить налоги
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           ADR , A2 , C
+           CONTEN , A3 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Д
+GF3     = 1  к_доп : инф
+          2  п_доп : В
+ENG     =  prescribe 1
+============
 TITLE        = предполагать
 SENSE       = 1
 REDACT       = boris
@@ -53723,6 +54132,18 @@ GF2     = 1  п_доп : В
 AUX     =  CAUSE ( A2 , A1 )
 ENG     =  presuppose 1
 ============
+TITLE        = предполагаться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  предполагается, что бензин послужит для автомобилей
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  CONTEN , A1 , C
+GF1     = 1  подл : И
+          2  ПРИД_ПР : что+ГГ
+          3  подл : инф
+ENG     =  be_supposed 1
+============
 TITLE        = предположение
 SENSE       = 1
 REDACT       = boris
@@ -53756,6 +54177,19 @@ GF1     = 1  к_доп : Р
           2  к_доп : для+Р
 SF1     = 1  SITUAT
 ENG     =  prerequisite 1
+============
+TITLE        = предпочитать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  фирма предпочитает доводить до совершенства одну разработку
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           OBJ , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  п_доп : В
+          2  п_доп : инф
+ENG     =  prefer 1
 ============
 TITLE        = предпринимательский
 SENSE       = 1
@@ -54004,6 +54438,22 @@ LF      =  S1 : представитель
 ENG     =  represent 1
 COMM    =  это очень напоминает Copul
 ============
+TITLE        = представляться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  развитие кризиса представлялось им восходящей линией; представляется, что проблемы остались
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  CONTEN , A1 , C
+           ADR , A2 , C
+           PROPERT , A3 , C
+GF1     = 1  подл : И
+          2  ПРИД_ПР : что+ГГ
+GF2     = 1  к_доп : Д
+GF3     = 1  к_доп : Т
+          2  к_доп : Т_ПРИЛ
+ENG     =  seem 1
+============
 TITLE        = предстоять
 SENSE       = 1
 REDACT       = boris
@@ -54137,6 +54587,18 @@ SF2     = 1  MODL
           2  SITUAT
 LF      =  A1 : предусмотрительный
 ENG     =  provide 1
+============
+TITLE        = предшествовать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  войне предшествовал кризис
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           OBJ , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Д
+ENG     =  precede 1
 ============
 TITLE        = предъявление
 SENSE       = 1
@@ -54465,6 +54927,20 @@ GF3     = 1  к_доп : Р
 SF3     = 1  EMPL
 LF      =  Oper1 : заниматься
 ENG     =  teaching 1
+============
+TITLE        = преподносить
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  преподнести ей цветы
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           ADR , A2 , C
+           OBJ , A3 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Д
+GF3     = 1  п_доп : В
+ENG     =  present 1
 ============
 TITLE        = препятствие
 SENSE       = 1
@@ -55083,6 +55559,19 @@ GF3     = 1  п_доп : В
 AUX     =  RESLT ( A2 , A1 )
 ENG     =  lead 1
 ============
+TITLE        = привыкать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  критики, кому я привыкла доверять
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           CONTEN , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : инф
+          2  к_доп : к+Д
+ENG     =  get_used 1
+============
 TITLE        = привычный
 SENSE       = 1
 REDACT       = boris
@@ -55165,6 +55654,18 @@ LF      =  Func1 : исходить от+Р
            Liqu1Func0 : отменять
 ENG     =  invitation
 EDOMAIN(2)=  информ
+============
+TITLE        = пригождаться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  кровь может пригодиться для лечения; это ему пригодится
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           ADR , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Д
+ENG     =  be_useful 1
 ============
 TITLE        = приготавливать
 SENSE       = 1
@@ -56045,6 +56546,7 @@ VAL     =  SUB , A1 , C
 GF1     = 1  подл : И
 SF1     = 1  ANIM
 GF2     = 1  к_доп : за+В
+          2  к_доп : инф
 AUX     =  SUB ( A1 , A2 )
 ENG     =  tackle 1
            begin
@@ -57442,6 +57944,7 @@ VAL     =  SUB , A1 , C
            CONTEN , A2 , C
 GF1     = 1  подл : И
 GF2     = 1  к_доп : инф
+          2  п_доп : В
 SF1     = 1  ANIM
 SF2     = 1  SITUAT
           2  THINGN
@@ -57525,6 +58028,8 @@ VAL     =  SUB , A1 , C
 GF1     = 1  подл : И
 SF1     = 1  ANIM
 GF2     = 1  п_доп : В
+          2  ПРИД_ПР : что+ГГ
+          3  ПРИД_ПР
 SF2     = 1  INF
           2  MEDINF
 ENG     =  check
@@ -59235,6 +59740,20 @@ ENG     =  counteract
 WEIGHT  = 1  4
 SYN     =  препятствовать
 ============
+TITLE        = противопоставлять
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  противопоставить себя обществу
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           OBJ , A2 , C
+           ADR , A3 , C
+GF1     = 1  подл : И
+GF2     = 1  п_доп : В
+GF3     = 1  к_доп : Д
+ENG     =  oppose 1
+============
 TITLE        = противоречивый
 SENSE       = 1
 TIME_CREATE       = 26/1/1 13:11:2
@@ -59301,6 +59820,18 @@ GF2     = 1  к_доп : Д
 LF      =  S0 : противоречие
 ENG     =  contradict
 WEIGHT  = 1  3 ( A2 )
+============
+TITLE        = противостоять
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  повышать способность организма противостоять болезням
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           OBJ , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Д
+ENG     =  resist 1
 ============
 TITLE        = протокол
 SENSE       = 1
@@ -59692,6 +60223,20 @@ LEX1    =  раз
 ENG     =  last 1
            past 1
 SYN     =  прошедший 1
+============
+TITLE        = прощать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  простить ему долг
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           ADR , A2 , C
+           OBJ , A3 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Д
+GF3     = 1  п_доп : В
+ENG     =  forgive 1
 ============
 TITLE        = проявление
 SENSE       = 1
@@ -60552,6 +61097,19 @@ ENC     =  Mesur : метр
            Mesur : дм
 ASS     =  диаметр 2
 ============
+TITLE        = радоваться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  радоваться успехам детей
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           CONTEN , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Д
+          2  ПРИД_ПР : что+ГГ
+ENG     =  rejoice 1
+============
 TITLE        = радостно
 SENSE       = 1
 TIME_CREATE       = 26/1/1 13:11:3
@@ -61082,6 +61640,20 @@ LF      =  S0 : разграничение
 ENG     =  differentiate
            discriminate
 WEIGHT  = 1  3
+============
+TITLE        = раздавать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  раздать детям подарки
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           ADR , A2 , C
+           OBJ , A3 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Д
+GF3     = 1  п_доп : В
+ENG     =  distribute 1
 ============
 TITLE        = раздел
 SENSE       = 1
@@ -64484,6 +65056,19 @@ LF      =  Oper1 : принимать
            LiquFunc0 : блокировать
 ENG     =  decision 1
 ============
+TITLE        = рисковать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  рисковать жизнью; рискнул спросить
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           CONTEN , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : инф
+          2  к_доп : Т
+ENG     =  risk 1
+============
 TITLE        = рисовать
 SENSE       = 1
 AUTHOR       = boris
@@ -67468,6 +68053,21 @@ ENG     =  connection
 WEIGHT  = 1  3
 SYN     =  соединение 2
 ============
+TITLE        = скрывать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  скрывать правду от детей; не скрывал, что устал
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           OBJ , A2 , C
+           SRC-PNT , A3 , C
+GF1     = 1  подл : И
+GF2     = 1  п_доп : В
+          2  ПРИД_ПР : что+ГГ
+GF3     = 1  к_доп : от+Р
+ENG     =  hide 1
+============
 TITLE        = скрытый
 SENSE       = 1
 TIME_CREATE       = 26/1/1 13:11:6
@@ -68390,6 +68990,18 @@ SF1     = 1  SITUAT
 LF      =  CausFunc0 : составлять
 ENG     =  estimate 2
 ============
+TITLE        = сметь
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  не смей уходить
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           CONTEN , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : инф
+ENG     =  dare 1
+============
 TITLE        = смешанный
 SENSE       = 1
 TIME_CREATE       = 26/1/1 13:11:7
@@ -68798,6 +69410,18 @@ SF3     = 1  FIN
 GF4     = 1  к_доп : у+Р
 SF4     = 1  ANIM
 ENG     =  rent 2
+============
+TITLE        = сниться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  ему снился дом
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  OBJ , A1 , C
+           ADR , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Д
+ENG     =  dream 1
 ============
 TITLE        = снова
 SENSE       = 1
@@ -69754,6 +70378,7 @@ SF3     = 1  ANIM
           3  SITUAT
 GF4     = 1  к_доп : на+В
           2  к_доп : с+Т
+          3  к_доп : инф
 SF4     = 1  SITUAT
           2  ANIM
           3  ABSTR
@@ -70965,6 +71590,18 @@ ENG     =  resist 1
 SYN     =  оказывать сопротивление
            бороться
 ============
+TITLE        = сопутствовать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  удача сопутствует смелым
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           OBJ , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : Д
+ENG     =  accompany 1
+============
 TITLE        = соревнование
 SENSE       = 1
 TIME_CREATE       = 26/1/1 13:11:8
@@ -71958,6 +72595,21 @@ DOMAIN  =  общ
 SYN     =  особенный
            особый
 ============
+TITLE        = спешить
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  он не спешит с ответом
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  AGENT , A1 , C
+           CONTEN , A2 , C
+GF1     = 1  подл : И
+SF1     = 1  ANIM
+          2  ORG
+GF2     = 1  к_доп : инф
+          2  к_доп : с+Т
+ENG     =  hurry 1
+============
 TITLE        = список
 SENSE       = 1
 TIME_CREATE       = 26/1/1 13:11:8
@@ -72881,6 +73533,7 @@ EXM     =  он поставил чемодан на пол
 VAL     =  SUB , A1 , C
            OBJ , A2 , C
            TRG-PNT , A3 , C
+           ADR , A4 , C
 GF1     = 1  подл : И
 SF1     = 1  ANIM
 GF2     = 1  п_доп : В
@@ -72888,6 +73541,7 @@ SF2     = 1  THINGN
 GF3     = 1  к_доп : на+В
           2  к_доп : в+В
           3  ОБСТ_ГР
+GF4     = 1  к_доп : Д
 ENG     =  put 1
 ============
 TITLE        = ставка
@@ -76529,6 +77183,21 @@ ENG     =  jubilate
            celebrate
 EGF2(1) = 1  -
 ============
+TITLE        = торопиться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  руководство не торопится признавать все этносы
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  AGENT , A1 , C
+           CONTEN , A2 , C
+GF1     = 1  подл : И
+SF1     = 1  ANIM
+          2  ORG
+GF2     = 1  к_доп : инф
+          2  к_доп : с+Т
+ENG     =  hurry 1
+============
 TITLE        = тоска
 SENSE       = 1
 AUTHOR       = boris
@@ -77451,6 +78120,35 @@ GF4     = 1  ОБСТ_ГР : до+Р
 ENG     =  draw 1
 EXM     =  на буксире тянуть автомобиль от ВДНХ до Медведково
 ============
+TITLE        = убеждать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  многих уже убедил, что его нет
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           ADR , A2 , C
+           CONTEN , A3 , C
+GF1     = 1  подл : И
+GF2     = 1  п_доп : В
+GF3     = 1  ПРИД_ПР : что+ГГ
+          2  к_доп : в+П
+          3  к_доп : инф
+ENG     =  convince 1
+============
+TITLE        = убеждаться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  он убедился, что одежда цела
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           CONTEN , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  ПРИД_ПР : что+ГГ
+          2  к_доп : в+П
+ENG     =  make_sure 1
+============
 TITLE        = убирать
 SENSE       = 1
 TIME_CREATE       = 26/1/1 12:31:34
@@ -77996,6 +78694,20 @@ ENG     =  cavity 1
 EGF1(1) = 1  к_доп : в+П
 EGF1(2) = 1  к_доп : Р
 ============
+TITLE        = уговаривать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  уговаривать его остаться
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           ADR , A2 , C
+           CONTEN , A3 , C
+GF1     = 1  подл : И
+GF2     = 1  п_доп : В
+GF3     = 1  к_доп : инф
+ENG     =  persuade 1
+============
 TITLE        = угодно
 SENSE       = 1
 TIME_CREATE       = 26/1/1 13:11:11
@@ -78477,6 +79189,19 @@ SF3     = 1  INTEL
           2  ABSTR
 ENG     =  surprise 1
            astonish 1
+============
+TITLE        = удивляться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  он удивился, что никого нет; удивляться его терпению
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           CONTEN , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  ПРИД_ПР : что+ГГ
+          2  к_доп : Д
+ENG     =  wonder 1
 ============
 TITLE        = удлинение
 SENSE       = 1
@@ -79623,6 +80348,18 @@ EXM     =  она умоляла его не делать этого
            заложники умоляли, чтобы их отпустили
            молю Вашу милость о прощении
 ============
+TITLE        = умудряться
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  умудрился опоздать
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           CONTEN , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : инф
+ENG     =  manage 1
+============
 TITLE        = уникальный
 SENSE       = 1
 TIME_CREATE       = 14/2/1 19:26:25
@@ -80639,6 +81376,18 @@ SF2     = 1  ABSTR
 LF      =  S0 : усовершенствование
 ENG     =  improve 1
 ============
+TITLE        = успевать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  он не успел сделать это
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           CONTEN , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : инф
+ENG     =  manage 1
+============
 TITLE        = успех
 SENSE       = 1
 TIME_CREATE       = 26/1/1 13:11:12
@@ -80758,6 +81507,19 @@ ENG     =  charter
 WEIGHT  = 1  4
 TERM    =  воинский устав
 SYN     =  свод правил
+============
+TITLE        = уставать
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  устал ждать
+CAT     = 1  LABL.SIT
+GF      = 1  ГЛ:ГГ
+VAL     =  SUB , A1 , C
+           CONTEN , A2 , C
+GF1     = 1  подл : И
+GF2     = 1  к_доп : инф
+          2  к_доп : от+Р
+ENG     =  tire 1
 ============
 TITLE        = уставляться
 SENSE       = 1
@@ -81763,6 +82525,8 @@ VAL     =  AGENT , A1 , C
 GF1     = 1  подл : И
 SF1     = 1  ANIM
 GF2     = 1  п_доп : В
+          2  ПРИД_ПР : что+ГГ
+          3  ПРИД_ПР
 SF2     = 1  SITUAT
           2  ATTR
           3  INF
@@ -81800,6 +82564,7 @@ VAL     =  AGENT , A1 , C
 GF1     = 1  подл : И
 GF2     = 1  п_доп : В
 GF3     = 1  к_доп : Д
+          2  к_доп : инф
 SF1     = 1  ANIM
 SF3     = 1  EMPL
           2  SITUAT

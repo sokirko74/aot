@@ -11212,5 +11212,816 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Он не успел сделать это.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УСПЕЛ",
+                            "lemma": "УСПЕТЬ",
+                            "inner_morph": "Г дст,нп,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: успевать 1"
+                    ],
+                    "node_str": "УСПЕЛ (НЕ)"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СДЕЛАТЬ",
+                            "lemma": "СДЕЛАТЬ",
+                            "inner_morph": "ИНФИНИТИВ дст,пе,св,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "ИНФИНИТИВ дст,пе,св,",
+                    "interps": [
+                        " +  ROSS: делать 1",
+                        " -  ROSS: делать 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЭТО",
+                            "lemma": "ЭТО",
+                            "inner_morph": "МС ср,вн,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "МС ср,вн,ед,",
+                    "interps": [
+                        " +  ROSS: это 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "УСПЕЛ (НЕ)",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "УСПЕЛ (НЕ)",
+                    "target": "СДЕЛАТЬ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "СДЕЛАТЬ",
+                    "target": "ЭТО",
+                    "syntax_rel": "п_доп"
+                }
+            ],
+            "aux_relations": [
+                {
+                    "name": "SUB",
+                    "source": "СДЕЛАТЬ",
+                    "target": "ОН",
+                    "syntax_rel": ""
+                }
+            ]
+        }
+    },
+    {
+        "input": "Выяснилось, что он уехал.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ВЫЯСНИЛОСЬ",
+                            "lemma": "ВЫЯСНИТЬСЯ",
+                            "inner_morph": "Г дст,нп,св,прш,ср,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "Г дст,нп,св,прш,ср,ед,",
+                    "interps": [
+                        " +  ROSS: выясняться 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УЕХАЛ",
+                            "lemma": "УЕХАТЬ",
+                            "inner_morph": "Г дст,нп,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "Г дст,нп,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: уезжать 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "УЕХАЛ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ВЫЯСНИЛОСЬ",
+                    "target": "УЕХАЛ",
+                    "syntax_rel": "ПРИД_ПР"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Ему все нравилось.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ЕМУ",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,дт,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС од,3л,мр,дт,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВСЕ",
+                            "lemma": "ВСЕ",
+                            "inner_morph": "МС ср,им,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "МС ср,им,ед,",
+                    "interps": [
+                        " +  ROSS: все 1",
+                        " -  ROSS: все 3"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "НРАВИЛОСЬ",
+                            "lemma": "НРАВИТЬСЯ",
+                            "inner_morph": "Г дст,нп,нс,прш,ср,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "Г дст,нп,нс,прш,ср,ед,",
+                    "interps": [
+                        " +  ROSS: нравиться 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "OBJ",
+                    "source": "НРАВИЛОСЬ",
+                    "target": "ВСЕ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "ADR",
+                    "source": "НРАВИЛОСЬ",
+                    "target": "ЕМУ",
+                    "syntax_rel": "к_доп"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Мошенникам грозят штрафы.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "МОШЕННИКАМ",
+                            "lemma": "МОШЕННИК",
+                            "inner_morph": "С од,мр,дт,мн,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С од,мр,дт,мн,",
+                    "interps": [
+                        " +  RML_THES: @ModelId4003 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ГРОЗЯТ",
+                            "lemma": "ГРОЗИТЬ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,нс,3л,нст,мн,",
+                    "interps": [
+                        " +  ROSS: грозить 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ШТРАФЫ",
+                            "lemma": "ШТРАФ",
+                            "inner_morph": "С но,мр,им,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,мр,им,мн,",
+                    "interps": [
+                        " +  ROSS: штраф 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ГРОЗЯТ",
+                    "target": "ШТРАФЫ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "ADR",
+                    "source": "ГРОЗЯТ",
+                    "target": "МОШЕННИКАМ",
+                    "syntax_rel": "к_доп"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Мне довелось увидеть это.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "МНЕ",
+                            "lemma": "Я",
+                            "inner_morph": "МС 1л,дт,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС 1л,дт,ед,",
+                    "interps": [
+                        " +  ROSS: я 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДОВЕЛОСЬ",
+                            "lemma": "ДОВЕСТИСЬ",
+                            "inner_morph": "Г безл,нп,св,прш,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г безл,нп,св,прш,",
+                    "interps": [
+                        " +  ROSS: доводиться 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УВИДЕТЬ",
+                            "lemma": "УВИДЕТЬ",
+                            "inner_morph": "ИНФИНИТИВ дст,пе,св,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "ИНФИНИТИВ дст,пе,св,",
+                    "interps": [
+                        " +  ROSS: увидеть 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЭТО",
+                            "lemma": "ЭТО",
+                            "inner_morph": "МС ср,вн,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "МС ср,вн,ед,",
+                    "interps": [
+                        " +  ROSS: это 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "CONTEN",
+                    "source": "ДОВЕЛОСЬ",
+                    "target": "УВИДЕТЬ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "ADR",
+                    "source": "ДОВЕЛОСЬ",
+                    "target": "МНЕ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "УВИДЕТЬ",
+                    "target": "ЭТО",
+                    "syntax_rel": "п_доп"
+                }
+            ],
+            "aux_relations": [
+                {
+                    "name": "SUB",
+                    "source": "УВИДЕТЬ",
+                    "target": "МНЕ",
+                    "syntax_rel": ""
+                }
+            ]
+        }
+    },
+    {
+        "input": "Закон предписывает гражданам платить налоги.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ЗАКОН",
+                            "lemma": "ЗАКОН",
+                            "inner_morph": "С но,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,мр,им,ед,",
+                    "interps": [
+                        " +  RML_THES: 4179777 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРЕДПИСЫВАЕТ",
+                            "lemma": "ПРЕДПИСЫВАТЬ",
+                            "inner_morph": "Г дст,пе,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,нс,3л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: предписывать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ГРАЖДАНАМ",
+                            "lemma": "ГРАЖДАНИН",
+                            "inner_morph": "С од,мр,дт,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С од,мр,дт,мн,",
+                    "interps": [
+                        " +  RML_THES: @ModelId4003 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПЛАТИТЬ",
+                            "lemma": "ПЛАТИТЬ",
+                            "inner_morph": "ИНФИНИТИВ дст,пе,нс,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "ИНФИНИТИВ дст,пе,нс,",
+                    "interps": [
+                        " +  ROSS: платить 1",
+                        " -  ROSS: платить 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "НАЛОГИ",
+                            "lemma": "НАЛОГ",
+                            "inner_morph": "С но,мр,вн,мн,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,мр,вн,мн,",
+                    "interps": [
+                        " +  ROSS: налог 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ПРЕДПИСЫВАЕТ",
+                    "target": "ЗАКОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "ADR",
+                    "source": "ПРЕДПИСЫВАЕТ",
+                    "target": "ГРАЖДАНАМ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ПРЕДПИСЫВАЕТ",
+                    "target": "ПЛАТИТЬ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "S-ACT",
+                    "source": "ПЛАТИТЬ",
+                    "target": "НАЛОГИ",
+                    "syntax_rel": "п_доп"
+                }
+            ],
+            "aux_relations": [
+                {
+                    "name": "SUB",
+                    "source": "ПЛАТИТЬ",
+                    "target": "ГРАЖДАНАМ",
+                    "syntax_rel": ""
+                }
+            ],
+            "lex_functs": [
+                {
+                    "name": "Real2",
+                    "source": "НАЛОГИ",
+                    "target": "ПЛАТИТЬ"
+                }
+            ]
+        }
+    },
+    {
+        "input": "Китайское руководство не торопится признавать все этносы.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "КИТАЙСКОЕ",
+                            "lemma": "КИТАЙСКИЙ",
+                            "inner_morph": "П но,од,ср,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "П но,ср,им,ед,",
+                    "interps": [
+                        " +  RML_THES: @ModelId4004 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РУКОВОДСТВО",
+                            "lemma": "РУКОВОДСТВО",
+                            "inner_morph": "С но,ср,им,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,ср,им,ед,",
+                    "interps": [
+                        " -  ROSS: руководство 1",
+                        " -  ROSS: руководство 2",
+                        " +  ROSS: руководство 3"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ТОРОПИТСЯ",
+                            "lemma": "ТОРОПИТЬСЯ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "Г дст,нп,нс,3л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: торопиться 1"
+                    ],
+                    "node_str": "ТОРОПИТСЯ (НЕ)"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРИЗНАВАТЬ",
+                            "lemma": "ПРИЗНАВАТЬ",
+                            "inner_morph": "ИНФИНИТИВ дст,пе,нс,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "ИНФИНИТИВ дст,пе,нс,",
+                    "interps": [
+                        " -  ROSS: признавать 1",
+                        " -  ROSS: признавать 2",
+                        " +  ROSS: признавать 3"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВСЕ",
+                            "lemma": "ВЕСЬ",
+                            "inner_morph": "МС-П но,вн,мн,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "МС-П но,вн,мн,",
+                    "interps": [
+                        " -  ROSS: весь 1",
+                        " +  ROSS: весь 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЭТНОСЫ",
+                            "lemma": "ЭТНОС",
+                            "inner_morph": "С но,мр,вн,мн,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С но,мр,вн,мн,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "PROPERT",
+                    "source": "ЭТНОСЫ",
+                    "target": "ВСЕ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ТОРОПИТСЯ (НЕ)",
+                    "target": "ПРИЗНАВАТЬ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ПРИЗНАВАТЬ",
+                    "target": "ЭТНОСЫ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "РУКОВОДСТВО",
+                    "target": "КИТАЙСКОЕ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "AGENT",
+                    "source": "ТОРОПИТСЯ (НЕ)",
+                    "target": "РУКОВОДСТВО",
+                    "syntax_rel": "подл"
+                }
+            ],
+            "aux_relations": [
+                {
+                    "name": "SUB",
+                    "source": "ПРИЗНАВАТЬ",
+                    "target": "РУКОВОДСТВО",
+                    "syntax_rel": ""
+                }
+            ]
+        }
+    },
+    {
+        "input": "Посетители ожидали своей очереди.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ПОСЕТИТЕЛИ",
+                            "lemma": "ПОСЕТИТЕЛЬ",
+                            "inner_morph": "С од,мр,им,мн,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С од,мр,им,мн,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_одуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОЖИДАЛИ",
+                            "lemma": "ОЖИДАТЬ",
+                            "inner_morph": "Г дст,пе,нс,прш,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,нс,прш,мн,",
+                    "interps": [
+                        " +  ROSS: ожидать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СВОЕЙ",
+                            "lemma": "СВОЙ",
+                            "inner_morph": "МС-П но,од,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "МС-П но,жр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: свой 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОЧЕРЕДИ",
+                            "lemma": "ОЧЕРЕДЬ",
+                            "inner_morph": "С но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,жр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ОЖИДАЛИ",
+                    "target": "ПОСЕТИТЕЛИ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ОЖИДАЛИ",
+                    "target": "ОЧЕРЕДИ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ОЧЕРЕДИ",
+                    "target": "СВОЕЙ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Он купил ему книгу.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КУПИЛ",
+                            "lemma": "КУПИТЬ",
+                            "inner_morph": "Г дст,пе,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: покупать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЕМУ",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,дт,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "МС од,3л,мр,дт,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КНИГУ",
+                            "lemma": "КНИГА",
+                            "inner_morph": "С но,жр,вн,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,жр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: книга 1",
+                        " -  RML_THES: @ModelId4003 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "КУПИЛ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "КУПИЛ",
+                    "target": "КНИГУ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "ADR",
+                    "source": "КУПИЛ",
+                    "target": "ЕМУ",
+                    "syntax_rel": "к_доп"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]
