@@ -12149,5 +12149,132 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Вечером мы с моими товарищами пошли в баню.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ВЕЧЕРОМ",
+                            "lemma": "ВЕЧЕРОМ",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: вечером 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "МЫ",
+                            "lemma": "МЫ",
+                            "inner_morph": "МС 1л,им,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "МС 1л,им,мн,",
+                    "interps": [
+                        " +  ROSS: мы 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "МОИМИ",
+                            "lemma": "МОЙ",
+                            "inner_morph": "МС-П но,од,тв,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "МС-П но,тв,мн,",
+                    "interps": [
+                        " +  ROSS: мой 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ТОВАРИЩАМИ",
+                            "lemma": "ТОВАРИЩ",
+                            "inner_morph": "С од,мр,тв,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С од,мр,тв,мн,",
+                    "interps": [
+                        " +  RML_THES: @ModelId4003 1"
+                    ],
+                    "preposition": "с"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПОШЛИ",
+                            "lemma": "ПОЙТИ",
+                            "inner_morph": "Г дст,нп,св,прш,мн,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "Г дст,нп,св,прш,мн,",
+                    "interps": [
+                        " +  ROSS: идти 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "БАНЮ",
+                            "lemma": "БАНЯ",
+                            "inner_morph": "С но,жр,вн,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С но,жр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ],
+                    "preposition": "в"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "TIME",
+                    "source": "ПОШЛИ",
+                    "target": "ВЕЧЕРОМ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ТОВАРИЩАМИ",
+                    "target": "МОИМИ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ПОШЛИ",
+                    "target": "МЫ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "ACT",
+                    "source": "МЫ",
+                    "target": "ТОВАРИЩАМИ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "TRG-PNT",
+                    "source": "ПОШЛИ",
+                    "target": "БАНЮ",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

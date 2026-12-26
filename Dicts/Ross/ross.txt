@@ -86878,6 +86878,7 @@ AUTHOR       = user
 TIME_CREATE       = 4/6/1 19:15:29
 ROOT    =  3
 CONTENT =  _ _ год
+SF      = 1  TIME
 EXM     =  в середине 1960 годов
 ENG     = 1  PR[3] [2] NOSP s
 SYNREP  =  ПР_УПР ( 1 , 3 )
@@ -86889,7 +86890,6 @@ PREP1(3)= 1  в_середине+Р
 PR(3)   = 1  in the middle of the
           2  by the end of the
           3  in the
-TYP     =  ВРЕМЯ
 ============
 TITLE        = 1960_годы_прошлого_века
 SENSE       = 1
@@ -86897,6 +86897,7 @@ AUTHOR       = user
 TIME_CREATE       = 22/12/26 12:00:00
 ROOT    =  2
 CONTENT =  _ год _ _
+SF      = 1  TIME
 EXM     =  в конце 30-х годов прошлого века
            к середине 90-х годов прошлого столетия
 SYNREP  =  ПРИЛ_СУЩ ( 4 , 3 )
@@ -86918,7 +86919,6 @@ TR(3)   = 1  the last
           4  this
           5  this
           6  the last
-TYP     =  ВРЕМЯ
 ============
 TITLE        = в_1960_годы_прошлого_века
 SENSE       = 1
@@ -86926,6 +86926,7 @@ AUTHOR       = user
 TIME_CREATE       = 22/12/26 12:00:00
 ROOT    =  3
 CONTENT =  _ _ год _ _
+SF      = 1  TIME
 EXM     =  в 90-х годах прошлого века
            до 90-х годов прошлого столетия
 SYNREP  =  ПР_УПР ( 1 , 3 )
@@ -86960,13 +86961,13 @@ TR(4)   = 1  the last
           4  this
           5  this
           6  the last
-TYP     =  ВРЕМЯ
 ============
 TITLE        = 1999_год
 SENSE       = 1
 TIME_CREATE       = 4/6/1 19:15:29
 ROOT    =  3
 CONTENT =  _ _ год
+SF      = 1  TIME
 EXM     =  в течение 1999 года - in 1999
 SYNREP  =  ПР_УПР ( 1 , 3 )
 GF(2)   = 1  ЦК_порядк
@@ -86996,7 +86997,6 @@ PR(3)   = 1  in
           11  in the begining of
           12  till
 ENG     = 1  PR[3] SR[2]
-TYP     =  ВРЕМЯ
 ============
 TITLE        = 19_век
 SENSE       = 1
@@ -87006,6 +87006,7 @@ TIME_CREATE       = 4/6/1 20:40:40
 RESTR   =  свобод
 ROOT    =  3
 CONTENT =  _ _ век
+SF      = 1  TIME
 EXM     =  Разве цивилизация нисколько не продвинулась
            вперёд с 19 века?
 GF(2)   = 1  ЦК_порядк
@@ -87018,20 +87019,19 @@ PR(3)   = 1  in
           3  until
 ENG     = 1  PR[3] the [2] century
 COMM    =  Это сл-ние свободное из-за фразы "начинается с 19 века"
-TYP     =  ВРЕМЯ
 ============
 TITLE        = 24_часа_в_сутки
 SENSE       = 1
 TIME_CREATE       = 4/6/1 19:15:29
 ROOT    =  2
 CONTENT =  24 час в сутки
+SF      = 1  TIME
 EXM     =  24 часа в сутки
 SYNREP  =  ЧИСЛ_СУЩ ( 2 , 1 )
            ПГ ( 3 , 4 )
 GF(2)   = 1  ед , рд
 GF(4)   = 1  мн , вн
 ENG     = 1  24 hours <a> day
-TYP     =  ВРЕМЯ
 ============
 TITLE        = 25_января
 SENSE       = 1
@@ -87039,6 +87039,7 @@ AUTHOR       = user
 TIME_CREATE       = 4/6/1 19:15:29
 ROOT    =  2
 CONTENT =  _ _
+SF      = 1  TIME
 EXM     =  Занятия в школе начинаются первого сентября.
 GF(1)   = 1  ЧИСЛ-П мр , ед , рд
           2  ЦК_порядк
@@ -87050,7 +87051,6 @@ ENG     = 1  on the SR[1] of SR[2]
 EGF1(1) = 1  ЧИСЛ-П
 EGF1(2) = 1  ЦК_порядк
 RESTR   =  свобод
-TYP     =  ВРЕМЯ
 ============
 TITLE        = 25_января_2000_года
 SENSE       = 1
@@ -87060,6 +87060,7 @@ TIME_CREATE       = 26/6/1 10:18:47
 RESTR   =  свобод
 ROOT    =  2
 CONTENT =  _ _ _ год
+SF      = 1  TIME
 EXM     =  19 декабря 1999 года состоятся выборы.
            Торги акциями АО "Связьинформ" были
            приостановлены 11 февраля 1998 года.
@@ -87069,7 +87070,6 @@ GF(3)   = 1  ЦК_порядк
 GF(4)   = 1  ед , рд
 LEX(2)  = 1  #MONTH
 ENG     = 1  on SR[2] [1] NOSP , [3]
-TYP     =  ВРЕМЯ
 ============
 TITLE        = 25_января_в_пятницу
 SENSE       = 1
@@ -87077,6 +87077,7 @@ AUTHOR       = user
 TIME_CREATE       = 4/6/1 19:15:29
 ROOT    =  2
 CONTENT =  _ _ _ _
+SF      = 1  TIME
 EXM     =  3 июля в пятницу Дума утвердила этот закон.
 SYNREP  =  ПГ ( 3 , 4 )
 GF(1)   = 1  ЦК_порядк
@@ -87086,7 +87087,6 @@ LEX(2)  = 1  #MONTH
 LEX(4)  = 1  #DAY-OF-WEEK
 PREP3(4)= 1  в+В
 ENG     = 1  on SR[4] SR[2] [1]
-TYP     =  ВРЕМЯ
 ============
 TITLE        = 27_июня
 SENSE       = 1
@@ -87094,6 +87094,7 @@ AUTHOR       = maya
 TIME_CREATE       = 4/6/1 19:15:29
 ROOT    =  3
 CONTENT =  _ _ _
+SF      = 1  TIME
 EXM     =  Мы работаем до 27 июня.
 GF(2)   = 1  ЦК_порядк
 GF(3)   = 1  ед , рд
@@ -87108,7 +87109,6 @@ PR(3)   = 1  by
           4  since
 ENG     = 1  PR[3] SR[3] SR[2]
 RESTR   =  свобод
-TYP     =  ВРЕМЯ
 ============
 TITLE        = 27_июня_1999_года
 SENSE       = 1
@@ -87116,6 +87116,7 @@ AUTHOR       = maya
 TIME_CREATE       = 4/6/1 19:15:29
 ROOT    =  3
 CONTENT =  _ _ _ _ год
+SF      = 1  TIME
 EXM     =  Мы работаем до 27 июня 1999 года.
 GF(2)   = 1  ЦК_порядк
 GF(3)   = 1  ед , рд
@@ -87131,7 +87132,6 @@ PR(2)   = 1  by
           3  until
           4  since
 ENG     = 1  PR[2] SR[3] SR[2] NOSP , [4]
-TYP     =  ВРЕМЯ
 ============
 TITLE        = 27_июня_текущего_года
 SENSE       = 1
@@ -87140,6 +87140,7 @@ REDACT       = alex
 TIME_CREATE       = 26/6/1 10:43:0
 ROOT    =  3
 CONTENT =  _ _ _ _ год
+SF      = 1  TIME
 EXM     =  Мы работаем до 27 июня прошлого года.
 SYNREP  =  ПРИЛ_СУЩ ( 5 , 4 )
 GF(2)   = 1  ЦК_порядк
@@ -87161,13 +87162,13 @@ ENG     = 1  PR[3] SR[3] [2] of TR[4] year
 TR(4)   = 1  this
           2  the last
           3  the next
-TYP     =  ВРЕМЯ
 ============
 TITLE        = 48_часов
 SENSE       = 1
 TIME_CREATE       = 4/6/1 19:15:29
 ROOT    =  3
 CONTENT =  _ _ _
+SF      = 1  TIME
 EXM     =  в течение 48 часов
 SYNREP  =  ЧИСЛ_СУЩ ( 3 , 2 )
            ПГ ( 1 , 3 )
@@ -87187,7 +87188,6 @@ PR(3)   = 1  within
           5  for
           6  for_the_first_time_in
 ENG     = 1  PR[3] SR[2] SR[3](pl)
-TYP     =  ВРЕМЯ
 ============
 TITLE        = ближайшие_три_года
 SENSE       = 1
@@ -87196,6 +87196,7 @@ TIME_CREATE       = 10/4/6 13:39:58
 RESTR   =  свобод
 ROOT    =  4
 CONTENT =  _ близкий _ _
+SF      = 1  TIME
 EXM     =  в течение ближайших трех лет
 SYNREP  =  ЧИСЛ_СУЩ ( 4 , 3 )
            ПРИЛ_СУЩ ( 4 , 2 )
@@ -87215,7 +87216,6 @@ PR(4)   = 1  in the
           3  by the end of the
           4  for the
 ENG     = 1  PR[4] next SR[3] SR[4](pl)
-TYP     =  ВРЕМЯ
 ============
 TITLE        = в_ближайшее_время
 SENSE       = 1
@@ -87224,6 +87224,7 @@ REDACT       = alex
 TIME_CREATE       = 10/4/6 13:38:16
 ROOT    =  3
 CONTENT =  _ близкий время
+SF      = 1  TIME
 EXM     =  в ближайшее время
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
            ПГ ( 1 , 3 )
@@ -87231,7 +87232,6 @@ GF(2)   = 1  ед,прев
 GF(3)   = 1  С ед
 PREP1(3)= 1  в+В
 ENG     = 1  soon 1
-TYP     =  ВРЕМЯ
 ============
 TITLE        = в_ближайшие_годы
 SENSE       = 1
@@ -87239,6 +87239,7 @@ REDACT       = alex
 TIME_CREATE       = 10/4/6 13:39:9
 ROOT    =  3
 CONTENT =  _ близкий год
+SF      = 1  TIME
 EXM     =  в ближайшие годы
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
            ПГ ( 1 , 3 )
@@ -87247,7 +87248,6 @@ GF(2)   = 1  прев
 PREP1(3)= 1  в+В
 PR(3)   = 1  in
 ENG     = 1  PR[3] coming years
-TYP     =  ВРЕМЯ
 ============
 TITLE        = в_будущем
 SENSE       = 1
@@ -87255,6 +87255,7 @@ AUTHOR       = user
 TIME_CREATE       = 4/6/1 19:15:29
 ROOT    =  2
 CONTENT =  _ _
+SF      = 1  TIME
 EXM     =  Мы в будущем сможем строить гораздо более сложные и совершенные летательные
            аппараты.
            Мы мечтали о том, чтобы в будущем строить гораздо более сложные и совершенные
@@ -87269,18 +87270,17 @@ LEX(2)  = 1  будущее
           2  прошлое
 TR(2)   = 1  in future
           2  in the past
-TYP     =  ВРЕМЯ
 ============
 TITLE        = в_дальнейшем
 SENSE       = 1
 TIME_CREATE       = 4/6/1 19:15:29
 ROOT    =  2
 CONTENT =  _ дальнейший
+SF      = 1  TIME
 EXM     =  В дальнейшем нам еще не раз пришлось прибегать к услугам этого ветеринара.
 GF(2)   = 1  П ед, пр
 PREP1(2)= 1  в+П
 ENG     = 1  later_on
-TYP     =  ВРЕМЯ
 ============
 TITLE        = в_настоящее_время
 SENSE       = 1
@@ -87288,6 +87288,7 @@ REDACT       = alex
 TIME_CREATE       = 8/12/1 10:53:43
 ROOT    =  3
 CONTENT =  _ настоящий _
+SF      = 1  TIME
 EXM     =  В настоящее время трудно найти какое-нибудь живое
            свидетельство тех событий.
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
@@ -87298,7 +87299,6 @@ LEX(3)  = 1  время
 ENG     = 1  at TR[3]
 TR(3)   = 1  present
           2  the moment
-TYP     =  ВРЕМЯ
 ============
 TITLE        = в_начале_прошлого_года
 SENSE       = 1
@@ -87308,6 +87308,7 @@ RUSETENSE=  прш - > Simple
            буд - > Simple
 ROOT    =  2
 CONTENT =  _ _ _ _
+SF      = 1  TIME
 EXM     =  В начале прошлого года я не праздновал свой день рождения.
 SYNREP  =  ПРИЛ_СУЩ ( 4 , 3 )
            ПР_УПР ( 1 , 2 )
@@ -87332,7 +87333,6 @@ TR(3)   = 1  last
           2  this
           3  next
           4  this
-TYP     =  ВРЕМЯ
 ============
 TITLE        = в_наше_время
 SENSE       = 1
@@ -87340,6 +87340,7 @@ AUTHOR       = user
 TIME_CREATE       = 4/6/1 19:15:29
 ROOT    =  3
 CONTENT =  _ наш _
+SF      = 1  TIME
 EXM     =  В наше время трудно найти какое-нибудь живое
            свидетельство тех событий.
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
@@ -87349,7 +87350,6 @@ LEX(3)  = 1  время
 PR(1)   = 1  in
 RUSETENSE=  * - > Simple
 ENG     = 1  PR[3] SR[2] SR[3]
-TYP     =  ВРЕМЯ
 ============
 TITLE        = в_первое_время
 SENSE       = 1
@@ -87357,6 +87357,7 @@ AUTHOR       = user
 TIME_CREATE       = 4/6/1 19:15:29
 ROOT    =  3
 CONTENT =  _ _ время
+SF      = 1  TIME
 EXM     =  в первое время я часто ходил в кино
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
 ENG     = 1  at first
@@ -87365,13 +87366,13 @@ GF(3)   = 1  С ед
 PREP1(3)= 1  в+В
 LEX(3)  = 1  время
           2  момент
-TYP     =  ВРЕМЯ
 ============
 TITLE        = в_первый_раз
 SENSE       = 1
 TIME_CREATE       = 4/6/1 19:15:29
 ROOT    =  3
 CONTENT =  _ _ раз
+SF      = 1  TIME
 EXM     =  С ней это случается в первый раз.
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
 GF(2)   = 1  ЧИСЛ-П
@@ -87379,7 +87380,6 @@ GF(3)   = 1  С ед
 PREP1(3)= 1  в+В
 PR(3)   = 1  for
 ENG     = 1  PR[3] the SR[2] time
-TYP     =  ВРЕМЯ
 ============
 TITLE        = в_период_с_1999_по_2000_год
 SENSE       = 1
@@ -87387,6 +87387,7 @@ AUTHOR       = maya
 TIME_CREATE       = 4/6/1 19:15:29
 ROOT    =  2
 CONTENT =  _ период _ _ _ _ год
+SF      = 1  TIME
 EXM     =  В период с 1988 по 1996 год Петр Иванович трижды
            побывал за границей.
 SYNREP  =  ПГ ( 1 , 2 )
@@ -87399,7 +87400,6 @@ GF(6)   = 1  ЦК_порядк
 GF(7)   = 1  вн
 PREP5(7)= 1  по+В
           2  до+Р
-TYP     =  ВРЕМЯ
 ============
 TITLE        = в_полпервого
 SENSE       = 1
@@ -87428,7 +87428,6 @@ PR(2)   = 1  at
           2  by
           3  since
 ENG     = 1  PR[2] SR[2]
-TYP     =  ВРЕМЯ
 ============
 TITLE        = в_последнее_время
 SENSE       = 1
@@ -87436,6 +87435,7 @@ AUTHOR       = user
 TIME_CREATE       = 4/6/1 19:15:29
 ROOT    =  3
 CONTENT =  _ _ время
+SF      = 1  TIME
 EXM     =  в последее время он почти не приходит в гости
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
 PREP1(3)= 1  в+В
@@ -87444,7 +87444,6 @@ LEX(3)  = 1  время
 RUSETENSE=  * - > Perf
 ENG     = 1  recently 1
           2  lately 1
-TYP     =  ВРЕМЯ
 ============
 TITLE        = в_прошлом_году
 SENSE       = 1
@@ -87454,6 +87453,7 @@ RUSETENSE=  прш - > Simple
            буд - > Simple
 ROOT    =  3
 CONTENT =  _ _ _
+SF      = 1  TIME
 EXM     =  В прошлом году я не праздновал свой день рождения.
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
            ПГ ( 1 , 3 )
@@ -87471,7 +87471,6 @@ TR(2)   = 1  last
           2  this
           3  next
           4  this
-TYP     =  ВРЕМЯ
 ============
 TITLE        = в_пятницу
 SENSE       = 1
@@ -87479,6 +87478,7 @@ AUTHOR       = user
 TIME_CREATE       = 9/6/1 21:4:56
 ROOT    =  2
 CONTENT =  _ _
+SF      = 1  TIME
 EXM     =  В пятницу работа кончается раньше.
 SYNREP  =  ПГ ( 1 , 2 )
 PREP1(2)= 1  в+В
@@ -87487,12 +87487,12 @@ LEX(2)  = 1  #DAY-OF-WEEK
 PR(2)   = 1  on
           2  till
 ENG     = 1  PR[2] SR[2]
-TYP     =  ВРЕМЯ
 ============
 TITLE        = в_редких_случаях
 SENSE       = 1
 TIME_CREATE       = 9/6/1 21:4:56
 CONTENT =  _ редкий случай
+SF      = 1  TIME
 ROOT    =  3
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
 PREP1(3)= 1  в+П
@@ -87501,7 +87501,6 @@ GF(3)   = 1  С мн
 EXM     =  Начальник всегда причесывался, а брился он в редких
            случаях.
 ENG     = 1  PR[3] rare occasions
-TYP     =  ВРЕМЯ
 ============
 TITLE        = в_это_время
 SENSE       = 1
@@ -87509,6 +87508,7 @@ AUTHOR       = user
 TIME_CREATE       = 9/6/1 21:4:56
 ROOT    =  3
 CONTENT =  _ _ _
+SF      = 1  TIME
 EXM     =  В настоящее время трудно найти какое-нибудь живое
            свидетельство тех событий.
            a particularly strong virus is going around at the moment -
@@ -87528,7 +87528,6 @@ TR(2)   = 1  this
           2  that
 TR(3)   = 1  time
           2  moment
-TYP     =  ВРЕМЯ
 ============
 TITLE        = в_январе
 SENSE       = 1
@@ -87536,6 +87535,7 @@ AUTHOR       = user
 TIME_CREATE       = 9/6/1 21:4:56
 ROOT    =  2
 CONTENT =  _ _
+SF      = 1  TIME
 EXM     =  в ноябре уже лежит снег
 SYNREP  =  ПГ ( 1 , 2 )
 PREP1(2)= 1  в+П
@@ -87544,7 +87544,6 @@ LEX(2)  = 1  #MONTH
 PR(2)   = 1  in
           2  till
 ENG     = 1  PR[2] SR[2]
-TYP     =  ВРЕМЯ
 ============
 TITLE        = век
 SENSE       = 1
@@ -87567,6 +87566,7 @@ RUSETENSE=  * - > Simple
            прш - > Perf
 ROOT    =  2
 CONTENT =  _ _
+SF      = 1  TIME
 EXM     =  весь день
 SYNREP  =  ПРИЛ_СУЩ ( 2 , 1 )
 GF(2)   = 1  С ед , вн
@@ -87578,7 +87578,6 @@ ENG     = 1  TR[1] SR[2](sg)
 TR(1)   = 1  all
           2  the whole
 RESTR   =  свобод
-TYP     =  ВРЕМЯ
 ============
 TITLE        = весь_тот_вечер
 SENSE       = 1
@@ -87590,6 +87589,7 @@ RUSETENSE=  * - > Simple
            прш - > Perf
 ROOT    =  3
 CONTENT =  весь _ _
+SF      = 1  TIME
 EXM     =  весь тот день
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
            ПРИЛ_СУЩ ( 3 , 1 )
@@ -87601,7 +87601,6 @@ LEX(2)  = 1  тот
 ENG     = 1  all TR[2] SR[3](sg)
 TR(2)   = 1  that
           2  this
-TYP     =  ВРЕМЯ
 ============
 TITLE        = вечер
 SENSE       = 1
@@ -87622,7 +87621,6 @@ SF      = 1  TIME
 ENG     = 1  in the evening
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
-          2  X! : ИГ
 ============
 TITLE        = восемь_часов
 SENSE       = 1
@@ -87631,6 +87629,7 @@ REDACT       = alex
 TIME_CREATE       = 2/4/4 13:7:53
 ROOT    =  3
 CONTENT =  _ _ час
+SF      = 1  TIME
 EXM     =  Я приду завтра на работу к восьми часам.
 GF(2)   = 1  ЦК
 PREP1(3)= 1  к+Д
@@ -87642,7 +87641,6 @@ PR(3)   = 1  by
           3  until
           4  in
 ENG     = 1  PR[3] SR[2] o'clock
-TYP     =  ВРЕМЯ
 ============
 TITLE        = восемь_часов_утра
 SENSE       = 1
@@ -87650,6 +87648,7 @@ AUTHOR       = user
 TIME_CREATE       = 9/6/1 21:4:56
 ROOT    =  3
 CONTENT =  _ _ час _
+SF      = 1  TIME
 EXM     =  Я приду завтра на работу к восьми часам утра.
 SYNREP  =  ЧИСЛ_СУЩ ( 3 , 2 )
 GF(2)   = 1  ЦК
@@ -87669,7 +87668,6 @@ TR(4)   = 1  in the morning
           2  in the afternoon
           3  in the evening
           4  at night
-TYP     =  ВРЕМЯ
 ============
 TITLE        = все_еще
 SENSE       = 1
@@ -87678,9 +87676,9 @@ TIME_CREATE       = 9/6/1 21:4:54
 RUSETENSE=  * - > Cont
 ROOT    =  2
 CONTENT =  все еще
+SF      = 1  TIME
 EXM     =  он все еще дышал
 ENG     = 1  still 1
-TYP     =  ВРЕМЯ
 ============
 TITLE        = вчера
 SENSE       = 1
@@ -87723,12 +87721,12 @@ AUTHOR       = maya
 TIME_CREATE       = 9/6/1 21:4:56
 ROOT    =  1
 CONTENT =  _ назад
+SF      = 1  TIME
 EXM     =  Год назад у нас появилась собака.
 GF(1)   = 1  С ед , вн
 SF(1)   = 1  TIME
              PERIO
 ENG     = 1  <a> SR[1](sg) ago
-TYP     =  ВРЕМЯ
 ============
 TITLE        = годы_и_годы
 SENSE       = 1
@@ -87736,6 +87734,7 @@ AUTHOR       = user
 TIME_CREATE       = 9/6/1 21:4:56
 ROOT    =  3
 CONTENT =  год и год
+SF      = 1  TIME
 EXM     =  годы и годы
 SYNREP  =  ОДНОР_ИГ ( 2 , 3 )
            ОДНОР_ИГ ( 2 , 1 )
@@ -87745,7 +87744,6 @@ RUSETENSE=  нст - > PerfCont
            прш - > Perf
            буд - > Simple
 ENG     = 1  for years
-TYP     =  ВРЕМЯ
 ============
 TITLE        = давно
 SENSE       = 1
@@ -87776,6 +87774,7 @@ AUTHOR       = user
 TIME_CREATE       = 9/6/1 21:4:56
 ROOT    =  2
 CONTENT =  _ _ назад
+SF      = 1  TIME
 EXM     =  десять лет назад
 SYNREP  =  ЧИСЛ_СУЩ ( 2 , 1 )
 GF(1)   = 1  ЧИСЛ вн
@@ -87783,20 +87782,19 @@ GF(2)   = 1  С мн , рд
 SF(2)   = 1  TIME
              PERIO
 ENG     = 1  SR[1] SR[2](pl) ago
-TYP     =  ВРЕМЯ
 ============
 TITLE        = два_дня_спустя
 SENSE       = 1
 TIME_CREATE       = 9/6/1 21:4:56
 ROOT    =  2
 CONTENT =  _ _ спустя
+SF      = 1  TIME
 EXM     =  два дня спустя
 SYNREP  =  ЧИСЛ_СУЩ ( 2 , 1 )
 GF(1)   = 1  вн
 GF(2)   = 1  рд
 SF(2)   = 1  TIME
 ENG     = 1  SR[1] SR[2](pl) later
-TYP     =  ВРЕМЯ
 ============
 TITLE        = два_раза_в_году
 SENSE       = 1
@@ -87804,6 +87802,7 @@ AUTHOR       = user
 TIME_CREATE       = 9/6/1 21:4:56
 ROOT    =  2
 CONTENT =  _ раз _ _
+SF      = 1  TIME
 EXM     =  два раза в неделю к Пантелеймонову заскакивала
            его соседка Зинаида Петровна.
 SYNREP  =  ЧИСЛ_СУЩ ( 2 , 1 )
@@ -87819,7 +87818,6 @@ ENG     = 1  SR[1] times <a> SR[4]
 COMM    =  в GF(3) не ограничено число ради слова "сутки", и
            из-за этого "раза два в месяцЫ", например, тоже
            подпадает под эту статью.
-TYP     =  ВРЕМЯ
 ============
 TITLE        = два_часа_тридцать_минут
 SENSE       = 1
@@ -87828,7 +87826,8 @@ TIME_CREATE       = 9/6/1 21:4:56
 CONTENT =  _ _ _ _
 ROOT    =  2
 GF      = 1  НАР:ОБСТ_ГР
-SF      = 1  PERIO
+SF      = 1  TIME
+             PERIO
 VAL     =  TIME , C , A1
 GF(1)   = 1  вн
 SF(1)   = 1  QUANTIT
@@ -87844,7 +87843,6 @@ SF(5)   = 1  TIME
              UNIT
 GF1     = 1  X! : ГГ
 ENG     = 1  for SR[1] SR[2] SR[3] SR[4]
-TYP     =  ВРЕМЯ
 ============
 TITLE        = девятнадцатый_век
 SENSE       = 2
@@ -87854,6 +87852,7 @@ TIME_CREATE       = 9/6/1 21:4:58
 RESTR   =  свобод
 ROOT    =  3
 CONTENT =  _ _ век
+SF      = 1  TIME
 EXM     =  Разве цивилизация нисколько не продвинулась
            вперёд с девятнадцатого века?
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
@@ -87868,7 +87867,6 @@ PR(3)   = 1  in
           3  until
 ENG     = 1  PR[3] the SR[2] century
 COMM    =  Это сл-ние свободное из-за фразы "начинается с 19 века"
-TYP     =  ВРЕМЯ
 ============
 TITLE        = день
 SENSE       = 1
@@ -87897,9 +87895,9 @@ AUTHOR       = masha
 TIME_CREATE       = 9/6/1 21:4:56
 ROOT    =  1
 CONTENT =  день неделя
+SF      = 1  TIME
 ENG     = 1  day of the week
 RESTR   =  свобод
-TYP     =  ВРЕМЯ
 ============
 TITLE        = десятилетие
 SENSE       = 1
@@ -87918,6 +87916,7 @@ AUTHOR       = user
 TIME_CREATE       = 9/6/1 21:4:56
 ROOT    =  2
 CONTENT =  _ _ назад
+SF      = 1  TIME
 EXM     =  много лет назад
 SYNREP  =  ЧИСЛ_СУЩ ( 2 , 1 )
 GF(1)   = 1  ЧИСЛ вн
@@ -87926,7 +87925,6 @@ SF(2)   = 1  TIME
              PERIO
 RUSETENSE=  прш - > Simple
 ENG     = 1  SR[1] SR[2](pl) ago
-TYP     =  ВРЕМЯ
 ============
 TITLE        = десять_лет_тому_назад
 SENSE       = 1
@@ -87934,6 +87932,7 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  2
 CONTENT =  _ _ тот назад
+SF      = 1  TIME
 EXM     =  много лет тому назад
 SYNREP  =  ЧИСЛ_СУЩ ( 2 , 1 )
 GF(1)   = 1  ЧИСЛ вн
@@ -87943,7 +87942,6 @@ SF(2)   = 1  TIME
              PERIO
 RUSETENSE=  * - > Simple
 ENG     = 1  SR[1] SR[2](pl) ago
-TYP     =  ВРЕМЯ
 ============
 TITLE        = днем
 SENSE       = 1
@@ -87961,6 +87959,7 @@ AUTHOR       = maya
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  3
 CONTENT =  _ настоящий время
+SF      = 1  TIME
 EXM     =  До настоящего времени эта страна относилась к числу
            развитых.
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
@@ -87968,7 +87967,6 @@ GF(3)   = 1  ед
 PREP1(3)= 1  до+Р
 RUSETENSE=  прш - > Perf
 ENG     = 1  up to the present day
-TYP     =  ВРЕМЯ
 ============
 TITLE        = до_сих_пор
 SENSE       = 1
@@ -87976,6 +87974,7 @@ AUTHOR       = maya
 TIME_CREATE       = 11/6/1 10:47:43
 RUSETENSE=  нст - > Cont
 CONTENT =  _ сей пора
+SF      = 1  TIME
 ROOT    =  3
 EXM     =  До сих пор о любви была сказана только одна
            неоспоримая правда, а именно, что "тайна
@@ -87984,19 +87983,18 @@ SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
 GF(3)   = 1  мн
 PREP1(3)= 1  до+Р
 ENG     = 1  still 2
-TYP     =  ВРЕМЯ
 ============
 TITLE        = до_этого
 SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  2
 CONTENT =  _ _
+SF      = 1  TIME
 EXM     =  До этого он успел поработать на трех предприятиях.
 GF(2)   = 1  ед
 PREP1(2)= 1  до+Р
 LEX(2)  = 1  этот
 ENG     = 1  before 1
-TYP     =  ВРЕМЯ
 ============
 TITLE        = долго
 SENSE       = 1
@@ -88019,11 +88017,11 @@ SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  2
 CONTENT =  долгий время
+SF      = 1  TIME
 EXM     =  Я долгое время не мог себе такого представить.
 SYNREP  =  ПРИЛ_СУЩ ( 2 , 1 )
 GF(2)   = 1  С ед, вн
 ENG     = 1  for <a> long while
-TYP     =  ВРЕМЯ
 ============
 TITLE        = ежегодно
 SENSE       = 1
@@ -88045,6 +88043,7 @@ AUTHOR       = maya
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  3
 CONTENT =  _ _ _ текущий год
+SF      = 1  TIME
 EXM     =  УАЗ за 5 месяцев текущего года увеличил производство
            примерно на 30%.
 SYNREP  =  ЧИСЛ_СУЩ ( 3 , 2 )
@@ -88062,13 +88061,13 @@ ENG     = 1  over the [2] SR[3](pl) of TR[4] SR[5]
 TR(4)   = 1  this
           2  the last
           3  the next
-TYP     =  ВРЕМЯ
 ============
 TITLE        = за_7_дней_до_заседания
 SENSE       = 1
 AUTHOR       = maya
 TIME_CREATE       = 11/6/1 10:47:43
 CONTENT =  _ _ _ _ _
+SF      = 1  TIME
 ROOT    =  3
 EXM     =  Члены Совета извещаются о заседании Совета не
            менее чем за 7 дней до заседания.
@@ -88082,12 +88081,12 @@ SF(4)   = 1  SITUAT
 PREP1(3)= 1  за+В
 PREP4(5)= 1  до+Р
 ENG     = 1  SR[2] SR[3](pl) before SR[5]
-TYP     =  ВРЕМЯ
 ============
 TITLE        = за_день_до_того
 SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:43
 CONTENT =  _ день _ тот
+SF      = 1  TIME
 ROOT    =  2
 EXM     =  За день до того были подсчитаны результаты голосования.
 PREP1(2)= 1  за+В
@@ -88096,12 +88095,12 @@ GF(2)   = 1  С ед
 GF(4)   = 1  ед
 ENG     = 1  the day before
 SYN     =  накануне
-TYP     =  ВРЕМЯ
 ============
 TITLE        = за_полгода_до_тот
 SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:43
 CONTENT =  _ полгода _ тот
+SF      = 1  TIME
 EXM     =  за полгода до того
 GF(2)   = 1  ед
 PREP1(2)= 1  за+В
@@ -88109,7 +88108,6 @@ PREP3(4)= 1  до+Р
 PR(4)   = 1  before
 ENG     = 1  six months PR[4]
 ROOT    =  2
-TYP     =  ВРЕМЯ
 ============
 TITLE        = завтра
 SENSE       = 1
@@ -88128,6 +88126,7 @@ TIME_CREATE       = 11/6/1 10:47:43
 EXM     =  завтра утром
            вчера вечером
 CONTENT =  _ _
+SF      = 1  TIME
 ROOT    =  1
 LEX(1)  = 1  завтра
           2  вчера
@@ -88141,7 +88140,6 @@ GF(1)   = 1  Н
 LEX(2)  = 1  утром
           2  днем
           3  вечером
-TYP     =  ВРЕМЯ
 ============
 TITLE        = зимой
 SENSE       = 1
@@ -88151,7 +88149,6 @@ GF      = 1  НАР:ОБСТ_ГР
 SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
-          2  X! : ИГ
 ENG     = 1  in winter
 ============
 TITLE        = изо_дня_в_день
@@ -88160,12 +88157,12 @@ AUTHOR       = maya
 TIME_CREATE       = 11/6/1 10:47:43
 EXM     =  Изо дня в день повторялось одно и то же.
 CONTENT =  _ день _ день
+SF      = 1  TIME
 ROOT    =  2
 PREP1(2)= 1  из+Р
 PREP3(4)= 1  в+В
 ENG     = 1  from day to day
 GF(2)   = 1  ед
-TYP     =  ВРЕМЯ
 ============
 TITLE        = к_настоящему_моменту
 SENSE       = 1
@@ -88174,13 +88171,13 @@ TIME_CREATE       = 11/6/1 10:47:43
 RUSETENSE=  прш - > Perf
 ROOT    =  3
 CONTENT =  _ настоящий момент
+SF      = 1  TIME
 EXM     =  К настоящему моменту эта страна относится к числу
            развитых.
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
 GF(3)   = 1  ед
 PREP1(3)= 1  к+Д
 ENG     = 1  by this time
-TYP     =  ВРЕМЯ
 ============
 TITLE        = к_тому_времени
 SENSE       = 1
@@ -88188,13 +88185,13 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  3
 CONTENT =  тот время
+SF      = 1  TIME
 EXM     =  К тому времени я уже вполне сносно играл на рояле.
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
 GF(3)   = 1  С ед
 PREP1(3)= 1  к+Д
 RUSETENSE=  * - > Perf
 ENG     = 1  by then
-TYP     =  ВРЕМЯ
 ============
 TITLE        = каждую_зиму
 SENSE       = 1
@@ -88202,6 +88199,7 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  2
 CONTENT =  каждый _
+SF      = 1  TIME
 EXM     =  Каждую зиму выключают горячую воду!
 SYNREP  =  ПРИЛ_СУЩ ( 2 , 1 )
 GF(1)   = 1  МС-П вн , ед
@@ -88210,7 +88208,6 @@ SF(2)   = 1  TIME
              PERIO
 RUSETENSE=  нст - > Simple
 ENG     = 1  every SR[2](sg)
-TYP     =  ВРЕМЯ
 ============
 TITLE        = каждые_две_недели
 SENSE       = 1
@@ -88218,6 +88215,7 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  3
 CONTENT =  каждый _ _
+SF      = 1  TIME
 EXM     =  каждые два дня
            каждые три недели
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 1 )
@@ -88228,7 +88226,6 @@ SF(3)   = 1  TIME
              PERIO
 RUSETENSE=  нст - > Simple
 ENG     = 1  every [2] SR[3](pl)
-TYP     =  ВРЕМЯ
 ============
 TITLE        = каждый_день
 SENSE       = 1
@@ -88236,6 +88233,7 @@ TIME_CREATE       = 11/6/1 10:47:43
 RUSETENSE=  нст - > Simple
 ROOT    =  2
 CONTENT =  каждый _
+SF      = 1  TIME
 EXM     =  Он каждый день ходит на работу пешком
            каждую неделю
 SYNREP  =  ПРИЛ_СУЩ ( 2 , 1 )
@@ -88245,7 +88243,6 @@ SF(2)   = 1  TIME
              PERIO
 ENG     = 1  every SR[2](sg)
 RESTR   =  свобод
-TYP     =  ВРЕМЯ
 ============
 TITLE        = квартал
 SENSE       = 1
@@ -88291,7 +88288,6 @@ GF      = 1  НАР:ОБСТ_ГР
 SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
-          2  X! : ИГ
 ENG     = 1  in summer
 ============
 TITLE        = март_1999_года
@@ -88300,6 +88296,7 @@ AUTHOR       = maya
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  2
 CONTENT =  _ _ _ год
+SF      = 1  TIME
 EXM     =  Госбанк ежемесячно вплоть до марта 1999 года
            направлял на эти цели значительную часть своей
            коммерческой прибыли.
@@ -88318,7 +88315,6 @@ PR(2)   = 1  in
           4  till the end of
           5  until
 ENG     = 1  PR[2] SR[2] [3]
-TYP     =  ВРЕМЯ
 ============
 TITLE        = март_текущего_года
 SENSE       = 1
@@ -88326,6 +88322,7 @@ AUTHOR       = maya
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  2
 CONTENT =  _ _ _ год
+SF      = 1  TIME
 EXM     =  Госбанк ежемесячно вплоть до марта текущего года
            направлял на эти цели значительную часть своей
            коммерческой прибыли.
@@ -88348,7 +88345,6 @@ ENG     = 1  PR[2] TR[3] SR[2]
 TR(3)   = 1  this
           2  the last
           3  the next
-TYP     =  ВРЕМЯ
 ============
 TITLE        = месяц
 SENSE       = 1
@@ -88367,6 +88363,7 @@ SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  2
 CONTENT =  _ _
+SF      = 1  TIME
 EXM     =  в течение месяцев
 SYNREP  =  ПГ ( 1 , 2 )
 GF(2)   = 1  С мн
@@ -88385,7 +88382,6 @@ PR(2)   = 1  within
           4  by the end of the
           5  for
 ENG     = 1  PR[2] SR[2](pl)
-TYP     =  ВРЕМЯ
 ============
 TITLE        = мигом
 SENSE       = 1
@@ -88415,6 +88411,7 @@ AUTHOR       = masha
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  2
 CONTENT =  _ время
+SF      = 1  TIME
 SYNREP  =  НАР_ЧИСЛ_СУЩ ( 2 , 1 )
 GF(1)   = 1  Н
           2  ЧИСЛ вн
@@ -88425,13 +88422,13 @@ LEX(1)  = 1  много
           3  сколько
 ENG     = 1  SR[1] time
 RESTR   =  свобод
-TYP     =  ВРЕМЯ
 ============
 TITLE        = много_лет_назад
 SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  2
 CONTENT =  _ _ назад
+SF      = 1  TIME
 EXM     =  много лет назад
 SYNREP  =  НАР_ЧИСЛ_СУЩ ( 2 , 1 )
 GF(1)   = 1  ЧИСЛ вн
@@ -88447,13 +88444,13 @@ COMM    =  надо будет исправить SYNREP и GF(1), т. к. "мн
            на самом деле числительное
 TR(1)   = 1  many
           2  a few
-TYP     =  ВРЕМЯ
 ============
 TITLE        = много_лет_тому_назад
 SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  2
 CONTENT =  _ _ тот назад
+SF      = 1  TIME
 EXM     =  много лет тому назад
 SYNREP  =  НАР_ЧИСЛ_СУЩ ( 2 , 1 )
 GF(1)   = 1  ЧИСЛ вн
@@ -88471,7 +88468,6 @@ COMM    =  надо будет исправить SYNREP и GF(1), т. к. "мн
            на самом деле числительное
 TR(1)   = 1  many
           2  a few
-TYP     =  ВРЕМЯ
 ============
 TITLE        = момент
 SENSE       = 1
@@ -88490,6 +88486,7 @@ SENSE       = 1
 AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 CONTENT =  _ _ день
+SF      = 1  TIME
 ROOT    =  3
 EXM     =  на следующий день
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
@@ -88498,7 +88495,6 @@ LEX(2)  = 1  следующий
           2  другой
 PREP1(3)= 1  на+В
 GF(3)   = 1  ед , вн
-TYP     =  ВРЕМЯ
 ============
 TITLE        = на_поздней_стадии
 SENSE       = 1
@@ -88506,6 +88502,7 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  3
 CONTENT =  _ _ _
+SF      = 1  TIME
 EXM     =  На поздней стадии вечеринки случались взрывы
            более разгульного веселья.
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
@@ -88518,7 +88515,6 @@ LEX(3)  = 1  стадия
           2  этап
 ENG     = 1  at the SR[2] stage
 ALG     =  8
-TYP     =  ВРЕМЯ
 ============
 TITLE        = на_последующие_годы
 SENSE       = 1
@@ -88526,19 +88522,20 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 EXM     =  Аналогичные ориентиры будут определены и на последующие годы.
 CONTENT =  _ последующий год
+SF      = 1  TIME
 ROOT    =  3
 PREP1(3)= 1  на+В
 PR(3)   = 1  for
 SYNREP  =  ПРИЛ_СУЩ ( 1 , 2 )
 ENG     = 1  PR[3] the years to come
 GF(3)   = 1  мн , вн
-TYP     =  ВРЕМЯ
 ============
 TITLE        = на_сегодняшний_день
 SENSE       = 1
 AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 CONTENT =  _ сегодняшний _
+SF      = 1  TIME
 ROOT    =  3
 LEX(3)  = 1  день
           2  вечер
@@ -88548,7 +88545,6 @@ PREP1(3)= 1  на+В
 PR(3)   = 1  for
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
 ENG     = 1  PR[3] TR[3]
-TYP     =  ВРЕМЯ
 ============
 TITLE        = на_третий_день
 SENSE       = 1
@@ -88556,6 +88552,7 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  3
 CONTENT =  _ _ день
+SF      = 1  TIME
 EXM     =  на третий день
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
 GF(2)   = 1  ЧИСЛ-П ед , вн
@@ -88563,7 +88560,6 @@ GF(3)   = 1  ед , вн
 PREP1(3)= 1  на+В
 ENG     = 1  on the SR[2] day
 ALG     =  9
-TYP     =  ВРЕМЯ
 ============
 TITLE        = на_этой_неделе
 SENSE       = 1
@@ -88571,6 +88567,7 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 EXM     =  на прошлой неделе
 CONTENT =  _ неделя
+SF      = 1  TIME
 ROOT    =  3
 PREP1(3)= 1  на+П
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
@@ -88586,7 +88583,6 @@ LEX(2)  = 1  прошлый
           5  предстоящий
           6  наступающий
 GF(3)   = 1  ед , пр
-TYP     =  ВРЕМЯ
 ============
 TITLE        = назавтра
 SENSE       = 1
@@ -88616,9 +88612,9 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  2
 CONTENT =  не раз
+SF      = 1  TIME
 ENG     = 1  not once
 GF(2)   = 1  С ед, вн
-TYP     =  ВРЕМЯ
 ============
 TITLE        = неделя
 SENSE       = 1
@@ -88643,6 +88639,7 @@ AUTHOR       = boris
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  2
 CONTENT =  _ _
+SF      = 1  TIME
 EXM     =  в течение недели
 GF(2)   = 1  С ед
 SF(2)   = 1  TIME
@@ -88662,7 +88659,6 @@ PR(2)   = 1  within a
           5  for a
           6  by
 ENG     = 1  PR[2]  SR[2](sg)
-TYP     =  ВРЕМЯ
 ============
 TITLE        = некоторое_время
 SENSE       = 1
@@ -88670,6 +88666,7 @@ AUTHOR       = masha
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  2
 CONTENT =  _ время
+SF      = 1  TIME
 SYNREP  =  ПРИЛ_СУЩ ( 1 , 2 )
 GF(1)   = 1  П
           2  МС-П
@@ -88677,7 +88674,6 @@ GF(2)   = 1  С ед, вн
 LEX(1)  = 1  какое-то
           2  некоторое
 ENG     = 1  some time
-TYP     =  ВРЕМЯ
 ============
 TITLE        = немедленно
 SENSE       = 1
@@ -88707,12 +88703,12 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  2
 CONTENT =  немного погодя
+SF      = 1  TIME
 EXM     =  Было решено, что в конце августа мы проводим Анну Алексеевну
            в Крым, куда посылали ее доктора,  а  немного  погодя  уедет  Луганович  с
            детьми в свою западную губернию.
 GF(1)   = 1  НАР:ОБСТ_ГР
 ENG     = 1  <a> little later
-TYP     =  ВРЕМЯ
 ============
 TITLE        = неожиданно
 SENSE       = 1
@@ -88734,13 +88730,13 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  2
 CONTENT =  несколько _ спустя
+SF      = 1  TIME
 EXM     =  Несколько дней спустя я встретил ее в библиотеке.
 SYNREP  =  НАР_ЧИСЛ_СУЩ ( 2 , 1 )
 GF(2)   = 1  С мн , рд
 SF(2)   = 1  TIME
              PERIO
 ENG     = 1  <a> few SR[2](pl) later
-TYP     =  ВРЕМЯ
 ============
 TITLE        = ночь
 SENSE       = 1
@@ -88761,7 +88757,6 @@ SF      = 1  TIME
 ENG     = 1  at night
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
-          2  X! : ИГ
 ============
 TITLE        = один_час
 SENSE       = 2
@@ -88770,6 +88765,7 @@ REDACT       = alex
 TIME_CREATE       = 13/6/1 9:28:42
 ROOT    =  3
 CONTENT =  _ _ _
+SF      = 1  TIME
 EXM     =  в течение 1 часа / в течение одного часа
            на один день
 SYNREP  =  ЧИСЛ_СУЩ ( 3 , 2 )
@@ -88790,7 +88786,6 @@ PR(3)   = 1  within a
           4  for a
           5  in a
 ENG     = 1  PR[3] SR[3](sg)
-TYP     =  ВРЕМЯ
 ============
 TITLE        = однажды_вечером
 SENSE       = 1
@@ -88799,6 +88794,7 @@ REDACT       = alex
 TIME_CREATE       = 12/7/1 9:28:28
 ROOT    =  2
 CONTENT =  однажды _
+SF      = 1  TIME
 EXM     =  Однажды вечером он ушел от нас
 GF(2)   = 1  Н
 LEX(2)  = 1  утром
@@ -88810,7 +88806,6 @@ TR(2)   = 1  morning
           3  night
           4  day
 ENG     = 1  one TR[2]
-TYP     =  ВРЕМЯ
 ============
 TITLE        = осенью
 SENSE       = 1
@@ -88821,7 +88816,6 @@ SF      = 1  TIME
 ENG     = 1  in autumn
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
-          2  X! : ИГ
 ============
 TITLE        = от_случая_к_случаю
 SENSE       = 1
@@ -88829,13 +88823,13 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 EXM     =  Книги он покупал от случая к случаю.
 CONTENT =  _ случай _ случай
+SF      = 1  TIME
 ROOT    =  2
 PREP1(2)= 1  от+Р
 PREP3(4)= 1  к+Д
 ENG     = 1  from time to time
 GF(2)   = 1  ед , рд
 GF(4)   = 1  ед , дт
-TYP     =  ВРЕМЯ
 ============
 TITLE        = от_шести_утра_до_шести_вечера
 SENSE       = 1
@@ -88843,6 +88837,7 @@ AUTHOR       = maya
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  3
 CONTENT =  _ _ утро _ _ вечера
+SF      = 1  TIME
 EXM     =  Часы работы завода - от 6 утра и до 6 вечера.
            Мой отец работает от шести утра и до шести вечера.
 GF(2)   = 1  ЦК
@@ -88855,7 +88850,6 @@ PR(6)   = 1  to 1
 ENG     = 1  PR[3] [2] a.m. PR[6] [5] p.m. \ DOMAIN=инф
              комп
           2  from [2] in the morning till [5] in the evening \ DOMAIN=худ
-TYP     =  ВРЕМЯ
 ============
 TITLE        = от_шести_утра_и_до_шести_вечера
 SENSE       = 1
@@ -88863,6 +88857,7 @@ AUTHOR       = maya
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  3
 CONTENT =  _ _ утро и _ _ вечер
+SF      = 1  TIME
 EXM     =  Часы работы завода - от 6 утра и до 6 вечера.
            Мой отец работает от шести утра и до шести вечера.
 GF(2)   = 1  ЦК
@@ -88875,13 +88870,13 @@ PREP5(7)= 1  до+Р
 ENG     = 1  PR[3] [2] a.m. PR[7] [6] p.m. \ DOMAIN=инф
              комп
           2  from [2] in the morning till [6] in the evening \ DOMAIN=худ
-TYP     =  ВРЕМЯ
 ============
 TITLE        = пара_дней
 SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  3
 CONTENT =  _ пара _
+SF      = 1  TIME
 EXM     =  через пару дней
 GF(2)   = 1  С ед
 GF(3)   = 1  С мн , рд
@@ -88893,7 +88888,6 @@ PR(2)   = 1  for
           2  in
 ENG     = 1  PR[2] <a> couple of SR[3](pl)
 ALG     =  4
-TYP     =  ВРЕМЯ
 ============
 TITLE        = первоначально
 SENSE       = 1
@@ -88903,7 +88897,6 @@ GF      = 1  НАР:ОБСТ_ГР
 SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
-          2  X! : ИГ
 ENG     = 1  originally 1
 ============
 TITLE        = по_ночам
@@ -88911,6 +88904,7 @@ SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  2
 CONTENT =  _ _
+SF      = 1  TIME
 EXM     =  Человек и кошка по ночам летают
 GF(2)   = 1  мн , дт
 PREP1(2)= 1  по+Д
@@ -88921,7 +88915,6 @@ ETENSE  =  нст - > Simple
 ENG     = 1  TR[2]
 TR(2)   = 1  at night
           2  in the morning
-TYP     =  ВРЕМЯ
 ============
 TITLE        = по_понедельникам
 SENSE       = 1
@@ -88929,22 +88922,22 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  2
 CONTENT =  _ _
+SF      = 1  TIME
 EXM     =  По средам я езжу в институт
 GF(2)   = 1  мн , дт
 LEX(2)  = 1  #DAY-OF-WEEK
 PREP1(2)= 1  по+Д
 ETENSE  =  нст - > Simple
 ENG     = 1  SR[2](pl)
-TYP     =  ВРЕМЯ
 ============
 TITLE        = пока_что
 SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:43
 CONTENT =  пока что
+SF      = 1  TIME
 ROOT    =  1
 EXM     =  Пока что отвечайте n.
 ENG     = 1  so far
-TYP     =  ВРЕМЯ
 ============
 TITLE        = пол-одиннадцатого
 SENSE       = 1
@@ -89000,6 +88993,7 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 ROOT    =  2
 CONTENT =  _ _
+SF      = 1  TIME
 EXM     =  Мы приехали в Москву около полудня.
 SYNREP  =  ПГ ( 1 , 2 )
 PREP1(2)= 1  к+Д
@@ -89014,7 +89008,6 @@ ENG     = 1  PR[2] TR[2]
 TR(2)   = 1  noon
           2  midnight
 RESTR   =  свобод
-TYP     =  ВРЕМЯ
 ============
 TITLE        = полпервого
 SENSE       = 1
@@ -89059,7 +89052,6 @@ TR(3)   = 1  in the afternoon
           2  at night
           3  in the morning
           4  in the evening
-TYP     =  ВРЕМЯ
 ============
 TITLE        = полпятого
 SENSE       = 1
@@ -89111,7 +89103,6 @@ GF      = 1  НАР:ОБСТ_ГР
 SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
-          2  X! : ИГ
 ENG     = 1  sometimes 1
 ============
 TITLE        = последнее_время
@@ -89119,12 +89110,12 @@ SENSE       = 1
 AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:44
 CONTENT =  последний время
+SF      = 1  TIME
 EXM     =  Последее время он почти не приходит в гости.
 SYNREP  =  ПРИЛ_СУЩ ( 2 , 1 )
 ETENSE  =  * - > Perf
 ENG     = 1  recently 1
 ROOT    =  2
-TYP     =  ВРЕМЯ
 ============
 TITLE        = постоянно
 SENSE       = 1
@@ -89134,7 +89125,6 @@ GF      = 1  НАР:ОБСТ_ГР
 SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
-          2  X! : ИГ
 ETENSE  =  * - > Cont
 ENG     = 1  constantly 1
 ============
@@ -89154,6 +89144,7 @@ SENSE       = 1
 AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:44
 CONTENT =  прямо сейчас
+SF      = 1  TIME
 ROOT    =  2
 EXM     =  Необходимо сделать это как можно скорее, лучше
            прямо сейчас.
@@ -89162,7 +89153,6 @@ EXM     =  Необходимо сделать это как можно скор
 ENG     = 1  right now
           2  right then
 ALG     =  4
-TYP     =  ВРЕМЯ
 ============
 TITLE        = пять_минут
 SENSE       = 1
@@ -89173,7 +89163,8 @@ ROOT    =  2
 CONTENT =  _ _
 EXM     =  стоял здесь пять минут
 GF      = 1  НАР:ОБСТ_ГР
-SF      = 1  PERIO
+SF      = 1  TIME
+             PERIO
 VAL     =  TIME , C , A1
 GF(1)   = 1  ЦК
 GF(2)   = 1  рд
@@ -89182,13 +89173,13 @@ SF(2)   = 1  TIME
              UNIT
 GF1     = 1  X! : ГГ
 ENG     = 1  for [1] SR[2](pl)
-TYP     =  ВРЕМЯ
 ============
 TITLE        = раз_в_году
 SENSE       = 1
 AUTHOR       = maya
 TIME_CREATE       = 11/6/1 10:47:44
 CONTENT =  раз _ _
+SF      = 1  TIME
 ROOT    =  1
 EXM     =  Оживал Пантелеймонов только раз в году - 9 мая,
            на праздник победы.
@@ -89199,7 +89190,6 @@ SF(3)   = 1  TIME
 PREP2(3)= 1  в+П
           2  в+В
 ENG     = 1  once <a> SR[3]
-TYP     =  ВРЕМЯ
 ============
 TITLE        = раз_пять_в_неделю
 SENSE       = 1
@@ -89207,6 +89197,7 @@ AUTHOR       = boris
 TIME_CREATE       = 11/6/1 10:47:44
 ROOT    =  1
 CONTENT =  раз _ _ _
+SF      = 1  TIME
 EXM     =  Раза два в неделю заходила Зинаида Петровна.
 SYNREP  =  АППРОКС_ИГ ( 1 , 2 )
 GF(2)   = 1  ЧИСЛ вн
@@ -89218,7 +89209,6 @@ ENG     = 1  SR[2] times in <a> SR[4]
 COMM    =  в GF(4) не ограничено число ради слова "сутки", и
            из-за этого "раза четыре в день", например, тоже
            подпадает под эту статью.
-TYP     =  ВРЕМЯ
 ============
 TITLE        = раз_пять_за_неделю
 SENSE       = 1
@@ -89226,6 +89216,7 @@ AUTHOR       = maya
 TIME_CREATE       = 11/6/1 10:47:44
 ROOT    =  1
 CONTENT =  раз _ _ _
+SF      = 1  TIME
 EXM     =  Раз двадцать за день он сбегал к соседу узнать время.
 SYNREP  =  АППРОКС_ИГ ( 1 , 2 )
 GF(2)   = 1  ЧИСЛ вн
@@ -89237,7 +89228,6 @@ ENG     = 1  SR[2] times in <a> SR[4]
 COMM    =  в GF(4) не ограничено число ради слова "сутки", и
            из-за этого "раз двадцать за дни", например, тоже
            подпадает под эту статью.
-TYP     =  ВРЕМЯ
 ============
 TITLE        = разом
 SENSE       = 1
@@ -89255,6 +89245,7 @@ SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:44
 ROOT    =  3
 CONTENT =  _ ранний утро
+SF      = 1  TIME
 EXM     =  с раннего утра
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
            ПГ ( 1 , 3 )
@@ -89262,21 +89253,21 @@ ENG     = 1  PR[3] early morning
 GF(3)   = 1  ед
 PREP1(3)= 1  с+Р
 PR(3)   = 1  from
-TYP     =  ВРЕМЯ
 ============
 TITLE        = рано_или_поздно
 SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:44
 CONTENT =  рано или поздно
+SF      = 1  TIME
 ROOT    =  1
 ENG     = 1  sooner or later
-TYP     =  ВРЕМЯ
 ============
 TITLE        = рано_утром
 SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:44
 EXM     =  рано утром
 CONTENT =  _ _
+SF      = 1  TIME
 ENG     = 1  TR[1] TR[2]
 GF      = 1  НАР:ОБСТ_ГР
 LEX(1)  = 1  рано
@@ -89288,7 +89279,6 @@ TR(1)   = 1  early
           2  late
 TR(2)   = 1  in the morning
           2  at night
-TYP     =  ВРЕМЯ
 ============
 TITLE        = с_1999_по_2000_год
 SENSE       = 1
@@ -89296,6 +89286,7 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:44
 ROOT    =  5
 CONTENT =  _ _ _ _ год
+SF      = 1  TIME
 EXM     =  С 1977 по 1999 год Петя жил в одном и том же доме на Арбате.
            С 1977 по 1999 годы Петя жил в одном и том же доме на Арбате.
 ENG     = 1  PR[2] [2] PR[5] [4]
@@ -89306,7 +89297,6 @@ PR(2)   = 1  from
 PREP3(5)= 1  по+В
           2  до+Р
 PR(5)   = 1  till
-TYP     =  ВРЕМЯ
 ============
 TITLE        = с_29_октября_до_3_ноября
 SENSE       = 1
@@ -89314,6 +89304,7 @@ AUTHOR       = maya
 TIME_CREATE       = 11/6/1 10:47:44
 ROOT    =  3
 CONTENT =  _ _ _ _ _ _
+SF      = 1  TIME
 EXM     =  Я буду в командировке с 29 октября до 3 ноября/
            с 29 октября по 3 ноября.
 GF(2)   = 1  ЦК_порядк
@@ -89328,7 +89319,6 @@ PREP4(6)= 1  до+Р
 PR(3)   = 1  from
 PR(6)   = 1  to
 ENG     = 1  PR[3] SR[3] SR[2]  PR[6] SR[6] SR[5]
-TYP     =  ВРЕМЯ
 ============
 TITLE        = с_октября_до_января
 SENSE       = 1
@@ -89336,6 +89326,7 @@ AUTHOR       = maya
 TIME_CREATE       = 11/6/1 10:47:44
 ROOT    =  2
 CONTENT =  _ _ _ _
+SF      = 1  TIME
 EXM     =  В этих местах дожди идут с октября до января.
 SYNREP  =  ПГ ( 1 , 2 )
            ПГ ( 3 , 4 )
@@ -89349,7 +89340,6 @@ PREP3(4)= 1  до+Р
 PR(2)   = 1  from
 PR(4)   = 1  to
 ENG     = 1  PR[2]  SR[2] PR[4] SR[4]
-TYP     =  ВРЕМЯ
 ============
 TITLE        = с_пятницы
 SENSE       = 1
@@ -89357,6 +89347,7 @@ AUTHOR       = masha
 TIME_CREATE       = 11/6/1 10:47:44
 ROOT    =  2
 CONTENT =  с _
+SF      = 1  TIME
 GF(2)   = 1  С ед, рд
 SF(2)   = 1  DAY-OF-WEEK
           2  MONTH
@@ -89366,7 +89357,6 @@ LEX(2)  = 1  утро
           3  вечер
           4  ночь
 ENG     = 1  since SR[2]
-TYP     =  ВРЕМЯ
 ============
 TITLE        = с_тех_пор
 SENSE       = 1
@@ -89374,12 +89364,12 @@ REDACT       = alex
 TIME_CREATE       = 12/12/1 9:36:4
 ROOT    =  3
 CONTENT =  _ тот пора
+SF      = 1  TIME
 EXM     =  С тех пор я испытываю угрызения совести.
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
 GF(3)   = 1  С
 PREP1(3)= 1  с+Р
 ENG     = 1  ever since
-TYP     =  ВРЕМЯ
 ============
 TITLE        = с_тех_самых_пор
 SENSE       = 1
@@ -89387,12 +89377,12 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:44
 ROOT    =  3
 CONTENT =  _ тот самый пора
+SF      = 1  TIME
 EXM     =  С тех пор я испытываю угрызения совести.
 SYNREP  =  ПРИЛ_СУЩ ( 4 , 2 )
 GF(4)   = 1  С мн
 PREP1(4)= 1  с+Р
 ENG     = 1  ever_since
-TYP     =  ВРЕМЯ
 ============
 TITLE        = с_того_времени
 SENSE       = 1
@@ -89401,12 +89391,12 @@ REDACT       = alex
 TIME_CREATE       = 12/12/1 9:36:45
 ROOT    =  3
 CONTENT =  _ тот время
+SF      = 1  TIME
 EXM     =  С тех пор я испытываю угрызения совести.
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
 GF(3)   = 1  С
 PREP1(3)= 1  с+Р
 ENG     = 1  ever since
-TYP     =  ВРЕМЯ
 ============
 TITLE        = сегодня
 SENSE       = 1
@@ -89428,6 +89418,7 @@ TITLE        = сегодня_утром
 SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:44
 CONTENT =  сегодня _
+SF      = 1  TIME
 ROOT    =  1
 EXM     =  сегодня вечером/ночью
 ENG     = 1  TR[2]
@@ -89439,7 +89430,6 @@ LEX(2)  = 1  вечером
 TR(2)   = 1  tonight
           2  this morning
           3  this afternoon
-TYP     =  ВРЕМЯ
 ============
 TITLE        = сезон
 SENSE       = 1
@@ -89467,6 +89457,7 @@ SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:44
 ROOT    =  4
 CONTENT =  _ следующий несколько _
+SF      = 1  TIME
 EXM     =  в течение следующих нескольких лет
 SYNREP  =  НАР_ЧИСЛ_СУЩ ( 4 , 3 )
            ПРИЛ_СУЩ ( 4 , 2 )
@@ -89481,7 +89472,6 @@ PR(4)   = 1  in
           2  for
           3  in
 ENG     = 1  PR[4] several SR[4]
-TYP     =  ВРЕМЯ
 ============
 TITLE        = сутки
 SENSE       = 1
@@ -89498,6 +89488,7 @@ SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:44
 ROOT    =  3
 CONTENT =  _ _ год
+SF      = 1  TIME
 EXM     =  в течение текущего года - in 1999
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
            ПГ ( 1 , 3 )
@@ -89524,7 +89515,6 @@ PR(3)   = 1  in
           3  until
           4  till the end of
           5  since
-TYP     =  ВРЕМЯ
 ============
 TITLE        = теперь
 SENSE       = 1
@@ -89555,6 +89545,7 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:44
 ROOT    =  2
 CONTENT =  _ _
+SF      = 1  TIME
 EXM     =  Чета привычных тополей погибла той весной.
 SYNREP  =  ПРИЛ_СУЩ ( 2 , 1 )
 GF(2)   = 1  ед , тв
@@ -89565,7 +89556,6 @@ LEX(1)  = 1  тот
 ENG     = 1  TR[1] SR[2](sg)
 TR(1)   = 1  that
           2  this
-TYP     =  ВРЕМЯ
 ============
 TITLE        = только_тогда
 SENSE       = 1
@@ -89573,10 +89563,10 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:44
 EXM     =  Только тогда Иван понял, какую ошибку он совершил.
 CONTENT =  только тогда
+SF      = 1  TIME
 ROOT    =  2
 GF(2)   = 1  НАР:ОБСТ_ГР
 ENG     = 1  only then
-TYP     =  ВРЕМЯ
 ============
 TITLE        = только_что
 SENSE       = 1
@@ -89584,6 +89574,7 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:44
 ROOT    =  1
 CONTENT =  только что
+SF      = 1  TIME
 EXM     =  Я только что видел самый красивый сон в моей жизни.
 ETENSE  =  * - > Perf
 ENG     = 1  just 1
@@ -89594,7 +89585,6 @@ COMM    =  проблемы со случаями типа ""Первый фра
            или "Эта старая человекообезьяна, по-видимому, вожак племени,
            оказалась точной копией Челленджера, только что масть
            другая - рыжая."
-TYP     =  ВРЕМЯ
 ============
 TITLE        = тут_же
 SENSE       = 1
@@ -89603,10 +89593,10 @@ TIME_CREATE       = 11/6/1 10:47:44
 EXM     =  Услышав о предстоящем повышении цен, я тут же пошел
            и купил на все деньги продуктов.
 CONTENT =  тут же
+SF      = 1  TIME
 ROOT    =  1
 ENG     = 1  at once
 GF(1)   = 1  НАР:ОБСТ_ГР
-TYP     =  ВРЕМЯ
 ============
 TITLE        = тысячелетие
 SENSE       = 1
@@ -89650,7 +89640,6 @@ GF      = 1  НАР:ОБСТ_ГР
 SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
-          2  X! : ИГ
 ENG     = 1  in the morning
 ============
 TITLE        = час
@@ -89670,6 +89659,7 @@ SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:44
 ROOT    =  2
 CONTENT =  _ час _
+SF      = 1  TIME
 EXM     =  Вчера Петя пришел домой в час ночи.
 SYNREP  =  ПГ ( 1 , 2 )
 GF(2)   = 1  ед
@@ -89683,15 +89673,14 @@ PR(2)   = 1  at
 ENG     = 1  PR[2] one o'clock TR[3]
 TR(3)   = 1  in the afternoon
           2  at night
-TYP     =  ВРЕМЯ
 ============
 TITLE        = чуть_позже
 SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:44
 CONTENT =  чуть позже
+SF      = 1  TIME
 EXM     =  чуть позже мы поговорим о тех командах, которые
 ENG     = 1  later on
-TYP     =  ВРЕМЯ
 ============
 TITLE        = шестидесятые_годы
 SENSE       = 1
@@ -89699,6 +89688,7 @@ AUTHOR       = maya
 TIME_CREATE       = 11/6/1 10:47:44
 ROOT    =  3
 CONTENT =  _ _ год
+SF      = 1  TIME
 EXM     =  в середине шестидесятых годов
 SYNREP  =  ПРИЛ_СУЩ ( 3 , 2 )
            ПГ ( 1 , 3 )
@@ -89727,4 +89717,3 @@ TR(2)   = 1  twenties
           7  eighties
           8  nineties
 RESTR   =  свобод
-TYP     =  ВРЕМЯ

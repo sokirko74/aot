@@ -57,8 +57,14 @@ bool CStructDictHolder::LoadStructDict(const std::string directory, bool bDontLo
 
 void CStructDictHolder::KeepTimeArticles(bool bTime)
 {
-    m_Ross.KeepUnits([this, bTime](uint16_t UnitNo) {
-        return HasItem(UnitNo, "TYP", "ВРЕМЯ", "D_TYPE", 0, 0) == bTime;
+    BYTE ContentFieldNo = m_Ross.GetFieldNoByFieldStr("CONTENT");
+    m_Ross.KeepUnits([this, bTime, ContentFieldNo](uint16_t UnitNo) {
+        bool bHasContent = false;
+        if (!m_Ross.IsEmptyArticle(UnitNo))
+            for (size_t i = m_Ross.GetUnitStartPos(UnitNo); i <= m_Ross.GetUnitLastPos(UnitNo); i++)
+                if (m_Ross.GetCortegeFieldNo(i) == ContentFieldNo)
+                    bHasContent = true;
+        return (bHasContent && HasSemFet(UnitNo, "TIME")) == bTime;
     });
 };
 

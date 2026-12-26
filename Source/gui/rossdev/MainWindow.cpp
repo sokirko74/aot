@@ -229,7 +229,7 @@ void MainWindow::onOpenAllDictionaries()
     for (int i = 0; i < NoneRoss; i++)
     {
         DictTypeEnum type = (DictTypeEnum)i;
-        // the time articles are a part of ROSS (TYP = ВРЕМЯ)
+        // the time templates are a part of ROSS (CONTENT and SF = TIME)
         if (type == TimeRoss)
         {
             continue;

@@ -62,7 +62,7 @@ std::string GetRossPath(DictTypeEnum dict_type)
         switch (dict_type)
         {
         case Ross:
-        case TimeRoss: // the time articles of ROSS (TYP = ВРЕМЯ)
+        case TimeRoss: // the time templates of ROSS (CONTENT and SF = TIME)
             return GetRegistryString(g_strRegRusRossDicPath);
         case OborRoss:
             return GetRegistryString(g_strRegRusOborDicPath);

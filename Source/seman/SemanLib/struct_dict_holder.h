@@ -168,7 +168,8 @@ public:
     const CDictionary* GetRoss() const;
 
     bool LoadStructDict(const std::string strPathName, bool bDontLoadExamples, long last_update_time = 1);
-    // ROSS and TimeRoss are one dictionary (Dicts/Ross): TimeRoss keeps the articles with "TYP = ВРЕМЯ", ROSS the others
+    // ROSS and TimeRoss are one dictionary (Dicts/Ross): TimeRoss keeps the time templates (CONTENT and SF = TIME
+    // of the article: "год_назад" = "_ назад"), ROSS the others
     void KeepTimeArticles(bool bTime);
 
     dom_item_id_t GetItemNoByItemStr(const std::string& ItemStr, const char* DomStr, bool check = true) const;

@@ -76,7 +76,7 @@ void RossDictionary::load(const std::string& folder, bool readOnly)
     if (m_RossId == Ross)
     {
         // the editor keeps all articles of ROSS (to save them), the time analysis takes its articles
-        // (TYP = ВРЕМЯ) from the same folder
+        // (the time templates: CONTENT and SF = TIME) from the same folder
         CStructDictHolder* time_holder = holder->GetRossHolder(TimeRoss);
         if (!time_holder->LoadStructDict(folder, true, holder->m_LastUpdateTime))
         {
