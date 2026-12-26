@@ -5,11 +5,16 @@ seman and Natasha, the venv of Natasha (`python3 -m venv natenv; natenv/bin/pip 
 
 The sets (`make_sets.py`, from `~/data/UD_Russian-SynTagRus/ru_syntagrus-ud-test.conllu`):
 
-- `dev`: the first 200 sentences of the test (2961 words). We look at its errors (`losses.py`).
+- `dev1`: the first 200 sentences of the test (2961 words). Its errors were looked at from 2026-12-21 to 2026-12-26
+  (dev F1 0.785 -> 0.893, heldout only 0.745 -> 0.791: the fixes were fitted to it), now a regression set:
+  `dev1.seman.ref.json` is the output of seman at RML 907388bf, compare a new output with it.
+  The lines `dev` of `results.tsv` are this set.
 - `heldout`: the next 1000 sentences (13050 words). Only for the measurements: do not look at its sentences,
   do not run `losses.py` on it.
+- `dev2`: the next 200 sentences (2670 words), since 2026-12-26. We look at its errors (`losses.py`).
+  At RML 907388bf: seman P 0.819 R 0.726 F1 0.769, Natasha 0.808.
 
-Run: `./run.sh dev`, `./run.sh heldout` (seman of the `build` folder of this RML, `TestSeman --word-numbers`; Natasha only if
+Run: `./run.sh dev2`, `./run.sh dev1`, `./run.sh heldout` (seman of the `build` folder of this RML, `TestSeman --word-numbers`; Natasha only if
 `SET.natasha.json` is missing, its venv is `natenv`). Every run appends a line to `results.tsv`:
 date, set, RML commit (`+` = uncommitted changes), seman P, R, F1, Natasha F1.
 

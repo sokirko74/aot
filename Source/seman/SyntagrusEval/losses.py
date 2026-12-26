@@ -1,12 +1,12 @@
-"""losses.py [MAXLEN]: the dev sentences where Natasha has a gold relation and seman has not (never run it on heldout)"""
+"""losses.py [MAXLEN]: the dev2 sentences where Natasha has a gold relation and seman has not (never run it on heldout)"""
 import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from evallib import read_gold, seman_pairs, natasha_pairs, gold_edges
 DATA = os.environ.get("SYNTAGRUS_EVAL_DATA", os.path.expanduser("~/data/syntag_rus/eval"))
 maxlen = int(sys.argv[1]) if len(sys.argv) > 1 else 18
-golds = read_gold(os.path.join(DATA, "dev.conllu"))
-sem = json.load(open(os.path.join(DATA, "dev.seman.json")))
-nat = json.load(open(os.path.join(DATA, "dev.natasha.json")))
+golds = read_gold(os.path.join(DATA, "dev2.conllu"))
+sem = json.load(open(os.path.join(DATA, "dev2.seman.json")))
+nat = json.load(open(os.path.join(DATA, "dev2.natasha.json")))
 sp, _ = seman_pairs(sem, golds)
 npairs = natasha_pairs(nat, golds)
 for k, ((rels, merged), (nrels, _), g, s) in enumerate(zip(sp, npairs, golds, sem)):

@@ -1,4 +1,4 @@
-"""evaluate.py SET [SEMAN_JSON]: SET is dev or heldout; prints P/R/F1 of seman and Natasha and appends to results.tsv"""
+"""evaluate.py SET [SEMAN_JSON]: SET is dev2, dev1 or heldout; prints P/R/F1 of seman and Natasha and appends to results.tsv"""
 import sys, os, json, datetime, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from evallib import read_gold, seman_pairs, natasha_pairs, score
