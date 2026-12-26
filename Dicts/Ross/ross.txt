@@ -21746,6 +21746,26 @@ SF2     = 1  SITUAT
           2  THINGN
 ENG     =  inventory 1
 ============
+TITLE        = инвестирование
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+EXM     =  необходимость инвестирования в эту отрасль новых средств
+CAT     = 1  LABL.SIT
+GF      = 1  СУЩ:ИГ
+SF      = 1  S0 ( вкладывать )
+             FIN
+VAL     =  SUB , A1 , C
+           OBJ , A2 , C
+           TRG-PNT , A3 , C
+GF1     = 1  к_доп : Т
+          2  с_опр : ПРИТ_МЕСТМ
+SF1     = 1  ANIM
+GF2     = 1  к_доп : Р
+GF3     = 1  к_доп : в+В
+LF      =  A0 : инвестиционный
+           S1 : инвестор
+ENG     =  investment 1
+============
 TITLE        = инвестиционный
 SENSE       = 1
 TIME_CREATE       = 18/1/1 13:49:54

@@ -10756,5 +10756,461 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Есть необходимость инвестирования новых средств в эту отрасль.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ЕСТЬ",
+                            "lemma": "БЫТЬ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "Г дст,нп,нс,3л,нст,ед,",
+                    "interps": [
+                        " -  ROSS: быть 1",
+                        " +  ROSS: быть 2",
+                        " -  ROSS: быть 3",
+                        " -  ROSS: быть 4"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "НЕОБХОДИМОСТЬ",
+                            "lemma": "НЕОБХОДИМОСТЬ",
+                            "inner_morph": "С дфст,но,жр,им,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С дфст,но,жр,им,ед,",
+                    "interps": [
+                        " +  ROSS: необходимость 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ИНВЕСТИРОВАНИЯ",
+                            "lemma": "ИНВЕСТИРОВАНИЕ",
+                            "inner_morph": "С но,ср,рд,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,ср,рд,ед,",
+                    "interps": [
+                        " +  ROSS: инвестирование 1",
+                        " -  RML_THES: @ModelId2016 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "НОВЫХ",
+                            "lemma": "НОВЫЙ",
+                            "inner_morph": "П кач,но,од,рд,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "П кач,но,рд,мн,",
+                    "interps": [
+                        " +  ROSS: новый 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СРЕДСТВ",
+                            "lemma": "СРЕДСТВО",
+                            "inner_morph": "С но,ср,рд,мн,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,ср,рд,мн,",
+                    "interps": [
+                        " +  ROSS: средство 1",
+                        " -  ROSS: средство 2",
+                        " -  RML_THES: @ModelId2016 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЭТУ",
+                            "lemma": "ЭТОТ",
+                            "inner_morph": "МС-П но,од,жр,вн,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "МС-П но,жр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: этот 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОТРАСЛЬ",
+                            "lemma": "ОТРАСЛЬ",
+                            "inner_morph": "С но,жр,вн,ед,"
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "С но,жр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: отрасль 1"
+                    ],
+                    "preposition": "в"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "CONTEN",
+                    "source": "НЕОБХОДИМОСТЬ",
+                    "target": "ИНВЕСТИРОВАНИЯ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "ИНВЕСТИРОВАНИЯ",
+                    "target": "СРЕДСТВ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "TRG-PNT",
+                    "source": "ИНВЕСТИРОВАНИЯ",
+                    "target": "ОТРАСЛЬ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "СРЕДСТВ",
+                    "target": "НОВЫХ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ОТРАСЛЬ",
+                    "target": "ЭТУ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "S-ACT",
+                    "source": "ЕСТЬ",
+                    "target": "НЕОБХОДИМОСТЬ",
+                    "syntax_rel": "подл"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Из общего числа предприятий около 60 занято исключительно в разработке программ.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОБЩЕГО",
+                            "lemma": "ОБЩИЙ",
+                            "inner_morph": "П но,од,ср,рд,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "П но,ср,рд,ед,",
+                    "interps": [
+                        " -  ROSS: общий 1",
+                        " +  ROSS: общий 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЧИСЛА",
+                            "lemma": "ЧИСЛО",
+                            "inner_morph": "С но,ср,рд,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,ср,рд,ед,",
+                    "interps": [
+                        " +  ROSS: число 1",
+                        " -  ROSS: число 2"
+                    ],
+                    "preposition": "Из"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРЕДПРИЯТИЙ",
+                            "lemma": "ПРЕДПРИЯТИЕ",
+                            "inner_morph": "С но,ср,рд,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,ср,рд,мн,",
+                    "interps": [
+                        " -  ROSS: предприятие 1",
+                        " +  RML_THES: @ModelId4003 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "60",
+                            "lemma": "60",
+                            "inner_morph": "ЧИСЛ им,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "ЧИСЛ ср,им,ед,мн,",
+                    "interps": [],
+                    "node_str": "60 (ОКОЛО)"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЗАНЯТО",
+                            "lemma": "ЗАНЯТЬ",
+                            "inner_morph": "КР_ПРИЧАСТИЕ стр,пе,св,но,од,нст,ср,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "КР_ПРИЧАСТИЕ стр,пе,св,но,од,нст,ср,ед,",
+                    "interps": [
+                        " -  ROSS: занятый 1",
+                        " +  ROSS: занятый 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ИСКЛЮЧИТЕЛЬНО",
+                            "lemma": "ИСКЛЮЧИТЕЛЬНО",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: исключительно 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "РАЗРАБОТКЕ",
+                            "lemma": "РАЗРАБОТКА",
+                            "inner_morph": "С но,жр,пр,ед,"
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "С но,жр,пр,ед,",
+                    "interps": [
+                        " +  ROSS: разработка 1"
+                    ],
+                    "preposition": "в"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРОГРАММ",
+                            "lemma": "ПРОГРАММА",
+                            "inner_morph": "С но,жр,рд,мн,"
+                        }
+                    ],
+                    "index": 7,
+                    "morph": "С но,жр,рд,мн,",
+                    "interps": [
+                        " -  ROSS: программа 1",
+                        " +  RML_THES: 3149732 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "PROPERT",
+                    "source": "РАЗРАБОТКЕ",
+                    "target": "ИСКЛЮЧИТЕЛЬНО",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "РАЗРАБОТКЕ",
+                    "target": "ПРОГРАММ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ЗАНЯТО",
+                    "target": "60 (ОКОЛО)",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "SPHERE",
+                    "source": "ЗАНЯТО",
+                    "target": "РАЗРАБОТКЕ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "SRC-PNT",
+                    "source": "ЗАНЯТО",
+                    "target": "ЧИСЛА",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "PARAM",
+                    "source": "ПРЕДПРИЯТИЙ",
+                    "target": "ЧИСЛА",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ЧИСЛА",
+                    "target": "ОБЩЕГО",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                }
+            ],
+            "aux_relations": [],
+            "lex_functs": [
+                {
+                    "name": "S0.Oper1",
+                    "source": "ПРОГРАММ",
+                    "target": "РАЗРАБОТКЕ"
+                }
+            ]
+        }
+    },
+    {
+        "input": "Речь идет исключительно о проблемах государственной важности.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "РЕЧЬ",
+                            "lemma": "РЕЧЬ",
+                            "inner_morph": "С но,жр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,жр,им,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ИДЕТ",
+                            "lemma": "ИДТИ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,нс,3л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: идти 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ИСКЛЮЧИТЕЛЬНО",
+                            "lemma": "ИСКЛЮЧИТЕЛЬНО",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: исключительно 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРОБЛЕМАХ",
+                            "lemma": "ПРОБЛЕМА",
+                            "inner_morph": "С но,жр,пр,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,жр,пр,мн,",
+                    "interps": [
+                        " +  ROSS: проблема 1"
+                    ],
+                    "preposition": "о"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ГОСУДАРСТВЕННОЙ",
+                            "lemma": "ГОСУДАРСТВЕННЫЙ",
+                            "inner_morph": "П но,од,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "П но,жр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: +ПРИЛ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВАЖНОСТИ",
+                            "lemma": "ВАЖНОСТЬ",
+                            "inner_morph": "С но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С но,жр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: важность 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ИДЕТ",
+                    "target": "РЕЧЬ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ПРОБЛЕМАХ",
+                    "target": "ИСКЛЮЧИТЕЛЬНО",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "ACT",
+                    "source": "ПРОБЛЕМАХ",
+                    "target": "ВАЖНОСТИ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ВАЖНОСТИ",
+                    "target": "ГОСУДАРСТВЕННОЙ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "ACT",
+                    "source": "ИДЕТ",
+                    "target": "ПРОБЛЕМАХ",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

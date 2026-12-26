@@ -524,5 +524,186 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Это является инвестированием экономики страны за счет более крепкого соседа.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ЭТО",
+                            "lemma": "ЭТО",
+                            "inner_morph": "МС ср,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС ср,им,ед,",
+                    "interps": [
+                        " +  ROSS: это 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЯВЛЯЕТСЯ",
+                            "lemma": "ЯВЛЯТЬСЯ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,нс,3л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: являться 1",
+                        " -  ROSS: являться 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ИНВЕСТИРОВАНИЕМ",
+                            "lemma": "ИНВЕСТИРОВАНИЕ",
+                            "inner_morph": "С но,ср,тв,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,ср,тв,ед,",
+                    "interps": [
+                        " +  ROSS: инвестирование 1",
+                        " -  RML_THES: @ModelId2016 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЭКОНОМИКИ",
+                            "lemma": "ЭКОНОМИКА",
+                            "inner_morph": "С но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,жр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: экономика 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СТРАНЫ",
+                            "lemma": "СТРАНА",
+                            "inner_morph": "С но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,жр,рд,ед,",
+                    "interps": [
+                        " +  RML_THES: @ModelId1003 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "БОЛЕЕ",
+                            "lemma": "БОЛЕЕ",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: более 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КРЕПКОГО",
+                            "lemma": "КРЕПКИЙ",
+                            "inner_morph": "П кач,но,од,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "П кач,но,од,мр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: +ПРИЛ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СОСЕДА",
+                            "lemma": "СОСЕД",
+                            "inner_morph": "С од,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 7,
+                    "morph": "С од,мр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: сосед 1"
+                    ],
+                    "preposition": "за"
+                },
+                {
+                    "words": [],
+                    "index": 8,
+                    "morph": "",
+                    "interps": [],
+                    "node_str": "Copul8"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "CONTEN",
+                    "source": "ЯВЛЯЕТСЯ",
+                    "target": "Copul8",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "F-ACT",
+                    "source": "Copul8",
+                    "target": "ЭТО",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "S-ACT",
+                    "source": "Copul8",
+                    "target": "ИНВЕСТИРОВАНИЕМ",
+                    "syntax_rel": "отпредик"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "ИНВЕСТИРОВАНИЕМ",
+                    "target": "ЭКОНОМИКИ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "BELNG",
+                    "source": "СТРАНЫ",
+                    "target": "ЭКОНОМИКИ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "RESTR",
+                    "source": "СТРАНЫ",
+                    "target": "СОСЕДА",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "",
+                    "source": "КРЕПКОГО",
+                    "target": "БОЛЕЕ",
+                    "syntax_rel": "АНАТ_СРАВН"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "СОСЕДА",
+                    "target": "КРЕПКОГО",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

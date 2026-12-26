@@ -289,7 +289,10 @@ void CRusSemStructure::BuildOutcomingOf_COMP_Obor(long ClauseNo)
             {
                 std::vector<long> ChildNodes;
 
-                size_t k = CompNodeNo + 1;
+                // an analytical comparative has no genitive object: "за счет более крепкого соседа" (the genitive is
+                // the host of the adjective), only "крепче соседа"
+                bool bAnalytical = HasSynRelation(CompNodeNo, "АНАТ_СРАВН");
+                size_t k = bAnalytical ? EndNodeNo : CompNodeNo + 1;
                 for (; k < EndNodeNo; k++)
                     if ((HasRichPOS(k, NOUN) || HasRichPOS(k, PRONOUN)) && m_Nodes[k].HasOneGrammem(rGenitiv))
                     {

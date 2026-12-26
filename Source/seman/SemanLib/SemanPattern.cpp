@@ -263,6 +263,17 @@ bool CRusSemStructure::CheckPatternReverseGramFetLine(CSemPattern& P, CSynRealiz
     std::string SynFetStr = P.GetSynFetStr(SynRealization.m_CortegeNo);
     const TCortege& C = P.GetGramCorteges()[SynRealization.m_CortegeNo];
 
+    // an adverb before a preposition specifies the prepositional group, not a word after its noun
+    // ("исключительно в разработке программного обеспечения": not "исключительно программного")
+    if (HasRichPOS(P.m_SourceNo, ADV) && (m_Nodes[P.m_SourceNo].GetMaxWordNo() < m_Nodes[NodeNo].GetMinWordNo()) &&
+        (HasRichPOS(NodeNo, ADJ_FULL) || HasRichPOS(NodeNo, NOUN) || HasRichPOS(NodeNo, PRONOUN)))
+        for (long i = 0; i < m_Nodes.size(); i++)
+            if ((i != NodeNo) && m_Nodes[i].IsWordContainer() && m_Nodes[i].HasSomePrep() &&
+                (m_Nodes[i].m_ClauseNo == m_Nodes[NodeNo].m_ClauseNo) &&
+                (m_Nodes[i].m_PrepWordNo > m_Nodes[P.m_SourceNo].GetMaxWordNo()) &&
+                (m_Nodes[i].GetMinWordNo() < m_Nodes[NodeNo].GetMinWordNo()))
+                return false;
+
     if (m_Nodes[P.m_SourceNo].m_PrepWordNo != -1)
     {
         // во фразе "у Ивана и Марьи" предлог "у" вешается к узлу МНА, для которого потом ищется хозяин.
@@ -291,7 +302,12 @@ bool CRusSemStructure::CheckPatternReverseGramFetLine(CSemPattern& P, CSynRealiz
             long nd2 = P.m_SourceNo;
             if (nd2 < nd1)
                 swap(nd1, nd2);
-            if (m_Nodes[nd2].HasSomePrep() && (m_Nodes[nd1].GetMinWordNo() < m_Nodes[nd2].m_PrepWordNo) &&
+            // but a restrictive adverb specifies the prepositional group after it ("исключительно о проблемах"):
+            // the host is the noun of the group (not a time or place adverb: "тогда в качестве основы")
+            bool bAdvBeforeItsGroup = HasRichPOS(P.m_SourceNo, ADV) && (nd2 == NodeNo) && (SynFetStr == "ИГ") &&
+                                      (P.m_PatternValency.m_RelationStr == "PROPERT");
+            if (!bAdvBeforeItsGroup && m_Nodes[nd2].HasSomePrep() &&
+                (m_Nodes[nd1].GetMinWordNo() < m_Nodes[nd2].m_PrepWordNo) &&
                 (m_Nodes[nd2].m_PrepWordNo < m_Nodes[nd2].GetMinWordNo()) // постпредлог
             )
                 return false;
@@ -488,7 +504,9 @@ bool CRusSemStructure::CheckPatternGramFetLine(CSemPattern& P, CSynRealization& 
             m_Nodes[NodeNo].HasSomePrep() || IsTimeAdverbial(NodeNo) ||
             (m_Nodes[NodeNo].GetMinWordNo() < m_Nodes[P.m_SourceNo].GetMinWordNo()) ||
             (IsHumanName(m_Nodes[NodeNo]) && !m_Nodes[NodeNo].m_bQuoteMarks) // Сухогруз "Михаил Лермонтов"
-        )
+            // an approximate numeral is not a number-name ("из общего числа ИТ-предприятий около 60 занято": not
+            // "ИТ-предприятий 60" as "школа 60")
+            || (HasRichPOS(NodeNo, NUMERAL) && !m_Nodes[NodeNo].m_RelOperators.empty()))
             return false;
 
     // причастие не может иметь валентность на подлежащее
@@ -725,6 +743,10 @@ bool CRusSemStructure::CheckPatternGramFetLine(CSemPattern& P, CSynRealization& 
     if (SynRelStr == "прим_опр")
     {
         if (m_Nodes[NodeNo].GetMinWordNo() - m_Nodes[P.m_SourceNo].GetMinWordNo() <= 0)
+            return false;
+        // an approximate numeral is not an apposition ("из общего числа ИТ-предприятий около 60 занято": not
+        // "числа 60")
+        if (HasRichPOS(NodeNo, NUMERAL) && !m_Nodes[NodeNo].m_RelOperators.empty())
             return false;
         // no prepositional group between the host and the apposition ("сети связи посредством линии связи ТАЕ
         // Китай": not "сети Китай")
