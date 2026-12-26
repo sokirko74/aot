@@ -346,7 +346,7 @@
                     "morph": "С 2,но,мр,пр,ед,",
                     "interps": [
                         " + TimeRoss: 1999_год1 (ItemNo=3) (m_PrepNoInArticle=6)",
-                        " +  TimeRoss: год 1"
+                        " +  ROSS: год 1"
                     ],
                     "preposition": "в"
                 },
@@ -1567,7 +1567,7 @@
                     "morph": "С 2,но,мр,пр,ед,",
                     "interps": [
                         " + TimeRoss: 1999_год1 (ItemNo=3) (m_PrepNoInArticle=6)",
-                        " +  TimeRoss: год 1"
+                        " +  ROSS: год 1"
                     ],
                     "preposition": "В"
                 },
@@ -2800,7 +2800,7 @@
                     "morph": "С 2,но,мр,пр,ед,",
                     "interps": [
                         " + TimeRoss: 1999_год1 (ItemNo=3) (m_PrepNoInArticle=6)",
-                        " +  TimeRoss: год 1"
+                        " +  ROSS: год 1"
                     ],
                     "preposition": "в"
                 },
@@ -3201,7 +3201,7 @@
                     "morph": "С но,мр,вн,ед,",
                     "interps": [
                         " + TimeRoss: неделя2 (ItemNo=2) (m_PrepNoInArticle=3)",
-                        " +  TimeRoss: год 1"
+                        " +  ROSS: год 1"
                     ],
                     "preposition": "за"
                 }
@@ -3399,7 +3399,7 @@
                     "morph": "С 2,но,мр,пр,ед,",
                     "interps": [
                         " + TimeRoss: 1999_год1 (ItemNo=3) (m_PrepNoInArticle=6)",
-                        " +  TimeRoss: год 1"
+                        " +  ROSS: год 1"
                     ],
                     "preposition": "в"
                 }
@@ -3896,7 +3896,7 @@
                     "morph": "С но,мр,рд,мн,",
                     "interps": [
                         " + TimeRoss: 1960_годы_прошлого_века1 (ItemNo=2)",
-                        " +  TimeRoss: год 1"
+                        " +  ROSS: год 1"
                     ]
                 },
                 {
@@ -4105,7 +4105,7 @@
                     "morph": "С но,мр,пр,мн,",
                     "interps": [
                         " + TimeRoss: в_1960_годы_прошлого_века1 (ItemNo=3) (m_PrepNoInArticle=1)",
-                        " +  TimeRoss: год 1"
+                        " +  ROSS: год 1"
                     ],
                     "preposition": "В"
                 },
@@ -4249,7 +4249,7 @@
                     "morph": "С 2,но,мр,пр,ед,",
                     "interps": [
                         " + TimeRoss: 1999_год1 (ItemNo=3) (m_PrepNoInArticle=6)",
-                        " +  TimeRoss: год 1"
+                        " +  ROSS: год 1"
                     ],
                     "preposition": "в"
                 },
@@ -4358,7 +4358,7 @@
                     "morph": "С 2,но,мр,пр,ед,",
                     "interps": [
                         " + TimeRoss: 1999_год1 (ItemNo=3) (m_PrepNoInArticle=6)",
-                        " +  TimeRoss: год 1"
+                        " +  ROSS: год 1"
                     ],
                     "preposition": "в"
                 },
@@ -6052,7 +6052,7 @@
                     "index": 0,
                     "morph": "С но,мр,вн,ед,",
                     "interps": [
-                        " +  TimeRoss: год 1"
+                        " +  ROSS: год 1"
                     ],
                     "preposition": "Спустя"
                 },
@@ -6215,7 +6215,7 @@
                     "morph": "С но,мр,рд,мн,",
                     "interps": [
                         " + TimeRoss: 1960_годы_прошлого_века1 (ItemNo=2)",
-                        " +  TimeRoss: год 1"
+                        " +  ROSS: год 1"
                     ]
                 },
                 {
@@ -9003,7 +9003,7 @@
                     "morph": "С 2,но,мр,пр,ед,",
                     "interps": [
                         " + TimeRoss: 1999_год1 (ItemNo=3) (m_PrepNoInArticle=6)",
-                        " +  TimeRoss: год 1"
+                        " +  ROSS: год 1"
                     ],
                     "preposition": "В"
                 },

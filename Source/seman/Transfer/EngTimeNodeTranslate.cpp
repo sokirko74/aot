@@ -120,6 +120,8 @@ std::string CEngSemStructure::time_tr_by_ross(long RusNodeNo, std::string& brack
                 pl_str = "";
 
             res = tr_by_ross_simple(GetRossHolder(TimeRoss), word);
+            if (res.empty()) // a time word of ROSS ("год")
+                res = tr_by_ross_simple(GetRossHolder(Ross), word);
             if (res.size())
             {
                 if (RusNode.HasRelOperator("ПОЛУ"))

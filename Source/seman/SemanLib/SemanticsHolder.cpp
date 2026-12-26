@@ -328,6 +328,27 @@ bool CSemanticsHolder::InitTimeUnits()
         };
     };
 
+    // the abbreviations of the time words of ROSS (SF = TIME): "г.", "гг." of "год"
+    const CStructDictHolder* R = GetRossHolder(Ross);
+    BYTE DerivFieldNo = R->GetRoss()->GetFieldNoByFieldStr("DERIV");
+    for (uint16_t UnitNo = 0; UnitNo < R->GetRoss()->GetUnitsSize(); UnitNo++)
+    {
+        if (R->GetRoss()->IsEmptyArticle(UnitNo) || !R->HasSemFet(UnitNo, "TIME"))
+            continue;
+        for (size_t i = R->GetRoss()->GetUnitStartPos(UnitNo); i <= R->GetRoss()->GetUnitLastPos(UnitNo); i++)
+        {
+            const TCortege& C = R->GetRoss()->GetCortege(i);
+            if (C.m_FieldNo != DerivFieldNo || C.m_LeafId != 0 || C.m_BracketLeafId != 0 || C.is_null(0) ||
+                ((C.GetItem(0) != AbbrFunctPluralName) && (C.GetItem(0) != AbbrFunctName)))
+                continue;
+            std::string FullForm = R->GetRoss()->GetEntryStr(UnitNo);
+            MakeUpper(FullForm);
+            std::string AbbrForm = R->GetDomItemStrWrapper(C.GetItem(1));
+            MakeUpper(AbbrForm);
+            m_TimeAbbrPairs.push_back(CAbbrFunct(AbbrForm, FullForm, R->GetDomItemStrWrapper(C.GetItem(0))));
+        }
+    }
+
     return true;
 };
 

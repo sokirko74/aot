@@ -198,6 +198,8 @@ public:
                  BYTE LeafId, BYTE BracketLeafId) const;
 
     bool HasCX(uint16_t UnitNo, const std::string CX, const std::string DomStr) const;
+    // a value of SF; TIME, UNIT are items of D_SF and of D_SEM_REL (the first signature of SF), both are checked
+    bool HasSemFet(uint16_t UnitNo, const std::string& SemFet) const;
     uint16_t LocateUnit(const char* UnitStr, BYTE MeanNum) const;
     // читает поле AUX, возвращает номер главного слова
     long GetDopFields(long UnitNo, std::vector<CDopField>& DopFields) const;

@@ -87,8 +87,17 @@ bool CRusSemStructure::IsIntervalNode(const CSemNode& N) const
 
     for (const auto& interp : N.GetInterps())
         if (interp.m_DictType == TimeRoss)
+        {
             if (GetRossHolder(TimeRoss)->HasCX(interp.m_UnitNo, "PERIO", "D_SF"))
                 return true;
+        }
+        else if (interp.m_DictType == Ross)
+        {
+            // a unit of time of ROSS ("год"), not any period ("главное - это время": not "той весной")
+            const CStructDictHolder* R = GetRossHolder(Ross);
+            if (R->HasSemFet(interp.m_UnitNo, "PERIO") && R->HasSemFet(interp.m_UnitNo, "UNIT"))
+                return true;
+        }
 
     return false;
 };
@@ -335,6 +344,7 @@ void CRusSemStructure::GetTimeInterps(std::string Lemma, std::string WordStr, st
                                       CRusSemNode& N) const
 {
     MakeLower(Lemma);
+    bool bAbbr = false;
     if (PostPuncts.find('.') != string::npos)
     {
         std::string WordUpper = WordStr;
@@ -344,12 +354,20 @@ void CRusSemStructure::GetTimeInterps(std::string Lemma, std::string WordStr, st
         {
             Lemma = m_pData->m_TimeAbbrPairs[AbbrFunctNo].m_FullForm;
             MakeLower(Lemma);
+            bAbbr = true;
         };
     };
 
     long UnitNo = GetRossHolder(TimeRoss)->LocateUnit(Lemma.c_str(), 1);
     if (UnitNo != ErrUnitNo)
         N.AddInterp(CDictUnitInterp(GetRossHolder(TimeRoss), TimeRoss, UnitNo, false, false));
+    else if (bAbbr && N.GetInterps().empty())
+    {
+        // a time word of ROSS by its abbreviation ("г." -> "год")
+        UnitNo = GetRossHolder(Ross)->LocateUnit(Lemma.c_str(), 1);
+        if (UnitNo != ErrUnitNo && GetRossHolder(Ross)->HasSemFet(UnitNo, "TIME"))
+            N.AddInterp(CDictUnitInterp(GetRossHolder(Ross), Ross, UnitNo, false, false));
+    }
 };
 
 std::vector<CTimeNodeHypot> CRusSemStructure::BuildTimeHypots(long node_no) const

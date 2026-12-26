@@ -168,6 +168,11 @@ bool CStructDictHolder::HasCX(uint16_t UnitNo, const std::string CX, const std::
     return HasItem(UnitNo, "SF", CX, DomStr, 0, 0);
 };
 
+bool CStructDictHolder::HasSemFet(uint16_t UnitNo, const std::string& SemFet) const
+{
+    return HasCX(UnitNo, SemFet, "D_SF") || HasCX(UnitNo, SemFet, "D_SEM_REL");
+};
+
 const std::string empty_string;
 const std::string& CStructDictHolder::GetDomItemStrWrapper(dom_item_id_t item_id) const
 {
