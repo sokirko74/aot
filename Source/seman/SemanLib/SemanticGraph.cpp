@@ -300,7 +300,7 @@ void CSemanticStructure::PrintNodes() const
            << "; ";
         const CSemNode& n = GetNode(i);
         ss << Format(" ClauseNo=%i; ", n.m_ClauseNo);
-        if (n.GetType() == LocRoss)
+        if (n.GetThesDomain() == LocThes)
             ss << " geo;";
         if (n.m_bReached)
             ss << " reached;";
@@ -345,7 +345,7 @@ void CSemanticStructure::PrintLemNodes() const
     {
         LOGV << GetNodeLemStr(i);
         LOGV << " ClauseNo = " << GetNode(i).m_ClauseNo;
-        if (GetNode(i).GetType() == LocRoss)
+        if (GetNode(i).GetThesDomain() == LocThes)
             LOGV << " geo";
         if (GetNode(i).GetType() == OborRoss)
             LOGV << " obor";

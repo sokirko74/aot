@@ -105,7 +105,7 @@ void CSemanticStructure::GetGraph(CSemGraph& G) const
         AddAttr(V.m_Attrs, "Other properties", Props);
 
         // the last color wins
-        if ((N.GetType() == LocRoss) ||
+        if ((N.GetThesDomain() == LocThes) ||
             ((N.m_Colloc.m_CollocSource == ThesType) && (N.m_Colloc.GetThesInterp().m_ThesaurusId == LocThes)))
             V.m_Color = "lightgreen";
         if ((N.GetType() == CollocRoss) || (N.GetType() == EngCollocRoss))

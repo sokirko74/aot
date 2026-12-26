@@ -4,7 +4,7 @@
 
 CAllRossesHolder::CAllRossesHolder()
     : m_RossDoc(Ross), m_TimeRossDoc(TimeRoss), m_RusOborDoc(OborRoss), m_RusCollocsDoc(CollocRoss), m_EngRossDoc(Aoss),
-      m_EngCollocsRossDoc(EngCollocRoss), m_EngOborRossDoc(EngObor), m_ThesRossDoc(OmniRoss) {};
+      m_EngCollocsRossDoc(EngCollocRoss), m_EngOborRossDoc(EngObor), m_ThesRossDoc(ThesRoss) {};
 
 bool CAllRossesHolder::InitHierarchies()
 {
@@ -44,13 +44,7 @@ CStructDictHolder* CAllRossesHolder::GetRossHolder(DictTypeEnum Type)
         return &m_EngCollocsRossDoc;
     case EngObor:
         return &m_EngOborRossDoc;
-    case FinRoss:
-        return &m_ThesRossDoc;
-    case OmniRoss:
-        return &m_ThesRossDoc;
-    case CompRoss:
-        return &m_ThesRossDoc;
-    case LocRoss:
+    case ThesRoss:
         return &m_ThesRossDoc;
     };
 
@@ -75,13 +69,7 @@ const CStructDictHolder* CAllRossesHolder::GetRossHolder(DictTypeEnum Type) cons
         return &m_EngCollocsRossDoc;
     case EngObor:
         return &m_EngOborRossDoc;
-    case FinRoss:
-        return &m_ThesRossDoc;
-    case OmniRoss:
-        return &m_ThesRossDoc;
-    case CompRoss:
-        return &m_ThesRossDoc;
-    case LocRoss:
+    case ThesRoss:
         return &m_ThesRossDoc;
     };
 
@@ -120,9 +108,6 @@ void CAllRossesHolder::Initialize()
     for (int i = Ross; i < NoneRoss; i++)
     {
         DictTypeEnum RossId = (DictTypeEnum)i;
-        // one ROSS of the merged thesaurus
-        if ((RossId == LocRoss) || (RossId == FinRoss) || (RossId == CompRoss))
-            continue;
         CStructDictHolder* RossHolder = GetRossHolder(RossId);
         if (!RossHolder->LoadStructDict(GetRossPath(RossId), m_bDontLoadExamples))
             throw CExpc("Cannot load " + GetRossPath(RossId));

@@ -27,6 +27,9 @@ struct CDictUnitInterp : public CRossInterp
     // ссылка на TerminId для однословных терминов
     long m_TerminId;
 
+    // the domain of a thesaurus article (m_DictType == ThesRoss), otherwise NoneThes
+    EThesType m_ThesDomain;
+
     // либо морфология заявила, что это страдательная глагольная форма, либо это
     // возвратная форма глагола, которая не была найдена в словаре целиком, а была
     // найдена только без частицы "ся".  В последенем случае мы считаем, что это пассивная

@@ -69,7 +69,7 @@ void CEngSemStructure::FindEnglishEquivMain(CEnglishEquivMap& mapRNodeToENode)
         // если это Тезаурус
         if (IsThesRoss(RusNode.GetType()))
         {
-            long ThesId = GetThesIdByRossId(RusNode.GetType());
+            long ThesId = RusNode.GetThesDomain();
             std::string rus_num = GetRoss(RusNode.GetType())->GetEntryStr(RusNode.GetUnitNo());
             long TermId = RusNode.GetInterp()->m_TerminId;
 

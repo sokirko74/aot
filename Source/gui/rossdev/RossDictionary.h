@@ -36,7 +36,6 @@ public:
     std::string folder() const { return m_Folder; }
 
     bool isThesRoss() const;
-    int getThesId() const;
     // the entry string, thesaurus dictionaries contain termin ids instead of entries
     std::string GetEntryStr(uint16_t UnitNo) const;
 

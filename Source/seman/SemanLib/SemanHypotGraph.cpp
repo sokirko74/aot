@@ -2,10 +2,10 @@
 #include "SemanticRusStructure.h"
 #include "LexFuncts.h"
 
-bool IsThesCorpora(const CRusSemNode& N, DictTypeEnum Dict)
+bool IsThesCorpora(const CRusSemNode& N, EThesType domain)
 {
-    return ((N.GetType() == Dict) || (N.IsThesNode() && (N.m_Colloc.GetThesInterp().m_ItemNo == 0) &&
-                                      (N.m_Colloc.GetThesInterp().m_ThesaurusId == GetThesIdByRossId(Dict))));
+    return ((N.GetThesDomain() == domain) || (N.IsThesNode() && (N.m_Colloc.GetThesInterp().m_ItemNo == 0) &&
+                                              (N.m_Colloc.GetThesInterp().m_ThesaurusId == domain)));
 };
 
 extern void get_all_subsets(std::vector<int>& the_set, std::vector<std::vector<int>>& subsets);
@@ -265,7 +265,7 @@ bool CRusSemStructure::InitValsRussian(long NodeNo)
 
     /*
     в локативном тезаурусе все термины - LABL.OBJ   */
-    if (m_Nodes[NodeNo].GetType() == LocRoss)
+    if (m_Nodes[NodeNo].GetThesDomain() == LocThes)
         m_Nodes[NodeNo].m_SemCategory = scObject;
 
     for (int t = scSituation; t <= scRelation; t++)
@@ -382,13 +382,13 @@ void CRusSemStructure::InitPOs(long ClauseNo)
                             };
             };
 
-            if (IsThesCorpora(m_Nodes[NodeNo], LocRoss))
+            if (IsThesCorpora(m_Nodes[NodeNo], LocThes))
                 m_Nodes[NodeNo].m_POs.push_back("геогр");
 
-            if (IsThesCorpora(m_Nodes[NodeNo], FinRoss))
+            if (IsThesCorpora(m_Nodes[NodeNo], FinThes))
                 m_Nodes[NodeNo].m_POs.push_back(FinanceDomain);
 
-            if (IsThesCorpora(m_Nodes[NodeNo], CompRoss))
+            if (IsThesCorpora(m_Nodes[NodeNo], CompThes))
                 m_Nodes[NodeNo].m_POs.push_back(ComputerDomain);
         }
 };

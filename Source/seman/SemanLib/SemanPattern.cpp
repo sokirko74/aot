@@ -862,8 +862,8 @@ bool CRusSemStructure::CheckPatternGramFetLine(CSemPattern& P, CSynRealization& 
                  m_Nodes[NodeNo].m_Words[m_Nodes[NodeNo].m_MainWordNo].HasPOS(ADV) &&
                  (P.m_PatternValency.m_RelationStr != "TIME") && !IsLocSemRel(P.m_PatternValency.m_RelationStr)) ||
                 (IsTimeAdverbial(NodeNo) && (P.m_PatternValency.m_RelationStr == "TIME")) ||
-                ((m_Nodes[NodeNo].GetType() == LocRoss) &&
-                 (GetRossHolder(LocRoss)->HasCX(m_Nodes[NodeNo].GetUnitNo(), P.m_PatternValency.m_RelationStr,
+                ((m_Nodes[NodeNo].GetThesDomain() == LocThes) &&
+                 (GetRossHolder(ThesRoss)->HasCX(m_Nodes[NodeNo].GetUnitNo(), P.m_PatternValency.m_RelationStr,
                                                 "D_SEM_REL"))) ||
                 ((P.m_PatternValency.m_RelationStr == "LOK") && IsLocNode(NodeNo) &&
                  ((m_Nodes[NodeNo].HasSomePrep() &&

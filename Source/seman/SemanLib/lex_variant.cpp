@@ -292,10 +292,10 @@ void CRusSemStructure::InitInterps(CRusSemWord& W, bool PassiveForm, long Clause
 
         GetTimeInterps(UnitStr, W.GetWord(), W.m_PostPuncts, N);
 
-        GetThesInterps(UnitStr, W, m_pData->GetThes(OmniThes), OmniRoss, N);
-        GetThesInterps(UnitStr, W, m_pData->GetThes(FinThes), FinRoss, N);
-        GetThesInterps(UnitStr, W, m_pData->GetThes(CompThes), CompRoss, N);
-        GetThesInterps(UnitStr, W, m_pData->GetThes(LocThes), LocRoss, N);
+        GetThesInterps(UnitStr, W, OmniThes, N);
+        GetThesInterps(UnitStr, W, FinThes, N);
+        GetThesInterps(UnitStr, W, CompThes, N);
+        GetThesInterps(UnitStr, W, LocThes, N);
 
         /*запустим эту функцию перед статьями заглушками*/
         DelProhibitedInterps(N);

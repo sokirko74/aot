@@ -227,8 +227,5 @@ void CSentencesCollection::SetOborDic(const CDictionary* D)
 
 void CSentencesCollection::SetEnableAllThesauri(bool Value)
 {
-    m_pSyntaxOptions->m_bEnableCompThesaurus = Value;
-    m_pSyntaxOptions->m_bEnableLocThesaurus = Value;
-    m_pSyntaxOptions->m_bEnableFinThesaurus = Value;
-    m_pSyntaxOptions->m_bEnableOmniThesaurus = Value;
+    m_pSyntaxOptions->m_bEnableThesaurus = Value;
 }

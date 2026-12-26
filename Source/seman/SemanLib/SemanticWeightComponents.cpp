@@ -624,7 +624,7 @@ void CRusSemStructure::FindSemFetDisagree(long Tag)
 
                     // проверка локативных валентностей
                     if (IsLocSemRel(m_Relations[i].m_Valency.m_RelationStr) &&
-                        ((m_Nodes[TargetNodeNo].GetType() == LocRoss) ||
+                        ((m_Nodes[TargetNodeNo].GetThesDomain() == LocThes) ||
                          (m_Nodes[TargetNodeNo].m_ThesaurusId == LocThes)))
                     {
                         m_Relations[k].m_bSemFetAgree = true;
@@ -635,8 +635,8 @@ void CRusSemStructure::FindSemFetDisagree(long Tag)
                     size_t j = 0;
                     for (; j < 2; j++)
                         if ((m_Relations[i].m_Valency.m_RelationStr == LocSemRel[j]) &&
-                            (m_Nodes[TargetNodeNo].GetType() == LocRoss) &&
-                            HasItem(LocRoss, SlaveUnitNo, "SF", LocSemRel[j], "D_SEM_REL", 0, 0))
+                            (m_Nodes[TargetNodeNo].GetThesDomain() == LocThes) &&
+                            HasItem(ThesRoss, SlaveUnitNo, "SF", LocSemRel[j], "D_SEM_REL", 0, 0))
                             break;
 
                     if (j < 2)

@@ -33,6 +33,7 @@ CDictUnitInterp::CDictUnitInterp() : CRossInterp()
     m_bNegativeForm = false;
     m_bPassiveForm = false;
     m_TerminId = -1;
+    m_ThesDomain = NoneThes;
 };
 
 CDictUnitInterp::CDictUnitInterp(DictTypeEnum DictType, uint16_t UnitNo) : CRossInterp(DictType, UnitNo)
@@ -40,6 +41,7 @@ CDictUnitInterp::CDictUnitInterp(DictTypeEnum DictType, uint16_t UnitNo) : CRoss
     m_bPassiveForm = false;
     m_bNegativeForm = false;
     m_TerminId = -1;
+    m_ThesDomain = NoneThes;
 };
 
 CDictUnitInterp::CDictUnitInterp(const CStructDictHolder* RossDoc, DictTypeEnum DictType, uint16_t UnitNo,
@@ -52,6 +54,9 @@ CDictUnitInterp::CDictUnitInterp(const CStructDictHolder* RossDoc, DictTypeEnum 
     m_AOReference.m_DictType = DictType;
     m_bPassiveForm = bPassiveForm;
     m_TerminId = -1;
+    m_ThesDomain = NoneThes;
+    if (DictType == ThesRoss && UnitNo != ErrUnitNo)
+        m_ThesDomain = GetThesDomainByRossTitle(RossDoc->GetRoss()->GetEntryStr(UnitNo));
 };
 
 CDictUnitInterp::CDictUnitInterp(const CRossInterp& X)
@@ -60,6 +65,8 @@ CDictUnitInterp::CDictUnitInterp(const CRossInterp& X)
     m_UnitNo = X.m_UnitNo;
     m_TerminId = -1;
     m_bPassiveForm = false;
+    m_bNegativeForm = false;
+    m_ThesDomain = NoneThes;
 };
 
 bool CDictUnitInterp::operator==(const CDictUnitInterp& X) const

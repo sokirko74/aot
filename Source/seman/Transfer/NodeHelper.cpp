@@ -104,7 +104,7 @@ bool NodeHelper::FieldContainsValue(const CEngSemNode& node, const std::string& 
     {
         int ThesId = node.m_Colloc.GetThesInterp().m_ThesaurusId;
         const CThesaurus* Thes = E.m_pData->GetThes(ThesId);
-        const CStructDictHolder* Dict = E.m_pData->GetRossHolder(GetRossIdByThesId(ThesId));
+        const CStructDictHolder* Dict = E.m_pData->GetRossHolder(ThesRoss);
         if (Dict == 0)
             return false;
 
@@ -119,7 +119,7 @@ bool NodeHelper::FieldContainsValue(const CEngSemNode& node, const std::string& 
         long eng_termin_id = piTermPtr.m_TerminId;
         S = Format("%i", eng_termin_id);
         unit_no = Dict->GetRoss()->LocateUnit(S.c_str(), 1);
-        return FieldContainsValueInner(GetRossIdByThesId(ThesId), unit_no, field, value, leaf, leaf2);
+        return FieldContainsValueInner(ThesRoss, unit_no, field, value, leaf, leaf2);
     }
     else if (node.m_Colloc.m_CollocSource == RossType)
     {

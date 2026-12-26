@@ -117,7 +117,7 @@ void CEngSemStructure::TranslateOneActant(int iRel, int iEngNode)
         if ((bTranslated = Rule_TranslateRelWithPrepField(iRusActant, iRel, iEngNode)))
             break;
 
-        if ((semRel.m_Valency.m_RelationStr == "LOK") && (RusStr.GetNode(iRusActant).GetType() == LocRoss))
+        if ((semRel.m_Valency.m_RelationStr == "LOK") && (RusStr.GetNode(iRusActant).GetThesDomain() == LocThes))
         {
             if ((semRel.m_RusRel != -1) && RusStr.GetRelation(semRel.m_RusRel)->m_Valency.m_IsAddition &&
                 (RusStr.GetRelation(semRel.m_RusRel)->m_Valency.m_UnitNo != ErrUnitNo))

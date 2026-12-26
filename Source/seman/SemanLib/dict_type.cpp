@@ -2,48 +2,25 @@
 
 bool IsThesRoss(DictTypeEnum dict_type)
 {
-    return (dict_type == LocRoss) || (dict_type == CompRoss) || (dict_type == FinRoss) || (dict_type == OmniRoss);
+    return dict_type == ThesRoss;
 };
 
-int GetThesIdByRossId(DictTypeEnum dict_type)
+EThesType GetThesDomainByRossTitle(const std::string& title)
 {
-    assert(IsThesRoss(dict_type));
-    switch (dict_type)
+    const std::string model_prefix = "@ModelId";
+    long id = 0;
+    int base = 1000000;
+    if (title.rfind(model_prefix, 0) == 0)
     {
-    case LocRoss:
-        return LocThes;
-    case CompRoss:
-        return CompThes;
-    case FinRoss:
-        return FinThes;
-    case OmniRoss:
-        return OmniThes;
-    default:
-        return OmniThes;
-    };
-};
-
-DictTypeEnum GetRossIdByThesId(int ThesId)
-{
-    switch (ThesId)
-    {
-    case LocThes:
-        return LocRoss;
-    case CompThes:
-        return CompRoss;
-    case FinThes:
-        return FinRoss;
-    case OmniThes:
-        return OmniRoss;
-    default:
-        return OmniRoss;
-    };
-};
-
-// the thesauri were merged into one (Thes/Rus), LocThes, FinThes, CompThes, OmniThes are its domains
-std::string GetRmlThesNameThesId(int ThesId)
-{
-    return "RML_THES";
+        id = atol(title.c_str() + model_prefix.length());
+        base = 1000;
+    }
+    else
+        id = atol(title.c_str());
+    long domain = id / base;
+    if (domain < 1 || domain > NoneThes)
+        throw CExpc("bad thesaurus ROSS title " + title);
+    return (EThesType)(domain - 1);
 };
 
 extern MorphLanguageEnum GetDictLanguage(DictTypeEnum dict_type)
@@ -64,16 +41,9 @@ extern MorphLanguageEnum GetDictLanguage(DictTypeEnum dict_type)
     return morphUnknown;
 }
 
-static std::string GetThesRossPath(DictTypeEnum Type)
+static std::string GetThesRossPath()
 {
-    int ThesId = GetThesIdByRossId(Type);
-    std::string Name = GetRmlThesNameThesId(ThesId);
-    std::string R = Format("Software\\Dialing\\%s\\DictPath", Name.c_str());
-    std::string strPath = GetRegistryString(R.c_str());
-    ;
-    DictTypeEnum dict_type = GetRossIdByThesId(ThesId);
-    strPath += "/Ross";
-    return strPath;
+    return GetRegistryString("Software\\Dialing\\RML_THES\\DictPath") + "/Ross";
 }
 
 const char g_strRegEngRossDicPath[] = "Software\\Dialing\\Aross\\DictPath";
@@ -87,7 +57,7 @@ const char g_strRegRusOborDicPath[] = "Software\\Dialing\\Obor\\DictPath";
 std::string GetRossPath(DictTypeEnum dict_type)
 {
     if (IsThesRoss(dict_type))
-        return GetThesRossPath(dict_type);
+        return GetThesRossPath();
     else
     {
         switch (dict_type)

@@ -29,7 +29,7 @@ bool CRusSemStructure::IsLocNode(size_t NodeNo) const
     bool Result = N.IsTrueLocNode() ||
                   ((N.m_Colloc.m_CollocSource == ThesType) && (N.m_Colloc.GetThesInterp().m_ThesaurusId == LocThes)) ||
                   (N.HasGrammems(_QM(rToponym)));
-    if (Result && (N.GetType() == LocRoss) && GetRossHolder(LocRoss)->HasCX(N.GetUnitNo(), "ЧАСТЬ_ТЕЛА", "D_SF") &&
+    if (Result && (N.GetThesDomain() == LocThes) && GetRossHolder(ThesRoss)->HasCX(N.GetUnitNo(), "ЧАСТЬ_ТЕЛА", "D_SF") &&
         !N.HasSomePrep())
         return false;
 
@@ -48,14 +48,14 @@ bool CRusSemStructure::GetLocSemRel(long NodeNo, std::string& RelationStr, long&
 {
 
     const CSemNode& N = m_Nodes[NodeNo];
-    if (N.GetType() == LocRoss)
+    if (N.GetThesDomain() == LocThes)
     {
-        if (GetRossHolder(LocRoss)->HasCX(N.GetUnitNo(), "TRG-PNT", "D_SEM_REL"))
+        if (GetRossHolder(ThesRoss)->HasCX(N.GetUnitNo(), "TRG-PNT", "D_SEM_REL"))
         {
             RelationStr = "TRG-PNT";
             return true;
         };
-        if (GetRossHolder(LocRoss)->HasCX(N.GetUnitNo(), "SRC-PNT", "D_SEM_REL"))
+        if (GetRossHolder(ThesRoss)->HasCX(N.GetUnitNo(), "SRC-PNT", "D_SEM_REL"))
         {
             RelationStr = "SRC-PNT";
             return true;

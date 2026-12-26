@@ -120,16 +120,16 @@ bool CRusSemStructure::ReadDopField(long ClauseNo, long StartNodeNo, const CStru
     return m_ThesSemRelations.size() > SaveDopRelationsCount;
 };
 
-uint16_t CRusSemStructure::GetArticleByModel(long TerminId, int ThesaurusId) const
+uint16_t CRusSemStructure::GetArticleByModel(long TerminId) const
 {
-    const CThesaurus* Thes = m_pData->GetThes(ThesaurusId);
+    const CThesaurus* Thes = m_pData->GetThes(OmniThes);
     int No = Thes->GetTerminNoByTextEntryId(TerminId);
     const CInnerTermin& Termin = Thes->m_Termins[No];
     long ModelNo = Termin.m_ModelNo;
     const CInnerModel& Model = Thes->m_Models[ModelNo];
     long ModelId = Model.m_ModelId;
     std::string S = Format("@ModelId%i", ModelId);
-    return GetRoss(GetRossIdByThesId(ThesaurusId))->LocateUnit(S.c_str(), 1);
+    return GetRoss(ThesRoss)->LocateUnit(S.c_str(), 1);
 };
 
 /*
@@ -142,9 +142,7 @@ void CRusSemStructure::ReadDopFieldForClause(long ClauseNo)
          StartNodeNo++)
         if ((m_Nodes[StartNodeNo].m_ThesaurusId != NoneThes) && (m_Nodes[StartNodeNo].m_bFirstInTermin))
         {
-            int ThesaurusId = m_Nodes[StartNodeNo].m_ThesaurusId;
-
-            const CStructDictHolder* Dict = GetRossHolder(GetRossIdByThesId(ThesaurusId));
+            const CStructDictHolder* Dict = GetRossHolder(ThesRoss);
 
             if (Dict == 0)
                 continue;
@@ -162,7 +160,7 @@ void CRusSemStructure::ReadDopFieldForClause(long ClauseNo)
 				*/
                 try
                 {
-                    UnitNo = GetArticleByModel(m_Nodes[StartNodeNo].m_TerminId, ThesaurusId);
+                    UnitNo = GetArticleByModel(m_Nodes[StartNodeNo].m_TerminId);
                     if (UnitNo != ErrUnitNo)
                         ReadDopField(ClauseNo, StartNodeNo, Dict, UnitNo, CollocId);
                 }
@@ -180,7 +178,7 @@ void CRusSemStructure::ReadThesInterps(long ClauseNo)
 
         if ((m_Nodes[StartNodeNo].m_ThesaurusId != NoneThes) && (m_Nodes[StartNodeNo].m_bFirstInTermin))
         {
-            const CStructDictHolder* Dict = GetRossHolder(GetRossIdByThesId(m_Nodes[StartNodeNo].m_ThesaurusId));
+            const CStructDictHolder* Dict = GetRossHolder(ThesRoss);
             if (Dict == 0)
                 continue;
             std::string UnitStr = Format("%i", m_Nodes[StartNodeNo].m_TerminId);
@@ -205,8 +203,7 @@ void CRusSemStructure::ReadThesInterps(long ClauseNo)
                             (node.m_Colloc.m_CollocSource != NoneType) &&
                             node.m_Colloc.GetThesInterp().m_bMainWord)
                         {
-                            node.SetInterp(CDictUnitInterp(
-                                Dict, GetRossIdByThesId(m_Nodes[StartNodeNo].m_ThesaurusId), UnitNo, false, false));
+                            node.SetInterp(CDictUnitInterp(Dict, ThesRoss, UnitNo, false, false));
                             node.GetInterp()->m_TerminId = m_Nodes[StartNodeNo].m_TerminId;
                             // главное слово может быть только одно
                             break;
@@ -225,16 +222,16 @@ void CRusSemStructure::ApplyTerminSemStr(long ClauseNo)
             if (m_ThesSemRelations[i].m_SemRelName != "PROPERT")
             {
                 long SourceNodeNo = m_ThesSemRelations[i].m_SourceNodeNo;
-                const CStructDictHolder* Dict = GetRossHolder(GetRossIdByThesId(m_Nodes[SourceNodeNo].m_ThesaurusId));
+                const CStructDictHolder* Dict = GetRossHolder(ThesRoss);
 
                 ApplyTerminSemStrForOneRel(m_ThesSemRelations[i].m_SemRelName, m_ThesSemRelations[i].m_TargetNodeNo,
                                            SourceNodeNo, Dict);
             };
 };
 
-uint16_t CRusSemStructure::GetUnitNoByTerminId(DictTypeEnum DictType, long TerminId) const
+uint16_t CRusSemStructure::GetUnitNoByTerminId(long TerminId) const
 {
-    const CStructDictHolder* Dict = GetRossHolder(DictType);
+    const CStructDictHolder* Dict = GetRossHolder(ThesRoss);
     if (Dict == 0)
         return ErrUnitNo;
     std::string S = Format("%i", TerminId);
@@ -242,18 +239,18 @@ uint16_t CRusSemStructure::GetUnitNoByTerminId(DictTypeEnum DictType, long Termi
 
     if (UnitNo == ErrUnitNo)
     {
-        UnitNo = GetArticleByModel(TerminId, GetThesIdByRossId(DictType));
+        UnitNo = GetArticleByModel(TerminId);
     };
     return UnitNo;
 };
 
-void CRusSemStructure::GetThesInterps(std::string UnitStr, const CRusSemWord& W, const CThesaurus* Thes,
-                                      DictTypeEnum DictType, CRusSemNode& N) const
+void CRusSemStructure::GetThesInterps(std::string UnitStr, const CRusSemWord& W, EThesType domain,
+                                      CRusSemNode& N) const
 {
     try
     {
-
-        long TerminId = Thes->GetTerminIdBySingleWord(UnitStr, GetThesIdByRossId(DictType));
+        const CThesaurus* Thes = m_pData->GetThes(domain);
+        long TerminId = Thes->GetTerminIdBySingleWord(UnitStr, domain);
         if (TerminId == -1)
             return;
         long TerminNo = Thes->GetTerminNoByTextEntryId(TerminId);
@@ -298,11 +295,12 @@ void CRusSemStructure::GetThesInterps(std::string UnitStr, const CRusSemWord& W,
             return;
 
         //  добавление статьи, если она есть
-        uint16_t UnitNo = GetUnitNoByTerminId(DictType, TerminId);
+        uint16_t UnitNo = GetUnitNoByTerminId(TerminId);
         if (UnitNo == ErrUnitNo)
             return;
 
-        CDictUnitInterp I(GetRossHolder(DictType), DictType, UnitNo, false, false);
+        CDictUnitInterp I(GetRossHolder(ThesRoss), ThesRoss, UnitNo, false, false);
+        assert(I.m_ThesDomain == domain);
         I.m_TerminId = TerminId;
         N.AddInterp(CDictUnitInterp(I));
     }
@@ -321,7 +319,7 @@ void CRusSemStructure::AscribeFindConceptFets(long ClauseNo, const StringVector&
         {
             long TerminId = node.GetInterp()->m_TerminId;
             assert(TerminId != -1);
-            const CThesaurus* Thes = m_pData->GetThes(GetThesIdByRossId(node.GetType()));
+            const CThesaurus* Thes = m_pData->GetThes(node.GetThesDomain());
             for (auto& conceptStr : ConceptStrs)
             {
                 std::string S = conceptStr.substr(1, conceptStr.length() - 1).c_str();
@@ -596,10 +594,10 @@ void CRusSemStructure::FindDividedTermins()
 
             std::vector<CDopField> DopFields;
             t.m_TerminId = Thes->m_Termins[t.m_TerminNo].m_TerminId;
-            uint16_t UnitNo = GetUnitNoByTerminId(GetRossIdByThesId(t.m_ThesaurusId), t.m_TerminId);
+            uint16_t UnitNo = GetUnitNoByTerminId(t.m_TerminId);
             if (UnitNo == ErrUnitNo)
                 continue;
-            long MainItemNo = GetRossHolder(GetRossIdByThesId(t.m_ThesaurusId))->GetDopFields(UnitNo, DopFields);
+            long MainItemNo = GetRossHolder(ThesRoss)->GetDopFields(UnitNo, DopFields);
 
             // если поле AUX пусто, тогда не на что опираться, призодится выходить
             if (DopFields.empty())

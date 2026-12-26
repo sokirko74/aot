@@ -108,7 +108,7 @@ bool CEngSemStructure::Rule_TranslatePrepNounGroup(int iRusActant, long EngRelNo
         !rusActant.GetWord(rusActant.m_MainWordNo).IsRusSubstPronounP())
         return false;
 
-    CStructDictHolder* pLocRossDoc = GetRossHolder(LocRoss);
+    CStructDictHolder* pLocRossDoc = GetRossHolder(ThesRoss);
 
     //если есть лексическая функция Loc у англ. слова
     CLexicalFunctionField LexicalFunct("", "");

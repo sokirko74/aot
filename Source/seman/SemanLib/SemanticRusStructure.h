@@ -961,11 +961,11 @@ public:
     void InitInterps(CRusSemWord& W, bool PassiveForm, long ClauseNo, CRusSemNode& N, bool UsePlugArticle = true) const;
 
     // получение словарных интерпретаций из тезауруса
-    void GetThesInterps(std::string UnitStr, const CRusSemWord& W, const CThesaurus* Thes, DictTypeEnum DictType,
+    void GetThesInterps(std::string UnitStr, const CRusSemWord& W, EThesType domain,
                         CRusSemNode& N) const;
 
     // выдает номер статьи в тезауруссном РОССе по  номеру термина
-    uint16_t GetArticleByModel(long TerminId, int ThesaurusId) const;
+    uint16_t GetArticleByModel(long TerminId) const;
 
     // выдает словарные интерпретации в РОССе без приставок
     uint16_t GetInterpWithoutPrefix(CRusSemWord& W) const;
@@ -1411,7 +1411,7 @@ public:
     long AddThesSemRelations(const CStructDictHolder* Dict, long UnitNo, long StartNodeNo);
 
     // выдает номер словарной статьи по ID термина
-    uint16_t GetUnitNoByTerminId(DictTypeEnum DictType, long TerminId) const;
+    uint16_t GetUnitNoByTerminId(long TerminId) const;
 
     // переводит тире в клаузе типа "тире" в глагол "есть"
     void ProcessDashClauses();

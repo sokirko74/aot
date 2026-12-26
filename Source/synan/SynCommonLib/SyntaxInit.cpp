@@ -15,10 +15,7 @@ CSyntaxOpt::CSyntaxOpt(MorphLanguageEnum Langua)
     m_bSilentMode = false;
     m_KillHomonymsMode = CoverageKillHomonyms;
     m_Language = Langua;
-    m_bEnableFinThesaurus = true;
-    m_bEnableCompThesaurus = true;
-    m_bEnableOmniThesaurus = true;
-    m_bEnableLocThesaurus = true;
+    m_bEnableThesaurus = true;
 }
 
 bool CSyntaxOpt::IsValid() const
@@ -93,19 +90,12 @@ StringHashSet CollectLowerTerms(const CThesaurus* Thes, std::string conceptStr, 
 
 void CSyntaxOpt::LoadTermins(const CDictionary* piOborDic)
 {
-    if (m_bEnableLocThesaurus)
-        LoadTerminsForOneThesaurus(LocThes);
-
-    if (m_bEnableFinThesaurus)
-        LoadTerminsForOneThesaurus(FinThes);
-
-    if (m_bEnableCompThesaurus)
-        LoadTerminsForOneThesaurus(CompThes);
-
-    if (m_bEnableOmniThesaurus)
+    if (m_bEnableThesaurus)
     {
-        LoadTerminsForOneThesaurus(OmniThes);
-        for (auto a : CollectLowerTerms(m_Thes.get(), "PROF", m_Language, OmniThes))
+        // the domains in the old order of the thesauri
+        for (auto domain : {LocThes, FinThes, CompThes, OmniThes})
+            LoadTerminsForOneThesaurus(domain);
+        for (auto a : CollectLowerTerms(m_Thes.get(), "PROF", m_Language, NoneThes))
         {
             m_Professions.add_lemma(a);
         }

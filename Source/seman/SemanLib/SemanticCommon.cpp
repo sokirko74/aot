@@ -70,6 +70,11 @@ DictTypeEnum CSemNode::GetType() const
     return (m_CurrInterp == -1) ? NoneRoss : m_Interps[m_CurrInterp].m_DictType;
 };
 
+EThesType CSemNode::GetThesDomain() const
+{
+    return (m_CurrInterp == -1) ? NoneThes : m_Interps[m_CurrInterp].m_ThesDomain;
+};
+
 // дает  текущую интерпрецию
 CDictUnitInterp* CSemNode::GetInterp()
 {
@@ -213,7 +218,7 @@ bool CSemNode::IsThesNode() const
 
 bool CSemNode::IsTrueLocNode() const
 {
-    return IsPrimitive() && (GetType() == LocRoss) && (GetWord(0).HasPOS(NOUN) || GetWord(0).HasPOS(ADV));
+    return IsPrimitive() && (GetThesDomain() == LocThes) && (GetWord(0).HasPOS(NOUN) || GetWord(0).HasPOS(ADV));
 };
 bool CSemNode::HasPOS(part_of_speech_t POS) const
 {
@@ -996,7 +1001,7 @@ void CSemanticStructure::InitThesSemFet(CSemNode& OutNode, const CSemNode& InNod
     long TerminId = InNode.GetInterp()->m_TerminId;
     assert(TerminId != -1);
 
-    const CThesaurus* Thes = m_pData->GetThes(GetThesIdByRossId(InNode.GetType()));
+    const CThesaurus* Thes = m_pData->GetThes(InNode.GetThesDomain());
     for (auto i : Thes->QueryTopConcepts(TerminId))
     {
         std::string conceptStr = Thes->GetConceptStrById(i);

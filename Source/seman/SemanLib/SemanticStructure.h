@@ -231,6 +231,8 @@ public:
 
     // дает тип словаря для текущей интерпретации
     DictTypeEnum GetType() const;
+    // the domain of the current thesaurus interpretation (LocThes...), NoneThes if it is not a thesaurus one
+    EThesType GetThesDomain() const;
 
     // дает  текущую интерпрецию
     CDictUnitInterp* GetInterp();

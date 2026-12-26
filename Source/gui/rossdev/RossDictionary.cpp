@@ -133,11 +133,6 @@ bool RossDictionary::isThesRoss() const
     return ::IsThesRoss(m_RossId);
 }
 
-int RossDictionary::getThesId() const
-{
-    return GetThesIdByRossId(m_RossId);
-}
-
 std::string RossDictionary::GetEntryStr(uint16_t UnitNo) const
 {
     std::string entry = GetRoss()->GetEntryStr(UnitNo);
@@ -150,7 +145,7 @@ std::string RossDictionary::GetEntryStr(uint16_t UnitNo) const
     {
         return entry;
     }
-    const CThesaurus* Thes = RossDevCore::instance().rossesHolder()->GetThes(getThesId());
+    const CThesaurus* Thes = RossDevCore::instance().rossesHolder()->GetThes(OmniThes);
     if (!Thes)
     {
         return entry;

@@ -61,10 +61,7 @@ public:
     int m_InfintiveClauseType;
 
     MorphLanguageEnum m_Language;
-    bool m_bEnableCompThesaurus;
-    bool m_bEnableFinThesaurus;
-    bool m_bEnableOmniThesaurus;
-    bool m_bEnableLocThesaurus;
+    bool m_bEnableThesaurus;
     KillHomonymsEnum m_KillHomonymsMode;
     bool m_bSilentMode;
 
