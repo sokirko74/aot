@@ -182,7 +182,9 @@ void CEngSemStructure::CreateEnglNode(CEngInterp UnitInterp, CEngSemNode& engNod
             semWord.m_WordNo = rusNode.GetWord(i).m_WordNo;
             semWord.m_CharCase = rusNode.GetWord(i).m_CharCase;
 
-            ReadMorphFromMainGF(UnitInterp.m_UnitNo, Aoss, semWord);
+            // the article of the interpretation (Aoss or a thesaurus), not always Aoss: a thesaurus unit number in
+            // Aoss is another word
+            ReadMorphFromMainGF(UnitInterp.m_UnitNo, UnitInterp.m_DictType, semWord);
             semWord.m_NumeralPrefix = rusNode.GetWord(i).m_NumeralPrefix;
             if (semWord.m_NumeralPrefix.empty() && !rusNode.GetWord(i).m_CompoundPrefix.empty())
                 semWord.m_NumeralPrefix = helper.translate_compound_prefix(rusNode.GetWord(i).m_CompoundPrefix);

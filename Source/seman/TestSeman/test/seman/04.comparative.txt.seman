@@ -15,7 +15,7 @@
                     "index": 0,
                     "morph": "С дфст,но,ср,им,ед,",
                     "interps": [
-                        " +  RML_THES_OMNI: 176779 1"
+                        " +  RML_THES: 4176779 1"
                     ]
                 },
                 {
@@ -44,7 +44,7 @@
                     "index": 2,
                     "morph": "С дфст,но,ср,им,ед,",
                     "interps": [
-                        " +  RML_THES_OMNI: 176927 1"
+                        " +  RML_THES: 4176927 1"
                     ]
                 },
                 {
@@ -393,7 +393,7 @@
                     "index": 0,
                     "morph": "П кач,но,им,мн,",
                     "interps": [
-                        " + FinThes: 101251 (ItemNo=1)",
+                        " + FinThes: 2101251 (ItemNo=1)",
                         " +  ROSS: +ПРИЛ 1"
                     ]
                 },
@@ -408,7 +408,7 @@
                     "index": 1,
                     "morph": "С но,ср,им,мн,",
                     "interps": [
-                        " + FinThes: 101251 (ItemNo=2)",
+                        " + FinThes: 2101251 (ItemNo=2)",
                         " -  ROSS: ассигнование 1",
                         " +  ROSS: ассигнование 2"
                     ]

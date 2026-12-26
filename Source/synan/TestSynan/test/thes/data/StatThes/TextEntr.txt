@@ -1,1 +1,1 @@
-TextEntryId;TextEntryStr;FreqCollocTypeId;AbbrForm;SynonymsCount;
+TextEntryId;TextEntryStr;FreqCollocTypeId;AbbrForm;SynonymsCount;Domain;

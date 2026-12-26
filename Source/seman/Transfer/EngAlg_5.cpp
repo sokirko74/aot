@@ -453,7 +453,7 @@ void CEngSemStructure::TranslateAdverbAdjectiveRule(int EngNodeNo)
         return;
     }
 
-    int TerminId = helper.GetThes(OmniThes)->GetTerminIdBySingleWord(RusNode.GetWord(0).m_Lemma.c_str());
+    int TerminId = helper.GetThes(OmniThes)->GetTerminIdBySingleWord(RusNode.GetWord(0).m_Lemma.c_str(), OmniThes);
     int ParentNodeNo = m_Relations[inRels[0]].m_SourceNodeNo;
     const CEngSemNode& ParentNode = m_Nodes[ParentNodeNo];
     if ((HasSemFet(ParentNode, "INTEL") || HasSemFet(ParentNode, "COMMUNIC")) &&

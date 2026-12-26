@@ -15,10 +15,8 @@ protected:
     CStructDictHolder m_EngCollocsRossDoc;
     CStructDictHolder m_EngOborRossDoc;
 
-    CStructDictHolder m_FinThesRossDoc;
-    CStructDictHolder m_LocThesRossDoc;
-    CStructDictHolder m_OmniThesRossDoc;
-    CStructDictHolder m_CompThesRossDoc;
+    // the ROSS of the merged thesaurus, for LocRoss, FinRoss, CompRoss and OmniRoss
+    CStructDictHolder m_ThesRossDoc;
     bool m_bDontLoadExamples;
 
 public:

@@ -4,12 +4,13 @@
 #include "StdRmlThes.h"
 #include "Thesaurus.h"
 
-thesaurus_concept_t CThesaurus::GetConceptIdByConceptStr(const std::string& conceptStr) const
+const std::vector<thesaurus_concept_t>& CThesaurus::GetConceptIdsByConceptStr(const std::string& conceptStr) const
 {
+    static const std::vector<thesaurus_concept_t> empty;
     auto it = m_ConceptName2Id.find(conceptStr);
     if (it == m_ConceptName2Id.end())
     {
-        return -1;
+        return empty;
     }
     return it->second;
 };
@@ -54,7 +55,7 @@ bool CThesaurus::LoadConcepts(std::string FileName)
         auto conceptId = atoi(items[0].c_str());
         auto conceptStr = trim_quotes(items[1]);
         m_ConceptId2Name[conceptId] = conceptStr;
-        m_ConceptName2Id[conceptStr] = conceptId;
+        m_ConceptName2Id[conceptStr].push_back(conceptId);
     };
     return true;
 };

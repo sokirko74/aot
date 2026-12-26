@@ -4,8 +4,7 @@
 
 CAllRossesHolder::CAllRossesHolder()
     : m_RossDoc(Ross), m_TimeRossDoc(TimeRoss), m_RusOborDoc(OborRoss), m_RusCollocsDoc(CollocRoss), m_EngRossDoc(Aoss),
-      m_EngCollocsRossDoc(EngCollocRoss), m_EngOborRossDoc(EngObor), m_FinThesRossDoc(FinRoss),
-      m_LocThesRossDoc(LocRoss), m_OmniThesRossDoc(OmniRoss), m_CompThesRossDoc(CompRoss) {};
+      m_EngCollocsRossDoc(EngCollocRoss), m_EngOborRossDoc(EngObor), m_ThesRossDoc(OmniRoss) {};
 
 bool CAllRossesHolder::InitHierarchies()
 {
@@ -46,13 +45,13 @@ CStructDictHolder* CAllRossesHolder::GetRossHolder(DictTypeEnum Type)
     case EngObor:
         return &m_EngOborRossDoc;
     case FinRoss:
-        return &m_FinThesRossDoc;
+        return &m_ThesRossDoc;
     case OmniRoss:
-        return &m_OmniThesRossDoc;
+        return &m_ThesRossDoc;
     case CompRoss:
-        return &m_CompThesRossDoc;
+        return &m_ThesRossDoc;
     case LocRoss:
-        return &m_LocThesRossDoc;
+        return &m_ThesRossDoc;
     };
 
     throw CExpc("Unknown Ross");
@@ -77,13 +76,13 @@ const CStructDictHolder* CAllRossesHolder::GetRossHolder(DictTypeEnum Type) cons
     case EngObor:
         return &m_EngOborRossDoc;
     case FinRoss:
-        return &m_FinThesRossDoc;
+        return &m_ThesRossDoc;
     case OmniRoss:
-        return &m_OmniThesRossDoc;
+        return &m_ThesRossDoc;
     case CompRoss:
-        return &m_CompThesRossDoc;
+        return &m_ThesRossDoc;
     case LocRoss:
-        return &m_LocThesRossDoc;
+        return &m_ThesRossDoc;
     };
 
     throw CExpc("Unknown Ross");
@@ -121,6 +120,9 @@ void CAllRossesHolder::Initialize()
     for (int i = Ross; i < NoneRoss; i++)
     {
         DictTypeEnum RossId = (DictTypeEnum)i;
+        // one ROSS of the merged thesaurus
+        if ((RossId == LocRoss) || (RossId == FinRoss) || (RossId == CompRoss))
+            continue;
         CStructDictHolder* RossHolder = GetRossHolder(RossId);
         if (!RossHolder->LoadStructDict(GetRossPath(RossId), m_bDontLoadExamples))
             throw CExpc("Cannot load " + GetRossPath(RossId));

@@ -40,21 +40,10 @@ DictTypeEnum GetRossIdByThesId(int ThesId)
     };
 };
 
+// the thesauri were merged into one (Thes/Rus), LocThes, FinThes, CompThes, OmniThes are its domains
 std::string GetRmlThesNameThesId(int ThesId)
 {
-    switch (ThesId)
-    {
-    case LocThes:
-        return "RML_THES_LOC";
-    case OmniThes:
-        return "RML_THES_OMNI";
-    case CompThes:
-        return "RML_THES_COMP";
-    case FinThes:
-        return "RML_THES_FIN";
-    default:
-        return "RML_THES_FIN";
-    };
+    return "RML_THES";
 };
 
 extern MorphLanguageEnum GetDictLanguage(DictTypeEnum dict_type)

@@ -56,6 +56,8 @@ struct CInnerTermin
     std::string m_AbbrForm;
     int m_TerminId;
     short m_ModelNo;
+    // the thesaurus the termin came from (LocThes, FinThes, CompThes, OmniThes): the thesauri were merged into one
+    EThesType m_Domain;
     std::vector<long> m_TermItems;
 };
 
@@ -84,10 +86,15 @@ struct CRelat
 
 typedef std::map<std::string, int> String2Int;
 
+// "LOC", "FIN", "COMP", "OMNI" (the column Domain of TextEntr.txt)
+extern EThesType GetThesTypeByDomainStr(const std::string& s);
+
 class CThesaurus
 {
     std::unordered_map<thesaurus_concept_t, std::string> m_ConceptId2Name;
-    std::unordered_map<std::string, thesaurus_concept_t> m_ConceptName2Id;
+    // the merged thesauri have concepts with equal names (IDENT, ORG, КОРПУС), the subgraphs of the former thesauri
+    // are disjoint
+    std::unordered_map<std::string, std::vector<thesaurus_concept_t>> m_ConceptName2Id;
     void dfs(thesaurus_concept_t conceptId, RelationEnum relationType, thesaurus_concept_set_t& concepts) const;
     void LoadModels(std::string FileName);
     bool LoadAtomicGroups(std::string Buff, CInnerModel& M);
@@ -99,7 +106,7 @@ class CThesaurus
     void GetConceptsByTextEntryId(uint32_t TextEntryId, std::vector<thesaurus_concept_t>& Concepts) const;
     void GetTextEntriesByConcept(thesaurus_concept_t ConceptId, std::vector<uint32_t>& TextEntries) const;
     bool LoadSynonyms(std::string FileName);
-    thesaurus_concept_t GetConceptIdByConceptStr(const std::string& ConceptStr) const;
+    const std::vector<thesaurus_concept_t>& GetConceptIdsByConceptStr(const std::string& ConceptStr) const;
     bool LoadConcepts(std::string FileName);
     bool LoadRelats(std::string FileName);
 
@@ -122,7 +129,8 @@ public:
     std::vector<CSynonym> m_SynonymsByTextEntry;
     std::vector<CRelat> m_Relats;
     std::vector<CInnerSynItem> m_SynItems;
-    String2Int m_AbbrForms2TerminNo;
+    // (domain, abbreviation) -> termin no
+    std::map<std::pair<int, std::string>, int> m_AbbrForms2TerminNo;
 
     CThesaurus();
     ~CThesaurus();
@@ -133,11 +141,13 @@ public:
     bool SetDatabase(std::string DatabaseName);
     bool IsA(uint32_t TextEntryId, std::string ConceptStr) const;
     void QueryEnglishTranslations(uint32_t TextEntryId, std::vector<int>& CurrentEnglishTermins) const;
-    int GetTerminIdBySingleWord(std::string WordStr) const;
+    // domain: the termins of this former thesaurus only (EThesType), NoneThes: all
+    int GetTerminIdBySingleWord(std::string WordStr, int domain = NoneThes) const;
     thesaurus_concept_set_t QueryTopConcepts(uint32_t TextEntryId) const;
     uint32_t QueryTerminItem(const std::string& ItemStr, std::vector<int>& CurrentTerminItems) const;
-    thesaurus_termin_set_t QueryLowerTermins(const std::string& conceptStr, MorphLanguageEnum lang) const;
-    int FindAbbr(const std::string& str) const;
+    thesaurus_termin_set_t QueryLowerTermins(const std::string& conceptStr, MorphLanguageEnum lang,
+                                             int domain = NoneThes) const;
+    int FindAbbr(const std::string& str, int domain) const;
     void SetDirectory(std::string directory);
     std::string GetConceptStrById(const thesaurus_concept_t& id) const;
     int GetTerminNoByTextEntryId(long TextEntryId) const;

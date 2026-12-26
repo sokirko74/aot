@@ -253,7 +253,7 @@ void CRusSemStructure::GetThesInterps(std::string UnitStr, const CRusSemWord& W,
     try
     {
 
-        long TerminId = Thes->GetTerminIdBySingleWord(UnitStr);
+        long TerminId = Thes->GetTerminIdBySingleWord(UnitStr, GetThesIdByRossId(DictType));
         if (TerminId == -1)
             return;
         long TerminNo = Thes->GetTerminNoByTextEntryId(TerminId);
@@ -420,6 +420,8 @@ void LoadTerminItems(CRusSemStructure& R, EThesType thes_id, long TextItemId, co
         I.m_TextItemId = TextItemId;
         T.m_ThesaurusId = thes_id;
         T.m_TerminNo = Thes->m_SynItems[t].m_TerminNo;
+        if (Thes->m_Termins[T.m_TerminNo].m_Domain != thes_id)
+            continue;
         I.m_ItemNo = Thes->m_SynItems[t].m_ItemPos;
         // односоставные теримны пропускаем
         long ModelNo = Thes->m_Termins[T.m_TerminNo].m_ModelNo;
@@ -635,25 +637,25 @@ void CRusSemStructure::FindAbbrTermins()
                 long ThesId = 0;
                 if (TerminNo == -1)
                 {
-                    TerminNo = m_pData->GetThes(FinThes)->FindAbbr(WordStr.c_str());
+                    TerminNo = m_pData->GetThes(FinThes)->FindAbbr(WordStr, FinThes);
                     ThesId = FinThes;
                 };
                 // ОПЕК -
                 if (TerminNo == -1)
                 {
-                    TerminNo = m_pData->GetThes(CompThes)->FindAbbr(WordStr.c_str());
+                    TerminNo = m_pData->GetThes(CompThes)->FindAbbr(WordStr, CompThes);
                     ThesId = CompThes;
                 };
                 // СПС - Союз Правых Сил
                 if (TerminNo == -1)
                 {
-                    TerminNo = m_pData->GetThes(OmniThes)->FindAbbr(WordStr.c_str());
+                    TerminNo = m_pData->GetThes(OmniThes)->FindAbbr(WordStr, OmniThes);
                     ThesId = OmniThes;
                 };
                 // США - Соединенные Штаты Америки
                 if (TerminNo == -1)
                 {
-                    TerminNo = m_pData->GetThes(LocThes)->FindAbbr(WordStr.c_str());
+                    TerminNo = m_pData->GetThes(LocThes)->FindAbbr(WordStr, LocThes);
                     ThesId = LocThes;
                 };
 

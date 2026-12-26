@@ -199,10 +199,10 @@ bool GetLemmaFromTitle(std::string S, long PlaceNo, std::string& Lemma)
     return true;
 };
 
-StringVector InitThesList(const CThesaurus* Thes, const std::string& conceptStr)
+StringVector InitThesList(const CThesaurus* Thes, int domain, const std::string& conceptStr)
 {
     StringVector result;
-    for (auto i : Thes->QueryLowerTermins(conceptStr, morphRussian))
+    for (auto i : Thes->QueryLowerTermins(conceptStr, morphRussian, domain))
     {
         std::string terminStr = Thes->m_Termins[i].m_TerminStr;
         MakeUpper(terminStr);
@@ -214,8 +214,8 @@ StringVector InitThesList(const CThesaurus* Thes, const std::string& conceptStr)
 
 bool CSemanticsHolder::InitTimeThesLists()
 {
-    m_RusMonths = InitThesList(GetThes(OmniThes), "MONTH");
-    m_RusWeekDays = InitThesList(GetThes(OmniThes), "DAY-OF-WEEK");
+    m_RusMonths = InitThesList(GetThes(OmniThes), OmniThes, "MONTH");
+    m_RusWeekDays = InitThesList(GetThes(OmniThes), OmniThes, "DAY-OF-WEEK");
     return true;
 };
 

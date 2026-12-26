@@ -59,59 +59,30 @@ void CSyntaxOpt::OutputErrorString(std::string strMsg) const
         ErrorMessage("Synan", strMsg);
 }
 
-std::unique_ptr<CThesaurus>& CSyntaxOpt::GetThesPointerByThesId(uint32_t ThesId)
-{
-    switch (ThesId)
-    {
-    case LocThes:
-        return m_LocThes;
-    case FinThes:
-        return m_FinThes;
-    case CompThes:
-        return m_CompThes;
-    case OmniThes:
-        return m_OmniThes;
-    };
-    return m_LocThes;
-};
-
 const CThesaurus* CSyntaxOpt::GetThesByThesId(uint32_t ThesId) const
 {
-    switch (ThesId)
-    {
-    case LocThes:
-        return m_LocThes.get();
-    case FinThes:
-        return m_FinThes.get();
-    case CompThes:
-        return m_CompThes.get();
-    case OmniThes:
-        return m_OmniThes.get();
-    };
-    return m_LocThes.get();
+    return m_Thes.get();
 };
 
-void CSyntaxOpt::LoadTerminsForOneThesaurus(std::string ThesName)
+void CSyntaxOpt::LoadTerminsForOneThesaurus(EThesType domain)
 {
-    auto& P = GetThesPointerByThesId(GetThesTypeByStr(ThesName));
-
-    if (P.get() == nullptr)
+    if (m_Thes.get() == nullptr)
     {
-        P.reset(m_pThesaurus->LoadThesaurus(ThesName));
+        m_Thes.reset(m_pThesaurus->LoadThesaurus("RML_THES"));
     }
 
-    if (!P.get())
+    if (!m_Thes.get())
     {
         throw CExpc("cannot initialize thesaurus pointer");
     }
 
-    m_pThesaurus->ReadThesaurusForSyntax(ThesName, P.get());
+    m_pThesaurus->ReadThesaurusForSyntax(domain, m_Thes.get());
 };
 
-StringHashSet CollectLowerTerms(const CThesaurus* Thes, std::string conceptStr, MorphLanguageEnum lang)
+StringHashSet CollectLowerTerms(const CThesaurus* Thes, std::string conceptStr, MorphLanguageEnum lang, int domain)
 {
     StringHashSet lowerTerms;
-    for (auto i : Thes->QueryLowerTermins("PROF", lang))
+    for (auto i : Thes->QueryLowerTermins(conceptStr, lang, domain))
     {
         std::string terminStr = Thes->m_Termins[i].m_TerminStr;
         MakeLower(terminStr);
@@ -123,19 +94,18 @@ StringHashSet CollectLowerTerms(const CThesaurus* Thes, std::string conceptStr, 
 void CSyntaxOpt::LoadTermins(const CDictionary* piOborDic)
 {
     if (m_bEnableLocThesaurus)
-        LoadTerminsForOneThesaurus("RML_THES_LOC");
+        LoadTerminsForOneThesaurus(LocThes);
 
     if (m_bEnableFinThesaurus)
-        LoadTerminsForOneThesaurus("RML_THES_FIN");
+        LoadTerminsForOneThesaurus(FinThes);
 
     if (m_bEnableCompThesaurus)
-        LoadTerminsForOneThesaurus("RML_THES_COMP");
+        LoadTerminsForOneThesaurus(CompThes);
 
     if (m_bEnableOmniThesaurus)
     {
-        LoadTerminsForOneThesaurus("RML_THES_OMNI");
-        auto& thes = GetThesPointerByThesId(GetThesTypeByStr("RML_THES_OMNI"));
-        for (auto a : CollectLowerTerms(thes.get(), "PROF", m_Language))
+        LoadTerminsForOneThesaurus(OmniThes);
+        for (auto a : CollectLowerTerms(m_Thes.get(), "PROF", m_Language, OmniThes))
         {
             m_Professions.add_lemma(a);
         }

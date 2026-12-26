@@ -8,19 +8,6 @@
 #include "dicts/RmlThesLib/RmlThesConsts.h"
 #include "nlp_base/agramtab/EngGramTab.h"
 
-EThesType GetThesTypeByStr(const std::string& strDBName)
-{
-    if (strDBName == "RML_THES_LOC")
-        return LocThes;
-    if (strDBName == "RML_THES_FIN")
-        return FinThes;
-    if (strDBName == "RML_THES_OMNI")
-        return OmniThes;
-    if (strDBName == "RML_THES_COMP")
-        return CompThes;
-    return NoneThes;
-}
-
 //=======================
 CTermin::CTermin()
 {
@@ -86,12 +73,8 @@ const CVectorOfTermins* CThesaurusForSyntax::GetTermins() const
     return &m_Termins;
 }
 
-void CThesaurusForSyntax::ReadThesaurusForSyntax(std::string strDBName, const CThesaurus* Thes)
+void CThesaurusForSyntax::ReadThesaurusForSyntax(EThesType eThesType, const CThesaurus* Thes)
 {
-    EThesType eThesType;
-    eThesType = GetThesTypeByStr(strDBName);
-    if (eThesType == NoneThes)
-        throw CExpc(Format("%s is unknown thesaurus", strDBName.c_str()));
     ReadModels(*Thes, eThesType);
     ReadTermins(Thes, eThesType);
 }
@@ -136,6 +119,8 @@ void CThesaurusForSyntax::ReadTermins(const CThesaurus* piThes, EThesType eThesT
 
     for (const auto& inputTerm : piThes->m_Termins)
     {
+        if (inputTerm.m_Domain != eThesType)
+            continue;
         if ((inputTerm.m_ModelNo < 0) || inputTerm.m_ModelNo >= piThes->m_Models.size())
         {
             continue;

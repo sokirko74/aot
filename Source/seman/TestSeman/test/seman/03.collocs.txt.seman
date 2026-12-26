@@ -502,7 +502,7 @@
                     "index": 3,
                     "morph": "С дфст,лок,но,мр,пр,ед,",
                     "interps": [
-                        " +  RML_THES_LOC: @ModelId3 1"
+                        " +  RML_THES: @ModelId1003 1"
                     ],
                     "preposition": "в"
                 }
@@ -596,7 +596,7 @@
                     "morph": "С но,жр,им,мн,",
                     "interps": [
                         " -  ROSS: организация 1",
-                        " +  RML_THES_OMNI: 178237 1"
+                        " +  RML_THES: 4178237 1"
                     ]
                 }
             ],

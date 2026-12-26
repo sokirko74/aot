@@ -29,6 +29,19 @@ int CThesaurus::GetTerminNoByTextEntryId(long TextEntryId) const
     return -1;
 };
 
+EThesType GetThesTypeByDomainStr(const std::string& s)
+{
+    if (s == "LOC")
+        return LocThes;
+    if (s == "FIN")
+        return FinThes;
+    if (s == "COMP")
+        return CompThes;
+    if (s == "OMNI")
+        return OmniThes;
+    return NoneThes;
+}
+
 bool CThesaurus::LoadTermins(std::string FileName)
 {
     m_Termins.clear();
@@ -43,7 +56,7 @@ bool CThesaurus::LoadTermins(std::string FileName)
     };
     std::string Header = buff;
     Trim(Header);
-    if (Header != "TextEntryId;TextEntryStr;FreqCollocTypeId;AbbrForm;SynonymsCount;")
+    if (Header != "TextEntryId;TextEntryStr;FreqCollocTypeId;AbbrForm;SynonymsCount;Domain;")
     {
         fclose(fp);
         return false;
@@ -80,6 +93,17 @@ bool CThesaurus::LoadTermins(std::string FileName)
                 T.m_AbbrForm = s;
                 Trim(T.m_AbbrForm);
             }
+            else if (i == 5)
+            {
+                std::string d = s;
+                Trim(d);
+                T.m_Domain = GetThesTypeByDomainStr(d);
+                if (T.m_Domain == NoneThes)
+                {
+                    fclose(fp);
+                    throw CExpc("bad domain %s in %s", d.c_str(), FileName.c_str());
+                }
+            }
             i++;
         }
         m_Termins.push_back(T);
@@ -87,7 +111,7 @@ bool CThesaurus::LoadTermins(std::string FileName)
 
     for (long i = 0; i < m_Termins.size(); i++)
         if (m_Termins[i].m_AbbrForm[0] != 0)
-            m_AbbrForms2TerminNo[std::string(m_Termins[i].m_AbbrForm)] = i;
+            m_AbbrForms2TerminNo[{m_Termins[i].m_Domain, m_Termins[i].m_AbbrForm}] = i;
 
     fclose(fp);
 

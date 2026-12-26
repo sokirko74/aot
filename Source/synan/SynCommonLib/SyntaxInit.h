@@ -23,7 +23,6 @@ class CSentence;
 
 class CSyntaxOpt
 {
-    std::unique_ptr<CThesaurus>& GetThesPointerByThesId(uint32_t ThesId);
 
 protected:
     CAgramtab* m_piGramTab;
@@ -34,10 +33,8 @@ protected:
 
     const CLemmatizer* m_piLemmatizerWeak = nullptr; // can be std::set from windows (external)
     const CDictionary* m_piOborDictionaryWeak = nullptr;
-    std::unique_ptr<CThesaurus> m_FinThes;
-    std::unique_ptr<CThesaurus> m_CompThes;
-    std::unique_ptr<CThesaurus> m_LocThes;
-    std::unique_ptr<CThesaurus> m_OmniThes;
+    // the merged thesaurus RML_THES (the former LocThes, FinThes, CompThes and OmniThes are its domains)
+    std::unique_ptr<CThesaurus> m_Thes;
 
 public:
     CLemmaList m_Professions;
@@ -91,7 +88,7 @@ public:
 
     void LoadTermins(const CDictionary* piOborDic);
 
-    void LoadTerminsForOneThesaurus(std::string ThesName);
+    void LoadTerminsForOneThesaurus(EThesType domain);
 
     const CThesaurusForSyntax* GetThesaurus() const { return m_pThesaurus.get(); }
     virtual CThesaurusForSyntax* NewThesaurus(const CSyntaxOpt* opt) = 0;

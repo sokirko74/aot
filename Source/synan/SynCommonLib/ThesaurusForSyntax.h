@@ -76,7 +76,8 @@ public:
 
     CThesaurus* LoadThesaurus(std::string ThesName) const;
 
-    void ReadThesaurusForSyntax(std::string ThesName, const CThesaurus* Thes);
+    // the termins of one domain (a former thesaurus) of the merged thesaurus
+    void ReadThesaurusForSyntax(EThesType domain, const CThesaurus* Thes);
     const CVectorOfTermins* GetTermins() const;
     void SortIndexes();
 
@@ -91,4 +92,3 @@ protected:
     void ReadModels(const CThesaurus& piThes, EThesType eThesType);
 };
 
-extern EThesType GetThesTypeByStr(const std::string& strDBName);
