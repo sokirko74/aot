@@ -204,6 +204,8 @@ bool CFormatCaller::create_groups_from_termin(const SFoundTermin& FoundTermin)
 {
     if (FoundTermin.size() == 1)
         return false;
+    if (!CanCreateTerminGroups(FoundTermin))
+        return false;
 
     const CGroups* pModel = FoundTermin.m_pModel;
 

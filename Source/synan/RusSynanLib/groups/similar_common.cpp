@@ -24,7 +24,8 @@ bool CRusFormatCaller::is_Pronoun_P_in_similar_groups(const CGroup& G)
 
     for (i = G.m_iFirstWord; i <= G.m_iLastWord; i++)
     {
-        if (Wi.HasPOS(PRONOUN_P))
+        // "и другое" at the end of a list ("АТС, линии связи и другое"), see search_for_similar_noun_groups
+        if (Wi.HasPOS(PRONOUN_P) && !((i == G.m_iLastWord) && (Wi.get_lemma() == "ДРУГОЙ")))
         {
             const CGroup& GrPron_P = get_maximal_group(i);
             if (GrPron_P.m_iLastWord == G.m_iLastWord || GrPron_P.m_iFirstWord == G.m_iFirstWord)

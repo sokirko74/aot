@@ -10005,10 +10005,10 @@
                     "syntax_rel": ""
                 },
                 {
-                    "name": "TOGETHER",
-                    "source": "ИМЕЕТ",
+                    "name": "IDENT",
+                    "source": "ТАЕ",
                     "target": "ВОЛС",
-                    "syntax_rel": "примык"
+                    "syntax_rel": ""
                 },
                 {
                     "name": "PROPERT",
@@ -10163,6 +10163,595 @@
                     "source": "ПРЕДУПРЕЖДЕНИЙ",
                     "target": "ОФИЦИАЛЬНЫХ",
                     "syntax_rel": "ПРИЛ_СУЩ"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Он заменил кабельные и телефонные линии связи.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЗАМЕНИЛ",
+                            "lemma": "ЗАМЕНИТЬ",
+                            "inner_morph": "Г дст,пе,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: заменять 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КАБЕЛЬНЫЕ",
+                            "lemma": "КАБЕЛЬНЫЙ",
+                            "inner_morph": "П кач,но,вн,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "П кач,но,вн,мн,",
+                    "interps": [
+                        " +  ROSS: +ПРИЛ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "И",
+                            "lemma": "И",
+                            "inner_morph": "СОЮЗ "
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "СОЮЗ кач,но,вн,мн,",
+                    "interps": [
+                        " +  RusOborots: и 1"
+                    ],
+                    "node_str": "MUA: И"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ТЕЛЕФОННЫЕ",
+                            "lemma": "ТЕЛЕФОННЫЙ",
+                            "inner_morph": "П кач,но,вн,мн,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "П кач,но,вн,мн,",
+                    "interps": [
+                        " +  ROSS: +ПРИЛ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЛИНИИ",
+                            "lemma": "ЛИНИЯ",
+                            "inner_morph": "С но,жр,вн,мн,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С но,жр,вн,мн,",
+                    "interps": [
+                        " +  ROSS: линия 1",
+                        " -  ROSS: линия 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СВЯЗИ",
+                            "lemma": "СВЯЗЬ",
+                            "inner_morph": "С но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "С но,жр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: связь 1",
+                        " -  ROSS: связь 2"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ЗАМЕНИЛ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "ЗАМЕНИЛ",
+                    "target": "ЛИНИИ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "BELNG",
+                    "source": "ЛИНИИ",
+                    "target": "СВЯЗИ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "",
+                    "source": "MUA: И",
+                    "target": "КАБЕЛЬНЫЕ",
+                    "syntax_rel": "ОДНОР_ПРИЛ"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ЛИНИИ",
+                    "target": "MUA: И",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "",
+                    "source": "MUA: И",
+                    "target": "ТЕЛЕФОННЫЕ",
+                    "syntax_rel": "ОДНОР_ПРИЛ"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Он заменил станции, линии связи и другое.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЗАМЕНИЛ",
+                            "lemma": "ЗАМЕНИТЬ",
+                            "inner_morph": "Г дст,пе,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: заменять 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СТАНЦИИ",
+                            "lemma": "СТАНЦИЯ",
+                            "inner_morph": "С но,жр,вн,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,жр,вн,мн,",
+                    "interps": [
+                        " +  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЛИНИИ",
+                            "lemma": "ЛИНИЯ",
+                            "inner_morph": "С но,жр,вн,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,жр,вн,мн,",
+                    "interps": [
+                        " +  ROSS: линия 1",
+                        " -  ROSS: линия 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СВЯЗИ",
+                            "lemma": "СВЯЗЬ",
+                            "inner_morph": "С но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,жр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: связь 1",
+                        " -  ROSS: связь 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "И",
+                            "lemma": "И",
+                            "inner_morph": "СОЮЗ "
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "СОЮЗ но,вн,",
+                    "interps": [
+                        " +  RusOborots: и 1"
+                    ],
+                    "node_str": "MUA: И"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДРУГОЕ",
+                            "lemma": "ДРУГОЙ",
+                            "inner_morph": "МС-П но,од,ср,вн,им,ед,"
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "МС-П но,од,ср,вн,ед,",
+                    "interps": [
+                        " +  ROSS: другой 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "",
+                    "source": "MUA: И",
+                    "target": "СТАНЦИИ",
+                    "syntax_rel": "ОДНОР_ИГ"
+                },
+                {
+                    "name": "",
+                    "source": "MUA: И",
+                    "target": "ЛИНИИ",
+                    "syntax_rel": "ОДНОР_ИГ"
+                },
+                {
+                    "name": "",
+                    "source": "MUA: И",
+                    "target": "ДРУГОЕ",
+                    "syntax_rel": "ОДНОР_ИГ"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ЗАМЕНИЛ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "BELNG",
+                    "source": "ЛИНИИ",
+                    "target": "СВЯЗИ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "ЗАМЕНИЛ",
+                    "target": "MUA: И",
+                    "syntax_rel": "п_доп"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Сеть требует замены своего технического состава (АТС, кабельные и телефонные линии связи и другое).",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "СЕТЬ",
+                            "lemma": "СЕТЬ",
+                            "inner_morph": "С но,жр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,жр,им,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ТРЕБУЕТ",
+                            "lemma": "ТРЕБОВАТЬ",
+                            "inner_morph": "Г дст,пе,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,нс,3л,нст,ед,",
+                    "interps": [
+                        " -  ROSS: требовать 1",
+                        " +  ROSS: требовать 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЗАМЕНЫ",
+                            "lemma": "ЗАМЕНА",
+                            "inner_morph": "С но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,жр,рд,ед,",
+                    "interps": [
+                        " -  ROSS: замена 1",
+                        " +  ROSS: замена 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СВОЕГО",
+                            "lemma": "СВОЙ",
+                            "inner_morph": "МС-П но,од,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "МС-П но,мр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: свой 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ТЕХНИЧЕСКОГО",
+                            "lemma": "ТЕХНИЧЕСКИЙ",
+                            "inner_morph": "П но,од,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "П но,мр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: технический 1",
+                        " -  ROSS: технический 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СОСТАВА",
+                            "lemma": "СОСТАВ",
+                            "inner_morph": "С но,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С но,им,",
+                    "interps": [
+                        " +  ROSS: состав 1",
+                        " -  RML_THES_OMNI: @ModelId3 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "АТС",
+                            "lemma": "АТС",
+                            "inner_morph": "С но,ср,жр,мр,пр,тв,вн,дт,рд,им,ед,мн,"
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "С но,ср,жр,мр,пр,тв,вн,дт,рд,им,ед,мн,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КАБЕЛЬНЫЕ",
+                            "lemma": "КАБЕЛЬНЫЙ",
+                            "inner_morph": "П кач,но,од,вн,им,мн,"
+                        }
+                    ],
+                    "index": 7,
+                    "morph": "П кач,но,од,вн,им,мн,",
+                    "interps": [
+                        " +  ROSS: +ПРИЛ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "И",
+                            "lemma": "И",
+                            "inner_morph": "СОЮЗ "
+                        }
+                    ],
+                    "index": 8,
+                    "morph": "СОЮЗ кач,но,од,вн,им,мн,",
+                    "interps": [
+                        " +  RusOborots: и 1"
+                    ],
+                    "node_str": "MUA: И"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ТЕЛЕФОННЫЕ",
+                            "lemma": "ТЕЛЕФОННЫЙ",
+                            "inner_morph": "П кач,но,вн,мн,"
+                        }
+                    ],
+                    "index": 9,
+                    "morph": "П кач,но,вн,мн,",
+                    "interps": [
+                        " +  ROSS: +ПРИЛ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЛИНИИ",
+                            "lemma": "ЛИНИЯ",
+                            "inner_morph": "С но,жр,вн,им,мн,"
+                        }
+                    ],
+                    "index": 10,
+                    "morph": "С но,жр,вн,им,мн,",
+                    "interps": [
+                        " +  ROSS: линия 1",
+                        " -  ROSS: линия 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СВЯЗИ",
+                            "lemma": "СВЯЗЬ",
+                            "inner_morph": "С но,жр,рд,ед,"
+                        }
+                    ],
+                    "index": 11,
+                    "morph": "С но,жр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: связь 1",
+                        " -  ROSS: связь 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "И",
+                            "lemma": "И",
+                            "inner_morph": "СОЮЗ "
+                        }
+                    ],
+                    "index": 12,
+                    "morph": "СОЮЗ вн,им,",
+                    "interps": [
+                        " +  RusOborots: и 1"
+                    ],
+                    "node_str": "MUA: И"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДРУГОЕ",
+                            "lemma": "ДРУГОЙ",
+                            "inner_morph": "МС-П но,од,ср,вн,им,ед,"
+                        }
+                    ],
+                    "index": 13,
+                    "morph": "МС-П но,од,ср,вн,им,ед,",
+                    "interps": [
+                        " +  ROSS: другой 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "PROPERT",
+                    "source": "СОСТАВА",
+                    "target": "СВОЕГО",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "СОСТАВА",
+                    "target": "ТЕХНИЧЕСКОГО",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "S-ACT",
+                    "source": "ЗАМЕНЫ",
+                    "target": "СОСТАВА",
+                    "syntax_rel": "прим_опр"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ТРЕБУЕТ",
+                    "target": "СЕТЬ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ТРЕБУЕТ",
+                    "target": "ЗАМЕНЫ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "",
+                    "source": "MUA: И",
+                    "target": "ЛИНИИ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "",
+                    "source": "MUA: И",
+                    "target": "ДРУГОЕ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "BELNG",
+                    "source": "ЛИНИИ",
+                    "target": "СВЯЗИ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "",
+                    "source": "MUA: И",
+                    "target": "КАБЕЛЬНЫЕ",
+                    "syntax_rel": "ОДНОР_ПРИЛ"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ЛИНИИ",
+                    "target": "MUA: И",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "",
+                    "source": "MUA: И",
+                    "target": "ТЕЛЕФОННЫЕ",
+                    "syntax_rel": "ОДНОР_ПРИЛ"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "MUA: И",
+                    "target": "АТС",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "IDENT",
+                    "source": "СОСТАВА",
+                    "target": "АТС",
+                    "syntax_rel": ""
                 }
             ],
             "aux_relations": []

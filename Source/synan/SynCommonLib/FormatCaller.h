@@ -79,6 +79,8 @@ public:
 
 protected:
     virtual int GetRuleByGroupTypeForThesaurus(int GroupType) const = 0;
+    // the groups of a termin are not built if the termin is broken by the context
+    virtual bool CanCreateTerminGroups(const SFoundTermin& T) const { return true; }
     int FindEndOfExpression(int StartWordNo) const;
 };
 

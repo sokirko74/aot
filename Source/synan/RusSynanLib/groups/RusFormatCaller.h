@@ -24,6 +24,7 @@ public:
     const CRusGramTab* GetRusGramTab() const { return (const CRusGramTab*)GetOpt()->GetGramTab(); };
 
     int GetRuleByGroupTypeForThesaurus(int GroupType) const;
+    bool CanCreateTerminGroups(const SFoundTermin& T) const override;
     void AddAllRules();
     void AddGroupRulesForClause();
     void AddRulesBeforeSimClauses();

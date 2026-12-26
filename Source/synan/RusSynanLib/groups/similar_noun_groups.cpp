@@ -51,7 +51,11 @@ size_t CRusFormatCaller::search_for_similar_noun_groups(const CGroup& FirstGroup
 
         const CGroup& F = get_maximal_group(k + 1);
         int j = F.m_MainWordNo;
-        if (!Wj.is_syn_noun())
+        // "другое", "прочие" without a noun after a conjunction end the list: "АТС, кабельные линии связи и другое"
+        bool bOtherLast = !Wk.HasFlag(fl_comma) && (F.size() == 1) &&
+                          (Wj.get_lemma() == "ДРУГОЙ" || Wj.get_lemma() == "ПРОЧИЙ") &&
+                          ((j + 1 == sent.size()) || sent[j + 1].has_des(OPun));
+        if (!Wj.is_syn_noun() && !bOtherLast)
             break;
 
         if (Wk.HasFlag(fl_comma))
@@ -80,6 +84,8 @@ size_t CRusFormatCaller::search_for_similar_noun_groups(const CGroup& FirstGroup
         CountOfCoordinators++;
         G.m_iLastWord = F.m_iLastWord;
         k = F.m_iLastWord + 1;
+        if (bOtherLast)
+            break;
     };
 
     /*

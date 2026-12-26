@@ -303,6 +303,18 @@ void CRusFormatCaller::AddSimpleRulesForAnalyticalVerbFormChecking()
     m_vectorRulesNumbers.push_back(rule_for_preps);
 }
 
+/*
+  A termin that starts with an adjective coordinated with the adjective before it is broken: "кабельные и
+  телефонные линии" (the termin "телефонная линия"), the adjectives are ОДНОР_ПРИЛ.
+*/
+bool CRusFormatCaller::CanCreateTerminGroups(const SFoundTermin& T) const
+{
+    int i = T.m_iFirstWord;
+    if (i < 2 || !is_morph_adj(sent[i]) || !IsSimilarConnector(sent[i - 1]) || !is_morph_adj(sent[i - 2]))
+        return true;
+    return (sent[i].GetGrammems() & sent[i - 2].GetGrammems() & rAllCases) == 0;
+}
+
 bool CRusFormatCaller::IsSimilarConnector(const CSynPlmLine& L) const
 {
     if (L.HasFlag(fl_comma))

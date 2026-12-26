@@ -1254,6 +1254,24 @@ bool CRusSemStructure::TryBracketClause(long ClauseRuleNo, long ClauseNo1, long 
     if ((Nodes2.size() != 1))
         return false;
 
+    // a noun phrase in brackets after a noun names it or its parts: "своего технического состава (АТС, кабельные
+    // и телефонные линии связи и другое)"
+    long First2 = -1;
+    for (long i = m_Clauses[ClauseNo2].m_BeginNodeNo; i < m_Clauses[ClauseNo2].m_EndNodeNo && First2 == -1; i++)
+        if (m_Nodes[i].IsWordContainer() && !(m_Nodes[i].IsPrimitive() && m_Nodes[i].m_Words[0].GetWord() == "("))
+            First2 = i;
+    if (First2 != -1 && HasRichPOS(First2, NOUN) && (HasRichPOS(Nodes2[0], NOUN) || m_Nodes[Nodes2[0]].m_NodeType == MNA))
+    {
+        long Prev = FindLeftClosestNode(First2);
+        if (Prev != -1 && m_Nodes[Prev].m_ClauseNo == ClauseNo1 && HasRichPOS(Prev, NOUN) &&
+            CanHaveRightClauseRelation(Prev, Nodes2[0]))
+        {
+            AddRelation(CRusSemRelation(CValency("IDENT", A_C), Prev, Nodes2[0], ""));
+            m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
+            return true;
+        }
+    }
+
     AddRelation(CRusSemRelation(CValency("TOGETHER", A_C), Nodes1[0], Nodes2[0], "примык"));
     m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
     return true;
