@@ -130,7 +130,7 @@ public:
     std::vector<CRelat> m_Relats;
     std::vector<CInnerSynItem> m_SynItems;
     // (domain, abbreviation) -> termin no
-    std::map<std::pair<int, std::string>, int> m_AbbrForms2TerminNo;
+    std::map<std::string, int> m_AbbrForms2TerminNo;
 
     CThesaurus();
     ~CThesaurus();
@@ -142,12 +142,13 @@ public:
     bool IsA(uint32_t TextEntryId, std::string ConceptStr) const;
     void QueryEnglishTranslations(uint32_t TextEntryId, std::vector<int>& CurrentEnglishTermins) const;
     // domain: the termins of this former thesaurus only (EThesType), NoneThes: all
-    int GetTerminIdBySingleWord(std::string WordStr, int domain = NoneThes) const;
+    // the ids of all one-word termins of the word
+    std::vector<int> GetTerminIdsBySingleWord(std::string WordStr) const;
+    int GetTerminIdBySingleWord(std::string WordStr) const;
     thesaurus_concept_set_t QueryTopConcepts(uint32_t TextEntryId) const;
     uint32_t QueryTerminItem(const std::string& ItemStr, std::vector<int>& CurrentTerminItems) const;
-    thesaurus_termin_set_t QueryLowerTermins(const std::string& conceptStr, MorphLanguageEnum lang,
-                                             int domain = NoneThes) const;
-    int FindAbbr(const std::string& str, int domain) const;
+    thesaurus_termin_set_t QueryLowerTermins(const std::string& conceptStr, MorphLanguageEnum lang) const;
+    int FindAbbr(const std::string& str) const;
     void SetDirectory(std::string directory);
     std::string GetConceptStrById(const thesaurus_concept_t& id) const;
     int GetTerminNoByTextEntryId(long TextEntryId) const;

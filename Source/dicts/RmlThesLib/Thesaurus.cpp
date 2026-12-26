@@ -236,23 +236,30 @@ void CThesaurus::QueryEnglishTranslations(uint32_t TextEntryId, std::vector<int>
     }
 }
 
-int CThesaurus::GetTerminIdBySingleWord(std::string WordStr, int domain) const
+std::vector<int> CThesaurus::GetTerminIdsBySingleWord(std::string WordStr) const
 {
     CInnerSynItem I;
     I.m_ItemStr = WordStr;
 
     MakeUpper(I.m_ItemStr);
 
+    std::vector<int> result;
     for (std::vector<CInnerSynItem>::const_iterator It = lower_bound(m_SynItems.begin(), m_SynItems.end(), I);
          (It < m_SynItems.end()) && (It->m_ItemStr == I.m_ItemStr); It++)
         if (m_Termins[It->m_TerminNo].m_ModelNo != -1)
-            if ((domain == NoneThes) || (m_Termins[It->m_TerminNo].m_Domain == domain))
             if (m_Models[m_Termins[It->m_TerminNo].m_ModelNo].m_AtomGroups.size() == 1)
             {
-                return m_Termins[It->m_TerminNo].m_TerminId;
+                int id = m_Termins[It->m_TerminNo].m_TerminId;
+                if (std::find(result.begin(), result.end(), id) == result.end())
+                    result.push_back(id);
             };
+    return result;
+}
 
-    return -1;
+int CThesaurus::GetTerminIdBySingleWord(std::string WordStr) const
+{
+    auto ids = GetTerminIdsBySingleWord(WordStr);
+    return ids.empty() ? -1 : ids[0];
 }
 
 thesaurus_concept_set_t CThesaurus::QueryTopConcepts(uint32_t TextEntryId) const
@@ -288,8 +295,7 @@ uint32_t CThesaurus::QueryTerminItem(const std::string& ItemStr, std::vector<int
     return CurrentTerminItems.size();
 }
 
-thesaurus_termin_set_t CThesaurus::QueryLowerTermins(const std::string& conceptStr, MorphLanguageEnum lang,
-                                                     int domain) const
+thesaurus_termin_set_t CThesaurus::QueryLowerTermins(const std::string& conceptStr, MorphLanguageEnum lang) const
 {
     thesaurus_termin_set_t result;
     thesaurus_concept_set_t lowerConcepts;
@@ -308,17 +314,15 @@ thesaurus_termin_set_t CThesaurus::QueryLowerTermins(const std::string& conceptS
                 continue;
             if (IsEnglish != IsEnglishModel(m_Models[m_Termins[TerminNo].m_ModelNo]))
                 continue;
-            if ((domain != NoneThes) && (m_Termins[TerminNo].m_Domain != domain))
-                continue;
             result.insert(TerminNo);
         };
     };
     return result;
 }
 
-int CThesaurus::FindAbbr(const std::string& str, int domain) const
+int CThesaurus::FindAbbr(const std::string& str) const
 {
-    auto It = m_AbbrForms2TerminNo.find({domain, str});
+    auto It = m_AbbrForms2TerminNo.find(str);
     if (It != m_AbbrForms2TerminNo.end())
         return It->second;
     else

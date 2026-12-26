@@ -56,7 +56,7 @@ std::string in_delimiters(const std::string& word, int delim1, int delim2)
 
 std::string tr_by_thesaurus(const CThesaurus* Thes, std::string TextEntryStr)
 {
-    long TerminId = Thes->GetTerminIdBySingleWord(TextEntryStr.c_str(), OmniThes);
+    long TerminId = Thes->GetTerminIdBySingleWord(TextEntryStr.c_str());
     if (TerminId == -1)
         return "";
     std::vector<int> EnglishTranslations;

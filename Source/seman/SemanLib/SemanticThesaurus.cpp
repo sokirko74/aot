@@ -244,17 +244,11 @@ uint16_t CRusSemStructure::GetUnitNoByTerminId(long TerminId) const
     return UnitNo;
 };
 
-void CRusSemStructure::GetThesInterps(std::string UnitStr, const CRusSemWord& W, EThesType domain,
-                                      CRusSemNode& N) const
+void CRusSemStructure::GetThesInterps(std::string UnitStr, const CRusSemWord& W, CRusSemNode& N) const
 {
     try
     {
-        const CThesaurus* Thes = m_pData->GetThes(domain);
-        long TerminId = Thes->GetTerminIdBySingleWord(UnitStr, domain);
-        if (TerminId == -1)
-            return;
-        long TerminNo = Thes->GetTerminNoByTextEntryId(TerminId);
-
+        const CThesaurus* Thes = m_pData->GetThes(OmniThes);
         /*
 		выше по тексту мы объявили, что все первые слова предложений  как бы не написаны
 		с маленькой буквы (чтобы на синтезе они не писались автоматически с большой буквы)
@@ -263,46 +257,41 @@ void CRusSemStructure::GetThesInterps(std::string UnitStr, const CRusSemWord& W,
 		Таким образом, для слова Microsoft  в начале предложения прописывается LowLow, из-за
 		чего оно не интерпретируется в тезаурусе.
 		Поэтому приходится здесь считать, то первой слово написано с большой буквы.
-
-		*/
-
-        /*
-		если не совпадает регистр, то нужно выйти
 		*/
         RegisterEnum CharCase = W.m_CharCase;
         if (W.m_WordNo == 0)
             CharCase = UpLow;
 
-        const CInnerTermin& T = Thes->m_Termins[TerminNo];
-        assert(T.m_TermItems.size() > 0);
-        // assert(T.m_Items.size() == 1); этого делать нельзя, поскольку дефисные слова имеют леммы для каждой дефисной части
-
-        if (CharCase == LowLow)
+        for (long TerminId : Thes->GetTerminIdsBySingleWord(UnitStr))
         {
-            const CInnerSynItem& SynItem = Thes->m_SynItems[T.m_TermItems[0]];
-            if ((SynItem.m_Flags & siUpLw) || (SynItem.m_Flags & siUpUp))
-                return;
+            long TerminNo = Thes->GetTerminNoByTextEntryId(TerminId);
+            const CInnerTermin& T = Thes->m_Termins[TerminNo];
+            assert(T.m_TermItems.size() > 0);
+            // assert(T.m_Items.size() == 1); этого делать нельзя, поскольку дефисные слова имеют леммы для каждой дефисной части
+
+            // если не совпадает регистр, то термин не подходит
+            if (CharCase == LowLow)
+            {
+                const CInnerSynItem& SynItem = Thes->m_SynItems[T.m_TermItems[0]];
+                if ((SynItem.m_Flags & siUpLw) || (SynItem.m_Flags & siUpUp))
+                    continue;
+            }
+
+            //  проверка части речи
+            const CInnerModel& M = Thes->m_Models[T.m_ModelNo];
+            if (!W.HasPOS(M.m_AtomGroups[0].m_PartOfSpeech))
+                continue;
+
+            //  добавление статьи, если она есть
+            uint16_t UnitNo = GetUnitNoByTerminId(TerminId);
+            if (UnitNo == ErrUnitNo)
+                continue;
+
+            CDictUnitInterp I(GetRossHolder(ThesRoss), ThesRoss, UnitNo, false, false);
+            assert(I.m_ThesDomain == T.m_Domain);
+            I.m_TerminId = TerminId;
+            N.AddInterp(CDictUnitInterp(I));
         }
-
-        //  проверка части речи
-        int ModelNo = Thes->m_Termins[TerminNo].m_ModelNo;
-        if (ModelNo == -1)
-            return;
-        const CInnerModel& M = Thes->m_Models[ModelNo];
-        if (M.m_AtomGroups.size() != 1)
-            return;
-        if (!W.HasPOS(M.m_AtomGroups[0].m_PartOfSpeech))
-            return;
-
-        //  добавление статьи, если она есть
-        uint16_t UnitNo = GetUnitNoByTerminId(TerminId);
-        if (UnitNo == ErrUnitNo)
-            return;
-
-        CDictUnitInterp I(GetRossHolder(ThesRoss), ThesRoss, UnitNo, false, false);
-        assert(I.m_ThesDomain == domain);
-        I.m_TerminId = TerminId;
-        N.AddInterp(CDictUnitInterp(I));
     }
     catch (...)
     {
@@ -405,10 +394,9 @@ struct CSemanTermin
     };
 };
 
-void LoadTerminItems(CRusSemStructure& R, EThesType thes_id, long TextItemId, const char* Lemma,
-                     std::vector<CSemanTermin>& Result)
+void LoadTerminItems(CRusSemStructure& R, long TextItemId, const char* Lemma, std::vector<CSemanTermin>& Result)
 {
-    const CThesaurus* Thes = R.m_pData->GetThes(thes_id);
+    const CThesaurus* Thes = R.m_pData->GetThes(OmniThes);
     std::vector<int> TerminItems;
     Thes->QueryTerminItem(Lemma, TerminItems);
     for (auto& t : TerminItems)
@@ -416,10 +404,8 @@ void LoadTerminItems(CRusSemStructure& R, EThesType thes_id, long TextItemId, co
         CSemanTermin T;
         CTerminItem I;
         I.m_TextItemId = TextItemId;
-        T.m_ThesaurusId = thes_id;
         T.m_TerminNo = Thes->m_SynItems[t].m_TerminNo;
-        if (Thes->m_Termins[T.m_TerminNo].m_Domain != thes_id)
-            continue;
+        T.m_ThesaurusId = Thes->m_Termins[T.m_TerminNo].m_Domain;
         I.m_ItemNo = Thes->m_SynItems[t].m_ItemPos;
         // односоставные теримны пропускаем
         long ModelNo = Thes->m_Termins[T.m_TerminNo].m_ModelNo;
@@ -572,10 +558,7 @@ void CRusSemStructure::FindDividedTermins()
                 continue;
             ;
             auto l = m_Nodes[i].m_Words[0].m_Lemma.c_str();
-            LoadTerminItems(*this, LocThes, i, l, Termins);
-            LoadTerminItems(*this, FinThes, i, l, Termins);
-            LoadTerminItems(*this, OmniThes, i, l, Termins);
-            LoadTerminItems(*this, CompThes, i, l, Termins);
+            LoadTerminItems(*this, i, l, Termins);
         };
         // строим разорванные термины
         for (auto& t : Termins)
@@ -631,40 +614,16 @@ void CRusSemStructure::FindAbbrTermins()
             if (node.IsPrimitive() && node.m_Words[0].m_CharCase == UpUp)
             {
                 std::string WordStr = node.m_Words[0].GetWord();
-                long TerminNo = -1;
-                long ThesId = 0;
-                if (TerminNo == -1)
-                {
-                    TerminNo = m_pData->GetThes(FinThes)->FindAbbr(WordStr, FinThes);
-                    ThesId = FinThes;
-                };
-                // ОПЕК -
-                if (TerminNo == -1)
-                {
-                    TerminNo = m_pData->GetThes(CompThes)->FindAbbr(WordStr, CompThes);
-                    ThesId = CompThes;
-                };
-                // СПС - Союз Правых Сил
-                if (TerminNo == -1)
-                {
-                    TerminNo = m_pData->GetThes(OmniThes)->FindAbbr(WordStr, OmniThes);
-                    ThesId = OmniThes;
-                };
-                // США - Соединенные Штаты Америки
-                if (TerminNo == -1)
-                {
-                    TerminNo = m_pData->GetThes(LocThes)->FindAbbr(WordStr, LocThes);
-                    ThesId = LocThes;
-                };
-
+                const CThesaurus* Thes = m_pData->GetThes(OmniThes);
+                // ОПЕК, СПС - Союз Правых Сил, США - Соединенные Штаты Америки
+                long TerminNo = Thes->FindAbbr(WordStr);
                 if (TerminNo == -1)
                     continue;
 
                 node.m_ThesAbbrForm = true;
-                const CThesaurus* Thes = m_pData->GetThes(ThesId);
                 long TerminId = Thes->m_Termins[TerminNo].m_TerminId;
                 node.m_TerminId = TerminId;
-                node.m_ThesaurusId = ThesId;
+                node.m_ThesaurusId = Thes->m_Termins[TerminNo].m_Domain;
                 bool IsIdent = Thes->IsA(TerminId, "IDENT");
                 if (IsIdent)
                     node.m_bProper = true;
@@ -701,10 +660,7 @@ void CRusSemStructure::FindEnglishTermins()
                 std::vector<CSemanTermin> Termins;
                 for (i = 0; i < m_Nodes[NodeNo].m_Words.size(); i++)
                 {
-                    LoadTerminItems(*this, LocThes, i, m_Nodes[NodeNo].m_Words[i].m_Lemma.c_str(), Termins);
-                    LoadTerminItems(*this, FinThes, i, m_Nodes[NodeNo].m_Words[i].m_Lemma.c_str(), Termins);
-                    LoadTerminItems(*this, OmniThes, i, m_Nodes[NodeNo].m_Words[i].m_Lemma.c_str(), Termins);
-                    LoadTerminItems(*this, CompThes, i, m_Nodes[NodeNo].m_Words[i].m_Lemma.c_str(), Termins);
+                    LoadTerminItems(*this, i, m_Nodes[NodeNo].m_Words[i].m_Lemma.c_str(), Termins);
                 };
 
                 for (i = 0; i < Termins.size(); i++)

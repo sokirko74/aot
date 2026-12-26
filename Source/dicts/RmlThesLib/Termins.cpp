@@ -110,8 +110,12 @@ bool CThesaurus::LoadTermins(std::string FileName)
     };
 
     for (long i = 0; i < m_Termins.size(); i++)
-        if (m_Termins[i].m_AbbrForm[0] != 0)
-            m_AbbrForms2TerminNo[{m_Termins[i].m_Domain, m_Termins[i].m_AbbrForm}] = i;
+        if (!m_Termins[i].m_AbbrForm.empty() && m_Termins[i].m_AbbrForm != "0")
+        {
+            if (m_AbbrForms2TerminNo.find(m_Termins[i].m_AbbrForm) != m_AbbrForms2TerminNo.end())
+                throw CExpc("an abbreviation of two termins: " + m_Termins[i].m_AbbrForm);
+            m_AbbrForms2TerminNo[m_Termins[i].m_AbbrForm] = i;
+        }
 
     fclose(fp);
 

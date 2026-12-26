@@ -73,10 +73,10 @@ const CVectorOfTermins* CThesaurusForSyntax::GetTermins() const
     return &m_Termins;
 }
 
-void CThesaurusForSyntax::ReadThesaurusForSyntax(EThesType eThesType, const CThesaurus* Thes)
+void CThesaurusForSyntax::ReadThesaurusForSyntax(const CThesaurus* Thes)
 {
-    ReadModels(*Thes, eThesType);
-    ReadTermins(Thes, eThesType);
+    ReadModels(*Thes);
+    ReadTermins(Thes);
 }
 
 void CThesaurusForSyntax::SortIndexes()
@@ -112,15 +112,12 @@ bool CThesaurusForSyntax::ReadOneTermin(const CThesaurus* piThes, const CInnerTe
     return true;
 }
 
-void CThesaurusForSyntax::ReadTermins(const CThesaurus* piThes, EThesType eThesType)
+void CThesaurusForSyntax::ReadTermins(const CThesaurus* piThes)
 {
-    const std::vector<CGroups>& Models = m_AllThesModels.find(eThesType)->second;
     int termId = (int)m_Termins.size();
 
     for (const auto& inputTerm : piThes->m_Termins)
     {
-        if (inputTerm.m_Domain != eThesType)
-            continue;
         if ((inputTerm.m_ModelNo < 0) || inputTerm.m_ModelNo >= piThes->m_Models.size())
         {
             continue;
@@ -131,8 +128,8 @@ void CThesaurusForSyntax::ReadTermins(const CThesaurus* piThes, EThesType eThesT
             continue;
         }
         CTermin termin;
-        termin.m_pModel = &(Models[inputTerm.m_ModelNo]);
-        termin.m_ThesType = eThesType;
+        termin.m_pModel = &(m_ThesModels[inputTerm.m_ModelNo]);
+        termin.m_ThesType = inputTerm.m_Domain;
 
         if (ReadOneTermin(piThes, inputTerm, termin))
         {
@@ -151,13 +148,14 @@ void CThesaurusForSyntax::ReadTermins(const CThesaurus* piThes, EThesType eThesT
     }
 }
 
-void CThesaurusForSyntax::ReadModels(const CThesaurus& Thes, EThesType eThesType)
+void CThesaurusForSyntax::ReadModels(const CThesaurus& Thes)
 {
     size_t ModelNo = 0;
     std::string Name = Thes.m_Name;
     try
     {
-        std::vector<CGroups>& Models = m_AllThesModels[eThesType];
+        std::vector<CGroups>& Models = m_ThesModels;
+        Models.clear();
 
         long iModelsCount = Thes.m_Models.size();
         //printf ("iModelsCount = %i\n",iModelsCount);

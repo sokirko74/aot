@@ -61,7 +61,7 @@ const CThesaurus* CSyntaxOpt::GetThesByThesId(uint32_t ThesId) const
     return m_Thes.get();
 };
 
-void CSyntaxOpt::LoadTerminsForOneThesaurus(EThesType domain)
+void CSyntaxOpt::LoadThesaurusTermins()
 {
     if (m_Thes.get() == nullptr)
     {
@@ -73,13 +73,13 @@ void CSyntaxOpt::LoadTerminsForOneThesaurus(EThesType domain)
         throw CExpc("cannot initialize thesaurus pointer");
     }
 
-    m_pThesaurus->ReadThesaurusForSyntax(domain, m_Thes.get());
+    m_pThesaurus->ReadThesaurusForSyntax(m_Thes.get());
 };
 
-StringHashSet CollectLowerTerms(const CThesaurus* Thes, std::string conceptStr, MorphLanguageEnum lang, int domain)
+StringHashSet CollectLowerTerms(const CThesaurus* Thes, std::string conceptStr, MorphLanguageEnum lang)
 {
     StringHashSet lowerTerms;
-    for (auto i : Thes->QueryLowerTermins(conceptStr, lang, domain))
+    for (auto i : Thes->QueryLowerTermins(conceptStr, lang))
     {
         std::string terminStr = Thes->m_Termins[i].m_TerminStr;
         MakeLower(terminStr);
@@ -92,10 +92,8 @@ void CSyntaxOpt::LoadTermins(const CDictionary* piOborDic)
 {
     if (m_bEnableThesaurus)
     {
-        // the domains in the old order of the thesauri
-        for (auto domain : {LocThes, FinThes, CompThes, OmniThes})
-            LoadTerminsForOneThesaurus(domain);
-        for (auto a : CollectLowerTerms(m_Thes.get(), "PROF", m_Language, NoneThes))
+        LoadThesaurusTermins();
+        for (auto a : CollectLowerTerms(m_Thes.get(), "PROF", m_Language))
         {
             m_Professions.add_lemma(a);
         }

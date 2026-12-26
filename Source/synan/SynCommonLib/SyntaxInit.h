@@ -85,7 +85,7 @@ public:
 
     void LoadTermins(const CDictionary* piOborDic);
 
-    void LoadTerminsForOneThesaurus(EThesType domain);
+    void LoadThesaurusTermins();
 
     const CThesaurusForSyntax* GetThesaurus() const { return m_pThesaurus.get(); }
     virtual CThesaurusForSyntax* NewThesaurus(const CSyntaxOpt* opt) = 0;

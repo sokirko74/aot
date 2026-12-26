@@ -76,19 +76,18 @@ public:
 
     CThesaurus* LoadThesaurus(std::string ThesName) const;
 
-    // the termins of one domain (a former thesaurus) of the merged thesaurus
-    void ReadThesaurusForSyntax(EThesType domain, const CThesaurus* Thes);
+    void ReadThesaurusForSyntax(const CThesaurus* Thes);
     const CVectorOfTermins* GetTermins() const;
     void SortIndexes();
 
 protected:
     CVectorOfTermins m_Termins;
-    std::map<EThesType, std::vector<CGroups>> m_AllThesModels;
+    std::vector<CGroups> m_ThesModels;
     CAgramtab* m_pEngGramTab;
 
     virtual void AssignMainGroupsToModel(CGroups& model, const CInnerModel& piModel) = 0;
     bool ReadOneTermin(const CThesaurus* piThes, const CInnerTermin& inputTerm, CTermin& outTerm) const;
-    void ReadTermins(const CThesaurus* piThes, EThesType eThesType);
-    void ReadModels(const CThesaurus& piThes, EThesType eThesType);
+    void ReadTermins(const CThesaurus* piThes);
+    void ReadModels(const CThesaurus& piThes);
 };
 

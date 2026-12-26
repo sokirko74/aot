@@ -961,7 +961,7 @@ public:
     void InitInterps(CRusSemWord& W, bool PassiveForm, long ClauseNo, CRusSemNode& N, bool UsePlugArticle = true) const;
 
     // получение словарных интерпретаций из тезауруса
-    void GetThesInterps(std::string UnitStr, const CRusSemWord& W, EThesType domain,
+    void GetThesInterps(std::string UnitStr, const CRusSemWord& W,
                         CRusSemNode& N) const;
 
     // выдает номер статьи в тезауруссном РОССе по  номеру термина
