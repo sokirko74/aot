@@ -86872,32 +86872,6 @@ GF1     = 1  X! : ГГ
 SF1     = 1  PROC
 ENG     = 1  clearly 1
 ============
-TITLE        = $ENT
-SENSE       = 1
-AUTHOR       = user
-TIME_CREATE       = 4/6/1 19:15:29
-RESTR   =  свобод
-TYP     =  ВРЕМЯ
-============
-TITLE        = $perf
-SENSE       = 1
-AUTHOR       = user
-TIME_CREATE       = 4/6/1 19:15:29
-ETENSE  =  * - > Perf
-TYP     =  ВРЕМЯ
-============
-TITLE        = 01.02.95
-SENSE       = 1
-AUTHOR       = maya
-TIME_CREATE       = 4/6/1 19:15:25
-EXM     =  Данные нормативы действовали до 01.02.95.
-ENG     = 1  PR[2] [2] NOSP . NOSP [4] NOSP . NOSP [6]
-COMM    =  надо бы дописать статью CONTENT  =  _ _ . _ . _
-GF(2)   = 1  ЦК_порядк
-PREP1(2)= 1  до+Р
-PR(2)   = 1  before
-TYP     =  ВРЕМЯ
-============
 TITLE        = 1960_годы
 SENSE       = 1
 AUTHOR       = user
@@ -87644,11 +87618,11 @@ SENSE       = 1
 AUTHOR       = user
 TIME_CREATE       = 9/6/1 21:4:56
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 ENG     = 1  in the evening
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
           2  X! : ИГ
-TYP     =  ВРЕМЯ
 ============
 TITLE        = восемь_часов
 SENSE       = 1
@@ -87697,12 +87671,6 @@ TR(4)   = 1  in the morning
           4  at night
 TYP     =  ВРЕМЯ
 ============
-TITLE        = впервые_за_четыре_года
-SENSE       = 1
-AUTHOR       = masha
-TIME_CREATE       = 9/6/1 21:4:56
-TYP     =  ВРЕМЯ
-============
 TITLE        = все_еще
 SENSE       = 1
 AUTHOR       = user
@@ -87719,11 +87687,11 @@ SENSE       = 1
 AUTHOR       = user
 TIME_CREATE       = 9/6/1 21:4:56
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
 ENG     = 1  yesterday 1
 RESTR   =  свобод
-TYP     =  ВРЕМЯ
 ============
 TITLE        = год
 SENSE       = 1
@@ -87801,7 +87769,6 @@ LF      =  A0 : давний
 ENG     = 1  long_ago
           2  for <a> long time
 COMM    =  убрал из GF1 Х!:ИГ (Сокирко)
-TYP     =  ВРЕМЯ
 ============
 TITLE        = два_года_назад
 SENSE       = 1
@@ -87983,10 +87950,10 @@ SENSE       = 1
 AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 ENG     = 1  in the afternoon
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
-TYP     =  ВРЕМЯ
 ============
 TITLE        = до_настоящего_времени
 SENSE       = 1
@@ -88042,10 +88009,10 @@ EXM     =  долго
            I haven't touched the piano for a long time -
            я долго не играл на пианино
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
 ENG     = 1  for <a> long time
-TYP     =  ВРЕМЯ
 ============
 TITLE        = долгое_время
 SENSE       = 1
@@ -88071,7 +88038,6 @@ VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
 SF1     = 1  SITUAT
 ENG     = 1  annually 1
-TYP     =  ВРЕМЯ
 ============
 TITLE        = за_5_месяцев_текущего_года
 SENSE       = 1
@@ -88151,10 +88117,10 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 EXM     =  Мы считали, что вы завтра уедете.
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
 ENG     = 1  tomorrow 1
-TYP     =  ВРЕМЯ
 ============
 TITLE        = завтра_утром
 SENSE       = 1
@@ -88182,11 +88148,11 @@ SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:43
 EXM     =  зимой будет холодно
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
           2  X! : ИГ
 ENG     = 1  in winter
-TYP     =  ВРЕМЯ
 ============
 TITLE        = изо_дня_в_день
 SENSE       = 1
@@ -88306,28 +88272,27 @@ VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
 LF      =  Relat : тогда
 ENG     = 1  when
-TYP     =  ВРЕМЯ
 ============
 TITLE        = когда-то
 SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:43
 EXM     =  когда-то
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
 ENG     = 1  once 1
-TYP     =  ВРЕМЯ
 ============
 TITLE        = летом
 SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:43
 EXM     =  летом рано светает
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
           2  X! : ИГ
 ENG     = 1  in summer
-TYP     =  ВРЕМЯ
 ============
 TITLE        = март_1999_года
 SENSE       = 1
@@ -88428,10 +88393,10 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 EXM     =  Она мигом приготовила ужин, и мы сели за стол.
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 ENG     = 1  in no time
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
-TYP     =  ВРЕМЯ
 ============
 TITLE        = минута
 SENSE       = 1
@@ -88630,20 +88595,20 @@ TIME_CREATE       = 11/6/1 10:47:43
 EXM     =  Назавтра,   по  алфавиту  разложив  уродливые  тетради,
            я погрузился  в  хаос  почерков
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
 ENG     = 1  next day
-TYP     =  ВРЕМЯ
 ============
 TITLE        = накануне
 SENSE       = 1
 AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
 ENG     = 1  the day before
-TYP     =  ВРЕМЯ
 ============
 TITLE        = не_раз
 SENSE       = 1
@@ -88720,10 +88685,10 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 EXM     =  немедленно
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
 ENG     = 1  immediately 1
-TYP     =  ВРЕМЯ
 ============
 TITLE        = немедля
 SENSE       = 1
@@ -88731,10 +88696,10 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 EXM     =  немедля
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 ENG     = 1  at once
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
-TYP     =  ВРЕМЯ
 ============
 TITLE        = немного_погодя
 SENSE       = 1
@@ -88755,13 +88720,13 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:43
 EXM     =  Ему неожиданно было сделано очень интересное деловое предложение.
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
 ENG     = 1  suddenly 1
 COMM    =  это не ВГ в случаях типа "Он оказался прав, но как
            неожиданно и страшно было то, что мы увидели!" или
            "Ответ оказался неожиданно резким".
-TYP     =  ВРЕМЯ
 ============
 TITLE        = несколько_дней_спустя
 SENSE       = 1
@@ -88792,11 +88757,11 @@ SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:43
 EXM     =  ночью
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 ENG     = 1  at night
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
           2  X! : ИГ
-TYP     =  ВРЕМЯ
 ============
 TITLE        = один_час
 SENSE       = 2
@@ -88852,11 +88817,11 @@ SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:43
 EXM     =  осенью
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 ENG     = 1  in autumn
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
           2  X! : ИГ
-TYP     =  ВРЕМЯ
 ============
 TITLE        = от_случая_к_случаю
 SENSE       = 1
@@ -88935,11 +88900,11 @@ SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:43
 EXM     =  первоначально
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
           2  X! : ИГ
 ENG     = 1  originally 1
-TYP     =  ВРЕМЯ
 ============
 TITLE        = по_ночам
 SENSE       = 1
@@ -88986,48 +88951,48 @@ SENSE       = 1
 AUTHOR       = masha
 TIME_CREATE       = 11/6/1 10:47:43
 GF      = 1  СУЩ:ИГ
+SF      = 1  TIME
 ENG     = 1  half past ten
-TYP     =  ВРЕМЯ
 ============
 TITLE        = полвосьмого
 SENSE       = 1
 AUTHOR       = masha
 TIME_CREATE       = 11/6/1 10:47:43
 GF      = 1  СУЩ:ИГ
+SF      = 1  TIME
 ENG     = 1  half past seven
-TYP     =  ВРЕМЯ
 ============
 TITLE        = полвторого
 SENSE       = 1
 AUTHOR       = masha
 TIME_CREATE       = 11/6/1 10:47:43
 GF      = 1  СУЩ:ИГ
+SF      = 1  TIME
 ENG     = 1  half past one
-TYP     =  ВРЕМЯ
 ============
 TITLE        = полдвенадцатого
 SENSE       = 1
 AUTHOR       = masha
 TIME_CREATE       = 11/6/1 10:47:43
 GF      = 1  СУЩ:ИГ
+SF      = 1  TIME
 ENG     = 1  half past eleven
-TYP     =  ВРЕМЯ
 ============
 TITLE        = полдевятого
 SENSE       = 1
 AUTHOR       = masha
 TIME_CREATE       = 11/6/1 10:47:43
 GF      = 1  СУЩ:ИГ
+SF      = 1  TIME
 ENG     = 1  half past eight
-TYP     =  ВРЕМЯ
 ============
 TITLE        = полдесятого
 SENSE       = 1
 AUTHOR       = masha
 TIME_CREATE       = 11/6/1 10:47:43
 GF      = 1  СУЩ:ИГ
+SF      = 1  TIME
 ENG     = 1  half past nine
-TYP     =  ВРЕМЯ
 ============
 TITLE        = полночь
 SENSE       = 1
@@ -89056,8 +89021,8 @@ SENSE       = 1
 AUTHOR       = masha
 TIME_CREATE       = 11/6/1 10:47:43
 GF      = 1  СУЩ:ИГ
+SF      = 1  TIME
 ENG     = 1  half past twelve
-TYP     =  ВРЕМЯ
 ============
 TITLE        = полпервого_ночи
 SENSE       = 1
@@ -89101,40 +89066,40 @@ SENSE       = 1
 AUTHOR       = masha
 TIME_CREATE       = 11/6/1 10:47:43
 GF      = 1  СУЩ:ИГ
+SF      = 1  TIME
 ENG     = 1  half past four
-TYP     =  ВРЕМЯ
 ============
 TITLE        = полседьмого
 SENSE       = 1
 AUTHOR       = masha
 TIME_CREATE       = 11/6/1 10:47:43
 GF      = 1  СУЩ:ИГ
+SF      = 1  TIME
 ENG     = 1  half past six
-TYP     =  ВРЕМЯ
 ============
 TITLE        = полтретьего
 SENSE       = 1
 AUTHOR       = masha
 TIME_CREATE       = 11/6/1 10:47:43
 GF      = 1  СУЩ:ИГ
+SF      = 1  TIME
 ENG     = 1  half past two
-TYP     =  ВРЕМЯ
 ============
 TITLE        = полчетвертого
 SENSE       = 1
 AUTHOR       = masha
 TIME_CREATE       = 11/6/1 10:47:43
 GF      = 1  СУЩ:ИГ
+SF      = 1  TIME
 ENG     = 1  half past three
-TYP     =  ВРЕМЯ
 ============
 TITLE        = полшестого
 SENSE       = 1
 AUTHOR       = masha
 TIME_CREATE       = 11/6/1 10:47:44
 GF      = 1  СУЩ:ИГ
+SF      = 1  TIME
 ENG     = 1  half past five
-TYP     =  ВРЕМЯ
 ============
 TITLE        = порой
 SENSE       = 1
@@ -89143,11 +89108,11 @@ TIME_CREATE       = 11/6/1 10:47:44
 EXM     =  Порой он сам не понимает, чего хочет.
            Порой такие посмертные знамения и вмешательства отзывались пародией.
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
           2  X! : ИГ
 ENG     = 1  sometimes 1
-TYP     =  ВРЕМЯ
 ============
 TITLE        = последнее_время
 SENSE       = 1
@@ -89166,23 +89131,23 @@ SENSE       = 1
 AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:44
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
           2  X! : ИГ
 ETENSE  =  * - > Cont
 ENG     = 1  constantly 1
-TYP     =  ВРЕМЯ
 ============
 TITLE        = потом
 SENSE       = 1
 AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:44
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
 ENG     = 1  then 1
           2  afterwards 1
-TYP     =  ВРЕМЯ
 ============
 TITLE        = прямо_сейчас
 SENSE       = 1
@@ -89280,10 +89245,10 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:44
 EXM     =  Они разом обернулись
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 ENG     = 1  at once
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
-TYP     =  ВРЕМЯ
 ============
 TITLE        = раннее_утро
 SENSE       = 1
@@ -89452,12 +89417,12 @@ EXM     =  сегодня, 6 декабря, стало известно ...
            сегодня утром прошли переговоры ...
            Индия: вчера, сегодня, завтра
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
 ETENSE  =  нст - > PerfCont
            * - > Simple
 ENG     = 1  today 1
-TYP     =  ВРЕМЯ
 ============
 TITLE        = сегодня_утром
 SENSE       = 1
@@ -89566,11 +89531,11 @@ SENSE       = 1
 TIME_CREATE       = 11/6/1 10:47:44
 EXM     =  теперь
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
              X! : ИГ
 ENG     = 1  now 1
-TYP     =  ВРЕМЯ
 ============
 TITLE        = тогда
 SENSE       = 1
@@ -89583,7 +89548,6 @@ VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
              X! : ИГ
 ENG     = 1  then 1
-TYP     =  ВРЕМЯ
 ============
 TITLE        = той_весной
 SENSE       = 1
@@ -89660,12 +89624,12 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:44
 EXM     =  Я уже сделал эту работу.
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
           2  > X! : ИГ
 ETENSE  =  * - > Perf
 ENG     = 1  already 1
-TYP     =  ВРЕМЯ
 ============
 TITLE        = утро
 SENSE       = 1
@@ -89683,11 +89647,11 @@ AUTHOR       = masha
 TIME_CREATE       = 11/6/1 10:47:44
 POS     =  begin
 GF      = 1  НАР:ОБСТ_ГР
+SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
           2  X! : ИГ
 ENG     = 1  in the morning
-TYP     =  ВРЕМЯ
 ============
 TITLE        = час
 SENSE       = 1

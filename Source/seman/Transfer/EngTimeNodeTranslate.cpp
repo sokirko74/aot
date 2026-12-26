@@ -197,13 +197,16 @@ bool CEngSemStructure::translate_time_node(int MainNodeNo)
 	 Но обязательно надо проверить, что перед нами не часть большой тайм группы (последнее условие)
 	*/
 
-    if ((MainNode.RusNode != -1) && (RusStr.GetNode(MainNode.RusNode).GetType() == TimeRoss) &&
-        IsPlugArticle(GetRossHolder(Aoss), MainNode.GetUnitNo()) && (MainNode.m_Words.size() > 0) &&
+    // a time word of TimeRoss or of ROSS (SF = TIME: "разом" - "at once")
+    DictTypeEnum RusType = (MainNode.RusNode != -1) ? RusStr.GetNode(MainNode.RusNode).GetType() : NoneRoss;
+    bool bTimeWord = (RusType == TimeRoss) ||
+                     ((RusType == Ross) && GetRossHolder(Ross)->HasSemFet(RusStr.GetNode(MainNode.RusNode).GetUnitNo(), "TIME"));
+    if (bTimeWord && IsPlugArticle(GetRossHolder(Aoss), MainNode.GetUnitNo()) && (MainNode.m_Words.size() > 0) &&
         !MainNode.m_Words[0].m_bDoNotChangeForm &&
         ((MainNode.m_Colloc.m_CollocSource != RossType) || (MainNode.m_Colloc.GetRossInterp().m_DictType != TimeRoss)))
     {
         std::string EngField =
-            get_field(GetRossHolder(TimeRoss), RusStr.GetNode(MainNode.RusNode).GetUnitNo(), "ENG", 0, 0, ErrUChar);
+            get_field(GetRossHolder(RusType), RusStr.GetNode(MainNode.RusNode).GetUnitNo(), "ENG", 0, 0, ErrUChar);
         if (EngField == "")
             return false;
         MainNode.m_Words.resize(1);

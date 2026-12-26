@@ -1446,7 +1446,7 @@
                     "index": 1,
                     "morph": "Н ",
                     "interps": [
-                        " +  TimeRoss: вчера 1"
+                        " +  ROSS: вчера 1"
                     ]
                 },
                 {
@@ -4220,7 +4220,7 @@
                     "index": 0,
                     "morph": "Н ",
                     "interps": [
-                        " +  TimeRoss: уже 1"
+                        " +  ROSS: уже 1"
                     ]
                 },
                 {
@@ -8883,7 +8883,7 @@
                     "index": 4,
                     "morph": "Н ",
                     "interps": [
-                        " +  TimeRoss: сегодня 1"
+                        " +  ROSS: сегодня 1"
                     ]
                 },
                 {
@@ -9348,7 +9348,7 @@
                     "index": 1,
                     "morph": "Н ",
                     "interps": [
-                        " +  TimeRoss: сегодня 1"
+                        " +  ROSS: сегодня 1"
                     ]
                 },
                 {
