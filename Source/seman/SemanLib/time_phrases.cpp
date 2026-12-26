@@ -85,11 +85,10 @@ bool CRusSemStructure::IsIntervalNode(const CSemNode& N) const
     if (IsMonth(N) || IsWeekDay(N))
         return true;
 
-    // a period of TimeRoss or of ROSS ("год", "время")
+    // a period of ROSS ("год", "время")
     for (const auto& interp : N.GetInterps())
-        if (interp.m_DictType == TimeRoss || interp.m_DictType == Ross)
-            if (GetRossHolder(interp.m_DictType)->HasSemFet(interp.m_UnitNo, "PERIO"))
-                return true;
+        if (interp.m_DictType == Ross && GetRossHolder(Ross)->HasSemFet(interp.m_UnitNo, "PERIO"))
+            return true;
 
     return false;
 };
@@ -352,13 +351,11 @@ void CRusSemStructure::GetTimeInterps(std::string Lemma, std::string WordStr, st
         };
     };
 
-    long UnitNo = GetRossHolder(TimeRoss)->LocateUnit(Lemma.c_str(), 1);
-    if (UnitNo != ErrUnitNo)
-        N.AddInterp(CDictUnitInterp(GetRossHolder(TimeRoss), TimeRoss, UnitNo, false, false));
-    else if (bAbbr && N.GetInterps().empty())
+    // TimeRoss has only time templates (CONTENT), a time word is an article of ROSS (SF = TIME): it is found by
+    // its abbreviation ("г." -> "год")
+    if (bAbbr && N.GetInterps().empty())
     {
-        // a time word of ROSS by its abbreviation ("г." -> "год")
-        UnitNo = GetRossHolder(Ross)->LocateUnit(Lemma.c_str(), 1);
+        long UnitNo = GetRossHolder(Ross)->LocateUnit(Lemma.c_str(), 1);
         if (UnitNo != ErrUnitNo && GetRossHolder(Ross)->HasSemFet(UnitNo, "TIME"))
             N.AddInterp(CDictUnitInterp(GetRossHolder(Ross), Ross, UnitNo, false, false));
     }
@@ -532,6 +529,14 @@ void CRusSemStructure::BuildTimeNodes(long ClauseNo)
     EndTimer("Time groups");
 };
 
+// a noun or an adverb of time of ROSS (SF = TIME): "в день, когда ты уехал", "тогда, когда"
+bool CRusSemStructure::IsTimeWord(long NodeNo) const
+{
+    const CRusSemNode& N = m_Nodes[NodeNo];
+    return (N.GetType() == Ross) && (HasRichPOS(NodeNo, NOUN) || HasRichPOS(NodeNo, ADV)) &&
+           GetRossHolder(Ross)->HasSemFet(N.GetUnitNo(), "TIME");
+};
+
 long CRusSemStructure::FindTimeHost(long NodeNo, long ClauseNo)
 {
     long BestNodeNo = -1;
@@ -540,7 +545,7 @@ long CRusSemStructure::FindTimeHost(long NodeNo, long ClauseNo)
     for (size_t i = 0; i < m_Nodes.size(); i++)
         if (m_Nodes[i].IsWordContainer())
             if (IsInClause(i, ClauseNo))
-                if ((m_Nodes[i].GetMaxWordNo() < m_Nodes[NodeNo].GetMinWordNo() && (m_Nodes[i].GetType() == TimeRoss)))
+                if ((m_Nodes[i].GetMaxWordNo() < m_Nodes[NodeNo].GetMinWordNo() && IsTimeWord(i)))
                 {
                     long Dist = GetDistance(i, NodeNo);
                     if (Dist < MinDistance)

@@ -119,9 +119,7 @@ std::string CEngSemStructure::time_tr_by_ross(long RusNodeNo, std::string& brack
             if (RusNode.HasRelOperator("ПОЛУ"))
                 pl_str = "";
 
-            res = tr_by_ross_simple(GetRossHolder(TimeRoss), word);
-            if (res.empty()) // a time word of ROSS ("год")
-                res = tr_by_ross_simple(GetRossHolder(Ross), word);
+            res = tr_by_ross_simple(GetRossHolder(Ross), word); // a time word of ROSS ("год")
             if (res.size())
             {
                 if (RusNode.HasRelOperator("ПОЛУ"))
@@ -197,16 +195,15 @@ bool CEngSemStructure::translate_time_node(int MainNodeNo)
 	 Но обязательно надо проверить, что перед нами не часть большой тайм группы (последнее условие)
 	*/
 
-    // a time word of TimeRoss or of ROSS (SF = TIME: "разом" - "at once")
-    DictTypeEnum RusType = (MainNode.RusNode != -1) ? RusStr.GetNode(MainNode.RusNode).GetType() : NoneRoss;
-    bool bTimeWord = (RusType == TimeRoss) ||
-                     ((RusType == Ross) && GetRossHolder(Ross)->HasSemFet(RusStr.GetNode(MainNode.RusNode).GetUnitNo(), "TIME"));
+    // a time word of ROSS (SF = TIME: "разом" - "at once")
+    bool bTimeWord = (MainNode.RusNode != -1) && (RusStr.GetNode(MainNode.RusNode).GetType() == Ross) &&
+                     GetRossHolder(Ross)->HasSemFet(RusStr.GetNode(MainNode.RusNode).GetUnitNo(), "TIME");
     if (bTimeWord && IsPlugArticle(GetRossHolder(Aoss), MainNode.GetUnitNo()) && (MainNode.m_Words.size() > 0) &&
         !MainNode.m_Words[0].m_bDoNotChangeForm &&
         ((MainNode.m_Colloc.m_CollocSource != RossType) || (MainNode.m_Colloc.GetRossInterp().m_DictType != TimeRoss)))
     {
         std::string EngField =
-            get_field(GetRossHolder(RusType), RusStr.GetNode(MainNode.RusNode).GetUnitNo(), "ENG", 0, 0, ErrUChar);
+            get_field(GetRossHolder(Ross), RusStr.GetNode(MainNode.RusNode).GetUnitNo(), "ENG", 0, 0, ErrUChar);
         if (EngField == "")
             return false;
         MainNode.m_Words.resize(1);

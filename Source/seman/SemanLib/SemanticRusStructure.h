@@ -915,6 +915,7 @@ public:
     bool CheckTimeSemFet(long NodeNo, long UnitNo, BYTE PlaceNo) const;
 
     // находит, узел, который может подчинять подч. союз "когда"
+    bool IsTimeWord(long NodeNo) const;
     long FindTimeHost(long NodeNo, long ClauseNo);
 
     // проверяет лекс. совп. DictLemma со словом W (с учетом Abbr)

@@ -12023,5 +12023,131 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Мы выпили в день, когда ты уехал.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "МЫ",
+                            "lemma": "МЫ",
+                            "inner_morph": "МС 1л,им,мн,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС 1л,им,мн,",
+                    "interps": [
+                        " +  ROSS: мы 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВЫПИЛИ",
+                            "lemma": "ВЫПИТЬ",
+                            "inner_morph": "Г дст,пе,св,прш,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,св,прш,мн,",
+                    "interps": [
+                        " +  ROSS: пить 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДЕНЬ",
+                            "lemma": "ДЕНЬ",
+                            "inner_morph": "С но,мр,вн,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,мр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: день 1"
+                    ],
+                    "preposition": "в"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КОГДА",
+                            "lemma": "КОГДА",
+                            "inner_morph": "Н вопр,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "Н вопр,",
+                    "interps": [
+                        " +  ROSS: когда 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ТЫ",
+                            "lemma": "ТЫ",
+                            "inner_morph": "МС 2л,им,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "МС 2л,им,ед,",
+                    "interps": [
+                        " +  ROSS: ты 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УЕХАЛ",
+                            "lemma": "УЕХАТЬ",
+                            "inner_morph": "Г дст,нп,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "Г дст,нп,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: уезжать 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "AGENT",
+                    "source": "ВЫПИЛИ",
+                    "target": "МЫ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "TRG-PNT",
+                    "source": "ВЫПИЛИ",
+                    "target": "ДЕНЬ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "SUB",
+                    "source": "УЕХАЛ",
+                    "target": "ТЫ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "TIME",
+                    "source": "УЕХАЛ",
+                    "target": "КОГДА",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "TIME",
+                    "source": "ДЕНЬ",
+                    "target": "КОГДА",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

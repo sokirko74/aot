@@ -257,10 +257,6 @@ bool CRusSemStructure::InitValsRussian(long NodeNo)
     if (m_Nodes[NodeNo].IsMainTimeRossNode())
         AddSemFet(m_Nodes[NodeNo], "TIME");
 
-    if (m_Nodes[NodeNo].GetType() == TimeRoss)
-        if (HasRichPOS(NodeNo, ADV))
-            AddSemFet(m_Nodes[NodeNo], "TIME");
-
     m_Nodes[NodeNo].m_SemCategory = scLabel;
 
     /*
