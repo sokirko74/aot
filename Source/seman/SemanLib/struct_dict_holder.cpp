@@ -24,6 +24,8 @@ CStructDictHolder::~CStructDictHolder() {
 
 std::string CStructDictHolder::GetDictName() const
 {
+    if (m_DictType == TimeRoss)
+        return "TimeRoss"; // the time articles of ROSS
     return m_Ross.GetDictName();
 }
 
@@ -51,6 +53,13 @@ bool CStructDictHolder::LoadStructDict(const std::string directory, bool bDontLo
             return false;
     InitConsts();
     return true;
+};
+
+void CStructDictHolder::KeepTimeArticles(bool bTime)
+{
+    m_Ross.KeepUnits([this, bTime](uint16_t UnitNo) {
+        return HasItem(UnitNo, "TYP", "ВРЕМЯ", "D_TYPE", 0, 0) == bTime;
+    });
 };
 
 void CStructDictHolder::InitFieldsAndDomains()

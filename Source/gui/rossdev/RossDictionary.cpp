@@ -73,6 +73,17 @@ void RossDictionary::load(const std::string& folder, bool readOnly)
     {
         throw CExpc("Cannot load dictionary from %s", folder.c_str());
     }
+    if (m_RossId == Ross)
+    {
+        // the editor keeps all articles of ROSS (to save them), the time analysis takes its articles
+        // (TYP = ВРЕМЯ) from the same folder
+        CStructDictHolder* time_holder = holder->GetRossHolder(TimeRoss);
+        if (!time_holder->LoadStructDict(folder, true, holder->m_LastUpdateTime))
+        {
+            throw CExpc("Cannot load dictionary from %s", folder.c_str());
+        }
+        time_holder->KeepTimeArticles(true);
+    }
     buildBasicDomItems();
     setModified(false);
 }

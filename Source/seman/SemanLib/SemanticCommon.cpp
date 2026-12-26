@@ -433,7 +433,8 @@ std::string CSemanticStructure::InterpToStr(const CDictUnitInterp& i) const
 {
     const CDictionary* Ross = GetRoss(i.m_DictType);
 
-    std::string Result = Format("%s: %s %i", Ross->GetDictName().c_str(), Ross->GetEntryStr(i.m_UnitNo).c_str(),
+    std::string Result = Format("%s: %s %i", GetRossHolder(i.m_DictType)->GetDictName().c_str(),
+                                Ross->GetEntryStr(i.m_UnitNo).c_str(),
                                 Ross->GetUnitMeanNum(i.m_UnitNo));
 
     if (i.m_bPassiveForm)
@@ -449,7 +450,7 @@ std::string CSemanticStructure::OpenCollocInterpToStr(const COpenCollocInterp& I
 
     if (I.m_CollocSource == RossType)
     {
-        S = Format("%s: %s%i", GetRoss(I.GetRossInterp().m_DictType)->GetDictName().c_str(),
+        S = Format("%s: %s%i", GetRossHolder(I.GetRossInterp().m_DictType)->GetDictName().c_str(),
                    GetRoss(I.GetRossInterp().m_DictType)->GetEntryStr(I.GetRossInterp().m_UnitNo).c_str(),
                    GetRoss(I.GetRossInterp().m_DictType)->GetUnitMeanNum(I.GetRossInterp().m_UnitNo));
 

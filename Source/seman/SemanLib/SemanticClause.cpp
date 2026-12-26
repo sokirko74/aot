@@ -618,7 +618,9 @@ bool CRusSemStructure::TryClauseConjWord(long ClauseRuleNo, long ClauseNo1, long
         if (!GetFreeActantPattern(NodeNo, P, SynReal, "ПРИД_ПР", true, "", true))
             GetFreeActantPattern(NodeNo, P, SynReal, "ПРИД_ПР_без_что", true, "", true);
 
-        P.m_PatternValency.m_RossHolder = GetRossHolder(Ross);
+        // keep the dictionary of the cortege of the pattern ("нет ничего удивительного, что" is from Collocs)
+        if (!P.m_PatternValency.m_RossHolder)
+            P.m_PatternValency.m_RossHolder = GetRossHolder(Ross);
         AddRelation(CRusSemRelation(P.m_PatternValency, NodeNo, ConjNodeNo, ""));
         m_Relations.back().m_SynReal = SynReal;
         m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
@@ -728,7 +730,9 @@ bool CRusSemStructure::TryClauseCHTOBY_GG(long ClauseRuleNo, long ClauseNo1, lon
 
         if (NodeNo != -1)
         {
-            V.m_RossHolder = GetRossHolder(Ross);
+            // keep the dictionary of the cortege of the pattern ("нет ничего удивительного, что" is from Collocs)
+            if (!V.m_RossHolder)
+                V.m_RossHolder = GetRossHolder(Ross);
             if (!CreateClauseRelation(ClauseRuleNo, ClauseNo1, ClauseNo2, V, ConjNodeNo, *Conj, NodeNo))
                 return false;
             BestSynReal.m_Conj = *Conj;
@@ -952,7 +956,9 @@ bool CRusSemStructure::TryClauseAnaphoricSubordWithoutAntecedent(long ClauseRule
         {
             // я сделал, что ты просил
             // я знаю, чем он пилил
-            P.m_PatternValency.m_RossHolder = GetRossHolder(Ross);
+            // keep the dictionary of the cortege of the pattern ("нет ничего удивительного, что" is from Collocs)
+            if (!P.m_PatternValency.m_RossHolder)
+                P.m_PatternValency.m_RossHolder = GetRossHolder(Ross);
             AddRelation(CRusSemRelation(P.m_PatternValency, NodeNo, AnaphoricNodeNo, ""));
             m_Relations.back().m_SynReal = SynReal;
             m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
@@ -972,7 +978,9 @@ bool CRusSemStructure::TryClauseAnaphoricSubordWithoutAntecedent(long ClauseRule
                     m_Nodes[AnaphoricNodeNo].m_bToDelete = true;
                     GetClauseRootsWithoutDeleted(ClauseNo2, Nodes2);
                     assert(Nodes2.size() == 1);
-                    P.m_PatternValency.m_RossHolder = GetRossHolder(Ross);
+                    // keep the dictionary of the cortege of the pattern ("нет ничего удивительного, что" is from Collocs)
+                    if (!P.m_PatternValency.m_RossHolder)
+                        P.m_PatternValency.m_RossHolder = GetRossHolder(Ross);
                     AddRelation(CRusSemRelation(P.m_PatternValency, NodeNo, Nodes2[0], ""));
                     m_Relations.back().m_SynReal = SynReal;
                     m_Relations.back().m_SynReal.m_Conj = *m_Nodes[AnaphoricNodeNo].GetInterp();
@@ -1167,7 +1175,9 @@ bool CRusSemStructure::TryClauseZeroSubordWithoutAntecedent(long ClauseRuleNo, l
     CSynRealization SynReal;
     if (!GetFreeActantPattern(NodeNo1, P, SynReal, "", false, "0+ГГ", true))
         return false;
-    P.m_PatternValency.m_RossHolder = GetRossHolder(Ross);
+    // keep the dictionary of the cortege of the pattern ("нет ничего удивительного, что" is from Collocs)
+    if (!P.m_PatternValency.m_RossHolder)
+        P.m_PatternValency.m_RossHolder = GetRossHolder(Ross);
 
     std::vector<long> Nodes2;
     GetClauseRootsWithoutDeleted(ClauseNo2, Nodes2);

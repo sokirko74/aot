@@ -441,5 +441,47 @@
         "dom_ident": "D_MULT",
         "is_delim": false,
         "is_free": true
+    },
+    {
+        "category": 84,
+        "dom_ident": "D_CONDIT",
+        "is_delim": false,
+        "is_free": true
+    },
+    {
+        "category": 84,
+        "dom_ident": "D_INFERENCE",
+        "is_delim": false,
+        "is_free": true
+    },
+    {
+        "category": 77,
+        "dom_ident": "D_SLASH",
+        "is_delim": true,
+        "is_free": false
+    },
+    {
+        "category": 77,
+        "dom_ident": "D_SYN_ACTANTS",
+        "is_delim": false,
+        "is_free": false
+    },
+    {
+        "category": 77,
+        "dom_ident": "D_ENGL_TENSE",
+        "is_delim": false,
+        "is_free": false
+    },
+    {
+        "category": 77,
+        "dom_ident": "D_POINTER",
+        "is_delim": true,
+        "is_free": false
+    },
+    {
+        "category": 84,
+        "dom_ident": "D_CONTAIN",
+        "is_delim": false,
+        "is_free": true
     }
 ]

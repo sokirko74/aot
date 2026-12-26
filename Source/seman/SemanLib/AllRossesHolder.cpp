@@ -111,6 +111,8 @@ void CAllRossesHolder::Initialize()
         CStructDictHolder* RossHolder = GetRossHolder(RossId);
         if (!RossHolder->LoadStructDict(GetRossPath(RossId), m_bDontLoadExamples))
             throw CExpc("Cannot load " + GetRossPath(RossId));
+        if (RossId == Ross || RossId == TimeRoss)
+            RossHolder->KeepTimeArticles(RossId == TimeRoss);
     }
 
     m_LastUpdateTime = 1;

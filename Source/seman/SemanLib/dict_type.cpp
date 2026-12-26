@@ -48,7 +48,6 @@ static std::string GetThesRossPath()
 
 const char g_strRegEngRossDicPath[] = "Software\\Dialing\\Aross\\DictPath";
 const char g_strRegRusRossDicPath[] = "Software\\Dialing\\Ross\\DictPath";
-const char g_strRegRusTimeRossDicPath[] = "Software\\Dialing\\TimeRoss\\DictPath";
 const char g_strRegEngCollocsDicPath[] = "Software\\Dialing\\EngCollocs\\DictPath";
 const char g_strRegRusCollocsDicPath[] = "Software\\Dialing\\Collocs\\DictPath";
 const char g_strRegEngOborDicPath[] = "Software\\Dialing\\EngObor\\DictPath";
@@ -63,10 +62,8 @@ std::string GetRossPath(DictTypeEnum dict_type)
         switch (dict_type)
         {
         case Ross:
+        case TimeRoss: // the time articles of ROSS (TYP = ВРЕМЯ)
             return GetRegistryString(g_strRegRusRossDicPath);
-            ;
-        case TimeRoss:
-            return GetRegistryString(g_strRegRusTimeRossDicPath);
         case OborRoss:
             return GetRegistryString(g_strRegRusOborDicPath);
         case CollocRoss:

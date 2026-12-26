@@ -229,6 +229,11 @@ void MainWindow::onOpenAllDictionaries()
     for (int i = 0; i < NoneRoss; i++)
     {
         DictTypeEnum type = (DictTypeEnum)i;
+        // the time articles are a part of ROSS (TYP = ВРЕМЯ)
+        if (type == TimeRoss)
+        {
+            continue;
+        }
         if (RossDevCore::instance().findDictionary(type))
         {
             continue;

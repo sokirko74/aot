@@ -77,8 +77,20 @@
                 "signat_id": 8
             },
             {
-                "format": "D_POSITION D_SYN_REL D_COLON D_1 ",
+                "format": "D_PART_OF_SPEECH",
                 "signat_id": 9
+            },
+            {
+                "format": "D_PART_OF_SPEECH D_GRAMMEMS+",
+                "signat_id": 10
+            },
+            {
+                "format": "D_GRAFEM_DESC",
+                "signat_id": 11
+            },
+            {
+                "format": "D_POSITION D_SYN_REL D_COLON D_GROUPS",
+                "signat_id": 12
             }
         ],
         "type": 70
@@ -143,6 +155,14 @@
             {
                 "format": "D_VP_SPECIF",
                 "signat_id": 1
+            },
+            {
+                "format": "D_ENGL_TENSE",
+                "signat_id": 2
+            },
+            {
+                "format": "D_TYPE ",
+                "signat_id": 3
             }
         ],
         "type": 79
@@ -161,16 +181,24 @@
                 "signat_id": 1
             },
             {
-                "format": "D_LF D_OPN D_RLE D_NUMBERS D_CLS",
+                "format": "D_LF",
                 "signat_id": 2
             },
             {
-                "format": "D_LF D_OPN D_RLE D_CLS",
+                "format": "D_FIELDS D_OPN D_NUMBERS D_CLS",
                 "signat_id": 3
             },
             {
-                "format": "D_LF",
+                "format": "D_FIELDS D_OPN D_CLS",
                 "signat_id": 4
+            },
+            {
+                "format": "D_LF D_OPN D_RLE D_NUMBERS D_CLS",
+                "signat_id": 5
+            },
+            {
+                "format": "D_LF D_OPN D_RLE D_CLS",
+                "signat_id": 6
             }
         ],
         "type": 70
@@ -191,6 +219,10 @@
             {
                 "format": "D_SEM_REL D_COMMA D_ACTANTS D_COMMA D_ACTANTS",
                 "signat_id": 2
+            },
+            {
+                "format": "D_SEM_REL D_OPN  D_ACTANTS D_COMMA D_ACTANTS D_CLS",
+                "signat_id": 3
             }
         ],
         "type": 77
@@ -203,6 +235,10 @@
             {
                 "format": "D_SEM_REL D_OPN D_ACTANTS D_COMMA D_ACTANTS D_CLS",
                 "signat_id": 0
+            },
+            {
+                "format": "D_SEM_REL D_OPN D_ACTANTS D_COMMA D_RLE_PLUS D_CLS",
+                "signat_id": 1
             }
         ],
         "type": 77
@@ -217,20 +253,36 @@
                 "signat_id": 0
             },
             {
-                "format": "D_LF  D_COLON D_RLE D_1",
+                "format": "D_LF  D_COLON D_PREP D_PLUS D_CASE",
                 "signat_id": 1
             },
             {
-                "format": "D_LF  D_COLON D_RLE D_CASE",
+                "format": "D_LF  D_COLON D_RLE D_1",
                 "signat_id": 2
             },
             {
-                "format": "D_LF D_COLON D_TITLE D_NUMBERS",
+                "format": "D_LF  D_COLON D_RLE D_CASE",
                 "signat_id": 3
             },
             {
-                "format": "D_LF D_COLON D_TITLE ",
+                "format": "D_LF D_COLON D_TITLE D_NUMBERS",
                 "signat_id": 4
+            },
+            {
+                "format": "D_LF D_COLON D_TITLE ",
+                "signat_id": 5
+            },
+            {
+                "format": "D_LF D_COLON D_RLE D_NUMBERS",
+                "signat_id": 6
+            },
+            {
+                "format": "D_LF D_COLON D_RLE_PLUS",
+                "signat_id": 7
+            },
+            {
+                "format": "D_LF D_DASH D_RLE_PLUS",
+                "signat_id": 8
             }
         ],
         "type": 77
@@ -263,9 +315,17 @@
             {
                 "format": "D_ENGL",
                 "signat_id": 2
+            },
+            {
+                "format": "D_TITLE D_NUMBERS ",
+                "signat_id": 3
+            },
+            {
+                "format": "D_CONTAIN",
+                "signat_id": 4
             }
         ],
-        "type": 77
+        "type": 70
     },
     {
         "actant": false,
@@ -313,8 +373,16 @@
         "order": 3170,
         "signats": [
             {
-                "format": "D_RLE_PLUS",
+                "format": "D_1",
                 "signat_id": 0
+            },
+            {
+                "format": "D_RLE_PLUS",
+                "signat_id": 1
+            },
+            {
+                "format": "D_RLE_PLUS D_SLASH D_CONDIT",
+                "signat_id": 2
             }
         ],
         "type": 77
@@ -357,23 +425,23 @@
                 "signat_id": 0
             },
             {
-                "format": "D_ENCYC_FUNC D_OPN D_RLE_PLUS D_COMMA D_ACTANTS D_CLS",
+                "format": "D_ENCYC_FUNC D_COLON D_PERCENT",
                 "signat_id": 1
             },
             {
-                "format": "D_ENCYC_FUNC D_OPN D_ACTANTS D_COMMA D_RLE_PLUS D_CLS",
+                "format": "D_ENCYC_FUNC D_COLON D_BOOL",
                 "signat_id": 2
             },
             {
-                "format": "D_ENCYC_FUNC D_OPN D_RLE_PLUS D_CLS",
+                "format": "D_ENCYC_FUNC D_OPN D_RLE_PLUS D_COMMA D_ACTANTS D_CLS",
                 "signat_id": 3
             },
             {
-                "format": "D_ENCYC_FUNC D_COLON D_PERCENT",
+                "format": "D_ENCYC_FUNC D_OPN D_ACTANTS D_COMMA D_RLE_PLUS D_CLS",
                 "signat_id": 4
             },
             {
-                "format": "D_ENCYC_FUNC D_COLON D_BOOL",
+                "format": "D_ENCYC_FUNC D_OPN D_RLE_PLUS D_CLS",
                 "signat_id": 5
             },
             {
@@ -425,11 +493,15 @@
         "order": 240,
         "signats": [
             {
-                "format": "D_TITLE",
+                "format": "D_NUMBERS ",
                 "signat_id": 0
+            },
+            {
+                "format": "D_TITLE",
+                "signat_id": 1
             }
         ],
-        "type": 77
+        "type": 70
     },
     {
         "actant": true,
@@ -493,11 +565,15 @@
         "order": 0,
         "signats": [
             {
-                "format": "D_1 D_COLON D_SEM_REL D_COLON D_ENGL",
+                "format": "D_1",
                 "signat_id": 0
+            },
+            {
+                "format": "D_1 D_COLON D_SEM_REL D_COLON D_ENGL",
+                "signat_id": 1
             }
         ],
-        "type": 77
+        "type": 70
     },
     {
         "actant": false,
@@ -559,6 +635,14 @@
             {
                 "format": "D_GRAMMEMS+",
                 "signat_id": 10
+            },
+            {
+                "format": "D_PART_OF_SPEECH",
+                "signat_id": 11
+            },
+            {
+                "format": "D_GRAFEM_DESC",
+                "signat_id": 12
             }
         ],
         "type": 70
@@ -595,6 +679,10 @@
             {
                 "format": "D_ALGORITHM",
                 "signat_id": 0
+            },
+            {
+                "format": "D_NUMBERS",
+                "signat_id": 1
             }
         ],
         "type": 77
@@ -702,6 +790,106 @@
         "signats": [
             {
                 "format": "D_ENGL D_INTEGER ",
+                "signat_id": 0
+            }
+        ],
+        "type": 77
+    },
+    {
+        "actant": false,
+        "name": "SYNREP",
+        "order": 200,
+        "signats": [
+            {
+                "format": "D_GROUPS D_OPN D_NUMBERS D_COMMA D_NUMBERS D_CLS",
+                "signat_id": 0
+            }
+        ],
+        "type": 77
+    },
+    {
+        "actant": false,
+        "name": "TR",
+        "order": 5000,
+        "signats": [
+            {
+                "format": "D_ENGL",
+                "signat_id": 0
+            }
+        ],
+        "type": 70
+    },
+    {
+        "actant": false,
+        "name": "ETENSE",
+        "order": 3000,
+        "signats": [
+            {
+                "format": "D_GRAMMEMS D_BOOL D_POINTER  D_ENGL_TENSE",
+                "signat_id": 0
+            },
+            {
+                "format": "D_BOOL",
+                "signat_id": 1
+            }
+        ],
+        "type": 77
+    },
+    {
+        "actant": true,
+        "name": "ROOT",
+        "order": 1,
+        "signats": [
+            {
+                "format": "D_NUMBERS",
+                "signat_id": 0
+            }
+        ],
+        "type": 79
+    },
+    {
+        "actant": false,
+        "name": "CONTENT",
+        "order": 5,
+        "signats": [
+            {
+                "format": "D_CONTAIN",
+                "signat_id": 0
+            }
+        ],
+        "type": 79
+    },
+    {
+        "actant": false,
+        "name": "PR",
+        "order": 999,
+        "signats": [
+            {
+                "format": "D_ENGL",
+                "signat_id": 0
+            }
+        ],
+        "type": 70
+    },
+    {
+        "actant": false,
+        "name": "POS",
+        "order": -1,
+        "signats": [
+            {
+                "format": "D_ENGL",
+                "signat_id": 0
+            }
+        ],
+        "type": 77
+    },
+    {
+        "actant": true,
+        "name": "RUSETENSE",
+        "order": -57593,
+        "signats": [
+            {
+                "format": "D_GRAMMEMS D_BOOL D_POINTER D_ENGL_TENSE ",
                 "signat_id": 0
             }
         ],

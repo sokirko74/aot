@@ -28,7 +28,6 @@ add_subdirectory (Aoss)
 add_subdirectory (Ross)
 add_subdirectory (Collocs)
 add_subdirectory (EngCollocs)
-add_subdirectory (TimeRoss)
 add_subdirectory (GerSynan)
 add_subdirectory (SrcBinDict)
 
