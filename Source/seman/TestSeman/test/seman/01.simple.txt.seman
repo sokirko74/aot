@@ -12276,5 +12276,153 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Во-первых, теперь все документы можно послать по почте.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ВО-ПЕРВЫХ",
+                            "lemma": "ВО-ПЕРВЫХ",
+                            "inner_morph": "ВВОДН "
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "ВВОДН ",
+                    "interps": [
+                        " +  RusOborots: во-первых 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ТЕПЕРЬ",
+                            "lemma": "ТЕПЕРЬ",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: теперь 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВСЕ",
+                            "lemma": "ВЕСЬ",
+                            "inner_morph": "МС-П но,вн,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "МС-П но,вн,мн,",
+                    "interps": [
+                        " -  ROSS: весь 1",
+                        " +  ROSS: весь 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДОКУМЕНТЫ",
+                            "lemma": "ДОКУМЕНТ",
+                            "inner_morph": "С но,мр,вн,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,мр,вн,мн,",
+                    "interps": [
+                        " +  ROSS: документ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "МОЖНО",
+                            "lemma": "МОЖНО",
+                            "inner_morph": "ПРЕДК нст,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "ПРЕДК нст,",
+                    "interps": [
+                        " +  ROSS: можно 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПОСЛАТЬ",
+                            "lemma": "ПОСЛАТЬ",
+                            "inner_morph": "ИНФИНИТИВ дст,пе,св,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "ИНФИНИТИВ дст,пе,св,",
+                    "interps": [
+                        " +  ROSS: посылать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПОЧТЕ",
+                            "lemma": "ПОЧТА",
+                            "inner_morph": "С но,жр,дт,ед,"
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "С но,жр,дт,ед,",
+                    "interps": [
+                        " +  ROSS: почта 1",
+                        " -  RML_THES: @ModelId1003 1"
+                    ],
+                    "preposition": "по"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "TIME",
+                    "source": "ПОСЛАТЬ",
+                    "target": "ТЕПЕРЬ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "THEME",
+                    "source": "ДОКУМЕНТЫ",
+                    "target": "ПОЧТЕ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "МОЖНО",
+                    "target": "ПОСЛАТЬ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "ПОСЛАТЬ",
+                    "target": "ДОКУМЕНТЫ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ДОКУМЕНТЫ",
+                    "target": "ВСЕ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "МСДЛ",
+                    "source": "МОЖНО",
+                    "target": "ВО-ПЕРВЫХ",
+                    "syntax_rel": "ВВОДН"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

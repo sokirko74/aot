@@ -66954,7 +66954,6 @@ GF      = 1  НАР:ОБСТ_ГР
 SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
-          2  X! : ИГ
 SF1     = 1  SITUAT
           2  PROC
 COLLOC  =  прямо сейчас
@@ -89524,7 +89523,6 @@ GF      = 1  НАР:ОБСТ_ГР
 SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
-             X! : ИГ
 ENG     = 1  now 1
 ============
 TITLE        = тогда
@@ -89536,7 +89534,6 @@ GF      = 1  НАР:ОБСТ_ГР
 SF      = 1  TIME
 VAL     =  TIME , C , A1
 GF1     = 1  X! : ГГ
-             X! : ИГ
 ENG     = 1  then 1
 ============
 TITLE        = той_весной
