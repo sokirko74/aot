@@ -12424,5 +12424,110 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Он уже давно занимается спортом.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УЖЕ",
+                            "lemma": "УЖЕ",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: уже 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДАВНО",
+                            "lemma": "ДАВНО",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: давно 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЗАНИМАЕТСЯ",
+                            "lemma": "ЗАНИМАТЬСЯ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "Г дст,нп,нс,3л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: заниматься 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СПОРТОМ",
+                            "lemma": "СПОРТ",
+                            "inner_morph": "С но,мр,тв,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,мр,тв,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "TIME",
+                    "source": "ЗАНИМАЕТСЯ",
+                    "target": "ДАВНО",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ЗАНИМАЕТСЯ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ЗАНИМАЕТСЯ",
+                    "target": "СПОРТОМ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "TIME",
+                    "source": "ДАВНО",
+                    "target": "УЖЕ",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

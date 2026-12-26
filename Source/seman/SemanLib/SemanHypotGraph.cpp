@@ -604,7 +604,8 @@ void CRusSemStructure::BuildIZCHORelation(long ClauseNo)
 };
 
 // A word that looks for its host by itself (a reverse valency X! in the dictionary: "уже", "еще") right before a time
-// group is a particle of the group, not a circumstance of the verb: "уже в 1512 году", "еще в 1990 году"
+// group or a time word is a particle of it, not a circumstance of the verb: "уже в 1512 году", "еще в 1990 году",
+// "уже сейчас" (SynTagRus train: "уже" + an adverb, "уже" depends on the adverb 244 times of 245)
 void CRusSemStructure::AttachParticleToTimeGroup(long ClauseNo)
 {
     long End = m_Clauses[ClauseNo].m_EndNodeNo;
@@ -616,7 +617,8 @@ void CRusSemStructure::AttachParticleToTimeGroup(long ClauseNo)
         long Group = NodeNo + 1;
         while ((Group < End) && m_Nodes[Group].IsTimeRossNode() && !m_Nodes[Group].IsMainTimeRossNode())
             Group++;
-        if ((Group == End) || !m_Nodes[Group].IsMainTimeRossNode())
+        // or a time word of ROSS right after the particle ("уже сейчас", "уже давно")
+        if ((Group == End) || !(m_Nodes[Group].IsMainTimeRossNode() || ((Group == NodeNo + 1) && IsTimeWord(Group))))
             continue;
         long FirstWordAfter = m_Nodes[NodeNo + 1].GetMinWordNo();
         if (m_Nodes[Group].HasSomePrep())
@@ -629,6 +631,9 @@ void CRusSemStructure::AttachParticleToTimeGroup(long ClauseNo)
         if (reverse == Rels.end())
             continue;
         CRusSemRelation R = m_Relations[*reverse];
+        // a place circumstance does not specify a time ("там уже зреет": ТАМ and УЖЕ depend on ЗРЕЕТ)
+        if (IsLocSemRel(R.m_Valency.m_RelationStr))
+            continue;
         R.m_SourceNodeNo = Group;
         DeleteRelations(Rels, "AttachParticleToTimeGroup");
         AddRelation(R);
