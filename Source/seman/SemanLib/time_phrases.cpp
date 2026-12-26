@@ -85,19 +85,11 @@ bool CRusSemStructure::IsIntervalNode(const CSemNode& N) const
     if (IsMonth(N) || IsWeekDay(N))
         return true;
 
+    // a period of TimeRoss or of ROSS ("год", "время")
     for (const auto& interp : N.GetInterps())
-        if (interp.m_DictType == TimeRoss)
-        {
-            if (GetRossHolder(TimeRoss)->HasCX(interp.m_UnitNo, "PERIO", "D_SF"))
+        if (interp.m_DictType == TimeRoss || interp.m_DictType == Ross)
+            if (GetRossHolder(interp.m_DictType)->HasSemFet(interp.m_UnitNo, "PERIO"))
                 return true;
-        }
-        else if (interp.m_DictType == Ross)
-        {
-            // a unit of time of ROSS ("год"), not any period ("главное - это время": not "той весной")
-            const CStructDictHolder* R = GetRossHolder(Ross);
-            if (R->HasSemFet(interp.m_UnitNo, "PERIO") && R->HasSemFet(interp.m_UnitNo, "UNIT"))
-                return true;
-        }
 
     return false;
 };
@@ -249,8 +241,10 @@ bool CRusSemStructure::CheckTimeGramFet(CNodeHypot& Hypot, const CTimeUnit& Time
             ;
 
             // если это сокращенная форма, то нужно вернуть истину, если согласовано по числу
+            // (a time abbreviation, not a word before the full stop of the sentence: "главное - это время.")
             if (m_Nodes[Hypot.m_NodeNo].IsPrimitive() &&
                 (m_Nodes[Hypot.m_NodeNo].m_Words[0].m_PostPuncts.find(".") != string::npos) &&
+                (GetFullForm(m_pData->m_TimeAbbrPairs, m_Nodes[Hypot.m_NodeNo].m_Words[0].GetWord() + ".") != -1) &&
                 ((Grammems & rAllNumbers) > 0))
                 if ((Grammems & Numbers) == 0)
                 {

@@ -871,7 +871,7 @@
                     "morph": "С но,мр,рд,ед,",
                     "interps": [
                         " + TimeRoss: пять_минут1 (ItemNo=2)",
-                        " +  TimeRoss: век 1"
+                        " +  ROSS: век 1"
                     ]
                 },
                 {
@@ -3926,7 +3926,7 @@
                     "morph": "С но,мр,рд,ед,",
                     "interps": [
                         " + TimeRoss: 1960_годы_прошлого_века1 (ItemNo=4) (LexFetNo=1)",
-                        " +  TimeRoss: век 1"
+                        " +  ROSS: век 1"
                     ]
                 },
                 {
@@ -4136,7 +4136,7 @@
                     "morph": "С но,мр,рд,ед,",
                     "interps": [
                         " + TimeRoss: в_1960_годы_прошлого_века1 (ItemNo=5) (LexFetNo=1)",
-                        " +  TimeRoss: век 1"
+                        " +  ROSS: век 1"
                     ]
                 },
                 {
@@ -4570,7 +4570,7 @@
                     "index": 1,
                     "morph": "С но,мр,рд,мн,",
                     "interps": [
-                        " +  TimeRoss: век 1"
+                        " +  ROSS: век 1"
                     ],
                     "preposition": "В"
                 },
@@ -7333,7 +7333,7 @@
                     "index": 3,
                     "morph": "С но,ср,рд,ед,",
                     "interps": [
-                        " +  TimeRoss: тысячелетие 1"
+                        " +  ROSS: тысячелетие 1"
                     ]
                 },
                 {

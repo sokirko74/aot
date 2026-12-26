@@ -46137,3 +46137,83 @@ DETERM1 =  -
 GF1     = 1  X! : NP
 RUS     =  твой 1
            ваш 1
+============
+TITLE        = century
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+GF      = 1  NOUN
+SF      = 1  TIME
+             PERIO
+             UNIT
+RUS     =  век 1
+============
+TITLE        = decade
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+GF      = 1  NOUN
+SF      = 1  TIME
+             PERIO
+             UNIT
+RUS     =  десятилетие 1
+============
+TITLE        = month
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+GF      = 1  NOUN
+SF      = 1  TIME
+             PERIO
+             UNIT
+RUS     =  месяц 1
+============
+TITLE        = moment
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+GF      = 1  NOUN
+SF      = 1  TIME
+             PERIO
+             UNIT
+RUS     =  момент 1
+============
+TITLE        = week
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+GF      = 1  NOUN
+SF      = 1  TIME
+             PERIO
+             UNIT
+RUS     =  неделя 1
+============
+TITLE        = season
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+GF      = 1  NOUN
+SF      = 1  TIME
+             PERIO
+             UNIT
+RUS     =  сезон 1
+============
+TITLE        = millennium
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+GF      = 1  NOUN
+SF      = 1  TIME
+             PERIO
+             UNIT
+RUS     =  тысячелетие 1
+============
+TITLE        = hour
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+GF      = 1  NOUN
+SF      = 1  TIME
+             PERIO
+             UNIT
+RUS     =  час 1
+============
+TITLE        = night
+SENSE       = 1
+TIME_CREATE       = 26/12/26 12:00:00
+GF      = 1  NOUN
+SF      = 1  TIME
+             PERIO
+RUS     =  ночь 1

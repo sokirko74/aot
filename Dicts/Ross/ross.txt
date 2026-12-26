@@ -87583,7 +87583,6 @@ SF      = 1  TIME
              UNIT
 ENG     = 1  century 1
 RESTR   =  свобод
-TYP     =  ВРЕМЯ
 ============
 TITLE        = весь_день
 SENSE       = 1
@@ -87639,7 +87638,6 @@ SF      = 1  TIME
              PERIO
 ENG     = 1  evening 1
 RESTR   =  свобод
-TYP     =  ВРЕМЯ
 ============
 TITLE        = вечером
 SENSE       = 1
@@ -87925,7 +87923,6 @@ COMM    =  выходной день
            рабочий день
            праздничный день
 RESTR   =  свобод
-TYP     =  ВРЕМЯ
 ============
 TITLE        = день_недели
 SENSE       = 1
@@ -87947,7 +87944,6 @@ SF      = 1  TIME
              UNIT
 ENG     = 1  decade 1
 RESTR   =  свобод
-TYP     =  ВРЕМЯ
 ============
 TITLE        = десять_лет_назад
 SENSE       = 1
@@ -88299,7 +88295,6 @@ SF      = 1  PERIO
              UNIT
 ENG     = 1  quarter 1
 SYN     =  четверть года
-TYP     =  ВРЕМЯ
 ============
 TITLE        = когда
 SENSE       = 1
@@ -88401,7 +88396,6 @@ SF      = 1  TIME
              UNIT
 ENG     = 1  month
 RESTR   =  свобод
-TYP     =  ВРЕМЯ
 ============
 TITLE        = месяцы
 SENSE       = 1
@@ -88449,7 +88443,6 @@ SF      = 1  TIME
              UNIT
 ENG     = 1  minute 1
 RESTR   =  свобод
-TYP     =  ВРЕМЯ
 ============
 TITLE        = много_времени
 SENSE       = 1
@@ -88526,7 +88519,6 @@ SF      = 1  TIME
              PERIO
              UNIT
 ENG     = 1  moment 1
-TYP     =  ВРЕМЯ
 ============
 TITLE        = на_другой_день
 SENSE       = 1
@@ -88679,7 +88671,6 @@ COMM    =  выходной день
            рабочий день
            праздничный день
 RESTR   =  свобод
-TYP     =  ВРЕМЯ
 ============
 TITLE        = неделя
 SENSE       = 2
@@ -88795,7 +88786,6 @@ SF      = 1  TIME
              PERIO
 ENG     = 1  night 1
 RESTR   =  свобод
-TYP     =  ВРЕМЯ
 ============
 TITLE        = ночью
 SENSE       = 1
@@ -89495,7 +89485,6 @@ SF      = 1  TIME
              PERIO
              UNIT
 ENG     = 1  season 2
-TYP     =  ВРЕМЯ
 ============
 TITLE        = секунда
 SENSE       = 1
@@ -89507,7 +89496,6 @@ SF      = 1  TIME
              UNIT
 ENG     = 1  second 1
 RESTR   =  свобод
-TYP     =  ВРЕМЯ
 ============
 TITLE        = следующие_несколько_лет
 SENSE       = 1
@@ -89539,7 +89527,6 @@ SF      = 1  TIME
              PERIO
              UNIT
 ENG     = 1  day 1
-TYP     =  ВРЕМЯ
 ============
 TITLE        = текущий_год
 SENSE       = 1
@@ -89666,7 +89653,6 @@ SF      = 1  TIME
              PERIO
              UNIT
 ENG     = 1  millennium 1
-TYP     =  ВРЕМЯ
 ============
 TITLE        = уже
 SENSE       = 1
@@ -89690,7 +89676,6 @@ SF      = 1  TIME
              PERIO
 ENG     = 1  morning 1
 RESTR   =  свобод
-TYP     =  ВРЕМЯ
 ============
 TITLE        = утром
 SENSE       = 1
@@ -89715,7 +89700,6 @@ SF      = 1  TIME
              UNIT
 ENG     = 1  hour 1
 RESTR   =  свобод
-TYP     =  ВРЕМЯ
 ============
 TITLE        = час_ночи
 SENSE       = 1
