@@ -70,7 +70,7 @@ void CMAPost::RunRules()
 
             Rule_CHTO_ZA();
 
-            Rule_VOT_UZHE();
+            Rule_UZHE_N_LET_KAK();
         };
 
         Rule_UnknownNames();
@@ -1063,74 +1063,38 @@ void CMAPost::Rule_CHTO_ZA()
     };
 };
 
-void CMAPost::InsertComma(CLineIter it)
-{
-    CLemWord w(morphRussian);
-    w.SetWordStr(",");
-    w.AddDes(OPun);
-    w.m_bComma = true;
-    w.m_bArtificial = true;
-    w.CreateDefaultHomonym(-1);
-    m_Words.insert(it, w);
-};
-
 /*
- Ищем  конструкцию типа "вот уже ... как ...",
- например, "вот уже несколько лет как он уехал".
- Переводим  ее в конструкцию
-	"вот уже несколько лет прошло, как он уехал".
- Числительное от "вот" до "как" нейронная модель не трогает: в НКРЯ "несколько лет" здесь вн (длительность),
- а вставленному "прошли" нужно подлежащее в им.
+ "(вот) уже N лет как они ходят в баню": "как" is a particle of the duration "N лет", the other homonyms
+ are deleted (otherwise "лет как они" is a comparison). A noun right before "как" without a comma, no clause root
+ between "уже" and "как" ("ЛДПР уже существует 13 лет как структура" is a comparison).
 */
 
-void CMAPost::Rule_VOT_UZHE()
+void CMAPost::Rule_UZHE_N_LET_KAK()
 {
-
     for (CLineIter it = m_Words.begin(); it != m_Words.end(); it++)
     {
-        CLemWord& W = *it;
-        if (!W.HasDes(ORLE))
+        if (!it->HasDes(ORLE) || it->m_strUpperWord != "УЖЕ")
             continue;
-        if (W.m_strUpperWord != "ВОТ")
-            continue;
-
-        CLineIter next_it = NextNotSpace(it);
-        if (next_it == m_Words.end())
-            return;
-        if (next_it->m_strUpperWord != "УЖЕ")
-            continue;
-
-        //	дальше десяти слов не надо
-        bool bFound = false;
+        CLineIter prev = m_Words.end();
         int WordCount = 0;
-        for (; (WordCount < 10) && (next_it != m_Words.end()); next_it++)
+        for (CLineIter k = NextNotSpace(it); k != m_Words.end() && WordCount < 10; k = NextNotSpace(k), WordCount++)
         {
-            if (next_it->m_strUpperWord == "КАК")
+            if (k->m_strUpperWord == "КАК")
             {
-                bFound = true;
+                if (prev != m_Words.end() && prev->HasPos(NOUN) && k->HasPos(PARTICLE))
+                {
+                    for (int i = 0; i < k->GetHomonymsCount(); i++)
+                        k->GetHomonym(i)->m_bDelete = !k->GetHomonym(i)->HasPos(PARTICLE);
+                    k->SafeDeleteMarkedHomonyms();
+                    k->DeleteOborotMarks();
+                }
                 break;
-            };
-            if (m_pRusGramTab->IsStrongClauseRoot(next_it->GetPoses()))
+            }
+            if (k->HasDes(OPun) || m_pRusGramTab->IsStrongClauseRoot(k->GetPoses()))
                 break;
-            WordCount++;
-        };
-        if (!bFound)
-            break;
-        for (CLineIter k = it; k != next_it; k++)
-            if (k->HasPos(NUMERAL))
-                k->m_bKeepHomonyms = true;
-
-        CLemWord P(morphRussian);
-        P.m_bWord = true;
-        P.AddDes(ORLE);
-        P.AddDes(OLw);
-        P.LemmatizeForm("прошли", m_pRusLemmatizer);
-        P.SetWordStr("прошли");
-        P.m_bArtificial = true;
-        P.m_bKeepHomonyms = true;
-        m_Words.insert(next_it, P);
-        InsertComma(next_it);
-    };
+            prev = k;
+        }
+    }
 }
 
 /*

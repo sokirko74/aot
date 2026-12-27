@@ -134,7 +134,9 @@ bool CRusSemStructure::CanBePrefixRelationOperator(long NodeNo) const
 
 bool CRusSemStructure::CanBePostfixRelationOperator(long NodeNo) const
 {
-    return m_Nodes[NodeNo].IsPrimitive() && ((m_Nodes[NodeNo].m_Words[0].m_Lemma == "ЖЕ"));
+    return m_Nodes[NodeNo].IsPrimitive() && ((m_Nodes[NodeNo].m_Words[0].m_Lemma == "ЖЕ") ||
+                                             // the particle of a duration (mapost Rule_UZHE_N_LET_KAK): "уже пять лет как ходят"
+                                             (m_Nodes[NodeNo].m_Words[0].m_Lemma == "КАК" && m_Nodes[NodeNo].HasPOS(PARTICLE)));
 }
 
 bool CRusSemStructure::ContainsSemCopul(long NodeNo) const

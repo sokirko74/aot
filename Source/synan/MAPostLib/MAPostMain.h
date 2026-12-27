@@ -122,12 +122,11 @@ protected:
     void Rule_KAK_MOZHNO();
     void Rule_Redublication();
     void Rule_CHTO_ZA();
-    void Rule_VOT_UZHE();
+    void Rule_UZHE_N_LET_KAK();
     void Rule_Fio();
     void Rule_AdjectiveSurnames();
 
     bool CanBeDubleDelimiter(CLineIter it);
-    void InsertComma(CLineIter it);
     void Rule_UnknownNames();
     void Rule_PredictProperNames();
     bool IsSentenceStart(CLineIter it) const;
