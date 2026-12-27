@@ -1,7 +1,8 @@
 """The comparison of AOT seman and Natasha with SynTagRus (UD): unlabeled relations between content words, undirected
 (the direction of a semantic relation is often not syntactic). The conventions of seman are converted to UD:
 a coordination node (MUA) -> the first member heads the others, a copula node (Copul) -> the copula verb, an analytical
-form ("БЫЛИ-НАМЕЧЕНЫ") covers both words, the lexical functions (Oper1 РОЛЬ -> ИГРАЮТ) are relations."""
+form ("БЫЛИ-НАМЕЧЕНЫ") covers both words, the lexical functions (Oper1 РОЛЬ -> ИГРАЮТ) are relations, the deleted "то" of
+"о том, что" is between the host and the clause."""
 import json, difflib
 CONTENT = {"NOUN", "PROPN", "VERB", "ADJ", "ADV", "NUM", "PRON", "DET", "INTJ"}
 
@@ -349,6 +350,34 @@ def convert_free_oborots(r, rels, m):
             out.append((c, tx))
     return out
 
+TOT_FORMS = {"то", "того", "тому", "тем", "том"}
+TOT_CONJS = {"что", "чтобы", "как", "когда", "где", "куда", "откуда", "почему", "зачем", "кто", "ли", "сколько", "насколько"}
+
+def convert_deleted_tot(r, rels, m):
+    # seman deletes "то" of "о том, что" and links the host with the root of the clause (МИФ -THEME-> ЗАВОЮЮТ,
+    # TryClauseCHTO_TOT_Dop); in UD "том" depends on the host and the root of the clause on "том": the relation that
+    # crosses "то" from the nearest word to its left is split in two
+    syn = [w.lower().replace("ё", "е") for w in r["syn_words"]]
+    covered = {w["syn_word_no"] for nd in r["nodes"] for w in nd["words"]}
+    out = list(rels)
+    for i in range(len(syn) - 2):
+        if syn[i] not in TOT_FORMS or syn[i + 1] != "," or syn[i + 2] not in TOT_CONJS or i in covered or i not in m:
+            continue
+        t, after = m[i], m.get(i + 2)
+        if after is None:
+            continue
+        best = None
+        for k, (hs, ds) in enumerate(out):
+            for left, right in ((hs, ds), (ds, hs)):
+                if left and right and max(left) < t and min(right) > after:
+                    key = (t - max(left), min(right) - after)
+                    if best is None or key < best[0]:
+                        best = (key, k, left, right)
+        if best:
+            _, k, left, right = best
+            out[k:k + 1] = [(left, {t}), ({t}, right)]
+    return out
+
 def add_numeral_words(r, node_tokens, m):
     # a numeral of several words is one node of seman with the number of its last syntax word ("десять тысяч" is
     # "10000" at "тысяч", "830 тысяч" is "830000"); the free syntax words just before it belong to this node
@@ -384,6 +413,7 @@ def seman_pairs(sem, golds):
         convert_coord_chains(r)
         rels = convert_mua(r, node_tokens)
         rels = convert_free_oborots(r, rels, m)
+        rels = convert_deleted_tot(r, rels, m)
         out.append((rels, [t for t in node_tokens if len(t) > 1]))
     return out, errors
 

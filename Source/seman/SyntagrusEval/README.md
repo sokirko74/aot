@@ -32,7 +32,8 @@ oborots) is taken from the train part of SynTagRus (free in at least 80% of the 
 circumstances (SPECIF of BuildCircumsChains, "в 1794 году в Мадрасе") is converted to UD: every member depends on the
 host of the first one; a chain started by an adverb ("уже в 1512 году") is kept, UD attaches it either way. A chain
 of coordinated clauses (AND, ISCONNECTED: "сбит, взлетели и рассыпались") is converted in the same way: every conjunct
-depends on the first one, as "conj" of UD. The
+depends on the first one, as "conj" of UD. The "то" of "о том, что" that seman deletes (TryClauseCHTO_TOT_Dop: МИФ
+-THEME-> ЗАВОЮЮТ) is put back between the host and the clause, as in UD (том -> миф, завоюют -> том). The
 additional relations of seman (the implied subject of an adverbial participle, a participle or an infinitive:
 "находясь -> Армения", "предоставлять -> компания") are printed in `aux_relations` by TestSeman, they are not edges
 of the tree and are not counted.
