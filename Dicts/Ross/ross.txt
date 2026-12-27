@@ -1691,6 +1691,19 @@ LF      =  A0 : арбитражный
 COLLOC  =  передать на арбитраж
 ENG     = 1  arbitration 1
 ============
+TITLE        = аргумент
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  INTEL
+VAL     =  THEME , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : о+П
+GF2     = 1  к_доп : Р
+ENG     = 1  argument
+============
 TITLE        = аренда
 SENSE       = 1
 TIME_CREATE       = 18/1/1 13:49:46
@@ -4737,6 +4750,19 @@ GF2     = 1  к_доп : Т
 SF2     = 1  ANIM
 ENG     = 1  conduct 2
 ============
+TITLE        = весть
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  INF
+VAL     =  THEME , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : о+П
+GF2     = 1  к_доп : Р
+ENG     = 1  news
+============
 TITLE        = весь
 SENSE       = 1
 AUTHOR       = user
@@ -7630,6 +7656,19 @@ LF      =  Caus1Func0 : ставить
            Func3 : иметь отношение
            Oper1 : обращаться 3
 ENG     = 1  question 1
+============
+TITLE        = воспоминание
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  INTEL
+VAL     =  THEME , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : о+П
+GF2     = 1  к_доп : Р
+ENG     = 1  memory
 ============
 TITLE        = воспроизводство
 SENSE       = 1
@@ -11395,6 +11434,19 @@ SF1     = 1  PARAM
           5  SITUAT
 ENG     = 1  huge 1
 ============
+TITLE        = гипотеза
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  INTEL
+VAL     =  THEME , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : о+П
+GF2     = 1  к_доп : Р
+ENG     = 1  hypothesis
+============
 TITLE        = глава
 SENSE       = 1
 AUTHOR       = user
@@ -12104,6 +12156,19 @@ GF1     = 1  к_доп : Р
           2  с_опр : ПРИТ_МЕСТМ
 SF1     = 1  SITUAT
 ENG     = 1  schedule 1
+============
+TITLE        = греза
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  INTEL
+VAL     =  THEME , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : о+П
+GF2     = 1  к_доп : Р
+ENG     = 1  dream
 ============
 TITLE        = грех
 SENSE       = 1
@@ -12911,6 +12976,17 @@ ENG     = 1  act 1
 WEIGHT  = 1  3
 SYN     =  функционировать
 ============
+TITLE        = декларация
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+ENG     = 1  declaration
+============
 TITLE        = делать
 SENSE       = 1
 REDACT       = boris
@@ -13480,6 +13556,17 @@ GF2     = 1  к_доп : Д
 GF3     = 1  п_доп : В
 ENG     = 1  dictate 1
 ============
+TITLE        = диплом
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+ENG     = 1  diploma
+============
 TITLE        = дипломатия
 SENSE       = 1
 TIME_CREATE       = 18/1/1 13:49:50
@@ -13495,6 +13582,17 @@ SF1     = 1  STAT
 LF      =  Oper1 : заниматься
            AntiVer : тайный
 ENG     = 1  diplomacy 1
+============
+TITLE        = директива
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+ENG     = 1  directive
 ============
 TITLE        = дискуссия
 SENSE       = 1
@@ -17800,6 +17898,17 @@ LF      =  Oper1 : делать
 COLLOC  =  передать на заключение
 ENG     = 1  conclusion 1
 ============
+TITLE        = закон
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+ENG     = 1  law
+============
 TITLE        = законодательство
 SENSE       = 1
 REDACT       = boris
@@ -17830,6 +17939,17 @@ LF      =  Oper1 : заниматься
            CausFunc0 : вводить
            Ver : хороший
 ENG     = 1  legislation 1
+============
+TITLE        = законопроект
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+ENG     = 1  bill
 ============
 TITLE        = закончить
 SENSE       = 1
@@ -18294,6 +18414,17 @@ SF2     = 1  SITUAT
 GF3     = 1  прим_опр : ИГ
 SF3     = 1  NAME
 ENG     = 1  assistant 2
+============
+TITLE        = заметка
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+ENG     = 1  note
 ============
 TITLE        = заметно
 SENSE       = 1
@@ -20618,6 +20749,19 @@ SF1     = 1  ESTIM
           2  SITUAT
 ENG     = 1  conceptually 1
 ============
+TITLE        = идея
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  INTEL
+VAL     =  THEME , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : о+П
+GF2     = 1  к_доп : Р
+ENG     = 1  idea
+============
 TITLE        = идти
 SENSE       = 1
 AUTHOR       = oleg
@@ -22645,6 +22789,17 @@ LF      =  Magn : высокий
 ENG     = 1  radiation
           2  eradiation
 SYN     =  излучение
+============
+TITLE        = иск
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+ENG     = 1  lawsuit
 ============
 TITLE        = искажение
 SENSE       = 1
@@ -27535,6 +27690,17 @@ WEIGHT  = 1  3
 SYN     =  законный
 ASS     =  полулегальный
 ============
+TITLE        = легенда
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+ENG     = 1  legend
+============
 TITLE        = легкий
 SENSE       = 1
 TIME_CREATE       = 14/2/1 19:26:18
@@ -29193,6 +29359,17 @@ ENC     =  Param : размер 1
            Anti : крупный
            Anti : глубокий
 ============
+TITLE        = меморандум
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+ENG     = 1  memorandum
+============
 TITLE        = менеджер
 SENSE       = 1
 REDACT       = boris
@@ -29623,6 +29800,19 @@ SF2     = 1  SITUAT
 GF2     = 1  к_доп : в+П
 SF2     = 1  LOK
 ENG     = 1  mechanism 1
+============
+TITLE        = мечта
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  INTEL
+VAL     =  THEME , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : о+П
+GF2     = 1  к_доп : Р
+ENG     = 1  dream
 ============
 TITLE        = мечтать
 SENSE       = 1
@@ -30128,6 +30318,19 @@ WEIGHT  = 1  3
 TERM    =  младший научный сотрудник
 ENC     =  Param : возраст
            Anti : старший
+============
+TITLE        = миф
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  INF
+VAL     =  THEME , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : о+П
+GF2     = 1  к_доп : Р
+ENG     = 1  myth
 ============
 TITLE        = мнение
 SENSE       = 1
@@ -32617,6 +32820,19 @@ GF1     = 1  X! : ПРИЛ
 SF1     = 1  SITUAT
           2  PROPERT
 ENG     = 1  half 1
+============
+TITLE        = напоминание
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  INF
+VAL     =  THEME , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : о+П
+GF2     = 1  к_доп : Р
+ENG     = 1  reminder
 ============
 TITLE        = напоминать
 SENSE       = 1
@@ -47437,6 +47653,17 @@ LF      =  S0 : перспективность
 ENG     = 1  promising
 WEIGHT  = 1  3
 ============
+TITLE        = песня
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+ENG     = 1  song
+============
 TITLE        = петь
 SENSE       = 1
 AUTHOR       = boris
@@ -48120,6 +48347,17 @@ SF2     = 1  SITUAT
 ENG     = 1  in_order 1
 COMM    =  по-видимому употребляется только в
            отрицательной форме
+============
+TITLE        = повесть
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+ENG     = 1  story
 ============
 TITLE        = повод
 SENSE       = 1
@@ -49511,6 +49749,19 @@ GF2(2)  = 1  ОБСТ_ГР : под+Т
 ENG     = 1  mean 1
           2  imply 1
 EGF2(2) = 1  ПРИД_ПР : что+ГГ
+============
+TITLE        = подробность
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  INF
+VAL     =  THEME , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : о+П
+GF2     = 1  к_доп : Р
+ENG     = 1  detail
 ============
 TITLE        = подрывать
 SENSE       = 1
@@ -52378,6 +52629,17 @@ GF3     = 1  к_доп : в+В
           2  к_доп : на+П
 SF3     = 1  LOK
 ENG     = 1  placing 1
+============
+TITLE        = постановление
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+ENG     = 1  resolution
 ============
 TITLE        = постановлять
 SENSE       = 1
@@ -62007,6 +62269,19 @@ WEIGHT  = 1  2
 SYN     =  воспроизводить
            печатать
 ============
+TITLE        = размышление
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  INTEL
+VAL     =  THEME , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : о+П
+GF2     = 1  к_доп : Р
+ENG     = 1  reflection
+============
 TITLE        = разнимать
 SENSE       = 1
 AUTHOR       = boris
@@ -63022,6 +63297,17 @@ SF3     = 1  LOK
 ENG     = 1  settling
           2  separation
 ============
+TITLE        = рассказ
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+ENG     = 1  story
+============
 TITLE        = рассказывать
 SENSE       = 1
 AUTHOR       = maria
@@ -63207,6 +63493,19 @@ SF3     = 1  LOK
 LEX3    = 1  место
           2  улица
 ENG     = 1  fusillade 1
+============
+TITLE        = рассуждение
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  INTEL
+VAL     =  THEME , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : о+П
+GF2     = 1  к_доп : Р
+ENG     = 1  reasoning
 ============
 TITLE        = рассчитать
 SENSE       = 1
@@ -64802,6 +65101,17 @@ LF      =  S0 : реорганизация
 ENG     = 1  reorganize
 WEIGHT  = 1  4
 ============
+TITLE        = репортаж
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+ENG     = 1  report
+============
 TITLE        = республиканский
 SENSE       = 1
 TIME_CREATE       = 26/1/1 13:11:5
@@ -64964,6 +65274,19 @@ LF      =  Oper2 : подвергаться
 ENG     = 1  reform
 WEIGHT  = 1  4
 SYN     =  преобразование
+============
+TITLE        = речь
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  INF
+VAL     =  THEME , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : о+П
+GF2     = 1  к_доп : Р
+ENG     = 1  speech
 ============
 TITLE        = решать
 SENSE       = 1
@@ -65179,6 +65502,17 @@ LF      =  Oper1 : играть
            Magn : важный
 ENG     = 1  role 1
           2  part 2
+============
+TITLE        = роман
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+ENG     = 1  novel
 ============
 TITLE        = ронять
 SENSE       = 1
@@ -67296,6 +67630,19 @@ ENG     = 1  call 2
           2  gather 1
 EXM     =  сзывать народ на выборы
 ============
+TITLE        = сигнал
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  INF
+VAL     =  THEME , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : о+П
+GF2     = 1  к_доп : Р
+ENG     = 1  signal
+============
 TITLE        = сидеть
 SENSE       = 1
 AUTHOR       = oleg
@@ -67644,6 +67991,17 @@ TERM    =  международная ситуация
            внутриполитическая ситуация
 SYN     =  положение
            обстоятельства
+============
+TITLE        = сказка
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+ENG     = 1  tale
 ============
 TITLE        = сказываться
 SENSE       = 1
@@ -68726,6 +69084,19 @@ ENG     = 1  serve
           2  be used
 WEIGHT  = 1  3
 SYN     =  использоваться
+============
+TITLE        = слух
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  INF
+VAL     =  THEME , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : о+П
+GF2     = 1  к_доп : Р
+ENG     = 1  rumor
 ============
 TITLE        = случай
 SENSE       = 1
@@ -72966,6 +73337,17 @@ LF      =  Magn : полный
 ENG     = 1  truth
 SYN     =  правильность
 ============
+TITLE        = справка
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+ENG     = 1  certificate
+============
 TITLE        = спрашивать
 SENSE       = 1
 AUTHOR       = user
@@ -75041,6 +75423,19 @@ GF1     = 1  к_доп : Р
 SF1     = 1  ANIM
           2  NAME
 ============
+TITLE        = суждение
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  INTEL
+VAL     =  THEME , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : о+П
+GF2     = 1  к_доп : Р
+ENG     = 1  judgement
+============
 TITLE        = сумма
 SENSE       = 1
 TIME_CREATE       = 26/1/1 13:11:10
@@ -75751,6 +76146,17 @@ SF      = 1  TRG-PNT
 VAL     =  TRG-PNT , A1 , C
 GF1     = 1  X! : ГГ
 ENG     = 1  here 1
+============
+TITLE        = сюжет
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+ENG     = 1  plot
 ============
 TITLE        = таблица
 SENSE       = 1
@@ -79626,6 +80032,17 @@ ENG     = 1  learn 1
           3  find_out 1
           4  hear 1
 ============
+TITLE        = указ
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+ENG     = 1  decree
+============
 TITLE        = указание
 SENSE       = 1
 REDACT       = alex
@@ -80581,6 +80998,19 @@ ENG     = 1  empower 1
 EXM     =  его уполномочили для ведения переговоров
            уполномочить кого-л. сделать что-л.
            уполномочивать на что-либо
+============
+TITLE        = упоминание
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  INF
+VAL     =  THEME , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : о+П
+GF2     = 1  к_доп : Р
+ENG     = 1  mention
 ============
 TITLE        = упоминать
 SENSE       = 1
@@ -82433,6 +82863,19 @@ GF2     = 1  к_доп : Р
           2  к_доп : по+Д
 ENG     = 1  textbook 1
 ============
+TITLE        = учение
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  INTEL
+VAL     =  THEME , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : о+П
+GF2     = 1  к_доп : Р
+ENG     = 1  doctrine
+============
 TITLE        = учет
 SENSE       = 1
 TIME_CREATE       = 26/1/1 12:31:37
@@ -82920,6 +83363,17 @@ SF1     = 1  ANIM
 SF2     = 1  SITUAT
 ENG     = 1  philosophy 2
 ============
+TITLE        = фильм
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+ENG     = 1  film
+============
 TITLE        = фильтрация
 SENSE       = 1
 AUTHOR       = boris
@@ -83299,6 +83753,19 @@ VAL     =  PART , C , A1
 GF1     = 1  к_доп : Р
 ENG     = 1  fragment
 ============
+TITLE        = фраза
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  INF
+VAL     =  THEME , A1 , C
+           BELNG , C , A2
+GF1     = 1  к_доп : о+П
+GF2     = 1  к_доп : Р
+ENG     = 1  phrase
+============
 TITLE        = фрахтовать
 SENSE       = 1
 AUTHOR       = maria
@@ -83588,6 +84055,17 @@ ENG     = 1  tricky 1
           3  artful 1
 EXM     =  Он хитрый в своем деле
            все звери хитрые
+============
+TITLE        = ходатайство
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 27/12/26 12:0:0
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  MEDINF
+VAL     =  BELNG , C , A1
+GF1     = 1  к_доп : Р
+ENG     = 1  petition
 ============
 TITLE        = хозяйничать
 SENSE       = 1

@@ -309,11 +309,11 @@ bool CRusSemStructure::TryClauseCHTO_TOT_Dop(long ClauseRuleNo, long ClauseNo1, 
     // ищем ТОТ контактно слева
     long i = m_Clauses[ClauseNo1].m_EndNodeNo - 1;
 
-    for (; i >= m_Clauses[ClauseNo1].m_BeginNodeNo; i++)
+    for (; i >= m_Clauses[ClauseNo1].m_BeginNodeNo; i--)
         if (m_Nodes[i].IsWordContainer())
             break;
 
-    if (!m_Nodes[i].IsLemma("ТОТ") || !m_Nodes[i].HasOneGrammem(rNeutrum))
+    if (i < m_Clauses[ClauseNo1].m_BeginNodeNo || !m_Nodes[i].IsLemma("ТОТ") || !m_Nodes[i].HasOneGrammem(rNeutrum))
         return false;
 
     std::vector<long> Rels;
@@ -332,7 +332,8 @@ bool CRusSemStructure::TryClauseCHTO_TOT_Dop(long ClauseRuleNo, long ClauseNo1, 
 	"помнить из чего-то "  может стать валентностью, но никогда не будет THEME или CONTEN.  */
     m_Nodes[i].m_bToDelete = true;
 
-    return CreateClauseRelation(ClauseRuleNo, ClauseNo1, ClauseNo2, V, NodeNo, *Conj);
+    // the clause fills the valency of the host of "то", not of the clause root ("поддерживал миф о том, что": МИФ)
+    return CreateClauseRelation(ClauseRuleNo, ClauseNo1, ClauseNo2, V, NodeNo, *Conj, m_Relations[Rels[0]].m_SourceNodeNo);
 }
 
 bool CRusSemStructure::TryClauseParenthesis(long ClauseRuleNo, long ClauseNo1, long ClauseNo2)
