@@ -102,6 +102,13 @@ void CRusSyntaxOpt::LoadFromRoss(CDictionary* piRossDict)
         CTempArticle A3(piRossDict);
         A3.ReadFromString("GF1 = * X!:ПРИЛ");
 
+        // the same with the position of the adjacent right host ("так", "уже", "еще": ">> X! : НАР")
+        CTempArticle A2Adj(piRossDict);
+        A2Adj.ReadFromString("GF1 = * >> X!:НАР");
+
+        CTempArticle A3Adj(piRossDict);
+        A3Adj.ReadFromString("GF1 = * >> X!:ПРИЛ");
+
         CTempArticle A(piRossDict);
 
         for (i = 0; i < iSize; i++)
@@ -113,12 +120,12 @@ void CRusSyntaxOpt::LoadFromRoss(CDictionary* piRossDict)
                 m_AdvAdj.add_lemma(word);
             }
 
-            if (A2.IsPartOf(&A, true))
+            if (A2.IsPartOf(&A, true) || A2Adj.IsPartOf(&A, true))
             {
                 m_SynDependOnAdv.add_lemma(word);
             }
 
-            if (A3.IsPartOf(&A, true))
+            if (A3.IsPartOf(&A, true) || A3Adj.IsPartOf(&A, true))
             {
                 m_SynDependOnAdj.add_lemma(word);
             }

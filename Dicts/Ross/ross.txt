@@ -75788,7 +75788,7 @@ GF      = 1  НАР:нар_опр
 SF      = 1  ALIKE
 VAL     =  METHOD , C , A1
            RESTR , A2 , C
-GF1     = 1  X! : НАР
+GF1     = 1  >> X! : НАР
           2  X! : ГГ
 GF2     = 1  к_доп : что+ГГ
 ENG     = 1  so 1
@@ -89611,10 +89611,12 @@ AUTHOR       = user
 TIME_CREATE       = 11/6/1 10:47:44
 EXM     =  Я уже сделал эту работу.
 GF      = 1  НАР:ОБСТ_ГР
-SF      = 1  TIME
 VAL     =  TIME , C , A1
-GF1     = 1  X! : ГГ
-          2  > X! : ИГ
+GF1     = 1  >> X! : ГГ
+          2  >> X! : ИГ
+          3  >> X! : ПРИЛ
+          4  >> X! : НАР
+          5  >> X! : ЧИСЛ
 ETENSE  =  * - > Perf
 ENG     = 1  already 1
 ============

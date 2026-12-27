@@ -231,6 +231,13 @@ bool CRusSemStructure::CheckDirection(long NodeNo1, long NodeNo2, std::string Di
     {
         if (NodeNo1 >= m_Clauses[m_Nodes[NodeNo1].m_ClauseNo].m_EndNodeNo - 1)
             return false;
+        // a numeral or a participle right after the word is its host itself, not the noun of its group ("уже пять
+        // лет": ПЯТЬ, "уже действующей станции": ДЕЙСТВУЮЩЕЙ; SynTagRus train: "уже" + a numeral depends on the
+        // numeral 66 times, on the noun 24 times)
+        if (NodeNo1 + 1 == NodeNo2 && (HasRichPOS(NodeNo2, NUMERAL) || HasRichPOS(NodeNo2, PARTICIPLE)) &&
+            !m_Nodes[NodeNo2].HasSomePrep() &&
+            m_Nodes[NodeNo2].GetMinWordNo() == m_Nodes[NodeNo1].GetMaxWordNo() + 1)
+            return true;
         long nd_curr = GetDefiniteRightHostByNotWeakSynRelation(NodeNo1 + 1);
         if (nd_curr != NodeNo2)
             return false;
@@ -308,8 +315,11 @@ bool CRusSemStructure::CheckPatternReverseGramFetLine(CSemPattern& P, CSynRealiz
                 swap(nd1, nd2);
             // but a restrictive adverb specifies the prepositional group after it ("исключительно о проблемах"):
             // the host is the noun of the group (not a time or place adverb: "тогда в качестве основы")
+            // or the dictionary says the host is the group right after the adverb (">> X! : ИГ": "уже в 1512 году")
+            bool bAdjacentGroup = P.m_pRossDoc->IsPosition(C.GetItem(0)) &&
+                                  (P.m_pRossDoc->GetDomItemStrWrapper(C.GetItem(0)) == ">>");
             bool bAdvBeforeItsGroup = HasRichPOS(P.m_SourceNo, ADV) && (nd2 == NodeNo) && (SynFetStr == "ИГ") &&
-                                      (P.m_PatternValency.m_RelationStr == "PROPERT");
+                                      ((P.m_PatternValency.m_RelationStr == "PROPERT") || bAdjacentGroup);
             if (!bAdvBeforeItsGroup && m_Nodes[nd2].HasSomePrep() &&
                 (m_Nodes[nd1].GetMinWordNo() < m_Nodes[nd2].m_PrepWordNo) &&
                 (m_Nodes[nd2].m_PrepWordNo < m_Nodes[nd2].GetMinWordNo()) // постпредлог
@@ -394,6 +404,12 @@ bool CRusSemStructure::CheckPatternReverseGramFetLine(CSemPattern& P, CSynRealiz
     // "такой красивый"
     if (SynFetStr == "ПРИЛ")
         return HasRichPOS(NodeNo, ADJ_FULL);
+
+    // "очень быстро", "уже давно"; "уже пять лет" (">> X! : ЧИСЛ")
+    if (SynFetStr == "НАР")
+        return HasRichPOS(NodeNo, ADV);
+    if (SynFetStr == "ЧИСЛ")
+        return HasRichPOS(NodeNo, NUMERAL);
 
     // здесь нужно брать внутренние граммемы. Вообще, во всей этой процедуре нужно так делать.
     // Просто  это актуально только для этих двух условий.

@@ -12524,7 +12524,7 @@
                     "name": "TIME",
                     "source": "ДАВНО",
                     "target": "УЖЕ",
-                    "syntax_rel": "X!"
+                    "syntax_rel": "НАР_НАР"
                 }
             ],
             "aux_relations": []

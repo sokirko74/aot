@@ -611,7 +611,9 @@ void CRusSemStructure::AttachParticleToTimeGroup(long ClauseNo)
     long End = m_Clauses[ClauseNo].m_EndNodeNo;
     for (long NodeNo = m_Clauses[ClauseNo].m_BeginNodeNo; NodeNo + 1 < End; NodeNo++)
     {
-        if (!m_Nodes[NodeNo].IsPrimitive() || !m_Nodes[NodeNo + 1].IsWordContainer() ||
+        // a collocation too ("вот уже пять лет ходят": ЛЕТ -> ВОТ УЖЕ; SynTagRus train: "уже" + a numeral depends on the
+        // quantity group 90 times of 94)
+        if (!m_Nodes[NodeNo].IsWordContainer() || !m_Nodes[NodeNo + 1].IsWordContainer() ||
             !(HasRichPOS(NodeNo, ADV) || HasRichPOS(NodeNo, PARTICLE)))
             continue;
         long Group = NodeNo + 1;
