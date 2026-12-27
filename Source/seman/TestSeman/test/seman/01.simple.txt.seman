@@ -6163,7 +6163,7 @@
                     "name": "LOK",
                     "source": "ШЕЛ",
                     "target": "ЛЕС",
-                    "syntax_rel": "X!"
+                    "syntax_rel": ""
                 }
             ],
             "aux_relations": []
@@ -8269,7 +8269,7 @@
                     "name": "LOK",
                     "source": "БЕЖАЛИ",
                     "target": "СТРАХЕ",
-                    "syntax_rel": "X!"
+                    "syntax_rel": ""
                 },
                 {
                     "name": "ACT",
@@ -12262,15 +12262,15 @@
                     "syntax_rel": "подл"
                 },
                 {
-                    "name": "ACT",
-                    "source": "МЫ",
-                    "target": "ТОВАРИЩАМИ",
-                    "syntax_rel": "X!"
-                },
-                {
                     "name": "TRG-PNT",
                     "source": "ПОШЛИ",
                     "target": "БАНЮ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "ACT",
+                    "source": "МЫ",
+                    "target": "ТОВАРИЩАМИ",
                     "syntax_rel": "X!"
                 }
             ],

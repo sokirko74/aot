@@ -105,6 +105,10 @@ void CRusSemStructure::GetActantPattern(size_t NodeNo, BYTE ValencyNo, CSemPatte
     P.m_SourceNo = NodeNo;
     P.DeleteAllGramCortege();
     P.m_LexFets.clear();
+    // P is reused for all valencies of the node: MANLEX2 of "идти" ("# UNIT ДЛИНЫ", "идти два километра") restricted
+    // all its next valencies ("Они пять лет ходят": no TIME)
+    P.m_ObligLexFets.clear();
+    P.m_ArticleCorteges.clear();
 
     if (m_Nodes[NodeNo].GetType() != NoneRoss)
         P.m_pRossDoc = GetRossHolder(m_Nodes[NodeNo].GetType());
