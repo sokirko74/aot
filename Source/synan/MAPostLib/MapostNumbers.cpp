@@ -40,7 +40,8 @@ std::string CMAPost::GetSimilarNumAncode(const std::string& Lemma, const std::st
         if ((POS == NUMERAL) || (POS == NUMERAL_P) || Lemma == "НУЛЕВОЙ")
             break;
     };
-    assert(k < Paradigms.size());
+    if (k == Paradigms.size())
+        return ""; // no numeral paradigm: "ТРИЛЛИОННЫЙ" is an adjective of the dictionary ("1000000000000" crashed)
     const CFormInfo& P = Paradigms[k];
 
     // ищем максимальное совпадение с конца
