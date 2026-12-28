@@ -1189,6 +1189,18 @@ bool CRusSemStructure::GetRelationPMI(long HostNodeNo, long DepNodeNo, double& p
         return false;
     const std::string& LS = S.m_Words[S.m_MainWordNo].m_Lemma;
     const std::string& LT = T.m_Words[T.m_MainWordNo].m_Lemma;
+    // the dependent only: an excluded word gives 0 to all its possible hosts, an excluded host would win over the
+    // negative PMI of the others ("вам тут буду пересказывать": ВАМ -> ТУТ -3.35)
+    auto IsContent = [this](long N) {
+        return HasRichPOS(N, VERB) || HasRichPOS(N, INFINITIVE) || HasRichPOS(N, PARTICIPLE) ||
+               HasRichPOS(N, ADVERB_PARTICIPLE) || HasRichPOS(N, PARTICIPLE_SHORT) || HasRichPOS(N, NOUN) ||
+               HasRichPOS(N, ADJ_FULL) || HasRichPOS(N, ADJ_SHORT) || HasRichPOS(N, ADV) || HasRichPOS(N, PREDK);
+    };
+    if (!IsContent(DepNodeNo))
+        return false;
+    // the interrogative (relative) adverbs: "как скоро" (the pair is not harvested, PMI -1.05 against a rare verb)
+    if (HasRichPOS(DepNodeNo, ADV) && m_Nodes[DepNodeNo].HasOneGrammem(rInterrogative))
+        return false;
     std::string PT = GetNodePrepForPMI(DepNodeNo), PS = GetNodePrepForPMI(HostNodeNo);
     uint32_t c = 0;
     // the preposition belongs to the dependent
