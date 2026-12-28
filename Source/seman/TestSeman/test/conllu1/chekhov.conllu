@@ -1,0 +1,2257 @@
+# sent_id = 1
+# text = Когда в губернском городе С. приезжие жаловались на скуку и однообразие жизни, то местные жители, как бы оправдываясь, говорили, что, напротив, в С. очень хорошо, что в С. есть библиотека, театр, клуб, бывают балы, что, наконец, есть умные, интересные, приятные семьи, с которыми можно завести знакомства.
+1	Когда	_	SCONJ	_	_	8	mark	_	_
+2	в	_	ADP	_	_	4	case	_	_
+3	губернском	_	ADJ	_	_	4	amod	_	_
+4	городе	_	NOUN	_	_	8	dep	_	_
+5	С	_	PROPN	_	_	4	dep	_	_
+6	.	_	PUNCT	_	_	23	punct	_	_
+7	приезжие	_	NOUN	_	_	8	nsubj	_	_
+8	жаловались	_	VERB	_	_	23	ccomp	_	_
+9	на	_	ADP	_	_	10	case	_	_
+10	скуку	_	NOUN	_	_	8	obl	_	_
+11	и	_	CCONJ	_	_	12	cc	_	_
+12	однообразие	_	NOUN	_	_	10	conj	_	_
+13	жизни	_	NOUN	_	_	12	nmod	_	_
+14	,	_	PUNCT	_	_	23	punct	_	_
+15	то	_	SCONJ	_	_	23	mark	_	_
+16	местные	_	ADJ	_	_	17	amod	_	_
+17	жители	_	NOUN	_	_	23	nsubj	_	_
+18	,	_	PUNCT	_	_	23	punct	_	_
+19	как	_	ADV	_	_	21	advmod	_	_
+20	бы	_	PART	_	_	19	dep	_	_
+21	оправдываясь	_	VERB	_	_	23	advcl	_	_
+22	,	_	PUNCT	_	_	23	punct	_	_
+23	говорили	_	VERB	_	_	0	root	_	_
+24	,	_	PUNCT	_	_	23	punct	_	_
+25	что	_	SCONJ	_	_	33	dep	_	_
+26	,	_	PUNCT	_	_	23	punct	_	_
+27	напротив	_	ADV	_	_	33	dep	_	_
+28	,	_	PUNCT	_	_	23	punct	_	_
+29	в	_	ADP	_	_	30	case	_	_
+30	С	_	PROPN	_	_	33	dep	_	_
+31	.	_	PUNCT	_	_	23	punct	_	_
+32	очень	_	ADV	_	_	33	advmod	_	_
+33	хорошо	_	ADJ	_	_	23	ccomp	_	_
+34	,	_	PUNCT	_	_	23	punct	_	_
+35	что	_	SCONJ	_	_	39	dep	_	_
+36	в	_	ADP	_	_	37	case	_	_
+37	С	_	PROPN	_	_	39	dep	_	_
+38	.	_	PUNCT	_	_	23	punct	_	_
+39	есть	_	VERB	_	_	33	cop	_	_
+40	библиотека	_	NOUN	_	_	39	dep	_	_
+41	,	_	PUNCT	_	_	23	punct	_	_
+42	театр	_	NOUN	_	_	40	conj	_	_
+43	,	_	PUNCT	_	_	23	punct	_	_
+44	клуб	_	NOUN	_	_	40	conj	_	_
+45	,	_	PUNCT	_	_	23	punct	_	_
+46	бывают	_	VERB	_	_	39	dep	_	_
+47	балы	_	NOUN	_	_	46	nsubj	_	_
+48	,	_	PUNCT	_	_	23	punct	_	_
+49	что	_	SCONJ	_	_	53	nsubj	_	_
+50	,	_	PUNCT	_	_	23	punct	_	_
+51	наконец	_	ADV	_	_	53	parataxis	_	_
+52	,	_	PUNCT	_	_	23	punct	_	_
+53	есть	_	VERB	_	_	33	advcl	_	_
+54	умные	_	ADJ	_	_	59	amod	_	_
+55	,	_	PUNCT	_	_	23	punct	_	_
+56	интересные	_	ADJ	_	_	54	conj	_	_
+57	,	_	PUNCT	_	_	23	punct	_	_
+58	приятные	_	ADJ	_	_	54	conj	_	_
+59	семьи	_	NOUN	_	_	53	dep	_	_
+60	,	_	PUNCT	_	_	23	punct	_	_
+61	с	_	ADP	_	_	62	case	_	_
+62	которыми	_	PRON	_	_	64	obl	_	_
+63	можно	_	VERB	_	_	59	acl:relcl	_	_
+64	завести	_	VERB	_	_	63	csubj	_	_
+65	знакомства	_	NOUN	_	_	64	obj	_	_
+66	.	_	PUNCT	_	_	23	punct	_	_
+
+# sent_id = 2
+# text = И указывали на семью Туркиных как на самую образованную и талантливую.
+1	И	_	CCONJ	_	_	2	cc	_	_
+2	указывали	_	VERB	_	_	0	root	_	_
+3	на	_	ADP	_	_	4	case	_	_
+4	семью	_	NOUN	_	_	2	obl	_	_
+5	Туркиных	_	PROPN	_	_	4	nmod	_	_
+6	как	_	SCONJ	_	_	9	case	_	_
+7	на	_	ADP	_	_	9	case	_	_
+8	самую	_	ADJ	_	_	9	amod	_	_
+9	образованную	_	ADJ	_	_	4	dep	_	_
+10	и	_	CCONJ	_	_	11	cc	_	_
+11	талантливую	_	ADJ	_	_	9	conj	_	_
+12	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 3
+# text = Эта семья жила на главной улице, возле губернатора, в собственном доме.
+1	Эта	_	DET	_	_	2	det	_	_
+2	семья	_	NOUN	_	_	3	nsubj	_	_
+3	жила	_	VERB	_	_	0	root	_	_
+4	на	_	ADP	_	_	6	case	_	_
+5	главной	_	ADJ	_	_	6	amod	_	_
+6	улице	_	NOUN	_	_	3	obl	_	_
+7	,	_	PUNCT	_	_	3	punct	_	_
+8	возле	_	ADP	_	_	9	case	_	_
+9	губернатора	_	NOUN	_	_	3	dep	_	_
+10	,	_	PUNCT	_	_	3	punct	_	_
+11	в	_	ADP	_	_	13	case	_	_
+12	собственном	_	ADJ	_	_	13	amod	_	_
+13	доме	_	NOUN	_	_	3	obl	_	_
+14	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 4
+# text = Сам Туркин, Иван Петрович, полный, красивый брюнет с бакенами, устраивал любительские спектакли с благотворительною целью, сам играл старых генералов и при этом кашлял очень смешно.
+1	Сам	_	DET	_	_	2	amod	_	_
+2	Туркин	_	PROPN	_	_	14	dep	_	_
+3	,	_	PUNCT	_	_	14	punct	_	_
+4	Иван	_	PROPN	_	_	2	appos	_	_
+5	Петрович	_	PROPN	_	_	4	flat:name	_	_
+6	,	_	PUNCT	_	_	14	punct	_	_
+7	полный	_	ADJ	_	_	10	amod	_	_
+8	,	_	PUNCT	_	_	14	punct	_	_
+9	красивый	_	ADJ	_	_	7	conj	_	_
+10	брюнет	_	NOUN	_	_	2	dep	_	_
+11	с	_	ADP	_	_	12	case	_	_
+12	бакенами	_	NOUN	_	_	10	nmod	_	_
+13	,	_	PUNCT	_	_	14	punct	_	_
+14	устраивал	_	VERB	_	_	0	root	_	_
+15	любительские	_	ADJ	_	_	16	amod	_	_
+16	спектакли	_	NOUN	_	_	14	obj	_	_
+17	с	_	ADP	_	_	19	case	_	_
+18	благотворительною	_	ADJ	_	_	19	amod	_	_
+19	целью	_	NOUN	_	_	14	dep	_	_
+20	,	_	PUNCT	_	_	14	punct	_	_
+21	сам	_	DET	_	_	22	acl	_	_
+22	играл	_	VERB	_	_	14	dep	_	_
+23	старых	_	ADJ	_	_	24	amod	_	_
+24	генералов	_	NOUN	_	_	22	obj	_	_
+25	и	_	CCONJ	_	_	28	dep	_	_
+26	при	_	ADP	_	_	27	case	_	_
+27	этом	_	PRON	_	_	28	dep	_	_
+28	кашлял	_	VERB	_	_	14	dep	_	_
+29	очень	_	ADV	_	_	30	advmod	_	_
+30	смешно	_	ADV	_	_	28	dep	_	_
+31	.	_	PUNCT	_	_	14	punct	_	_
+
+# sent_id = 5
+# text = Он знал много анекдотов, шарад, поговорок, любил шутить и острить, и всегда у него было такое выражение, что нельзя было понять, шутит он или говорит серьезно.
+1	Он	_	PRON	_	_	2	nsubj	_	_
+2	знал	_	VERB	_	_	0	root	_	_
+3	много	_	NUM	_	_	4	dep	_	_
+4	анекдотов	_	NOUN	_	_	2	obj	_	_
+5	,	_	PUNCT	_	_	2	punct	_	_
+6	шарад	_	NOUN	_	_	4	conj	_	_
+7	,	_	PUNCT	_	_	2	punct	_	_
+8	поговорок	_	NOUN	_	_	4	dep	_	_
+9	,	_	PUNCT	_	_	2	punct	_	_
+10	любил	_	VERB	_	_	2	conj	_	_
+11	шутить	_	VERB	_	_	10	xcomp	_	_
+12	и	_	CCONJ	_	_	13	cc	_	_
+13	острить	_	VERB	_	_	11	dep	_	_
+14	,	_	PUNCT	_	_	2	punct	_	_
+15	и	_	CCONJ	_	_	19	dep	_	_
+16	всегда	_	ADV	_	_	19	dep	_	_
+17	у	_	ADP	_	_	18	case	_	_
+18	него	_	PRON	_	_	19	obl	_	_
+19	было	_	VERB	_	_	2	dep	_	_
+20	такое	_	DET	_	_	21	det	_	_
+21	выражение	_	NOUN	_	_	19	nsubj	_	_
+22	,	_	PUNCT	_	_	2	punct	_	_
+23	что	_	SCONJ	_	_	24	mark	_	_
+24	нельзя	_	VERB	_	_	20	dep	_	_
+25	было	_	AUX	_	_	24	cop	_	_
+26	понять	_	VERB	_	_	24	csubj	_	_
+27	,	_	PUNCT	_	_	2	punct	_	_
+28	шутит	_	VERB	_	_	26	dep	_	_
+29	он	_	PRON	_	_	28	nsubj	_	_
+30	или	_	CCONJ	_	_	31	cc	_	_
+31	говорит	_	VERB	_	_	28	conj	_	_
+32	серьезно	_	ADV	_	_	31	advmod	_	_
+33	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 6
+# text = Жена его, Вера Иосифовна, худощавая, миловидная дама в pince-nez, писала повести и романы и охотно читала их вслух своим гостям.
+1	Жена	_	NOUN	_	_	14	nsubj	_	_
+2	его	_	PRON	_	_	1	nmod	_	_
+3	,	_	PUNCT	_	_	14	punct	_	_
+4	Вера	_	PROPN	_	_	1	appos	_	_
+5	Иосифовна	_	PROPN	_	_	4	flat:name	_	_
+6	,	_	PUNCT	_	_	14	punct	_	_
+7	худощавая	_	ADJ	_	_	10	dep	_	_
+8	,	_	PUNCT	_	_	14	punct	_	_
+9	миловидная	_	ADJ	_	_	7	dep	_	_
+10	дама	_	NOUN	_	_	1	appos	_	_
+11	в	_	ADP	_	_	12	case	_	_
+12	pince-nez	_	X	_	_	10	nmod	_	_
+13	,	_	PUNCT	_	_	14	punct	_	_
+14	писала	_	VERB	_	_	0	root	_	_
+15	повести	_	NOUN	_	_	14	obj	_	_
+16	и	_	CCONJ	_	_	17	cc	_	_
+17	романы	_	NOUN	_	_	15	conj	_	_
+18	и	_	CCONJ	_	_	20	cc	_	_
+19	охотно	_	ADV	_	_	20	advmod	_	_
+20	читала	_	VERB	_	_	14	conj	_	_
+21	их	_	PRON	_	_	20	obj	_	_
+22	вслух	_	ADV	_	_	20	advmod	_	_
+23	своим	_	DET	_	_	24	det	_	_
+24	гостям	_	NOUN	_	_	20	iobj	_	_
+25	.	_	PUNCT	_	_	14	punct	_	_
+
+# sent_id = 7
+# text = Дочь, Екатерина Ивановна, молодая девушка, играла на рояле.
+1	Дочь	_	NOUN	_	_	9	nsubj	_	_
+2	,	_	PUNCT	_	_	9	punct	_	_
+3	Екатерина	_	PROPN	_	_	1	appos	_	_
+4	Ивановна	_	PROPN	_	_	3	flat:name	_	_
+5	,	_	PUNCT	_	_	9	punct	_	_
+6	молодая	_	ADJ	_	_	7	amod	_	_
+7	девушка	_	NOUN	_	_	1	appos	_	_
+8	,	_	PUNCT	_	_	9	punct	_	_
+9	играла	_	VERB	_	_	0	root	_	_
+10	на	_	ADP	_	_	11	case	_	_
+11	рояле	_	NOUN	_	_	9	obl	_	_
+12	.	_	PUNCT	_	_	9	punct	_	_
+
+# sent_id = 8
+# text = Одним словом, у каждого члена семьи был какой-нибудь свой талант.
+1	Одним	_	NUM	_	_	2	nummod	_	_
+2	словом	_	NOUN	_	_	8	obl	_	_
+3	,	_	PUNCT	_	_	8	punct	_	_
+4	у	_	ADP	_	_	6	case	_	_
+5	каждого	_	DET	_	_	6	det	_	_
+6	члена	_	NOUN	_	_	8	obl	_	_
+7	семьи	_	NOUN	_	_	6	nmod	_	_
+8	был	_	VERB	_	_	0	root	_	_
+9	какой-нибудь	_	DET	_	_	11	det	_	_
+10	свой	_	DET	_	_	11	det	_	_
+11	талант	_	NOUN	_	_	8	dep	_	_
+12	.	_	PUNCT	_	_	8	punct	_	_
+
+# sent_id = 9
+# text = Туркины принимали гостей радушно и показывали им свои таланты весело, с сердечной простотой.
+1	Туркины	_	PROPN	_	_	2	nsubj	_	_
+2	принимали	_	VERB	_	_	0	root	_	_
+3	гостей	_	NOUN	_	_	2	obj	_	_
+4	радушно	_	ADV	_	_	2	advmod	_	_
+5	и	_	CCONJ	_	_	6	cc	_	_
+6	показывали	_	VERB	_	_	2	conj	_	_
+7	им	_	PRON	_	_	6	iobj	_	_
+8	свои	_	DET	_	_	9	det	_	_
+9	таланты	_	NOUN	_	_	6	obj	_	_
+10	весело	_	ADV	_	_	6	advmod	_	_
+11	,	_	PUNCT	_	_	2	punct	_	_
+12	с	_	ADP	_	_	14	case	_	_
+13	сердечной	_	ADJ	_	_	14	amod	_	_
+14	простотой	_	NOUN	_	_	6	dep	_	_
+15	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 10
+# text = В их большом каменном доме было просторно и летом прохладно, половина окон выходила в старый тенистый сад, где весной пели соловьи; когда в доме сидели гости, то в кухне стучали ножами, во дворе пахло жареным луком — и это всякий раз предвещало обильный и вкусный ужин.
+1	В	_	ADP	_	_	5	case	_	_
+2	их	_	DET	_	_	5	det	_	_
+3	большом	_	ADJ	_	_	5	amod	_	_
+4	каменном	_	ADJ	_	_	5	amod	_	_
+5	доме	_	NOUN	_	_	7	obl	_	_
+6	было	_	AUX	_	_	7	cop	_	_
+7	просторно	_	ADV	_	_	0	root	_	_
+8	и	_	CCONJ	_	_	10	dep	_	_
+9	летом	_	NOUN	_	_	10	conj	_	_
+10	прохладно	_	ADV	_	_	7	conj	_	_
+11	,	_	PUNCT	_	_	7	punct	_	_
+12	половина	_	NOUN	_	_	14	nsubj	_	_
+13	окон	_	NOUN	_	_	12	nmod	_	_
+14	выходила	_	VERB	_	_	7	conj	_	_
+15	в	_	ADP	_	_	18	dep	_	_
+16	старый	_	ADJ	_	_	18	amod	_	_
+17	тенистый	_	ADJ	_	_	18	amod	_	_
+18	сад	_	NOUN	_	_	14	obl	_	_
+19	,	_	PUNCT	_	_	7	punct	_	_
+20	где	_	ADV	_	_	22	advmod	_	_
+21	весной	_	NOUN	_	_	22	obl	_	_
+22	пели	_	VERB	_	_	18	acl:relcl	_	_
+23	соловьи	_	NOUN	_	_	22	nsubj	_	_
+24	;	_	PUNCT	_	_	7	punct	_	_
+25	когда	_	SCONJ	_	_	28	mark	_	_
+26	в	_	ADP	_	_	27	case	_	_
+27	доме	_	NOUN	_	_	28	obl	_	_
+28	сидели	_	VERB	_	_	34	dep	_	_
+29	гости	_	NOUN	_	_	28	nsubj	_	_
+30	,	_	PUNCT	_	_	7	punct	_	_
+31	то	_	SCONJ	_	_	34	dep	_	_
+32	в	_	ADP	_	_	33	case	_	_
+33	кухне	_	NOUN	_	_	34	dep	_	_
+34	стучали	_	VERB	_	_	7	dep	_	_
+35	ножами	_	NOUN	_	_	34	dep	_	_
+36	,	_	PUNCT	_	_	7	punct	_	_
+37	во	_	ADP	_	_	38	case	_	_
+38	дворе	_	NOUN	_	_	39	dep	_	_
+39	пахло	_	VERB	_	_	34	dep	_	_
+40	жареным	_	ADJ	_	_	41	amod	_	_
+41	луком	_	NOUN	_	_	39	dep	_	_
+42	—	_	PUNCT	_	_	7	punct	_	_
+43	и	_	CCONJ	_	_	47	dep	_	_
+44	это	_	PRON	_	_	47	dep	_	_
+45	всякий	_	DET	_	_	46	det	_	_
+46	раз	_	NOUN	_	_	47	obl	_	_
+47	предвещало	_	VERB	_	_	34	dep	_	_
+48	обильный	_	ADJ	_	_	51	amod	_	_
+49	и	_	CCONJ	_	_	50	cc	_	_
+50	вкусный	_	ADJ	_	_	48	conj	_	_
+51	ужин	_	NOUN	_	_	47	dep	_	_
+52	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = 11
+# text = И доктору Старцеву, Дмитрию Ионычу, когда он был только что назначен земским врачом и поселился в Дялиже, в девяти верстах от С., тоже говорили, что ему, как интеллигентному человеку, необходимо познакомиться с Туркиными.
+1	И	_	CCONJ	_	_	29	dep	_	_
+2	доктору	_	NOUN	_	_	29	dep	_	_
+3	Старцеву	_	PROPN	_	_	2	appos	_	_
+4	,	_	PUNCT	_	_	29	punct	_	_
+5	Дмитрию	_	PROPN	_	_	3	dep	_	_
+6	Ионычу	_	PROPN	_	_	5	flat:name	_	_
+7	,	_	PUNCT	_	_	29	punct	_	_
+8	когда	_	SCONJ	_	_	13	mark	_	_
+9	он	_	PRON	_	_	13	dep	_	_
+10	был	_	AUX	_	_	13	dep	_	_
+11	только	_	PART	_	_	13	dep	_	_
+12	что	_	SCONJ	_	_	11	fixed	_	_
+13	назначен	_	VERB	_	_	29	ccomp	_	_
+14	земским	_	ADJ	_	_	15	amod	_	_
+15	врачом	_	NOUN	_	_	13	obl	_	_
+16	и	_	CCONJ	_	_	17	cc	_	_
+17	поселился	_	VERB	_	_	13	conj	_	_
+18	в	_	ADP	_	_	19	case	_	_
+19	Дялиже	_	PROPN	_	_	17	obl	_	_
+20	,	_	PUNCT	_	_	29	punct	_	_
+21	в	_	ADP	_	_	23	case	_	_
+22	девяти	_	NUM	_	_	23	nummod	_	_
+23	верстах	_	NOUN	_	_	19	dep	_	_
+24	от	_	ADP	_	_	25	case	_	_
+25	С	_	PROPN	_	_	23	nmod	_	_
+26	.	_	PUNCT	_	_	29	punct	_	_
+27	,	_	PUNCT	_	_	29	punct	_	_
+28	тоже	_	PART	_	_	29	advmod	_	_
+29	говорили	_	VERB	_	_	0	root	_	_
+30	,	_	PUNCT	_	_	29	punct	_	_
+31	что	_	SCONJ	_	_	38	mark	_	_
+32	ему	_	PRON	_	_	38	iobj	_	_
+33	,	_	PUNCT	_	_	29	punct	_	_
+34	как	_	SCONJ	_	_	36	dep	_	_
+35	интеллигентному	_	ADJ	_	_	36	dep	_	_
+36	человеку	_	NOUN	_	_	32	dep	_	_
+37	,	_	PUNCT	_	_	29	punct	_	_
+38	необходимо	_	ADJ	_	_	29	dep	_	_
+39	познакомиться	_	VERB	_	_	38	csubj	_	_
+40	с	_	ADP	_	_	41	case	_	_
+41	Туркиными	_	PROPN	_	_	39	obl	_	_
+42	.	_	PUNCT	_	_	29	punct	_	_
+
+# sent_id = 12
+# text = Как-то зимой на улице его представили Ивану Петровичу; поговорили о погоде, о театре, о холере, последовало приглашение.
+1	Как-то	_	ADV	_	_	6	dep	_	_
+2	зимой	_	NOUN	_	_	6	obl	_	_
+3	на	_	ADP	_	_	4	case	_	_
+4	улице	_	NOUN	_	_	6	obl	_	_
+5	его	_	PRON	_	_	6	obj	_	_
+6	представили	_	VERB	_	_	0	root	_	_
+7	Ивану	_	PROPN	_	_	6	iobj	_	_
+8	Петровичу	_	PROPN	_	_	7	flat:name	_	_
+9	;	_	PUNCT	_	_	6	punct	_	_
+10	поговорили	_	VERB	_	_	6	conj	_	_
+11	о	_	ADP	_	_	12	case	_	_
+12	погоде	_	NOUN	_	_	10	obl	_	_
+13	,	_	PUNCT	_	_	6	punct	_	_
+14	о	_	ADP	_	_	15	case	_	_
+15	театре	_	NOUN	_	_	12	conj	_	_
+16	,	_	PUNCT	_	_	6	punct	_	_
+17	о	_	ADP	_	_	18	case	_	_
+18	холере	_	NOUN	_	_	12	conj	_	_
+19	,	_	PUNCT	_	_	6	punct	_	_
+20	последовало	_	VERB	_	_	6	dep	_	_
+21	приглашение	_	NOUN	_	_	20	nsubj	_	_
+22	.	_	PUNCT	_	_	6	punct	_	_
+
+# sent_id = 13
+# text = Весной, в праздник — это было Вознесение, — после приема больных, Старцев отправился в город, чтобы развлечься немножко и кстати купить себе кое-что.
+1	Весной	_	NOUN	_	_	16	obl	_	_
+2	,	_	PUNCT	_	_	16	punct	_	_
+3	в	_	ADP	_	_	4	case	_	_
+4	праздник	_	NOUN	_	_	16	dep	_	_
+5	—	_	PUNCT	_	_	16	punct	_	_
+6	это	_	PRON	_	_	8	expl	_	_
+7	было	_	AUX	_	_	8	cop	_	_
+8	Вознесение	_	NOUN	_	_	4	dep	_	_
+9	,	_	PUNCT	_	_	16	punct	_	_
+10	—	_	PUNCT	_	_	16	punct	_	_
+11	после	_	ADP	_	_	12	case	_	_
+12	приема	_	NOUN	_	_	16	obl	_	_
+13	больных	_	NOUN	_	_	12	nmod	_	_
+14	,	_	PUNCT	_	_	16	punct	_	_
+15	Старцев	_	PROPN	_	_	16	nsubj	_	_
+16	отправился	_	VERB	_	_	0	root	_	_
+17	в	_	ADP	_	_	18	case	_	_
+18	город	_	NOUN	_	_	16	obl	_	_
+19	,	_	PUNCT	_	_	16	punct	_	_
+20	чтобы	_	SCONJ	_	_	21	mark	_	_
+21	развлечься	_	VERB	_	_	16	dep	_	_
+22	немножко	_	ADV	_	_	21	advmod	_	_
+23	и	_	CCONJ	_	_	25	cc	_	_
+24	кстати	_	ADV	_	_	25	advmod	_	_
+25	купить	_	VERB	_	_	21	dep	_	_
+26	себе	_	PRON	_	_	25	iobj	_	_
+27	кое-что	_	PRON	_	_	25	obj	_	_
+28	.	_	PUNCT	_	_	16	punct	_	_
+
+# sent_id = 14
+# text = Он шел пешком, не спеша (своих лошадей у него еще не было), и всё время напевал:
+1	Он	_	PRON	_	_	2	nsubj	_	_
+2	шел	_	VERB	_	_	0	root	_	_
+3	пешком	_	ADV	_	_	2	advmod	_	_
+4	,	_	PUNCT	_	_	2	punct	_	_
+5	не	_	PART	_	_	6	advmod	_	_
+6	спеша	_	VERB	_	_	2	advcl	_	_
+7	(	_	PUNCT	_	_	2	punct	_	_
+8	своих	_	DET	_	_	9	det	_	_
+9	лошадей	_	NOUN	_	_	14	nsubj	_	_
+10	у	_	ADP	_	_	11	case	_	_
+11	него	_	PRON	_	_	14	obl	_	_
+12	еще	_	ADV	_	_	14	advmod	_	_
+13	не	_	PART	_	_	14	advmod	_	_
+14	было	_	VERB	_	_	2	dep	_	_
+15	)	_	PUNCT	_	_	2	punct	_	_
+16	,	_	PUNCT	_	_	2	punct	_	_
+17	и	_	CCONJ	_	_	20	cc	_	_
+18	всё	_	DET	_	_	19	det	_	_
+19	время	_	NOUN	_	_	20	dep	_	_
+20	напевал	_	VERB	_	_	2	conj	_	_
+21	:	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 15
+# text = Когда еще я не пил слез из чаши бытия...
+1	Когда	_	SCONJ	_	_	5	mark	_	_
+2	еще	_	ADV	_	_	5	advmod	_	_
+3	я	_	PRON	_	_	5	nsubj	_	_
+4	не	_	PART	_	_	5	advmod	_	_
+5	пил	_	VERB	_	_	0	root	_	_
+6	слез	_	NOUN	_	_	5	obj	_	_
+7	из	_	ADP	_	_	8	case	_	_
+8	чаши	_	NOUN	_	_	5	dep	_	_
+9	бытия	_	NOUN	_	_	8	nmod	_	_
+10	...	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = 16
+# text = В городе он пообедал, погулял в саду, потом как-то само собой пришло ему на память приглашение Ивана Петровича, и он решил сходить к Туркиным, посмотреть, что это за люди.
+1	В	_	ADP	_	_	2	case	_	_
+2	городе	_	NOUN	_	_	4	obl	_	_
+3	он	_	PRON	_	_	4	nsubj	_	_
+4	пообедал	_	VERB	_	_	0	root	_	_
+5	,	_	PUNCT	_	_	4	punct	_	_
+6	погулял	_	VERB	_	_	4	conj	_	_
+7	в	_	ADP	_	_	8	case	_	_
+8	саду	_	NOUN	_	_	6	obl	_	_
+9	,	_	PUNCT	_	_	4	punct	_	_
+10	потом	_	ADV	_	_	14	advmod	_	_
+11	как-то	_	ADV	_	_	14	advmod	_	_
+12	само	_	DET	_	_	14	nsubj	_	_
+13	собой	_	PRON	_	_	12	iobj	_	_
+14	пришло	_	VERB	_	_	4	conj	_	_
+15	ему	_	PRON	_	_	14	iobj	_	_
+16	на	_	ADP	_	_	17	case	_	_
+17	память	_	NOUN	_	_	14	obl	_	_
+18	приглашение	_	NOUN	_	_	14	nsubj	_	_
+19	Ивана	_	PROPN	_	_	18	nmod	_	_
+20	Петровича	_	PROPN	_	_	19	flat:name	_	_
+21	,	_	PUNCT	_	_	4	punct	_	_
+22	и	_	CCONJ	_	_	24	cc	_	_
+23	он	_	PRON	_	_	24	nsubj	_	_
+24	решил	_	VERB	_	_	4	conj	_	_
+25	сходить	_	VERB	_	_	24	xcomp	_	_
+26	к	_	ADP	_	_	27	case	_	_
+27	Туркиным	_	PROPN	_	_	25	obl	_	_
+28	,	_	PUNCT	_	_	4	punct	_	_
+29	посмотреть	_	VERB	_	_	25	dep	_	_
+30	,	_	PUNCT	_	_	4	punct	_	_
+31	что	_	PRON	_	_	34	mark	_	_
+32	это	_	PRON	_	_	34	nsubj	_	_
+33	за	_	ADP	_	_	34	case	_	_
+34	люди	_	NOUN	_	_	29	ccomp	_	_
+35	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = 17
+# text = — Здравствуйте пожалуйста, — сказал Иван Петрович, встречая его на крыльце.
+1	—	_	PUNCT	_	_	2	punct	_	_
+2	Здравствуйте	_	VERB	_	_	0	root	_	_
+3	пожалуйста	_	ADV	_	_	2	dep	_	_
+4	,	_	PUNCT	_	_	2	punct	_	_
+5	—	_	PUNCT	_	_	2	punct	_	_
+6	сказал	_	VERB	_	_	2	dep	_	_
+7	Иван	_	PROPN	_	_	6	nsubj	_	_
+8	Петрович	_	PROPN	_	_	7	flat:name	_	_
+9	,	_	PUNCT	_	_	2	punct	_	_
+10	встречая	_	VERB	_	_	6	dep	_	_
+11	его	_	PRON	_	_	10	obj	_	_
+12	на	_	ADP	_	_	13	case	_	_
+13	крыльце	_	NOUN	_	_	10	obl	_	_
+14	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 18
+# text = — Очень, очень рад видеть такого приятного гостя.
+1	—	_	PUNCT	_	_	5	punct	_	_
+2	Очень	_	ADV	_	_	5	advmod	_	_
+3	,	_	PUNCT	_	_	5	punct	_	_
+4	очень	_	ADV	_	_	5	advmod	_	_
+5	рад	_	ADJ	_	_	0	root	_	_
+6	видеть	_	VERB	_	_	5	xcomp	_	_
+7	такого	_	DET	_	_	9	det	_	_
+8	приятного	_	ADJ	_	_	9	amod	_	_
+9	гостя	_	NOUN	_	_	6	obj	_	_
+10	.	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = 19
+# text = Пойдемте, я представлю вас своей благоверной.
+1	Пойдемте	_	VERB	_	_	0	root	_	_
+2	,	_	PUNCT	_	_	1	punct	_	_
+3	я	_	PRON	_	_	4	nsubj	_	_
+4	представлю	_	VERB	_	_	1	dep	_	_
+5	вас	_	PRON	_	_	4	obj	_	_
+6	своей	_	DET	_	_	7	det	_	_
+7	благоверной	_	NOUN	_	_	4	obl	_	_
+8	.	_	PUNCT	_	_	1	punct	_	_
+
+# sent_id = 20
+# text = Я говорю ему, Верочка, — продолжал он, представляя доктора жене, — я ему говорю, что он не имеет никакого римского права сидеть у себя в больнице, он должен отдавать свой досуг обществу.
+1	Я	_	PRON	_	_	2	nsubj	_	_
+2	говорю	_	VERB	_	_	0	root	_	_
+3	ему	_	PRON	_	_	2	iobj	_	_
+4	,	_	PUNCT	_	_	2	punct	_	_
+5	Верочка	_	PROPN	_	_	2	dep	_	_
+6	,	_	PUNCT	_	_	2	punct	_	_
+7	—	_	PUNCT	_	_	2	punct	_	_
+8	продолжал	_	VERB	_	_	2	parataxis	_	_
+9	он	_	PRON	_	_	8	nsubj	_	_
+10	,	_	PUNCT	_	_	2	punct	_	_
+11	представляя	_	VERB	_	_	8	advcl	_	_
+12	доктора	_	NOUN	_	_	11	obj	_	_
+13	жене	_	NOUN	_	_	11	iobj	_	_
+14	,	_	PUNCT	_	_	2	punct	_	_
+15	—	_	PUNCT	_	_	2	punct	_	_
+16	я	_	PRON	_	_	18	nsubj	_	_
+17	ему	_	PRON	_	_	18	iobj	_	_
+18	говорю	_	VERB	_	_	2	parataxis	_	_
+19	,	_	PUNCT	_	_	2	punct	_	_
+20	что	_	SCONJ	_	_	23	mark	_	_
+21	он	_	PRON	_	_	23	nsubj	_	_
+22	не	_	PART	_	_	23	advmod	_	_
+23	имеет	_	VERB	_	_	18	ccomp	_	_
+24	никакого	_	DET	_	_	26	det	_	_
+25	римского	_	ADJ	_	_	26	amod	_	_
+26	права	_	NOUN	_	_	23	obj	_	_
+27	сидеть	_	VERB	_	_	26	nmod	_	_
+28	у	_	ADP	_	_	29	case	_	_
+29	себя	_	PRON	_	_	27	obl	_	_
+30	в	_	ADP	_	_	31	case	_	_
+31	больнице	_	NOUN	_	_	27	obl	_	_
+32	,	_	PUNCT	_	_	2	punct	_	_
+33	он	_	PRON	_	_	34	nsubj	_	_
+34	должен	_	ADJ	_	_	23	dep	_	_
+35	отдавать	_	VERB	_	_	34	xcomp	_	_
+36	свой	_	DET	_	_	37	det	_	_
+37	досуг	_	NOUN	_	_	35	obj	_	_
+38	обществу	_	NOUN	_	_	35	iobj	_	_
+39	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 21
+# text = Не правда ли, душенька?
+1	Не	_	PART	_	_	2	advmod	_	_
+2	правда	_	NOUN	_	_	0	root	_	_
+3	ли	_	PART	_	_	2	advmod	_	_
+4	,	_	PUNCT	_	_	2	punct	_	_
+5	душенька	_	NOUN	_	_	2	conj	_	_
+6	?	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 22
+# text = — Садитесь здесь, — говорила Вера Иосифовна, сажая гостя возле себя.
+1	—	_	PUNCT	_	_	2	punct	_	_
+2	Садитесь	_	VERB	_	_	0	root	_	_
+3	здесь	_	ADV	_	_	2	advmod	_	_
+4	,	_	PUNCT	_	_	2	punct	_	_
+5	—	_	PUNCT	_	_	2	punct	_	_
+6	говорила	_	VERB	_	_	2	parataxis	_	_
+7	Вера	_	PROPN	_	_	6	nsubj	_	_
+8	Иосифовна	_	PROPN	_	_	7	flat:name	_	_
+9	,	_	PUNCT	_	_	2	punct	_	_
+10	сажая	_	VERB	_	_	6	dep	_	_
+11	гостя	_	NOUN	_	_	10	obj	_	_
+12	возле	_	ADP	_	_	13	case	_	_
+13	себя	_	PRON	_	_	10	obl	_	_
+14	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 23
+# text = — Вы можете ухаживать за мной.
+1	—	_	PUNCT	_	_	3	punct	_	_
+2	Вы	_	PRON	_	_	3	nsubj	_	_
+3	можете	_	VERB	_	_	0	root	_	_
+4	ухаживать	_	VERB	_	_	3	xcomp	_	_
+5	за	_	ADP	_	_	6	case	_	_
+6	мной	_	PRON	_	_	4	obl	_	_
+7	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 24
+# text = Мой муж ревнив, это Отелло, но ведь мы постараемся вести себя так, что он ничего не заметит.
+1	Мой	_	DET	_	_	2	det	_	_
+2	муж	_	NOUN	_	_	3	nsubj	_	_
+3	ревнив	_	ADJ	_	_	0	root	_	_
+4	,	_	PUNCT	_	_	3	punct	_	_
+5	это	_	PRON	_	_	6	nsubj	_	_
+6	Отелло	_	PROPN	_	_	3	dep	_	_
+7	,	_	PUNCT	_	_	3	punct	_	_
+8	но	_	CCONJ	_	_	11	cc	_	_
+9	ведь	_	PART	_	_	11	advmod	_	_
+10	мы	_	PRON	_	_	11	nsubj	_	_
+11	постараемся	_	VERB	_	_	3	conj	_	_
+12	вести	_	VERB	_	_	11	xcomp	_	_
+13	себя	_	PRON	_	_	12	obj	_	_
+14	так	_	ADV	_	_	12	advmod	_	_
+15	,	_	PUNCT	_	_	3	punct	_	_
+16	что	_	SCONJ	_	_	20	mark	_	_
+17	он	_	PRON	_	_	20	nsubj	_	_
+18	ничего	_	PRON	_	_	20	obj	_	_
+19	не	_	PART	_	_	20	advmod	_	_
+20	заметит	_	VERB	_	_	14	advcl	_	_
+21	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 25
+# text = — Ах ты, цыпка, баловница... — нежно пробормотал Иван Петрович и поцеловал ее в лоб.
+1	—	_	PUNCT	_	_	3	punct	_	_
+2	Ах	_	INTJ	_	_	3	dep	_	_
+3	ты	_	PRON	_	_	0	root	_	_
+4	,	_	PUNCT	_	_	3	punct	_	_
+5	цыпка	_	NOUN	_	_	3	dep	_	_
+6	,	_	PUNCT	_	_	3	punct	_	_
+7	баловница	_	NOUN	_	_	5	dep	_	_
+8	...	_	PUNCT	_	_	3	punct	_	_
+9	—	_	PUNCT	_	_	3	punct	_	_
+10	нежно	_	ADV	_	_	11	advmod	_	_
+11	пробормотал	_	VERB	_	_	3	dep	_	_
+12	Иван	_	PROPN	_	_	11	appos	_	_
+13	Петрович	_	PROPN	_	_	12	flat:name	_	_
+14	и	_	CCONJ	_	_	15	cc	_	_
+15	поцеловал	_	VERB	_	_	11	conj	_	_
+16	ее	_	PRON	_	_	15	obj	_	_
+17	в	_	ADP	_	_	18	case	_	_
+18	лоб	_	NOUN	_	_	15	obl	_	_
+19	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 26
+# text = — Вы очень кстати пожаловали, — обратился он опять к гостю, — моя благоверная написала большинский роман и сегодня будет читать его вслух.
+1	—	_	PUNCT	_	_	5	punct	_	_
+2	Вы	_	PRON	_	_	5	dep	_	_
+3	очень	_	ADV	_	_	4	advmod	_	_
+4	кстати	_	ADV	_	_	5	advmod	_	_
+5	пожаловали	_	VERB	_	_	0	root	_	_
+6	,	_	PUNCT	_	_	5	punct	_	_
+7	—	_	PUNCT	_	_	5	punct	_	_
+8	обратился	_	VERB	_	_	5	dep	_	_
+9	он	_	PRON	_	_	8	nsubj	_	_
+10	опять	_	ADV	_	_	8	dep	_	_
+11	к	_	ADP	_	_	12	case	_	_
+12	гостю	_	NOUN	_	_	8	dep	_	_
+13	,	_	PUNCT	_	_	5	punct	_	_
+14	—	_	PUNCT	_	_	5	punct	_	_
+15	моя	_	DET	_	_	16	det	_	_
+16	благоверная	_	NOUN	_	_	17	nsubj	_	_
+17	написала	_	VERB	_	_	5	dep	_	_
+18	большинский	_	ADJ	_	_	19	amod	_	_
+19	роман	_	NOUN	_	_	17	obj	_	_
+20	и	_	CCONJ	_	_	23	cc	_	_
+21	сегодня	_	ADV	_	_	23	advmod	_	_
+22	будет	_	AUX	_	_	23	aux	_	_
+23	читать	_	VERB	_	_	17	conj	_	_
+24	его	_	PRON	_	_	23	obj	_	_
+25	вслух	_	ADV	_	_	23	advmod	_	_
+26	.	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = 27
+# text = — Жанчик, — сказала Вера Иосифовна мужу, — dites que l'on nous donne du the.
+1	—	_	PUNCT	_	_	11	punct	_	_
+2	Жанчик	_	PROPN	_	_	11	dep	_	_
+3	,	_	PUNCT	_	_	11	punct	_	_
+4	—	_	PUNCT	_	_	11	punct	_	_
+5	сказала	_	VERB	_	_	11	dep	_	_
+6	Вера	_	PROPN	_	_	5	nsubj	_	_
+7	Иосифовна	_	PROPN	_	_	6	flat:name	_	_
+8	мужу	_	NOUN	_	_	5	iobj	_	_
+9	,	_	PUNCT	_	_	11	punct	_	_
+10	—	_	PUNCT	_	_	11	punct	_	_
+11	dites	_	X	_	_	0	root	_	_
+12	que	_	X	_	_	17	dep	_	_
+13	l	_	X	_	_	15	dep	_	_
+14	'	_	PUNCT	_	_	11	punct	_	_
+15	on	_	X	_	_	17	dep	_	_
+16	nous	_	X	_	_	17	dep	_	_
+17	donne	_	X	_	_	11	flat:foreign	_	_
+18	du	_	X	_	_	19	dep	_	_
+19	the	_	X	_	_	17	dep	_	_
+20	.	_	PUNCT	_	_	11	punct	_	_
+
+# sent_id = 28
+# text = Старцеву представили Екатерину Ивановну, восемнадцатилетнюю девушку, очень похожую на мать, такую же худощавую и миловидную.
+1	Старцеву	_	PROPN	_	_	2	nsubj	_	_
+2	представили	_	VERB	_	_	0	root	_	_
+3	Екатерину	_	PROPN	_	_	2	obj	_	_
+4	Ивановну	_	PROPN	_	_	3	flat:name	_	_
+5	,	_	PUNCT	_	_	2	punct	_	_
+6	восемнадцатилетнюю	_	ADJ	_	_	7	dep	_	_
+7	девушку	_	NOUN	_	_	3	dep	_	_
+8	,	_	PUNCT	_	_	2	punct	_	_
+9	очень	_	ADV	_	_	10	advmod	_	_
+10	похожую	_	ADJ	_	_	7	dep	_	_
+11	на	_	ADP	_	_	12	case	_	_
+12	мать	_	NOUN	_	_	10	obl	_	_
+13	,	_	PUNCT	_	_	2	punct	_	_
+14	такую	_	DET	_	_	16	det	_	_
+15	же	_	PART	_	_	14	advmod	_	_
+16	худощавую	_	ADJ	_	_	10	dep	_	_
+17	и	_	CCONJ	_	_	18	cc	_	_
+18	миловидную	_	ADJ	_	_	16	conj	_	_
+19	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 29
+# text = Выражение у нее было еще детское и талия тонкая, нежная; и девственная, уже развитая грудь, красивая, здоровая, говорила о весне, настоящей весне.
+1	Выражение	_	NOUN	_	_	6	dep	_	_
+2	у	_	ADP	_	_	3	case	_	_
+3	нее	_	PRON	_	_	6	dep	_	_
+4	было	_	AUX	_	_	6	dep	_	_
+5	еще	_	ADV	_	_	6	advmod	_	_
+6	детское	_	ADJ	_	_	0	root	_	_
+7	и	_	CCONJ	_	_	9	dep	_	_
+8	талия	_	NOUN	_	_	9	dep	_	_
+9	тонкая	_	ADJ	_	_	6	dep	_	_
+10	,	_	PUNCT	_	_	6	punct	_	_
+11	нежная	_	ADJ	_	_	9	dep	_	_
+12	;	_	PUNCT	_	_	6	punct	_	_
+13	и	_	CCONJ	_	_	24	dep	_	_
+14	девственная	_	ADJ	_	_	18	conj	_	_
+15	,	_	PUNCT	_	_	6	punct	_	_
+16	уже	_	ADV	_	_	17	advmod	_	_
+17	развитая	_	VERB	_	_	14	dep	_	_
+18	грудь	_	NOUN	_	_	24	dep	_	_
+19	,	_	PUNCT	_	_	6	punct	_	_
+20	красивая	_	ADJ	_	_	18	amod	_	_
+21	,	_	PUNCT	_	_	6	punct	_	_
+22	здоровая	_	ADJ	_	_	20	dep	_	_
+23	,	_	PUNCT	_	_	6	punct	_	_
+24	говорила	_	VERB	_	_	6	dep	_	_
+25	о	_	ADP	_	_	26	case	_	_
+26	весне	_	NOUN	_	_	24	obl	_	_
+27	,	_	PUNCT	_	_	6	punct	_	_
+28	настоящей	_	ADJ	_	_	29	amod	_	_
+29	весне	_	NOUN	_	_	26	conj	_	_
+30	.	_	PUNCT	_	_	6	punct	_	_
+
+# sent_id = 30
+# text = Потом пили чай с вареньем, с медом, с конфетами и с очень вкусными печеньями, которые таяли во рту.
+1	Потом	_	ADV	_	_	2	advmod	_	_
+2	пили	_	VERB	_	_	0	root	_	_
+3	чай	_	NOUN	_	_	2	obj	_	_
+4	с	_	ADP	_	_	5	case	_	_
+5	вареньем	_	NOUN	_	_	3	nmod	_	_
+6	,	_	PUNCT	_	_	2	punct	_	_
+7	с	_	ADP	_	_	8	case	_	_
+8	медом	_	NOUN	_	_	5	conj	_	_
+9	,	_	PUNCT	_	_	2	punct	_	_
+10	с	_	ADP	_	_	11	case	_	_
+11	конфетами	_	NOUN	_	_	5	conj	_	_
+12	и	_	CCONJ	_	_	16	dep	_	_
+13	с	_	ADP	_	_	16	case	_	_
+14	очень	_	ADV	_	_	15	advmod	_	_
+15	вкусными	_	ADJ	_	_	16	amod	_	_
+16	печеньями	_	NOUN	_	_	5	dep	_	_
+17	,	_	PUNCT	_	_	2	punct	_	_
+18	которые	_	PRON	_	_	19	nsubj	_	_
+19	таяли	_	VERB	_	_	16	acl:relcl	_	_
+20	во	_	ADP	_	_	21	case	_	_
+21	рту	_	NOUN	_	_	19	obl	_	_
+22	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 31
+# text = С наступлением вечера мало-помалу сходились гости, и к каждому из них Иван Петрович обращал свои смеющиеся глаза и говорил:
+1	С	_	ADP	_	_	2	case	_	_
+2	наступлением	_	NOUN	_	_	5	obl	_	_
+3	вечера	_	NOUN	_	_	2	nmod	_	_
+4	мало-помалу	_	ADV	_	_	5	advmod	_	_
+5	сходились	_	VERB	_	_	0	root	_	_
+6	гости	_	NOUN	_	_	5	nsubj	_	_
+7	,	_	PUNCT	_	_	5	punct	_	_
+8	и	_	CCONJ	_	_	15	cc	_	_
+9	к	_	ADP	_	_	10	case	_	_
+10	каждому	_	DET	_	_	15	det	_	_
+11	из	_	ADP	_	_	12	case	_	_
+12	них	_	PRON	_	_	10	nmod	_	_
+13	Иван	_	PROPN	_	_	15	nsubj	_	_
+14	Петрович	_	PROPN	_	_	13	flat:name	_	_
+15	обращал	_	VERB	_	_	5	dep	_	_
+16	свои	_	DET	_	_	18	det	_	_
+17	смеющиеся	_	ADJ	_	_	18	amod	_	_
+18	глаза	_	NOUN	_	_	15	obj	_	_
+19	и	_	CCONJ	_	_	20	cc	_	_
+20	говорил	_	VERB	_	_	15	dep	_	_
+21	:	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = 32
+# text = — Здравствуйте пожалуйста.
+1	—	_	PUNCT	_	_	2	punct	_	_
+2	Здравствуйте	_	VERB	_	_	0	root	_	_
+3	пожалуйста	_	ADV	_	_	2	dep	_	_
+4	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 33
+# text = Потом все сидели в гостиной, с очень серьезными лицами, и Вера Иосифовна читала свой роман.
+1	Потом	_	ADV	_	_	3	advmod	_	_
+2	все	_	PRON	_	_	3	nsubj	_	_
+3	сидели	_	VERB	_	_	0	root	_	_
+4	в	_	ADP	_	_	5	case	_	_
+5	гостиной	_	NOUN	_	_	3	obl	_	_
+6	,	_	PUNCT	_	_	3	punct	_	_
+7	с	_	ADP	_	_	10	case	_	_
+8	очень	_	ADV	_	_	9	advmod	_	_
+9	серьезными	_	ADJ	_	_	10	amod	_	_
+10	лицами	_	NOUN	_	_	3	obl	_	_
+11	,	_	PUNCT	_	_	3	punct	_	_
+12	и	_	CCONJ	_	_	15	cc	_	_
+13	Вера	_	PROPN	_	_	15	nsubj	_	_
+14	Иосифовна	_	PROPN	_	_	13	flat:name	_	_
+15	читала	_	VERB	_	_	3	conj	_	_
+16	свой	_	DET	_	_	17	det	_	_
+17	роман	_	NOUN	_	_	15	obj	_	_
+18	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 34
+# text = Она начала так: "Мороз крепчал..."
+1	Она	_	PRON	_	_	2	nsubj	_	_
+2	начала	_	VERB	_	_	0	root	_	_
+3	так	_	ADV	_	_	2	advmod	_	_
+4	:	_	PUNCT	_	_	2	punct	_	_
+5	"	_	PUNCT	_	_	2	punct	_	_
+6	Мороз	_	NOUN	_	_	7	nsubj	_	_
+7	крепчал	_	VERB	_	_	2	dep	_	_
+8	...	_	PUNCT	_	_	2	punct	_	_
+9	"	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 35
+# text = Окна были отворены настежь, слышно было, как на кухне стучали ножами, и доносился запах жареного лука...
+1	Окна	_	NOUN	_	_	3	nsubj:pass	_	_
+2	были	_	AUX	_	_	3	dep	_	_
+3	отворены	_	VERB	_	_	0	root	_	_
+4	настежь	_	ADV	_	_	3	advmod	_	_
+5	,	_	PUNCT	_	_	3	punct	_	_
+6	слышно	_	ADJ	_	_	3	conj	_	_
+7	было	_	AUX	_	_	6	cop	_	_
+8	,	_	PUNCT	_	_	3	punct	_	_
+9	как	_	SCONJ	_	_	12	mark	_	_
+10	на	_	ADP	_	_	11	case	_	_
+11	кухне	_	NOUN	_	_	12	obl	_	_
+12	стучали	_	VERB	_	_	6	ccomp	_	_
+13	ножами	_	NOUN	_	_	12	iobj	_	_
+14	,	_	PUNCT	_	_	3	punct	_	_
+15	и	_	CCONJ	_	_	16	cc	_	_
+16	доносился	_	VERB	_	_	3	dep	_	_
+17	запах	_	NOUN	_	_	16	dep	_	_
+18	жареного	_	ADJ	_	_	19	amod	_	_
+19	лука	_	NOUN	_	_	17	nmod	_	_
+20	...	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 36
+# text = В мягких, глубоких креслах было покойно, огни мигали так ласково в сумерках гостиной; и теперь, в летний вечер, когда долетали с улицы голоса, смех и потягивало со двора сиренью, трудно было понять, как это крепчал мороз и как заходившее солнце освещало своими холодными лучами снежную равнину и путника, одиноко шедшего по дороге;
+1	В	_	ADP	_	_	5	dep	_	_
+2	мягких	_	ADJ	_	_	5	amod	_	_
+3	,	_	PUNCT	_	_	7	punct	_	_
+4	глубоких	_	ADJ	_	_	2	conj	_	_
+5	креслах	_	NOUN	_	_	7	dep	_	_
+6	было	_	AUX	_	_	7	aux:pass	_	_
+7	покойно	_	VERB	_	_	0	root	_	_
+8	,	_	PUNCT	_	_	7	punct	_	_
+9	огни	_	NOUN	_	_	10	dep	_	_
+10	мигали	_	VERB	_	_	7	nsubj:pass	_	_
+11	так	_	ADV	_	_	12	dep	_	_
+12	ласково	_	ADV	_	_	10	dep	_	_
+13	в	_	ADP	_	_	14	dep	_	_
+14	сумерках	_	NOUN	_	_	10	dep	_	_
+15	гостиной	_	NOUN	_	_	14	nmod	_	_
+16	;	_	PUNCT	_	_	7	punct	_	_
+17	и	_	CCONJ	_	_	37	dep	_	_
+18	теперь	_	ADV	_	_	37	dep	_	_
+19	,	_	PUNCT	_	_	7	punct	_	_
+20	в	_	ADP	_	_	22	case	_	_
+21	летний	_	ADJ	_	_	22	amod	_	_
+22	вечер	_	NOUN	_	_	37	dep	_	_
+23	,	_	PUNCT	_	_	7	punct	_	_
+24	когда	_	SCONJ	_	_	25	mark	_	_
+25	долетали	_	VERB	_	_	22	dep	_	_
+26	с	_	ADP	_	_	27	case	_	_
+27	улицы	_	NOUN	_	_	25	obl	_	_
+28	голоса	_	NOUN	_	_	25	dep	_	_
+29	,	_	PUNCT	_	_	7	punct	_	_
+30	смех	_	NOUN	_	_	28	dep	_	_
+31	и	_	CCONJ	_	_	32	cc	_	_
+32	потягивало	_	VERB	_	_	25	dep	_	_
+33	со	_	ADP	_	_	34	case	_	_
+34	двора	_	NOUN	_	_	32	obl	_	_
+35	сиренью	_	NOUN	_	_	32	dep	_	_
+36	,	_	PUNCT	_	_	7	punct	_	_
+37	трудно	_	ADJ	_	_	7	dep	_	_
+38	было	_	AUX	_	_	37	cop	_	_
+39	понять	_	VERB	_	_	37	csubj	_	_
+40	,	_	PUNCT	_	_	7	punct	_	_
+41	как	_	ADV	_	_	43	dep	_	_
+42	это	_	PART	_	_	43	dep	_	_
+43	крепчал	_	VERB	_	_	39	dep	_	_
+44	мороз	_	NOUN	_	_	43	dep	_	_
+45	и	_	CCONJ	_	_	49	cc	_	_
+46	как	_	ADV	_	_	49	dep	_	_
+47	заходившее	_	VERB	_	_	48	amod	_	_
+48	солнце	_	NOUN	_	_	49	dep	_	_
+49	освещало	_	VERB	_	_	43	dep	_	_
+50	своими	_	DET	_	_	52	det	_	_
+51	холодными	_	ADJ	_	_	52	amod	_	_
+52	лучами	_	NOUN	_	_	49	obl	_	_
+53	снежную	_	ADJ	_	_	54	amod	_	_
+54	равнину	_	NOUN	_	_	49	obj	_	_
+55	и	_	CCONJ	_	_	56	cc	_	_
+56	путника	_	NOUN	_	_	54	conj	_	_
+57	,	_	PUNCT	_	_	7	punct	_	_
+58	одиноко	_	ADV	_	_	59	advmod	_	_
+59	шедшего	_	VERB	_	_	56	dep	_	_
+60	по	_	ADP	_	_	61	case	_	_
+61	дороге	_	NOUN	_	_	59	obl	_	_
+62	;	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = 37
+# text = Вера Иосифовна читала о том, как молодая, красивая графиня устраивала у себя в деревне школы, больницы, библиотеки и как она полюбила странствующего художника, — читала о том, чего никогда не бывает в жизни, и все-таки слушать было приятно, удобно, и в голову шли всё такие хорошие, покойные мысли, — не хотелось вставать.
+1	Вера	_	PROPN	_	_	3	nsubj	_	_
+2	Иосифовна	_	PROPN	_	_	1	appos	_	_
+3	читала	_	VERB	_	_	0	root	_	_
+4	о	_	ADP	_	_	5	case	_	_
+5	том	_	PRON	_	_	3	obl	_	_
+6	,	_	PUNCT	_	_	3	punct	_	_
+7	как	_	ADV	_	_	12	dep	_	_
+8	молодая	_	ADJ	_	_	11	dep	_	_
+9	,	_	PUNCT	_	_	3	punct	_	_
+10	красивая	_	ADJ	_	_	8	conj	_	_
+11	графиня	_	NOUN	_	_	12	nsubj	_	_
+12	устраивала	_	VERB	_	_	5	acl	_	_
+13	у	_	ADP	_	_	14	case	_	_
+14	себя	_	PRON	_	_	12	obl	_	_
+15	в	_	ADP	_	_	16	case	_	_
+16	деревне	_	NOUN	_	_	12	obl	_	_
+17	школы	_	NOUN	_	_	12	dep	_	_
+18	,	_	PUNCT	_	_	3	punct	_	_
+19	больницы	_	NOUN	_	_	17	conj	_	_
+20	,	_	PUNCT	_	_	3	punct	_	_
+21	библиотеки	_	NOUN	_	_	17	conj	_	_
+22	и	_	CCONJ	_	_	25	dep	_	_
+23	как	_	ADV	_	_	25	advmod	_	_
+24	она	_	PRON	_	_	25	nsubj	_	_
+25	полюбила	_	VERB	_	_	12	dep	_	_
+26	странствующего	_	ADJ	_	_	27	amod	_	_
+27	художника	_	NOUN	_	_	25	dep	_	_
+28	,	_	PUNCT	_	_	3	punct	_	_
+29	—	_	PUNCT	_	_	3	punct	_	_
+30	читала	_	VERB	_	_	3	parataxis	_	_
+31	о	_	ADP	_	_	32	case	_	_
+32	том	_	PRON	_	_	30	obl	_	_
+33	,	_	PUNCT	_	_	3	punct	_	_
+34	чего	_	PRON	_	_	37	dep	_	_
+35	никогда	_	ADV	_	_	37	dep	_	_
+36	не	_	PART	_	_	37	advmod	_	_
+37	бывает	_	VERB	_	_	32	acl	_	_
+38	в	_	ADP	_	_	39	case	_	_
+39	жизни	_	NOUN	_	_	37	obl	_	_
+40	,	_	PUNCT	_	_	3	punct	_	_
+41	и	_	CCONJ	_	_	45	dep	_	_
+42	все-таки	_	PART	_	_	45	dep	_	_
+43	слушать	_	VERB	_	_	45	dep	_	_
+44	было	_	AUX	_	_	45	cop	_	_
+45	приятно	_	ADJ	_	_	3	dep	_	_
+46	,	_	PUNCT	_	_	3	punct	_	_
+47	удобно	_	ADJ	_	_	45	dep	_	_
+48	,	_	PUNCT	_	_	3	punct	_	_
+49	и	_	CCONJ	_	_	52	cc	_	_
+50	в	_	ADP	_	_	51	case	_	_
+51	голову	_	NOUN	_	_	52	obl	_	_
+52	шли	_	VERB	_	_	3	dep	_	_
+53	всё	_	PART	_	_	52	dep	_	_
+54	такие	_	DET	_	_	58	dep	_	_
+55	хорошие	_	ADJ	_	_	58	dep	_	_
+56	,	_	PUNCT	_	_	3	punct	_	_
+57	покойные	_	ADJ	_	_	55	conj	_	_
+58	мысли	_	NOUN	_	_	52	dep	_	_
+59	,	_	PUNCT	_	_	3	punct	_	_
+60	—	_	PUNCT	_	_	3	punct	_	_
+61	не	_	PART	_	_	62	advmod	_	_
+62	хотелось	_	VERB	_	_	3	dep	_	_
+63	вставать	_	VERB	_	_	62	xcomp	_	_
+64	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 38
+# text = — Недурственно... — тихо проговорил Иван Петрович.
+1	—	_	PUNCT	_	_	2	punct	_	_
+2	Недурственно	_	ADJ	_	_	0	root	_	_
+3	...	_	PUNCT	_	_	2	punct	_	_
+4	—	_	PUNCT	_	_	2	punct	_	_
+5	тихо	_	ADV	_	_	6	advmod	_	_
+6	проговорил	_	VERB	_	_	2	parataxis	_	_
+7	Иван	_	PROPN	_	_	6	nsubj	_	_
+8	Петрович	_	PROPN	_	_	7	flat:name	_	_
+9	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 39
+# text = А один из гостей, слушая и уносясь мыслями куда-то очень, очень далеко, сказал едва слышно:
+1	А	_	CCONJ	_	_	16	cc	_	_
+2	один	_	NUM	_	_	16	nsubj	_	_
+3	из	_	ADP	_	_	4	case	_	_
+4	гостей	_	NOUN	_	_	2	nmod	_	_
+5	,	_	PUNCT	_	_	16	punct	_	_
+6	слушая	_	VERB	_	_	16	dep	_	_
+7	и	_	CCONJ	_	_	8	cc	_	_
+8	уносясь	_	VERB	_	_	6	dep	_	_
+9	мыслями	_	NOUN	_	_	8	iobj	_	_
+10	куда-то	_	ADV	_	_	8	dep	_	_
+11	очень	_	ADV	_	_	14	dep	_	_
+12	,	_	PUNCT	_	_	16	punct	_	_
+13	очень	_	ADV	_	_	14	advmod	_	_
+14	далеко	_	ADV	_	_	8	dep	_	_
+15	,	_	PUNCT	_	_	16	punct	_	_
+16	сказал	_	VERB	_	_	0	root	_	_
+17	едва	_	PART	_	_	18	advmod	_	_
+18	слышно	_	ADV	_	_	16	advmod	_	_
+19	:	_	PUNCT	_	_	16	punct	_	_
+
+# sent_id = 40
+# text = — Да... действительно...
+1	—	_	PUNCT	_	_	2	punct	_	_
+2	Да	_	PART	_	_	0	root	_	_
+3	...	_	PUNCT	_	_	2	punct	_	_
+4	действительно	_	ADV	_	_	2	advmod	_	_
+5	...	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 41
+# text = Прошел час, другой.
+1	Прошел	_	VERB	_	_	0	root	_	_
+2	час	_	NOUN	_	_	1	nsubj	_	_
+3	,	_	PUNCT	_	_	1	punct	_	_
+4	другой	_	ADJ	_	_	2	dep	_	_
+5	.	_	PUNCT	_	_	1	punct	_	_
+
+# sent_id = 42
+# text = В городском саду по соседству играл оркестр и пел хор песенников.
+1	В	_	ADP	_	_	3	case	_	_
+2	городском	_	ADJ	_	_	3	amod	_	_
+3	саду	_	NOUN	_	_	6	obl	_	_
+4	по	_	ADP	_	_	5	case	_	_
+5	соседству	_	NOUN	_	_	3	dep	_	_
+6	играл	_	VERB	_	_	0	root	_	_
+7	оркестр	_	NOUN	_	_	6	nsubj	_	_
+8	и	_	CCONJ	_	_	9	cc	_	_
+9	пел	_	VERB	_	_	6	conj	_	_
+10	хор	_	NOUN	_	_	9	obj	_	_
+11	песенников	_	NOUN	_	_	10	dep	_	_
+12	.	_	PUNCT	_	_	6	punct	_	_
+
+# sent_id = 43
+# text = Когда Вера Иосифовна закрыла свою тетрадь, то минут пять молчали и слушали "Лучинушку", которую пел хор, и эта песня передавала то, чего не было в романе и что бывает в жизни.
+1	Когда	_	SCONJ	_	_	4	mark	_	_
+2	Вера	_	PROPN	_	_	4	nsubj	_	_
+3	Иосифовна	_	PROPN	_	_	2	flat:name	_	_
+4	закрыла	_	VERB	_	_	11	advcl	_	_
+5	свою	_	DET	_	_	6	det	_	_
+6	тетрадь	_	NOUN	_	_	4	obj	_	_
+7	,	_	PUNCT	_	_	11	punct	_	_
+8	то	_	SCONJ	_	_	11	mark	_	_
+9	минут	_	NOUN	_	_	11	obl	_	_
+10	пять	_	NUM	_	_	9	dep	_	_
+11	молчали	_	VERB	_	_	0	root	_	_
+12	и	_	CCONJ	_	_	13	cc	_	_
+13	слушали	_	VERB	_	_	11	conj	_	_
+14	"	_	PUNCT	_	_	11	punct	_	_
+15	Лучинушку	_	PROPN	_	_	13	obj	_	_
+16	"	_	PUNCT	_	_	11	punct	_	_
+17	,	_	PUNCT	_	_	11	punct	_	_
+18	которую	_	PRON	_	_	19	obj	_	_
+19	пел	_	VERB	_	_	15	dep	_	_
+20	хор	_	NOUN	_	_	19	nsubj	_	_
+21	,	_	PUNCT	_	_	11	punct	_	_
+22	и	_	CCONJ	_	_	25	cc	_	_
+23	эта	_	DET	_	_	24	det	_	_
+24	песня	_	NOUN	_	_	25	nsubj	_	_
+25	передавала	_	VERB	_	_	11	conj	_	_
+26	то	_	PRON	_	_	25	dep	_	_
+27	,	_	PUNCT	_	_	11	punct	_	_
+28	чего	_	PRON	_	_	30	dep	_	_
+29	не	_	PART	_	_	30	dep	_	_
+30	было	_	VERB	_	_	26	dep	_	_
+31	в	_	ADP	_	_	32	case	_	_
+32	романе	_	NOUN	_	_	30	dep	_	_
+33	и	_	CCONJ	_	_	35	cc	_	_
+34	что	_	PRON	_	_	35	dep	_	_
+35	бывает	_	VERB	_	_	30	dep	_	_
+36	в	_	ADP	_	_	37	case	_	_
+37	жизни	_	NOUN	_	_	35	obl	_	_
+38	.	_	PUNCT	_	_	11	punct	_	_
+
+# sent_id = 44
+# text = — Вы печатаете свои произведения в журналах? — спросил у Веры Иосифовны Старцев.
+1	—	_	PUNCT	_	_	3	punct	_	_
+2	Вы	_	PRON	_	_	3	nsubj	_	_
+3	печатаете	_	VERB	_	_	0	root	_	_
+4	свои	_	DET	_	_	5	det	_	_
+5	произведения	_	NOUN	_	_	3	obj	_	_
+6	в	_	ADP	_	_	7	case	_	_
+7	журналах	_	NOUN	_	_	3	obl	_	_
+8	?	_	PUNCT	_	_	3	punct	_	_
+9	—	_	PUNCT	_	_	3	punct	_	_
+10	спросил	_	VERB	_	_	3	parataxis	_	_
+11	у	_	ADP	_	_	12	case	_	_
+12	Веры	_	PROPN	_	_	10	obl	_	_
+13	Иосифовны	_	PROPN	_	_	12	flat:name	_	_
+14	Старцев	_	PROPN	_	_	10	nsubj	_	_
+15	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 45
+# text = — Нет, — отвечала она, — я нигде не печатаю.
+1	—	_	PUNCT	_	_	12	punct	_	_
+2	Нет	_	PART	_	_	12	dep	_	_
+3	,	_	PUNCT	_	_	12	punct	_	_
+4	—	_	PUNCT	_	_	12	punct	_	_
+5	отвечала	_	VERB	_	_	12	parataxis	_	_
+6	она	_	PRON	_	_	5	nsubj	_	_
+7	,	_	PUNCT	_	_	12	punct	_	_
+8	—	_	PUNCT	_	_	12	punct	_	_
+9	я	_	PRON	_	_	12	nsubj	_	_
+10	нигде	_	ADV	_	_	12	advmod	_	_
+11	не	_	PART	_	_	12	advmod	_	_
+12	печатаю	_	VERB	_	_	0	root	_	_
+13	.	_	PUNCT	_	_	12	punct	_	_
+
+# sent_id = 46
+# text = Напишу и спрячу у себя в шкапу.
+1	Напишу	_	VERB	_	_	0	root	_	_
+2	и	_	CCONJ	_	_	3	cc	_	_
+3	спрячу	_	VERB	_	_	1	conj	_	_
+4	у	_	ADP	_	_	5	case	_	_
+5	себя	_	PRON	_	_	3	obl	_	_
+6	в	_	ADP	_	_	7	case	_	_
+7	шкапу	_	NOUN	_	_	3	obl	_	_
+8	.	_	PUNCT	_	_	1	punct	_	_
+
+# sent_id = 47
+# text = Для чего печатать? — пояснила она.
+1	Для	_	ADP	_	_	2	case	_	_
+2	чего	_	PRON	_	_	3	obl	_	_
+3	печатать	_	VERB	_	_	0	root	_	_
+4	?	_	PUNCT	_	_	3	punct	_	_
+5	—	_	PUNCT	_	_	3	punct	_	_
+6	пояснила	_	VERB	_	_	3	parataxis	_	_
+7	она	_	PRON	_	_	6	nsubj	_	_
+8	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 48
+# text = — Ведь мы имеем средства.
+1	—	_	PUNCT	_	_	4	punct	_	_
+2	Ведь	_	PART	_	_	4	advmod	_	_
+3	мы	_	PRON	_	_	4	nsubj	_	_
+4	имеем	_	VERB	_	_	0	root	_	_
+5	средства	_	NOUN	_	_	4	obj	_	_
+6	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = 49
+# text = И все почему-то вздохнули.
+1	И	_	CCONJ	_	_	4	cc	_	_
+2	все	_	PRON	_	_	4	nsubj	_	_
+3	почему-то	_	ADV	_	_	4	advmod	_	_
+4	вздохнули	_	VERB	_	_	0	root	_	_
+5	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = 50
+# text = — А теперь ты, Котик, сыграй что-нибудь, — сказал Иван Петрович дочери.
+1	—	_	PUNCT	_	_	8	punct	_	_
+2	А	_	CCONJ	_	_	8	cc	_	_
+3	теперь	_	ADV	_	_	8	advmod	_	_
+4	ты	_	PRON	_	_	8	nsubj	_	_
+5	,	_	PUNCT	_	_	8	punct	_	_
+6	Котик	_	PROPN	_	_	8	dep	_	_
+7	,	_	PUNCT	_	_	8	punct	_	_
+8	сыграй	_	VERB	_	_	0	root	_	_
+9	что-нибудь	_	PRON	_	_	8	obj	_	_
+10	,	_	PUNCT	_	_	8	punct	_	_
+11	—	_	PUNCT	_	_	8	punct	_	_
+12	сказал	_	VERB	_	_	8	parataxis	_	_
+13	Иван	_	PROPN	_	_	12	nsubj	_	_
+14	Петрович	_	PROPN	_	_	13	flat:name	_	_
+15	дочери	_	NOUN	_	_	12	dep	_	_
+16	.	_	PUNCT	_	_	8	punct	_	_
+
+# sent_id = 51
+# text = Подняли у рояля крышку, раскрыли ноты, лежавшие уже наготове.
+1	Подняли	_	VERB	_	_	0	root	_	_
+2	у	_	ADP	_	_	3	case	_	_
+3	рояля	_	NOUN	_	_	1	obl	_	_
+4	крышку	_	NOUN	_	_	1	dep	_	_
+5	,	_	PUNCT	_	_	1	punct	_	_
+6	раскрыли	_	VERB	_	_	1	dep	_	_
+7	ноты	_	NOUN	_	_	6	obj	_	_
+8	,	_	PUNCT	_	_	1	punct	_	_
+9	лежавшие	_	VERB	_	_	7	acl	_	_
+10	уже	_	ADV	_	_	9	dep	_	_
+11	наготове	_	ADV	_	_	9	advmod	_	_
+12	.	_	PUNCT	_	_	1	punct	_	_
+
+# sent_id = 52
+# text = Екатерина Ивановна села и обеими руками ударила по клавишам; и потом тотчас же опять ударила изо всей силы, и опять, и опять; плечи и грудь у нее содрогались, она упрямо ударяла всё по одному месту, и казалось, что она не перестанет, пока не вобьет клавишей внутрь рояля.
+1	Екатерина	_	PROPN	_	_	3	dep	_	_
+2	Ивановна	_	PROPN	_	_	1	appos	_	_
+3	села	_	VERB	_	_	0	root	_	_
+4	и	_	CCONJ	_	_	7	dep	_	_
+5	обеими	_	NUM	_	_	6	nummod	_	_
+6	руками	_	NOUN	_	_	7	dep	_	_
+7	ударила	_	VERB	_	_	3	dep	_	_
+8	по	_	ADP	_	_	9	case	_	_
+9	клавишам	_	NOUN	_	_	7	obl	_	_
+10	;	_	PUNCT	_	_	3	punct	_	_
+11	и	_	CCONJ	_	_	16	dep	_	_
+12	потом	_	ADV	_	_	16	dep	_	_
+13	тотчас	_	ADV	_	_	16	dep	_	_
+14	же	_	PART	_	_	13	advmod	_	_
+15	опять	_	ADV	_	_	16	advmod	_	_
+16	ударила	_	VERB	_	_	3	dep	_	_
+17	изо	_	ADP	_	_	19	dep	_	_
+18	всей	_	DET	_	_	19	det	_	_
+19	силы	_	NOUN	_	_	16	obj	_	_
+20	,	_	PUNCT	_	_	3	punct	_	_
+21	и	_	CCONJ	_	_	22	dep	_	_
+22	опять	_	ADV	_	_	16	dep	_	_
+23	,	_	PUNCT	_	_	3	punct	_	_
+24	и	_	CCONJ	_	_	25	dep	_	_
+25	опять	_	ADV	_	_	16	dep	_	_
+26	;	_	PUNCT	_	_	3	punct	_	_
+27	плечи	_	NOUN	_	_	32	dep	_	_
+28	и	_	CCONJ	_	_	29	cc	_	_
+29	грудь	_	NOUN	_	_	27	conj	_	_
+30	у	_	ADP	_	_	31	case	_	_
+31	нее	_	PRON	_	_	32	dep	_	_
+32	содрогались	_	VERB	_	_	3	dep	_	_
+33	,	_	PUNCT	_	_	3	punct	_	_
+34	она	_	PRON	_	_	36	dep	_	_
+35	упрямо	_	ADV	_	_	36	advmod	_	_
+36	ударяла	_	VERB	_	_	32	dep	_	_
+37	всё	_	PART	_	_	36	dep	_	_
+38	по	_	ADP	_	_	40	case	_	_
+39	одному	_	NUM	_	_	40	nummod	_	_
+40	месту	_	NOUN	_	_	36	obl	_	_
+41	,	_	PUNCT	_	_	3	punct	_	_
+42	и	_	CCONJ	_	_	43	cc	_	_
+43	казалось	_	VERB	_	_	32	dep	_	_
+44	,	_	PUNCT	_	_	3	punct	_	_
+45	что	_	SCONJ	_	_	48	mark	_	_
+46	она	_	PRON	_	_	48	nsubj	_	_
+47	не	_	PART	_	_	48	advmod	_	_
+48	перестанет	_	VERB	_	_	43	ccomp	_	_
+49	,	_	PUNCT	_	_	3	punct	_	_
+50	пока	_	SCONJ	_	_	52	mark	_	_
+51	не	_	PART	_	_	52	advmod	_	_
+52	вобьет	_	VERB	_	_	48	dep	_	_
+53	клавишей	_	NOUN	_	_	52	obj	_	_
+54	внутрь	_	ADP	_	_	55	case	_	_
+55	рояля	_	NOUN	_	_	52	dep	_	_
+56	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 53
+# text = Гостиная наполнилась громом; гремело всё: и пол, и потолок, и мебель...
+1	Гостиная	_	NOUN	_	_	2	nsubj	_	_
+2	наполнилась	_	VERB	_	_	0	root	_	_
+3	громом	_	NOUN	_	_	2	obl	_	_
+4	;	_	PUNCT	_	_	2	punct	_	_
+5	гремело	_	VERB	_	_	2	conj	_	_
+6	всё	_	PRON	_	_	5	advmod	_	_
+7	:	_	PUNCT	_	_	2	punct	_	_
+8	и	_	CCONJ	_	_	9	cc	_	_
+9	пол	_	NOUN	_	_	6	parataxis	_	_
+10	,	_	PUNCT	_	_	2	punct	_	_
+11	и	_	CCONJ	_	_	12	cc	_	_
+12	потолок	_	NOUN	_	_	9	conj	_	_
+13	,	_	PUNCT	_	_	2	punct	_	_
+14	и	_	CCONJ	_	_	15	cc	_	_
+15	мебель	_	NOUN	_	_	9	conj	_	_
+16	...	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 54
+# text = Екатерина Ивановна играла трудный пассаж, интересный именно своею трудностью, длинный и однообразный, и Старцев, слушая, рисовал себе, как с высокой горы сыплются камни, сыплются и всё сыплются, и ему хотелось, чтобы они поскорее перестали сыпаться, и в то же время Екатерина Ивановна, розовая от напряжения, сильная, энергичная, с локоном, упавшим на лоб, очень нравилась ему.
+1	Екатерина	_	PROPN	_	_	3	nsubj	_	_
+2	Ивановна	_	PROPN	_	_	1	appos	_	_
+3	играла	_	VERB	_	_	0	root	_	_
+4	трудный	_	ADJ	_	_	5	amod	_	_
+5	пассаж	_	NOUN	_	_	3	obj	_	_
+6	,	_	PUNCT	_	_	3	punct	_	_
+7	интересный	_	ADJ	_	_	5	dep	_	_
+8	именно	_	PART	_	_	10	dep	_	_
+9	своею	_	DET	_	_	10	amod	_	_
+10	трудностью	_	NOUN	_	_	7	dep	_	_
+11	,	_	PUNCT	_	_	3	punct	_	_
+12	длинный	_	ADJ	_	_	7	dep	_	_
+13	и	_	CCONJ	_	_	14	cc	_	_
+14	однообразный	_	ADJ	_	_	7	dep	_	_
+15	,	_	PUNCT	_	_	3	punct	_	_
+16	и	_	CCONJ	_	_	21	dep	_	_
+17	Старцев	_	PROPN	_	_	21	dep	_	_
+18	,	_	PUNCT	_	_	3	punct	_	_
+19	слушая	_	VERB	_	_	21	dep	_	_
+20	,	_	PUNCT	_	_	3	punct	_	_
+21	рисовал	_	VERB	_	_	3	conj	_	_
+22	себе	_	PRON	_	_	21	iobj	_	_
+23	,	_	PUNCT	_	_	3	punct	_	_
+24	как	_	ADV	_	_	28	dep	_	_
+25	с	_	ADP	_	_	27	case	_	_
+26	высокой	_	ADJ	_	_	27	amod	_	_
+27	горы	_	NOUN	_	_	28	obl	_	_
+28	сыплются	_	VERB	_	_	21	dep	_	_
+29	камни	_	NOUN	_	_	28	nsubj	_	_
+30	,	_	PUNCT	_	_	3	punct	_	_
+31	сыплются	_	VERB	_	_	28	dep	_	_
+32	и	_	CCONJ	_	_	34	dep	_	_
+33	всё	_	PART	_	_	34	dep	_	_
+34	сыплются	_	VERB	_	_	28	dep	_	_
+35	,	_	PUNCT	_	_	3	punct	_	_
+36	и	_	CCONJ	_	_	38	cc	_	_
+37	ему	_	PRON	_	_	38	iobj	_	_
+38	хотелось	_	VERB	_	_	3	conj	_	_
+39	,	_	PUNCT	_	_	3	punct	_	_
+40	чтобы	_	SCONJ	_	_	43	mark	_	_
+41	они	_	PRON	_	_	43	nsubj	_	_
+42	поскорее	_	ADV	_	_	43	advmod	_	_
+43	перестали	_	VERB	_	_	38	ccomp	_	_
+44	сыпаться	_	VERB	_	_	43	xcomp	_	_
+45	,	_	PUNCT	_	_	3	punct	_	_
+46	и	_	CCONJ	_	_	70	cc	_	_
+47	в	_	ADP	_	_	50	case	_	_
+48	то	_	DET	_	_	50	det	_	_
+49	же	_	PART	_	_	48	advmod	_	_
+50	время	_	NOUN	_	_	70	dep	_	_
+51	Екатерина	_	PROPN	_	_	70	dep	_	_
+52	Ивановна	_	PROPN	_	_	51	flat:name	_	_
+53	,	_	PUNCT	_	_	3	punct	_	_
+54	розовая	_	ADJ	_	_	51	dep	_	_
+55	от	_	ADP	_	_	56	case	_	_
+56	напряжения	_	NOUN	_	_	54	nmod	_	_
+57	,	_	PUNCT	_	_	3	punct	_	_
+58	сильная	_	ADJ	_	_	54	dep	_	_
+59	,	_	PUNCT	_	_	3	punct	_	_
+60	энергичная	_	ADJ	_	_	54	dep	_	_
+61	,	_	PUNCT	_	_	3	punct	_	_
+62	с	_	ADP	_	_	63	case	_	_
+63	локоном	_	NOUN	_	_	51	dep	_	_
+64	,	_	PUNCT	_	_	3	punct	_	_
+65	упавшим	_	VERB	_	_	63	dep	_	_
+66	на	_	ADP	_	_	67	case	_	_
+67	лоб	_	NOUN	_	_	65	obl	_	_
+68	,	_	PUNCT	_	_	3	punct	_	_
+69	очень	_	ADV	_	_	70	advmod	_	_
+70	нравилась	_	VERB	_	_	3	conj	_	_
+71	ему	_	PRON	_	_	70	iobj	_	_
+72	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 55
+# text = После зимы, проведенной в Дялиже, среди больных и мужиков, сидеть в гостиной, смотреть на это молодое, изящное и, вероятно, чистое существо и слушать эти шумные, надоедливые, но всё же культурные звуки, — было так приятно, так ново...
+1	После	_	ADP	_	_	2	case	_	_
+2	зимы	_	NOUN	_	_	13	dep	_	_
+3	,	_	PUNCT	_	_	45	punct	_	_
+4	проведенной	_	VERB	_	_	2	acl	_	_
+5	в	_	ADP	_	_	6	case	_	_
+6	Дялиже	_	PROPN	_	_	4	obl	_	_
+7	,	_	PUNCT	_	_	45	punct	_	_
+8	среди	_	ADP	_	_	9	case	_	_
+9	больных	_	NOUN	_	_	4	dep	_	_
+10	и	_	CCONJ	_	_	11	cc	_	_
+11	мужиков	_	NOUN	_	_	9	conj	_	_
+12	,	_	PUNCT	_	_	45	punct	_	_
+13	сидеть	_	VERB	_	_	45	dep	_	_
+14	в	_	ADP	_	_	15	case	_	_
+15	гостиной	_	NOUN	_	_	13	obl	_	_
+16	,	_	PUNCT	_	_	45	punct	_	_
+17	смотреть	_	VERB	_	_	13	dep	_	_
+18	на	_	ADP	_	_	28	dep	_	_
+19	это	_	DET	_	_	28	dep	_	_
+20	молодое	_	ADJ	_	_	28	dep	_	_
+21	,	_	PUNCT	_	_	45	punct	_	_
+22	изящное	_	ADJ	_	_	20	conj	_	_
+23	и	_	CCONJ	_	_	27	dep	_	_
+24	,	_	PUNCT	_	_	45	punct	_	_
+25	вероятно	_	ADV	_	_	27	dep	_	_
+26	,	_	PUNCT	_	_	45	punct	_	_
+27	чистое	_	ADJ	_	_	20	dep	_	_
+28	существо	_	NOUN	_	_	17	dep	_	_
+29	и	_	CCONJ	_	_	30	cc	_	_
+30	слушать	_	VERB	_	_	13	dep	_	_
+31	эти	_	DET	_	_	40	dep	_	_
+32	шумные	_	ADJ	_	_	40	dep	_	_
+33	,	_	PUNCT	_	_	45	punct	_	_
+34	надоедливые	_	ADJ	_	_	32	conj	_	_
+35	,	_	PUNCT	_	_	45	punct	_	_
+36	но	_	CCONJ	_	_	39	dep	_	_
+37	всё	_	PART	_	_	39	dep	_	_
+38	же	_	PART	_	_	37	advmod	_	_
+39	культурные	_	ADJ	_	_	32	dep	_	_
+40	звуки	_	NOUN	_	_	30	dep	_	_
+41	,	_	PUNCT	_	_	45	punct	_	_
+42	—	_	PUNCT	_	_	45	punct	_	_
+43	было	_	AUX	_	_	45	cop	_	_
+44	так	_	ADV	_	_	45	advmod	_	_
+45	приятно	_	ADJ	_	_	0	root	_	_
+46	,	_	PUNCT	_	_	45	punct	_	_
+47	так	_	ADV	_	_	48	advmod	_	_
+48	ново	_	ADJ	_	_	45	conj	_	_
+49	...	_	PUNCT	_	_	45	punct	_	_
+
+# sent_id = 56
+# text = — Ну, Котик, сегодня ты играла, как никогда, — сказал Иван Петрович со слезами на глазах, когда его дочь кончила и встала.
+1	—	_	PUNCT	_	_	8	punct	_	_
+2	Ну	_	PART	_	_	8	parataxis	_	_
+3	,	_	PUNCT	_	_	8	punct	_	_
+4	Котик	_	PROPN	_	_	8	parataxis	_	_
+5	,	_	PUNCT	_	_	8	punct	_	_
+6	сегодня	_	ADV	_	_	8	advmod	_	_
+7	ты	_	PRON	_	_	8	nsubj	_	_
+8	играла	_	VERB	_	_	0	root	_	_
+9	,	_	PUNCT	_	_	8	punct	_	_
+10	как	_	SCONJ	_	_	11	mark	_	_
+11	никогда	_	ADV	_	_	8	advmod	_	_
+12	,	_	PUNCT	_	_	8	punct	_	_
+13	—	_	PUNCT	_	_	8	punct	_	_
+14	сказал	_	VERB	_	_	8	parataxis	_	_
+15	Иван	_	PROPN	_	_	14	nsubj	_	_
+16	Петрович	_	PROPN	_	_	15	flat:name	_	_
+17	со	_	ADP	_	_	18	case	_	_
+18	слезами	_	NOUN	_	_	14	dep	_	_
+19	на	_	ADP	_	_	20	case	_	_
+20	глазах	_	NOUN	_	_	18	nmod	_	_
+21	,	_	PUNCT	_	_	8	punct	_	_
+22	когда	_	SCONJ	_	_	25	mark	_	_
+23	его	_	DET	_	_	24	nmod	_	_
+24	дочь	_	NOUN	_	_	25	nsubj	_	_
+25	кончила	_	VERB	_	_	14	dep	_	_
+26	и	_	CCONJ	_	_	27	cc	_	_
+27	встала	_	VERB	_	_	25	conj	_	_
+28	.	_	PUNCT	_	_	8	punct	_	_
+
+# sent_id = 57
+# text = — Умри, Денис, лучше не напишешь.
+1	—	_	PUNCT	_	_	2	punct	_	_
+2	Умри	_	VERB	_	_	0	root	_	_
+3	,	_	PUNCT	_	_	2	punct	_	_
+4	Денис	_	PROPN	_	_	2	parataxis	_	_
+5	,	_	PUNCT	_	_	2	punct	_	_
+6	лучше	_	ADV	_	_	8	advmod	_	_
+7	не	_	PART	_	_	8	advmod	_	_
+8	напишешь	_	VERB	_	_	2	dep	_	_
+9	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 58
+# text = Все окружили ее, поздравляли, изумлялись, уверяли, что давно уже не слыхали такой музыки, а она слушала молча, чуть улыбаясь, и на всей ее фигуре было написано торжество.
+1	Все	_	PRON	_	_	2	nsubj	_	_
+2	окружили	_	VERB	_	_	0	root	_	_
+3	ее	_	PRON	_	_	2	obj	_	_
+4	,	_	PUNCT	_	_	2	punct	_	_
+5	поздравляли	_	VERB	_	_	2	conj	_	_
+6	,	_	PUNCT	_	_	2	punct	_	_
+7	изумлялись	_	VERB	_	_	2	dep	_	_
+8	,	_	PUNCT	_	_	2	punct	_	_
+9	уверяли	_	VERB	_	_	2	conj	_	_
+10	,	_	PUNCT	_	_	2	punct	_	_
+11	что	_	SCONJ	_	_	15	mark	_	_
+12	давно	_	ADV	_	_	15	advmod	_	_
+13	уже	_	ADV	_	_	15	advmod	_	_
+14	не	_	PART	_	_	15	advmod	_	_
+15	слыхали	_	VERB	_	_	9	dep	_	_
+16	такой	_	DET	_	_	17	det	_	_
+17	музыки	_	NOUN	_	_	15	obj	_	_
+18	,	_	PUNCT	_	_	2	punct	_	_
+19	а	_	CCONJ	_	_	21	cc	_	_
+20	она	_	PRON	_	_	21	nsubj	_	_
+21	слушала	_	VERB	_	_	2	conj	_	_
+22	молча	_	ADV	_	_	21	advmod	_	_
+23	,	_	PUNCT	_	_	2	punct	_	_
+24	чуть	_	ADV	_	_	25	advmod	_	_
+25	улыбаясь	_	VERB	_	_	21	dep	_	_
+26	,	_	PUNCT	_	_	2	punct	_	_
+27	и	_	CCONJ	_	_	33	cc	_	_
+28	на	_	ADP	_	_	31	case	_	_
+29	всей	_	DET	_	_	31	det	_	_
+30	ее	_	DET	_	_	31	det	_	_
+31	фигуре	_	NOUN	_	_	33	dep	_	_
+32	было	_	AUX	_	_	33	aux:pass	_	_
+33	написано	_	VERB	_	_	2	dep	_	_
+34	торжество	_	NOUN	_	_	33	nsubj:pass	_	_
+35	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 59
+# text = — Прекрасно! превосходно!
+1	—	_	PUNCT	_	_	2	punct	_	_
+2	Прекрасно	_	ADV	_	_	0	root	_	_
+3	!	_	PUNCT	_	_	2	punct	_	_
+4	превосходно	_	ADV	_	_	2	advmod	_	_
+5	!	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 60
+# text = — Прекрасно!— сказал и Старцев, поддаваясь общему увлечению.
+1	—	_	PUNCT	_	_	2	punct	_	_
+2	Прекрасно	_	ADJ	_	_	0	root	_	_
+3	!	_	PUNCT	_	_	2	punct	_	_
+4	—	_	PUNCT	_	_	2	punct	_	_
+5	сказал	_	VERB	_	_	2	parataxis	_	_
+6	и	_	PART	_	_	7	dep	_	_
+7	Старцев	_	PROPN	_	_	5	nsubj	_	_
+8	,	_	PUNCT	_	_	2	punct	_	_
+9	поддаваясь	_	VERB	_	_	5	dep	_	_
+10	общему	_	ADJ	_	_	11	amod	_	_
+11	увлечению	_	NOUN	_	_	9	iobj	_	_
+12	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 61
+# text = — Вы где учились музыке? — спросил он у Екатерины Ивановны.
+1	—	_	PUNCT	_	_	4	punct	_	_
+2	Вы	_	PRON	_	_	4	nsubj	_	_
+3	где	_	ADV	_	_	4	advmod	_	_
+4	учились	_	VERB	_	_	0	root	_	_
+5	музыке	_	NOUN	_	_	4	iobj	_	_
+6	?	_	PUNCT	_	_	4	punct	_	_
+7	—	_	PUNCT	_	_	4	punct	_	_
+8	спросил	_	VERB	_	_	4	dep	_	_
+9	он	_	PRON	_	_	8	nsubj	_	_
+10	у	_	ADP	_	_	11	case	_	_
+11	Екатерины	_	PROPN	_	_	8	obl	_	_
+12	Ивановны	_	PROPN	_	_	11	flat:name	_	_
+13	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = 62
+# text = — В консерватории?
+1	—	_	PUNCT	_	_	3	punct	_	_
+2	В	_	ADP	_	_	3	case	_	_
+3	консерватории	_	NOUN	_	_	0	root	_	_
+4	?	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 63
+# text = — Нет, в консерваторию я еще только собираюсь, а пока училась здесь, у мадам Завловской.
+1	—	_	PUNCT	_	_	9	punct	_	_
+2	Нет	_	PART	_	_	9	parataxis	_	_
+3	,	_	PUNCT	_	_	9	punct	_	_
+4	в	_	ADP	_	_	5	case	_	_
+5	консерваторию	_	NOUN	_	_	9	obl	_	_
+6	я	_	PRON	_	_	9	nsubj	_	_
+7	еще	_	ADV	_	_	9	advmod	_	_
+8	только	_	PART	_	_	9	advmod	_	_
+9	собираюсь	_	VERB	_	_	0	root	_	_
+10	,	_	PUNCT	_	_	9	punct	_	_
+11	а	_	CCONJ	_	_	13	cc	_	_
+12	пока	_	ADV	_	_	13	advmod	_	_
+13	училась	_	VERB	_	_	9	conj	_	_
+14	здесь	_	ADV	_	_	13	advmod	_	_
+15	,	_	PUNCT	_	_	9	punct	_	_
+16	у	_	ADP	_	_	17	case	_	_
+17	мадам	_	NOUN	_	_	13	obl	_	_
+18	Завловской	_	PROPN	_	_	17	appos	_	_
+19	.	_	PUNCT	_	_	9	punct	_	_
+
+# sent_id = 64
+# text = — Вы кончили курс в здешней гимназии?
+1	—	_	PUNCT	_	_	3	punct	_	_
+2	Вы	_	PRON	_	_	3	nsubj	_	_
+3	кончили	_	VERB	_	_	0	root	_	_
+4	курс	_	NOUN	_	_	3	obj	_	_
+5	в	_	ADP	_	_	7	case	_	_
+6	здешней	_	ADJ	_	_	7	amod	_	_
+7	гимназии	_	NOUN	_	_	3	obl	_	_
+8	?	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 65
+# text = — О нет! — ответила за нее Вера Иосифовна.
+1	—	_	PUNCT	_	_	3	punct	_	_
+2	О	_	INTJ	_	_	3	case	_	_
+3	нет	_	PART	_	_	0	root	_	_
+4	!	_	PUNCT	_	_	3	punct	_	_
+5	—	_	PUNCT	_	_	3	punct	_	_
+6	ответила	_	VERB	_	_	3	parataxis	_	_
+7	за	_	ADP	_	_	8	case	_	_
+8	нее	_	PRON	_	_	6	obl	_	_
+9	Вера	_	PROPN	_	_	6	nsubj	_	_
+10	Иосифовна	_	PROPN	_	_	9	flat:name	_	_
+11	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 66
+# text = — Мы приглашали учителей на дом, в гимназии же или в институте, согласитесь, могли быть дурные влияния; пока девушка растет, она должна находиться под влиянием одной только матери.
+1	—	_	PUNCT	_	_	3	punct	_	_
+2	Мы	_	PRON	_	_	3	nsubj	_	_
+3	приглашали	_	VERB	_	_	0	root	_	_
+4	учителей	_	NOUN	_	_	3	obj	_	_
+5	на	_	ADP	_	_	6	case	_	_
+6	дом	_	NOUN	_	_	3	obl	_	_
+7	,	_	PUNCT	_	_	3	punct	_	_
+8	в	_	ADP	_	_	9	case	_	_
+9	гимназии	_	NOUN	_	_	17	obl	_	_
+10	же	_	PART	_	_	9	advmod	_	_
+11	или	_	CCONJ	_	_	13	cc	_	_
+12	в	_	ADP	_	_	13	case	_	_
+13	институте	_	NOUN	_	_	9	dep	_	_
+14	,	_	PUNCT	_	_	3	punct	_	_
+15	согласитесь	_	VERB	_	_	17	dep	_	_
+16	,	_	PUNCT	_	_	3	punct	_	_
+17	могли	_	VERB	_	_	3	dep	_	_
+18	быть	_	VERB	_	_	17	xcomp	_	_
+19	дурные	_	ADJ	_	_	20	amod	_	_
+20	влияния	_	NOUN	_	_	17	nsubj	_	_
+21	;	_	PUNCT	_	_	3	punct	_	_
+22	пока	_	SCONJ	_	_	24	mark	_	_
+23	девушка	_	NOUN	_	_	24	nsubj	_	_
+24	растет	_	VERB	_	_	27	dep	_	_
+25	,	_	PUNCT	_	_	3	punct	_	_
+26	она	_	PRON	_	_	27	nsubj	_	_
+27	должна	_	ADJ	_	_	3	conj	_	_
+28	находиться	_	VERB	_	_	27	xcomp	_	_
+29	под	_	ADP	_	_	30	case	_	_
+30	влиянием	_	NOUN	_	_	28	obl	_	_
+31	одной	_	NUM	_	_	33	amod	_	_
+32	только	_	PART	_	_	33	advmod	_	_
+33	матери	_	NOUN	_	_	30	nmod	_	_
+34	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 67
+# text = — А все-таки в консерваторию я поеду, — сказала Екатерина Ивановна.
+1	—	_	PUNCT	_	_	7	punct	_	_
+2	А	_	CCONJ	_	_	7	cc	_	_
+3	все-таки	_	PART	_	_	7	advmod	_	_
+4	в	_	ADP	_	_	5	case	_	_
+5	консерваторию	_	NOUN	_	_	7	obl	_	_
+6	я	_	PRON	_	_	7	nsubj	_	_
+7	поеду	_	VERB	_	_	0	root	_	_
+8	,	_	PUNCT	_	_	7	punct	_	_
+9	—	_	PUNCT	_	_	7	punct	_	_
+10	сказала	_	VERB	_	_	7	parataxis	_	_
+11	Екатерина	_	PROPN	_	_	10	nsubj	_	_
+12	Ивановна	_	PROPN	_	_	11	flat:name	_	_
+13	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = 68
+# text = — Нет, Котик любит свою маму.
+1	—	_	PUNCT	_	_	5	punct	_	_
+2	Нет	_	PART	_	_	5	parataxis	_	_
+3	,	_	PUNCT	_	_	5	punct	_	_
+4	Котик	_	PROPN	_	_	5	nsubj	_	_
+5	любит	_	VERB	_	_	0	root	_	_
+6	свою	_	DET	_	_	7	det	_	_
+7	маму	_	NOUN	_	_	5	obj	_	_
+8	.	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = 69
+# text = Котик не станет огорчать папу и маму.
+1	Котик	_	PROPN	_	_	3	nsubj	_	_
+2	не	_	PART	_	_	3	advmod	_	_
+3	станет	_	VERB	_	_	0	root	_	_
+4	огорчать	_	VERB	_	_	3	xcomp	_	_
+5	папу	_	NOUN	_	_	4	obj	_	_
+6	и	_	CCONJ	_	_	7	cc	_	_
+7	маму	_	NOUN	_	_	5	conj	_	_
+8	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 70
+# text = — Нет, поеду!
+1	—	_	PUNCT	_	_	4	punct	_	_
+2	Нет	_	PART	_	_	4	parataxis	_	_
+3	,	_	PUNCT	_	_	4	punct	_	_
+4	поеду	_	VERB	_	_	0	root	_	_
+5	!	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = 71
+# text = Поеду! — сказала Екатерина Ивановна, шутя и капризничая, и топнула ножкой.
+1	Поеду	_	VERB	_	_	0	root	_	_
+2	!	_	PUNCT	_	_	1	punct	_	_
+3	—	_	PUNCT	_	_	1	punct	_	_
+4	сказала	_	VERB	_	_	1	parataxis	_	_
+5	Екатерина	_	PROPN	_	_	4	nsubj	_	_
+6	Ивановна	_	PROPN	_	_	5	flat:name	_	_
+7	,	_	PUNCT	_	_	1	punct	_	_
+8	шутя	_	VERB	_	_	4	dep	_	_
+9	и	_	CCONJ	_	_	10	cc	_	_
+10	капризничая	_	VERB	_	_	8	conj	_	_
+11	,	_	PUNCT	_	_	1	punct	_	_
+12	и	_	CCONJ	_	_	13	dep	_	_
+13	топнула	_	VERB	_	_	4	dep	_	_
+14	ножкой	_	NOUN	_	_	13	dep	_	_
+15	.	_	PUNCT	_	_	1	punct	_	_
+
+# sent_id = 72
+# text = А за ужином уже Иван Петрович показывал свои таланты.
+1	А	_	CCONJ	_	_	7	cc	_	_
+2	за	_	ADP	_	_	3	case	_	_
+3	ужином	_	NOUN	_	_	7	obl	_	_
+4	уже	_	ADV	_	_	7	dep	_	_
+5	Иван	_	PROPN	_	_	7	nsubj	_	_
+6	Петрович	_	PROPN	_	_	5	flat:name	_	_
+7	показывал	_	VERB	_	_	0	root	_	_
+8	свои	_	DET	_	_	9	det	_	_
+9	таланты	_	NOUN	_	_	7	obj	_	_
+10	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = 73
+# text = Он, смеясь одними только глазами, рассказывал анекдоты, острил, предлагал смешные задачи и сам же решал их и всё время говорил на своем необыкновенном языке, выработанном долгими упражнениями в остроумии и, очевидно, давно уже вошедшем у него в привычку: большинский, недурственно, покорчило вас благодарю...
+1	Он	_	PRON	_	_	8	dep	_	_
+2	,	_	PUNCT	_	_	8	punct	_	_
+3	смеясь	_	VERB	_	_	8	dep	_	_
+4	одними	_	DET	_	_	6	dep	_	_
+5	только	_	PART	_	_	6	advmod	_	_
+6	глазами	_	NOUN	_	_	3	dep	_	_
+7	,	_	PUNCT	_	_	8	punct	_	_
+8	рассказывал	_	VERB	_	_	0	root	_	_
+9	анекдоты	_	NOUN	_	_	8	obj	_	_
+10	,	_	PUNCT	_	_	8	punct	_	_
+11	острил	_	VERB	_	_	8	dep	_	_
+12	,	_	PUNCT	_	_	8	punct	_	_
+13	предлагал	_	VERB	_	_	8	dep	_	_
+14	смешные	_	ADJ	_	_	15	amod	_	_
+15	задачи	_	NOUN	_	_	13	obj	_	_
+16	и	_	CCONJ	_	_	19	cc	_	_
+17	сам	_	DET	_	_	19	dep	_	_
+18	же	_	PART	_	_	17	advmod	_	_
+19	решал	_	VERB	_	_	8	dep	_	_
+20	их	_	PRON	_	_	19	obj	_	_
+21	и	_	CCONJ	_	_	24	dep	_	_
+22	всё	_	DET	_	_	23	det	_	_
+23	время	_	NOUN	_	_	24	dep	_	_
+24	говорил	_	VERB	_	_	8	dep	_	_
+25	на	_	ADP	_	_	28	case	_	_
+26	своем	_	DET	_	_	28	det	_	_
+27	необыкновенном	_	ADJ	_	_	28	amod	_	_
+28	языке	_	NOUN	_	_	24	obl	_	_
+29	,	_	PUNCT	_	_	8	punct	_	_
+30	выработанном	_	VERB	_	_	28	acl	_	_
+31	долгими	_	ADJ	_	_	32	amod	_	_
+32	упражнениями	_	NOUN	_	_	30	obl	_	_
+33	в	_	ADP	_	_	34	case	_	_
+34	остроумии	_	NOUN	_	_	32	nmod	_	_
+35	и	_	CCONJ	_	_	41	dep	_	_
+36	,	_	PUNCT	_	_	8	punct	_	_
+37	очевидно	_	ADV	_	_	41	dep	_	_
+38	,	_	PUNCT	_	_	8	punct	_	_
+39	давно	_	ADV	_	_	41	advmod	_	_
+40	уже	_	ADV	_	_	41	advmod	_	_
+41	вошедшем	_	VERB	_	_	30	dep	_	_
+42	у	_	ADP	_	_	43	case	_	_
+43	него	_	PRON	_	_	41	obl	_	_
+44	в	_	ADP	_	_	45	case	_	_
+45	привычку	_	NOUN	_	_	41	dep	_	_
+46	:	_	PUNCT	_	_	8	punct	_	_
+47	большинский	_	ADJ	_	_	28	dep	_	_
+48	,	_	PUNCT	_	_	8	punct	_	_
+49	недурственно	_	ADJ	_	_	47	conj	_	_
+50	,	_	PUNCT	_	_	8	punct	_	_
+51	покорчило	_	ADV	_	_	53	dep	_	_
+52	вас	_	PRON	_	_	53	obj	_	_
+53	благодарю	_	VERB	_	_	47	dep	_	_
+54	...	_	PUNCT	_	_	8	punct	_	_
+
+# sent_id = 74
+# text = Но это было не всё.
+1	Но	_	CCONJ	_	_	5	cc	_	_
+2	это	_	PRON	_	_	5	nsubj	_	_
+3	было	_	AUX	_	_	5	cop	_	_
+4	не	_	PART	_	_	5	advmod	_	_
+5	всё	_	PRON	_	_	0	root	_	_
+6	.	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = 75
+# text = Когда гости, сытые и довольные, толпились в передней, разбирая свои пальто и трости, около них суетился лакей Павлуша, или, как его звали здесь, Пава, мальчик лет четырнадцати, стриженый, с полными щеками.
+1	Когда	_	SCONJ	_	_	8	dep	_	_
+2	гости	_	NOUN	_	_	8	dep	_	_
+3	,	_	PUNCT	_	_	20	punct	_	_
+4	сытые	_	ADJ	_	_	2	conj	_	_
+5	и	_	CCONJ	_	_	6	cc	_	_
+6	довольные	_	ADJ	_	_	4	dep	_	_
+7	,	_	PUNCT	_	_	20	punct	_	_
+8	толпились	_	VERB	_	_	20	dep	_	_
+9	в	_	ADP	_	_	10	case	_	_
+10	передней	_	NOUN	_	_	8	obl	_	_
+11	,	_	PUNCT	_	_	20	punct	_	_
+12	разбирая	_	VERB	_	_	8	dep	_	_
+13	свои	_	DET	_	_	14	det	_	_
+14	пальто	_	NOUN	_	_	12	obj	_	_
+15	и	_	CCONJ	_	_	16	cc	_	_
+16	трости	_	NOUN	_	_	14	conj	_	_
+17	,	_	PUNCT	_	_	20	punct	_	_
+18	около	_	ADP	_	_	19	case	_	_
+19	них	_	PRON	_	_	20	obl	_	_
+20	суетился	_	VERB	_	_	0	root	_	_
+21	лакей	_	NOUN	_	_	20	dep	_	_
+22	Павлуша	_	PROPN	_	_	21	appos	_	_
+23	,	_	PUNCT	_	_	20	punct	_	_
+24	или	_	CCONJ	_	_	31	dep	_	_
+25	,	_	PUNCT	_	_	20	punct	_	_
+26	как	_	SCONJ	_	_	28	mark	_	_
+27	его	_	PRON	_	_	28	obj	_	_
+28	звали	_	VERB	_	_	31	dep	_	_
+29	здесь	_	ADV	_	_	28	advmod	_	_
+30	,	_	PUNCT	_	_	20	punct	_	_
+31	Пава	_	PROPN	_	_	22	dep	_	_
+32	,	_	PUNCT	_	_	20	punct	_	_
+33	мальчик	_	NOUN	_	_	21	dep	_	_
+34	лет	_	NOUN	_	_	33	nmod	_	_
+35	четырнадцати	_	NUM	_	_	34	dep	_	_
+36	,	_	PUNCT	_	_	20	punct	_	_
+37	стриженый	_	ADJ	_	_	33	dep	_	_
+38	,	_	PUNCT	_	_	20	punct	_	_
+39	с	_	ADP	_	_	41	case	_	_
+40	полными	_	ADJ	_	_	41	amod	_	_
+41	щеками	_	NOUN	_	_	33	dep	_	_
+42	.	_	PUNCT	_	_	20	punct	_	_
+
+# sent_id = 76
+# text = — А ну-ка, Пава, изобрази! — сказал ему Иван Петрович.
+1	—	_	PUNCT	_	_	7	punct	_	_
+2	А	_	CCONJ	_	_	7	dep	_	_
+3	ну-ка	_	PART	_	_	7	dep	_	_
+4	,	_	PUNCT	_	_	7	punct	_	_
+5	Пава	_	PROPN	_	_	7	dep	_	_
+6	,	_	PUNCT	_	_	7	punct	_	_
+7	изобрази	_	VERB	_	_	0	root	_	_
+8	!	_	PUNCT	_	_	7	punct	_	_
+9	—	_	PUNCT	_	_	7	punct	_	_
+10	сказал	_	VERB	_	_	7	dep	_	_
+11	ему	_	PRON	_	_	10	iobj	_	_
+12	Иван	_	PROPN	_	_	10	nsubj	_	_
+13	Петрович	_	PROPN	_	_	12	flat:name	_	_
+14	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = 77
+# text = Пава стал в позу, поднял вверх руку и проговорил трагическим тоном:
+1	Пава	_	PROPN	_	_	2	nsubj	_	_
+2	стал	_	VERB	_	_	0	root	_	_
+3	в	_	ADP	_	_	4	case	_	_
+4	позу	_	NOUN	_	_	2	obl	_	_
+5	,	_	PUNCT	_	_	2	punct	_	_
+6	поднял	_	VERB	_	_	2	conj	_	_
+7	вверх	_	ADV	_	_	6	advmod	_	_
+8	руку	_	NOUN	_	_	6	obj	_	_
+9	и	_	CCONJ	_	_	10	cc	_	_
+10	проговорил	_	VERB	_	_	2	conj	_	_
+11	трагическим	_	ADJ	_	_	12	amod	_	_
+12	тоном	_	NOUN	_	_	10	iobj	_	_
+13	:	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 78
+# text = — Умри, несчастная!
+1	—	_	PUNCT	_	_	2	punct	_	_
+2	Умри	_	VERB	_	_	0	root	_	_
+3	,	_	PUNCT	_	_	2	punct	_	_
+4	несчастная	_	ADJ	_	_	2	parataxis	_	_
+5	!	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 79
+# text = И все захохотали.
+1	И	_	CCONJ	_	_	3	cc	_	_
+2	все	_	PRON	_	_	3	nsubj	_	_
+3	захохотали	_	VERB	_	_	0	root	_	_
+4	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 80
+# text = "Занятно", — подумал Старцев, выходя на улицу.
+1	"	_	PUNCT	_	_	2	punct	_	_
+2	Занятно	_	ADV	_	_	0	root	_	_
+3	"	_	PUNCT	_	_	2	punct	_	_
+4	,	_	PUNCT	_	_	2	punct	_	_
+5	—	_	PUNCT	_	_	2	punct	_	_
+6	подумал	_	VERB	_	_	2	parataxis	_	_
+7	Старцев	_	PROPN	_	_	6	nsubj	_	_
+8	,	_	PUNCT	_	_	2	punct	_	_
+9	выходя	_	VERB	_	_	6	advcl	_	_
+10	на	_	ADP	_	_	11	case	_	_
+11	улицу	_	NOUN	_	_	9	obl	_	_
+12	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 81
+# text = Он зашел еще в ресторан и выпил пива, потом отправился пешком к себе в Дялиж.
+1	Он	_	PRON	_	_	2	nsubj	_	_
+2	зашел	_	VERB	_	_	0	root	_	_
+3	еще	_	ADV	_	_	2	dep	_	_
+4	в	_	ADP	_	_	5	case	_	_
+5	ресторан	_	NOUN	_	_	2	obl	_	_
+6	и	_	CCONJ	_	_	7	cc	_	_
+7	выпил	_	VERB	_	_	2	conj	_	_
+8	пива	_	NOUN	_	_	7	obj	_	_
+9	,	_	PUNCT	_	_	2	punct	_	_
+10	потом	_	ADV	_	_	11	advmod	_	_
+11	отправился	_	VERB	_	_	2	conj	_	_
+12	пешком	_	ADV	_	_	11	advmod	_	_
+13	к	_	ADP	_	_	14	case	_	_
+14	себе	_	PRON	_	_	11	dep	_	_
+15	в	_	ADP	_	_	16	case	_	_
+16	Дялиж	_	PROPN	_	_	11	obl	_	_
+17	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 82
+# text = Шел он и всю дорогу напевал:
+1	Шел	_	VERB	_	_	0	root	_	_
+2	он	_	PRON	_	_	1	nsubj	_	_
+3	и	_	CCONJ	_	_	6	dep	_	_
+4	всю	_	DET	_	_	5	det	_	_
+5	дорогу	_	NOUN	_	_	6	obl	_	_
+6	напевал	_	VERB	_	_	1	conj	_	_
+7	:	_	PUNCT	_	_	1	punct	_	_
+
+# sent_id = 83
+# text = Твой голос для меня, и ласковый, и томный...
+1	Твой	_	DET	_	_	2	det	_	_
+2	голос	_	NOUN	_	_	0	root	_	_
+3	для	_	ADP	_	_	4	case	_	_
+4	меня	_	PRON	_	_	2	nmod	_	_
+5	,	_	PUNCT	_	_	2	punct	_	_
+6	и	_	CCONJ	_	_	7	dep	_	_
+7	ласковый	_	ADJ	_	_	2	dep	_	_
+8	,	_	PUNCT	_	_	2	punct	_	_
+9	и	_	CCONJ	_	_	10	cc	_	_
+10	томный	_	ADJ	_	_	7	dep	_	_
+11	...	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 84
+# text = Пройдя девять верст и потом ложась спать, он не чувствовал ни малейшей усталости, а напротив, ему казалось, что он с удовольствием прошел бы еще верст двадцать.
+1	Пройдя	_	VERB	_	_	11	dep	_	_
+2	девять	_	NUM	_	_	3	nummod:gov	_	_
+3	верст	_	NOUN	_	_	1	obj	_	_
+4	и	_	CCONJ	_	_	6	cc	_	_
+5	потом	_	ADV	_	_	6	advmod	_	_
+6	ложась	_	VERB	_	_	1	dep	_	_
+7	спать	_	VERB	_	_	6	xcomp	_	_
+8	,	_	PUNCT	_	_	11	punct	_	_
+9	он	_	PRON	_	_	11	nsubj	_	_
+10	не	_	PART	_	_	11	advmod	_	_
+11	чувствовал	_	VERB	_	_	0	root	_	_
+12	ни	_	PART	_	_	14	cc	_	_
+13	малейшей	_	ADJ	_	_	14	amod	_	_
+14	усталости	_	NOUN	_	_	11	obj	_	_
+15	,	_	PUNCT	_	_	11	punct	_	_
+16	а	_	CCONJ	_	_	20	dep	_	_
+17	напротив	_	ADV	_	_	20	dep	_	_
+18	,	_	PUNCT	_	_	11	punct	_	_
+19	ему	_	PRON	_	_	20	iobj	_	_
+20	казалось	_	VERB	_	_	11	dep	_	_
+21	,	_	PUNCT	_	_	11	punct	_	_
+22	что	_	SCONJ	_	_	26	mark	_	_
+23	он	_	PRON	_	_	26	nsubj	_	_
+24	с	_	ADP	_	_	25	case	_	_
+25	удовольствием	_	NOUN	_	_	26	obl	_	_
+26	прошел	_	VERB	_	_	20	dep	_	_
+27	бы	_	PART	_	_	26	aux	_	_
+28	еще	_	ADV	_	_	29	advmod	_	_
+29	верст	_	NOUN	_	_	26	obj	_	_
+30	двадцать	_	NUM	_	_	29	nummod:gov	_	_
+31	.	_	PUNCT	_	_	11	punct	_	_
+
+# sent_id = 85
+# text = "Недурственно..." — вспомнил он, засыпая, и засмеялся.
+1	"	_	PUNCT	_	_	2	punct	_	_
+2	Недурственно	_	ADJ	_	_	0	root	_	_
+3	...	_	PUNCT	_	_	2	punct	_	_
+4	"	_	PUNCT	_	_	2	punct	_	_
+5	—	_	PUNCT	_	_	2	punct	_	_
+6	вспомнил	_	VERB	_	_	2	parataxis	_	_
+7	он	_	PRON	_	_	6	nsubj	_	_
+8	,	_	PUNCT	_	_	2	punct	_	_
+9	засыпая	_	VERB	_	_	6	dep	_	_
+10	,	_	PUNCT	_	_	2	punct	_	_
+11	и	_	CCONJ	_	_	12	cc	_	_
+12	засмеялся	_	VERB	_	_	6	dep	_	_
+13	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 86
+# text = Старцев всё собирался к Туркиным, но в больнице было очень много работы, и он никак не мог выбрать свободного часа.
+1	Старцев	_	PROPN	_	_	3	nsubj	_	_
+2	всё	_	PART	_	_	3	advmod	_	_
+3	собирался	_	VERB	_	_	0	root	_	_
+4	к	_	ADP	_	_	5	case	_	_
+5	Туркиным	_	PROPN	_	_	3	obl	_	_
+6	,	_	PUNCT	_	_	3	punct	_	_
+7	но	_	CCONJ	_	_	10	dep	_	_
+8	в	_	ADP	_	_	9	case	_	_
+9	больнице	_	NOUN	_	_	10	dep	_	_
+10	было	_	VERB	_	_	3	dep	_	_
+11	очень	_	ADV	_	_	12	advmod	_	_
+12	много	_	ADV	_	_	13	dep	_	_
+13	работы	_	NOUN	_	_	10	dep	_	_
+14	,	_	PUNCT	_	_	3	punct	_	_
+15	и	_	CCONJ	_	_	19	cc	_	_
+16	он	_	PRON	_	_	19	nsubj	_	_
+17	никак	_	ADV	_	_	19	dep	_	_
+18	не	_	PART	_	_	19	advmod	_	_
+19	мог	_	VERB	_	_	3	conj	_	_
+20	выбрать	_	VERB	_	_	19	xcomp	_	_
+21	свободного	_	ADJ	_	_	22	amod	_	_
+22	часа	_	NOUN	_	_	20	obj	_	_
+23	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 87
+# text = Прошло больше года таким образом в трудах и одиночестве; но вот из города принесли письмо в голубом конверте...
+1	Прошло	_	VERB	_	_	0	root	_	_
+2	больше	_	ADV	_	_	3	advmod	_	_
+3	года	_	NOUN	_	_	1	obl	_	_
+4	таким	_	DET	_	_	5	det	_	_
+5	образом	_	NOUN	_	_	1	dep	_	_
+6	в	_	ADP	_	_	7	case	_	_
+7	трудах	_	NOUN	_	_	1	obl	_	_
+8	и	_	CCONJ	_	_	9	cc	_	_
+9	одиночестве	_	NOUN	_	_	7	conj	_	_
+10	;	_	PUNCT	_	_	1	punct	_	_
+11	но	_	CCONJ	_	_	15	cc	_	_
+12	вот	_	PART	_	_	15	dep	_	_
+13	из	_	ADP	_	_	14	case	_	_
+14	города	_	NOUN	_	_	15	obl	_	_
+15	принесли	_	VERB	_	_	1	dep	_	_
+16	письмо	_	NOUN	_	_	15	obj	_	_
+17	в	_	ADP	_	_	19	case	_	_
+18	голубом	_	ADJ	_	_	19	amod	_	_
+19	конверте	_	NOUN	_	_	16	nmod	_	_
+20	...	_	PUNCT	_	_	1	punct	_	_
+
+# sent_id = 88
+# text = Вера Иосифовна давно уже страдала мигренью, но в последнее время, когда Котик каждый день пугала, что уедет в консерваторию, припадки стали повторяться всё чаще.
+1	Вера	_	PROPN	_	_	5	dep	_	_
+2	Иосифовна	_	PROPN	_	_	1	appos	_	_
+3	давно	_	ADV	_	_	5	advmod	_	_
+4	уже	_	ADV	_	_	5	advmod	_	_
+5	страдала	_	VERB	_	_	0	root	_	_
+6	мигренью	_	NOUN	_	_	5	obl	_	_
+7	,	_	PUNCT	_	_	5	punct	_	_
+8	но	_	CCONJ	_	_	25	cc	_	_
+9	в	_	ADP	_	_	11	case	_	_
+10	последнее	_	ADJ	_	_	11	amod	_	_
+11	время	_	NOUN	_	_	25	obl	_	_
+12	,	_	PUNCT	_	_	5	punct	_	_
+13	когда	_	SCONJ	_	_	17	dep	_	_
+14	Котик	_	PROPN	_	_	17	dep	_	_
+15	каждый	_	DET	_	_	16	det	_	_
+16	день	_	NOUN	_	_	17	dep	_	_
+17	пугала	_	VERB	_	_	11	dep	_	_
+18	,	_	PUNCT	_	_	5	punct	_	_
+19	что	_	SCONJ	_	_	20	mark	_	_
+20	уедет	_	VERB	_	_	17	ccomp	_	_
+21	в	_	ADP	_	_	22	case	_	_
+22	консерваторию	_	NOUN	_	_	20	obl	_	_
+23	,	_	PUNCT	_	_	5	punct	_	_
+24	припадки	_	NOUN	_	_	25	nsubj	_	_
+25	стали	_	VERB	_	_	5	conj	_	_
+26	повторяться	_	VERB	_	_	25	xcomp	_	_
+27	всё	_	PART	_	_	28	advmod	_	_
+28	чаще	_	ADV	_	_	26	advmod	_	_
+29	.	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = 89
+# text = У Туркиных перебывали все городские врачи; дошла наконец очередь и до земского.
+1	У	_	ADP	_	_	2	case	_	_
+2	Туркиных	_	PROPN	_	_	3	obl	_	_
+3	перебывали	_	VERB	_	_	0	root	_	_
+4	все	_	DET	_	_	6	det	_	_
+5	городские	_	ADJ	_	_	6	amod	_	_
+6	врачи	_	NOUN	_	_	3	nsubj	_	_
+7	;	_	PUNCT	_	_	3	punct	_	_
+8	дошла	_	VERB	_	_	3	conj	_	_
+9	наконец	_	ADV	_	_	8	dep	_	_
+10	очередь	_	NOUN	_	_	8	nsubj	_	_
+11	и	_	PART	_	_	13	advmod	_	_
+12	до	_	ADP	_	_	13	case	_	_
+13	земского	_	ADJ	_	_	8	dep	_	_
+14	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 90
+# text = Вера Иосифовна написала ему трогательное письмо, в котором просила его приехать и облегчить ее страдания.
+1	Вера	_	PROPN	_	_	3	nsubj	_	_
+2	Иосифовна	_	PROPN	_	_	1	appos	_	_
+3	написала	_	VERB	_	_	0	root	_	_
+4	ему	_	PRON	_	_	3	iobj	_	_
+5	трогательное	_	ADJ	_	_	6	amod	_	_
+6	письмо	_	NOUN	_	_	3	obj	_	_
+7	,	_	PUNCT	_	_	3	punct	_	_
+8	в	_	ADP	_	_	9	case	_	_
+9	котором	_	PRON	_	_	10	obl	_	_
+10	просила	_	VERB	_	_	6	acl:relcl	_	_
+11	его	_	PRON	_	_	10	obj	_	_
+12	приехать	_	VERB	_	_	10	xcomp	_	_
+13	и	_	CCONJ	_	_	14	cc	_	_
+14	облегчить	_	VERB	_	_	12	conj	_	_
+15	ее	_	DET	_	_	16	det	_	_
+16	страдания	_	NOUN	_	_	14	obj	_	_
+17	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 91
+# text = Старцев приехал и после этого стал бывать у Туркиных часто, очень часто...
+1	Старцев	_	PROPN	_	_	2	nsubj	_	_
+2	приехал	_	VERB	_	_	0	root	_	_
+3	и	_	CCONJ	_	_	6	cc	_	_
+4	после	_	ADP	_	_	5	case	_	_
+5	этого	_	PRON	_	_	6	obl	_	_
+6	стал	_	VERB	_	_	2	conj	_	_
+7	бывать	_	VERB	_	_	6	xcomp	_	_
+8	у	_	ADP	_	_	9	case	_	_
+9	Туркиных	_	PROPN	_	_	7	obl	_	_
+10	часто	_	ADV	_	_	7	dep	_	_
+11	,	_	PUNCT	_	_	2	punct	_	_
+12	очень	_	ADV	_	_	13	advmod	_	_
+13	часто	_	ADV	_	_	10	dep	_	_
+14	...	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 92
+# text = Он в самом деле немножко помог Вере Иосифовне, и она всем гостям уже говорила, что это необыкновенный, удивительный доктор.
+1	Он	_	PRON	_	_	6	dep	_	_
+2	в	_	ADP	_	_	4	case	_	_
+3	самом	_	DET	_	_	4	amod	_	_
+4	деле	_	NOUN	_	_	6	obl	_	_
+5	немножко	_	ADV	_	_	6	advmod	_	_
+6	помог	_	VERB	_	_	0	root	_	_
+7	Вере	_	PROPN	_	_	6	iobj	_	_
+8	Иосифовне	_	PROPN	_	_	7	flat:name	_	_
+9	,	_	PUNCT	_	_	6	punct	_	_
+10	и	_	CCONJ	_	_	15	dep	_	_
+11	она	_	PRON	_	_	15	dep	_	_
+12	всем	_	DET	_	_	13	det	_	_
+13	гостям	_	NOUN	_	_	15	dep	_	_
+14	уже	_	ADV	_	_	15	advmod	_	_
+15	говорила	_	VERB	_	_	6	dep	_	_
+16	,	_	PUNCT	_	_	6	punct	_	_
+17	что	_	SCONJ	_	_	22	dep	_	_
+18	это	_	PRON	_	_	22	nsubj	_	_
+19	необыкновенный	_	ADJ	_	_	22	amod	_	_
+20	,	_	PUNCT	_	_	6	punct	_	_
+21	удивительный	_	ADJ	_	_	19	conj	_	_
+22	доктор	_	NOUN	_	_	15	ccomp	_	_
+23	.	_	PUNCT	_	_	6	punct	_	_
+
+# sent_id = 93
+# text = Но ездил он к Туркиным уже не ради ее мигрени...
+1	Но	_	CCONJ	_	_	2	cc	_	_
+2	ездил	_	VERB	_	_	0	root	_	_
+3	он	_	PRON	_	_	2	nsubj	_	_
+4	к	_	ADP	_	_	5	case	_	_
+5	Туркиным	_	PROPN	_	_	2	obl	_	_
+6	уже	_	ADV	_	_	10	dep	_	_
+7	не	_	PART	_	_	10	advmod	_	_
+8	ради	_	ADP	_	_	10	case	_	_
+9	ее	_	DET	_	_	10	det	_	_
+10	мигрени	_	NOUN	_	_	2	obl	_	_
+11	...	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 94
+# text = Праздничный день.
+1	Праздничный	_	ADJ	_	_	2	amod	_	_
+2	день	_	NOUN	_	_	0	root	_	_
+3	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 95
+# text = Екатерина Ивановна кончила свои длинные, томительные экзерсисы на рояле.
+1	Екатерина	_	PROPN	_	_	3	nsubj	_	_
+2	Ивановна	_	PROPN	_	_	1	appos	_	_
+3	кончила	_	VERB	_	_	0	root	_	_
+4	свои	_	DET	_	_	8	det	_	_
+5	длинные	_	ADJ	_	_	8	amod	_	_
+6	,	_	PUNCT	_	_	3	punct	_	_
+7	томительные	_	ADJ	_	_	5	conj	_	_
+8	экзерсисы	_	NOUN	_	_	3	dep	_	_
+9	на	_	ADP	_	_	10	case	_	_
+10	рояле	_	NOUN	_	_	8	nmod	_	_
+11	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 96
+# text = Потом долго сидели в столовой и пили чай, и Иван Петрович рассказывал что-то смешное.
+1	Потом	_	ADV	_	_	3	advmod	_	_
+2	долго	_	ADV	_	_	3	advmod	_	_
+3	сидели	_	VERB	_	_	0	root	_	_
+4	в	_	ADP	_	_	5	case	_	_
+5	столовой	_	NOUN	_	_	3	obl	_	_
+6	и	_	CCONJ	_	_	7	cc	_	_
+7	пили	_	VERB	_	_	3	conj	_	_
+8	чай	_	NOUN	_	_	7	obj	_	_
+9	,	_	PUNCT	_	_	3	punct	_	_
+10	и	_	CCONJ	_	_	13	cc	_	_
+11	Иван	_	PROPN	_	_	13	nsubj	_	_
+12	Петрович	_	PROPN	_	_	11	flat:name	_	_
+13	рассказывал	_	VERB	_	_	3	conj	_	_
+14	что-то	_	PRON	_	_	13	obj	_	_
+15	смешное	_	ADJ	_	_	14	amod	_	_
+16	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 97
+# text = Но вот звонок; нужно было идти в переднюю встречать какого-то гостя;
+1	Но	_	CCONJ	_	_	3	cc	_	_
+2	вот	_	PART	_	_	3	advmod	_	_
+3	звонок	_	NOUN	_	_	0	root	_	_
+4	;	_	PUNCT	_	_	3	punct	_	_
+5	нужно	_	ADJ	_	_	3	dep	_	_
+6	было	_	AUX	_	_	5	cop	_	_
+7	идти	_	VERB	_	_	5	csubj	_	_
+8	в	_	ADP	_	_	9	dep	_	_
+9	переднюю	_	NOUN	_	_	7	dep	_	_
+10	встречать	_	VERB	_	_	7	obl	_	_
+11	какого-то	_	DET	_	_	12	det	_	_
+12	гостя	_	NOUN	_	_	10	nmod	_	_
+13	;	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 98
+# text = Старцев воспользовался минутой замешательства и сказал Екатерине Ивановне шёпотом, сильно волнуясь:
+1	Старцев	_	PROPN	_	_	2	nsubj	_	_
+2	воспользовался	_	VERB	_	_	0	root	_	_
+3	минутой	_	NOUN	_	_	2	obj	_	_
+4	замешательства	_	NOUN	_	_	3	nmod	_	_
+5	и	_	CCONJ	_	_	6	cc	_	_
+6	сказал	_	VERB	_	_	2	conj	_	_
+7	Екатерине	_	PROPN	_	_	6	iobj	_	_
+8	Ивановне	_	PROPN	_	_	7	flat:name	_	_
+9	шёпотом	_	NOUN	_	_	6	dep	_	_
+10	,	_	PUNCT	_	_	2	punct	_	_
+11	сильно	_	ADV	_	_	12	advmod	_	_
+12	волнуясь	_	VERB	_	_	6	dep	_	_
+13	:	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 99
+# text = — Ради бога, умоляю вас, не мучайте меня, пойдемте в сад!
+1	—	_	PUNCT	_	_	5	punct	_	_
+2	Ради	_	ADP	_	_	3	case	_	_
+3	бога	_	NOUN	_	_	5	obl	_	_
+4	,	_	PUNCT	_	_	5	punct	_	_
+5	умоляю	_	VERB	_	_	0	root	_	_
+6	вас	_	PRON	_	_	5	obj	_	_
+7	,	_	PUNCT	_	_	5	punct	_	_
+8	не	_	PART	_	_	9	advmod	_	_
+9	мучайте	_	VERB	_	_	5	dep	_	_
+10	меня	_	PRON	_	_	9	obj	_	_
+11	,	_	PUNCT	_	_	5	punct	_	_
+12	пойдемте	_	VERB	_	_	5	conj	_	_
+13	в	_	ADP	_	_	14	case	_	_
+14	сад	_	NOUN	_	_	12	obl	_	_
+15	!	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = 100
+# text = Она пожала плечами, как бы недоумевая и не понимая, что ему нужно от нее, но встала и пошла.
+1	Она	_	PRON	_	_	2	nsubj	_	_
+2	пожала	_	VERB	_	_	0	root	_	_
+3	плечами	_	NOUN	_	_	2	obj	_	_
+4	,	_	PUNCT	_	_	2	punct	_	_
+5	как	_	ADV	_	_	7	advmod	_	_
+6	бы	_	PART	_	_	5	fixed	_	_
+7	недоумевая	_	VERB	_	_	2	dep	_	_
+8	и	_	CCONJ	_	_	10	cc	_	_
+9	не	_	PART	_	_	10	advmod	_	_
+10	понимая	_	VERB	_	_	7	conj	_	_
+11	,	_	PUNCT	_	_	2	punct	_	_
+12	что	_	PRON	_	_	14	nsubj	_	_
+13	ему	_	PRON	_	_	14	iobj	_	_
+14	нужно	_	ADJ	_	_	10	ccomp	_	_
+15	от	_	ADP	_	_	16	case	_	_
+16	нее	_	PRON	_	_	14	obl	_	_
+17	,	_	PUNCT	_	_	2	punct	_	_
+18	но	_	CCONJ	_	_	19	cc	_	_
+19	встала	_	VERB	_	_	2	conj	_	_
+20	и	_	CCONJ	_	_	21	cc	_	_
+21	пошла	_	VERB	_	_	19	dep	_	_
+22	.	_	PUNCT	_	_	2	punct	_	_
+
