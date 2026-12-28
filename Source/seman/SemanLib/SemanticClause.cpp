@@ -873,6 +873,20 @@ bool CRusSemStructure::TryClauseCoordSimpleConj(long ClauseRuleNo, long ClauseNo
     return true;
 }
 
+// a valency of the node (free or filled) can be expressed by SynFet ("что+ГГ")
+bool CRusSemStructure::HasActantWithSynFet(long NodeNo, std::string SynFet)
+{
+    for (BYTE ValencyNo = 0; ValencyNo < m_Nodes[NodeNo].m_Vals.size(); ValencyNo++)
+    {
+        CSemPattern P;
+        GetActantPattern(NodeNo, ValencyNo, P);
+        for (long CortegeNo = 0; CortegeNo < P.GetGramCorteges().size(); CortegeNo++)
+            if (P.GetSynFetStr(CortegeNo) == SynFet)
+                return true;
+    }
+    return false;
+};
+
 bool CRusSemStructure::GetFreeActantPattern(long NodeNo, CSemPattern& P, CSynRealization& SynReal, std::string SynRel,
                                             bool CheckSynRel, std::string SynFet, bool CheckSynFet)
 {
@@ -946,7 +960,11 @@ bool CRusSemStructure::TryClauseAnaphoricSubordWithoutAntecedent(long ClauseRule
             // (наречие "что" = "почему" (GF = НАР:ОБСТ_ГР) косвенный вопрос не вводит)
             && IsConjWord(AnaphoricNodeNo) &&
             (!GetFreeActantPattern(NodeNo, P, SynReal, "ПРИД_ПР_без_что", true, "", false)) &&
-            (GetFreeActantPattern(NodeNo, P, SynReal, "п_доп", true, "", false) ||
+            // a direct object "что" ("я сделал, что ты просил") only for a word without a clause with the conjunction
+            // "что" (что+ГГ): "обещал, что не оставит проблему" is the conjunction; an indirect question is the bare
+            // ПРИД_ПР ("знаю, что случилось"); SynTagRus train: "считать, что" 257 SCONJ / 1 PRON, "знать" 152 / 49
+            ((GetFreeActantPattern(NodeNo, P, SynReal, "п_доп", true, "", false) &&
+              !HasActantWithSynFet(NodeNo, "что+ГГ")) ||
              GetFreeActantPattern(NodeNo, P, SynReal, "ПРИД_ПР", true, "", true))
             /* GF  = п_доп:В
 			   GF  = ПРИД_ПР
@@ -1018,6 +1036,13 @@ bool CRusSemStructure::TryClauseAnaphoricSubordWithoutAntecedent(long ClauseRule
 		   в надежде, что какой-нибудь другой варинт сработает
 	   */
 
+        // not after a word with a clause with the conjunction "что" in its article (free or not: "обещало сто сорок
+        // раз, что ..."): "докладывает, что много приезжает" is the conjunction
+        if (HasActantWithSynFet(Nodes1[0], "что+ГГ"))
+            return false;
+        // "что" refers to the clause before it, not after ("сколько приезжает - столько и уезжает")
+        if (m_Clauses[ClauseNo1].m_BeginNodeNo > m_Clauses[ClauseNo2].m_BeginNodeNo)
+            return false;
         CValency V("CONTEN", A_C);
         V.m_RossHolder = GetRossHolder(Ross);
         V.m_bOptional = true;
@@ -1839,7 +1864,7 @@ void FindAllMotherLandHypots(const CRusSemStructure& S, std::vector<CMotherLandH
             {
 
                 // a clause with the zero copula is not a part of another clause ("но он здесь")
-                if (S.GetZeroCopulaSubject(i) != -1)
+                if (S.GetZeroCopulaAdverb(i) != -1)
                     continue;
                 // он был больше, чем учитель.
                 long NodeNo = S.FindFirstNode(i);

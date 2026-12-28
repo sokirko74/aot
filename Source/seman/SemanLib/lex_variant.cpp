@@ -1077,14 +1077,14 @@ CRusSemNode Create_EST_Node(CRusSemStructure& R, long ClauseNo)
 
 // a clause without a predicate with a subject (a noun or a pronoun in the nominative without a preposition) and an
 // adverb of place (SF = LOK in its article): "но он здесь", "но воз и ныне там"; it has the zero copula "есть".
-// Returns the subject or -1.
-long CRusSemStructure::GetZeroCopulaSubject(long ClauseNo) const
+// Returns the adverb or -1.
+long CRusSemStructure::GetZeroCopulaAdverb(long ClauseNo) const
 {
     const CRusSemClause& C = m_Clauses[ClauseNo];
     if (C.m_ClauseType != UnknownSyntaxElement || C.m_bBracketed)
         return -1;
     long Subj = -1;
-    bool bLocAdverb = false;
+    long LocAdverb = -1;
     for (long i = C.m_BeginNodeNo; i < C.m_EndNodeNo; i++)
     {
         const CRusSemNode& N = m_Nodes[i];
@@ -1097,10 +1097,10 @@ long CRusSemStructure::GetZeroCopulaSubject(long ClauseNo) const
             Subj == -1)
             Subj = i;
         if (N.HasPOS(ADV) && !N.HasSomePrep() && (N.GetType() == Ross) && (N.GetUnitNo() != ErrUnitNo) &&
-            GetRossHolder(Ross)->HasCX(N.GetUnitNo(), "LOK", "D_SEM_REL"))
-            bLocAdverb = true;
+            GetRossHolder(Ross)->HasCX(N.GetUnitNo(), "LOK", "D_SEM_REL") && LocAdverb == -1)
+            LocAdverb = i;
     }
-    return bLocAdverb ? Subj : -1;
+    return (Subj != -1) ? LocAdverb : -1;
 };
 
 // переводит тире в клаузе типа "тире" в глагол "есть"
@@ -1138,13 +1138,14 @@ void CRusSemStructure::ProcessDashClauses()
         else
             // "кто ты?"
             // "где мои деньги?"
-            if (GetZeroCopulaSubject(ClauseNo) != -1)
+            if (GetZeroCopulaAdverb(ClauseNo) != -1)
             {
-                // "но он здесь": the zero copula after the subject
-                long Subj = GetZeroCopulaSubject(ClauseNo);
-                FreeWordNo(m_Nodes[Subj].GetMaxWordNo() + 1);
+                // "но он здесь": the zero copula right before the adverb, not after the subject: "воз и ныне там"
+                // ("и" between the copula and "ныне" would block their relation)
+                long WordNo = m_Nodes[GetZeroCopulaAdverb(ClauseNo)].GetMinWordNo();
+                FreeWordNo(WordNo);
                 CRusSemNode N = Create_EST_Node(*this, ClauseNo);
-                N.m_Words[0].m_WordNo = m_Nodes[Subj].GetMaxWordNo() + 1;
+                N.m_Words[0].m_WordNo = WordNo;
                 InsertNode(N);
             }
             else if (m_Clauses[ClauseNo].m_ClauseType == UnknownSyntaxElement)

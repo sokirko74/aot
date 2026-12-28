@@ -13986,5 +13986,386 @@
                 }
             ]
         }
+    },
+    {
+        "input": "Они обещали, что не оставят проблему, но воз и ныне там.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОНИ",
+                            "lemma": "ОНИ",
+                            "inner_morph": "МС 3л,им,мн,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС 3л,им,мн,",
+                    "interps": [
+                        " +  ROSS: они 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОБЕЩАЛИ",
+                            "lemma": "ОБЕЩАТЬ",
+                            "inner_morph": "Г дст,пе,нс,св,прш,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,нс,св,прш,мн,",
+                    "interps": [
+                        " +  ROSS: обещать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОНИ",
+                            "lemma": "ОНИ",
+                            "inner_morph": "МС 3л,им,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "МС 3л,им,мн,",
+                    "interps": [
+                        " +  ROSS: они 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОСТАВЯТ",
+                            "lemma": "ОСТАВИТЬ",
+                            "inner_morph": "Г дст,пе,св,3л,буд,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "Г дст,пе,св,3л,буд,мн,",
+                    "interps": [
+                        " +  ROSS: оставлять 1"
+                    ],
+                    "node_str": "ОСТАВЯТ (НЕ)"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРОБЛЕМУ",
+                            "lemma": "ПРОБЛЕМА",
+                            "inner_morph": "С но,жр,вн,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,жр,вн,рд,ед,",
+                    "interps": [
+                        " +  ROSS: проблема 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВОЗ",
+                            "lemma": "ВОЗ",
+                            "inner_morph": "С но,мр,вн,им,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С но,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "НЫНЕ",
+                            "lemma": "НЫНЕ",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: +НАРЕЧИЕ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЕСТЬ",
+                            "lemma": "БЫТЬ",
+                            "inner_morph": "Г дст,3л,нст,ед,мн,"
+                        }
+                    ],
+                    "index": 7,
+                    "morph": "Г дст,3л,нст,ед,мн,",
+                    "interps": [
+                        " -  ROSS: быть 1",
+                        " +  ROSS: быть 2",
+                        " -  ROSS: быть 3",
+                        " -  ROSS: быть 4"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ТАМ",
+                            "lemma": "ТАМ",
+                            "inner_morph": "Н указат,"
+                        }
+                    ],
+                    "index": 8,
+                    "morph": "Н указат,",
+                    "interps": [
+                        " +  ROSS: там 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "AGENT",
+                    "source": "ОБЕЩАЛИ",
+                    "target": "ОНИ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "ОСТАВЯТ (НЕ)",
+                    "target": "ПРОБЛЕМУ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ЕСТЬ",
+                    "target": "НЫНЕ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "S-ACT",
+                    "source": "ЕСТЬ",
+                    "target": "ВОЗ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "LOK",
+                    "source": "ЕСТЬ",
+                    "target": "ТАМ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ОБЕЩАЛИ",
+                    "target": "ОСТАВЯТ (НЕ)",
+                    "syntax_rel": "ПРИД_ПР"
+                },
+                {
+                    "name": "ISCONNECTED",
+                    "source": "ОБЕЩАЛИ",
+                    "target": "ЕСТЬ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "AGENT",
+                    "source": "ОСТАВЯТ (НЕ)",
+                    "target": "ОНИ",
+                    "syntax_rel": "подл"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Он обещал, что не оставит проблему.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОБЕЩАЛ",
+                            "lemma": "ОБЕЩАТЬ",
+                            "inner_morph": "Г дст,пе,нс,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,нс,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: обещать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОСТАВИТ",
+                            "lemma": "ОСТАВИТЬ",
+                            "inner_morph": "Г дст,пе,св,3л,буд,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "Г дст,пе,св,3л,буд,ед,",
+                    "interps": [
+                        " +  ROSS: оставлять 1"
+                    ],
+                    "node_str": "ОСТАВИТ (НЕ)"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРОБЛЕМУ",
+                            "lemma": "ПРОБЛЕМА",
+                            "inner_morph": "С но,жр,вн,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,жр,вн,рд,ед,",
+                    "interps": [
+                        " +  ROSS: проблема 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "AGENT",
+                    "source": "ОБЕЩАЛ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "ОСТАВИТ (НЕ)",
+                    "target": "ПРОБЛЕМУ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ОБЕЩАЛ",
+                    "target": "ОСТАВИТ (НЕ)",
+                    "syntax_rel": "ПРИД_ПР"
+                },
+                {
+                    "name": "AGENT",
+                    "source": "ОСТАВИТ (НЕ)",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Я знаю, что случилось.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "Я",
+                            "lemma": "Я",
+                            "inner_morph": "МС 1л,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС 1л,им,ед,",
+                    "interps": [
+                        " +  ROSS: я 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЗНАЮ",
+                            "lemma": "ЗНАТЬ",
+                            "inner_morph": "Г дст,пе,нс,1л,нст,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,нс,1л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: знать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЧТО",
+                            "lemma": "ЧТО",
+                            "inner_morph": "МС ср,им,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "МС ср,им,ед,",
+                    "interps": [
+                        " +  ROSS: что 1",
+                        " -  ROSS: что 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СЛУЧИЛОСЬ",
+                            "lemma": "СЛУЧИТЬСЯ",
+                            "inner_morph": "Г дст,нп,св,прш,ср,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "Г дст,нп,св,прш,ср,ед,",
+                    "interps": [
+                        " +  ROSS: случаться 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ЗНАЮ",
+                    "target": "Я",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "F-ACT",
+                    "source": "СЛУЧИЛОСЬ",
+                    "target": "ЧТО",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ЗНАЮ",
+                    "target": "ЧТО",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

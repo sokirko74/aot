@@ -778,6 +778,7 @@ public:
     bool TryClauseParenthesis(long ClauseRuleNo, long ClauseNo1, long ClauseNo2);
 
     bool TryClauseColon(long ClauseRuleNo, long ClauseNo1, long ClauseNo2);
+    bool HasActantWithSynFet(long NodeNo, std::string SynFet);
     bool TryBracketClause(long ClauseRuleNo, long ClauseNo1, long ClauseNo2);
 
     bool TryClauseNSO(long ClauseRuleNo, long ClauseNo1, long ClauseNo2);
@@ -1424,7 +1425,7 @@ public:
 
     // переводит тире в клаузе типа "тире" в глагол "есть"
     void ProcessDashClauses();
-    long GetZeroCopulaSubject(long ClauseNo) const;
+    long GetZeroCopulaAdverb(long ClauseNo) const;
 
     bool IsQuestionClause(long ClauseNo) const { return m_Clauses[ClauseNo].m_bQuestion; };
 
