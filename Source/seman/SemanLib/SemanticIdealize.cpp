@@ -147,6 +147,7 @@ long CRusSemStructure::Idealize()
         Bonus += MovePrepNodeToRelationForMainTimeGroups();
         ClearInterpsForFreeTimeGroups();
         Bonus += CreateDefaultSubjectFromPreviousClause();
+        AttachClauseStartOrphans();
         ConvertVSE2_toOperator();
         SolveImperativeHomonymy();
     }

@@ -1446,6 +1446,8 @@ public:
 
     // создает подлежащее для клаузы быз подлежащего по пред. клаузе
     long CreateDefaultSubjectFromPreviousClause();
+    void AttachClauseStartOrphans();
+    bool IsPunctuationNode(long NodeNo) const;
 
     // ищет аббревиатуры терминов
     void FindAbbrTermins();

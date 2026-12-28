@@ -2463,6 +2463,43 @@ void CRusSemStructure::InsertNodeAsSubject(long RootNodeNo, CRusSemNode SubjNode
 // "он помнит очень мало из того, что прочитал"
 // "Я ненавижу себя за то, что принял участие в тех соревнованиях
 //  Восстанавливаем  подлежащее из предыдущей клаузы, если подлежащего нет.
+// the first word of a clause that stays without a host after the clause rules depends on the top of its clause: a
+// conjunction without a main clause ("Потому что ... мы были привлекательной страной": mark in UD), an introductory
+// word that was not attached ("Впрочем, нарушение порядка - не единственный момент", "Разумеется, остальное надо
+// выплачивать")
+// a node of one punctuation mark ("," "-" "(")
+bool CRusSemStructure::IsPunctuationNode(long NodeNo) const
+{
+    const CRusSemNode& N = m_Nodes[NodeNo];
+    return N.IsPrimitive() && (N.m_Words[0].m_Poses == 0) && (N.m_Words[0].GetWord().length() == 1) &&
+           ispunct((unsigned char)N.m_Words[0].GetWord()[0]);
+};
+
+void CRusSemStructure::AttachClauseStartOrphans()
+{
+    for (long ClauseNo = 0; ClauseNo < m_Clauses.size(); ClauseNo++)
+    {
+        const CRusSemClause& C = m_Clauses[ClauseNo];
+        long First = -1;
+        for (long i = C.m_BeginNodeNo; i < C.m_EndNodeNo && First == -1; i++)
+            if (m_Nodes[i].IsWordContainer() && !IsPunctuationNode(i))
+                First = i;
+        if (First == -1)
+            continue;
+        if (GetIncomingRelations(First, false).m_RelsCount > 0)
+            continue;
+        std::vector<long> Roots;
+        GetClauseRootsWithoutDeleted(ClauseNo, Roots);
+        Roots.erase(std::remove(Roots.begin(), Roots.end(), First), Roots.end());
+        if (Roots.empty())
+            continue;
+        long Top = GetMainRoot(*this, ClauseNo, Roots);
+        if (Top == -1 || Top == First)
+            continue;
+        AddRelation(CRusSemRelation(CValency("PROPERT", A_C), Top, First, "примык"));
+    }
+};
+
 long CRusSemStructure::CreateDefaultSubjectFromPreviousClause()
 {
     long Bonus = 0;
