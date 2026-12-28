@@ -4,7 +4,9 @@
 variable `RML_SEMAN_PMI` overrides it, an empty one switches the weight off. The weight `LexAssocPMI` (0.3) adds
 `-10 * clip(PMI, -3, 3)` for every relation of a tree, `PMI = log((c + 0.5) / (E + 0.5))`, `E = c(head) * c(prep,
 dep) / N`; the host of a relation is the syntactic one (`IsSyntacticDependentForPMI`), not the source of the semantic
-relation. 2026-12-28: dev2 F1 0.782 -> 0.785, dev1 0.896 unchanged.
+relation; a positive PMI needs c >= 5 (otherwise 0); only a content dependent that is not an interrogative adverb
+counts (an excluded host would win over the negative PMI of the others). 2026-12-28: dev2 F1 0.782 -> 0.787, dev1
+0.896 -> 0.897.
 
 The lines (sorted): `N total`, `H head count`, `D prep dep count` (prep is empty without a preposition), `P head prep
 dep count`; lemmas of aot (upper case, Ё -> Е), the variants of a preposition are one ("об" -> "о").
