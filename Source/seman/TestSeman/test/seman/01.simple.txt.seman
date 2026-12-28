@@ -13212,5 +13212,50 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Там и живет.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ТАМ",
+                            "lemma": "ТАМ",
+                            "inner_morph": "Н указат,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "Н указат,",
+                    "interps": [
+                        " +  ROSS: там 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЖИВЕТ",
+                            "lemma": "ЖИТЬ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,нс,3л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: жить 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "LOK",
+                    "source": "ЖИВЕТ",
+                    "target": "ТАМ",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

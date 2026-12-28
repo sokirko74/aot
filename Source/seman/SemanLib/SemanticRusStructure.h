@@ -1407,6 +1407,7 @@ public:
 
     // находит синтаксические  отношения, которым можно доверять
     void FindPragmaticallyStrongSynRel();
+    bool IsFirstWordNodeOfClause(long NodeNo, const CRusSemClause& C) const;
 
     // находит все вопросительные клаузы  в вопросительном предложении
     void FindQuestionClauses();

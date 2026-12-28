@@ -1116,11 +1116,15 @@ void CRusSemStructure::InitGrammarMatrix1(long ClauseNo)
 
                     // инициализируем флаг наличия только одного союза
                     // "и" between a finite verb and a noun is a particle ("also"), the verb governs the noun:
-                    // "Пришел и брат", "Поддерживается и институт" (PART advmod in SynTagRus)
+                    // "Пришел и брат", "Поддерживается и институт" (PART advmod in SynTagRus);
+                    // the first word of a clause has no left conjunct, "и" before the finite verb is a particle too:
+                    // "Там и живет", "столько и уезжает"
                     if (k == i + 2)
                         if (m_Nodes[i + 1].IsLemmaList({"И", "ИЛИ", "НО", "А"}) &&
                             !(m_Nodes[i + 1].IsLemma("И") && IsFiniteVerb(i) &&
-                              (HasRichPOS(k, NOUN) || HasRichPOS(k, PRONOUN))))
+                              (HasRichPOS(k, NOUN) || HasRichPOS(k, PRONOUN))) &&
+                            !(m_Nodes[i + 1].IsLemma("И") && IsFiniteVerb(k) && !IsFiniteVerb(i) &&
+                              IsFirstWordNodeOfClause(i, C)))
                         {
                             C.AddFlagToGramMatrix(i, k, HaveOnlyConjBetween);
                         };
@@ -1599,3 +1603,12 @@ void CRusSemStructure::DealUnboundModalCopul(long ClauseNo)
 };
 
 //#pragma optimize( "", on )
+
+// no node with words before NodeNo in the clause (punctuation marks are skipped)
+bool CRusSemStructure::IsFirstWordNodeOfClause(long NodeNo, const CRusSemClause& C) const
+{
+    for (long i = C.m_BeginNodeNo; i < NodeNo; i++)
+        if (m_Nodes[i].IsWordContainer() && !(m_Nodes[i].IsPrimitive() && m_Nodes[i].m_Words[0].m_Poses == 0))
+            return false;
+    return true;
+};
