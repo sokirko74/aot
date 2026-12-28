@@ -1,4 +1,4 @@
-"""flib_tag.py WORKER NWORKERS OUTDIR [NSENT]: the first NSENT sentences of the Flibusta books (TEI, every NWORKERS-th
+"""flib_tag.py WORKER NWORKERS OUTDIR [NSENT [SKIP]]: NSENT sentences after the first SKIP of the Flibusta books (TEI, every NWORKERS-th
 file starting from WORKER) through TestMapost; writes OUTDIR/wWORKER_BATCH.tsv: a token per line "word TAB lemma TAB
 tag" (tag as in ngram_aot.py: POS_cases of the homonyms left by mapost, a lemma for function words), an empty line
 between sentences. Batches of BATCH books; a batch that is done is not redone (restart-safe)."""
@@ -6,6 +6,7 @@ import glob, gzip, os, re, subprocess, sys, html, collections
 
 WORKER, NW, OUT = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
 NSENT = int(sys.argv[4]) if len(sys.argv) > 4 else 200
+SKIP = int(sys.argv[5]) if len(sys.argv) > 5 else 0
 BATCH = 50
 HOME = os.path.expanduser('~/rml_mapost')
 TEI = '/mnt/sdb/flibusta/build/tei2'
@@ -32,9 +33,9 @@ def sentences(path):
         for s in SENT_RE.split(par):
             if len(s.split()) >= 2 and re.search('[а-яё]', s):
                 res.append(s)
-                if len(res) >= NSENT:
-                    return res
-    return res
+                if len(res) >= SKIP + NSENT:
+                    return res[SKIP:]
+    return res[SKIP:]
 
 
 def reading(rest):

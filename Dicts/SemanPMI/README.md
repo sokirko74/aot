@@ -15,9 +15,13 @@ dep count`; lemmas of aot (upper case, Ё -> Е), the variants of a preposition 
 
 1. `flib_tag.py WORKER NWORKERS OUTDIR`: the first 200 sentences of every Flibusta book (TEI on migalka,
    /mnt/sdb/flibusta/build/tei2, 175651 books, 33.9M sentences) through TestMapost; a token per line "word lemma tags".
+   `flib_tag.py WORKER NWORKERS OUTDIR NSENT SKIP` takes NSENT sentences after the first SKIP ones (the second pass
+   on 2026-12-28: `200 200`, the sentences 201-400). `wiki_tag.py WORKER NWORKERS OUTDIR TESTMAPOST`: the same for
+   ruwiki (~/data/ruwiki/ruwiki_text.txt or $WIKI_TEXT; the stress marks removed, the reference boilerplate dropped,
+   gzipped output); not used in the table yet.
 2. `harvest.py learn:rules.json ...` (with `ngram_aot.py`): n-gram rules (up to 5 tags of AOT, an edge j <- h that holds
    in >= 95% of >= 20 occurrences in SynTagRus train) -> `rules_20_095.json`.
 3. `harvest2.py rules_20_095.json OUTDIR h0.tsv 0 4`: the rules applied to the tagged sentences, the preposition (a
-   "case" edge) folded into its noun.
+   "case" edge) folded into its noun; it reads `*.tsv` and `*.tsv.gz`.
 4. `merge.py pairs.tsv h*.tsv`: the sum over the relation labels, the pairs seen once dropped (75.6M edges).
 5. `make_table.py pairs.tsv pmi_pairs.tsv.gz`: the pairs with count >= 3 and marginals >= 20.

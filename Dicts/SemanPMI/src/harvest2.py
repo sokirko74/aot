@@ -2,7 +2,7 @@
 relation in an n-gram of AOT tags, precision >= 0.95 on SynTagRus train) applied to the tagged Flibusta sentences;
 the preposition (a "case" child) is folded into its noun: "ходить в баню" -> obl ХОДИТЬ в БАНЯ. Writes
 "rel TAB head TAB prep TAB dep TAB count"; a dependent with two predicted heads and an ambiguous lemma are skipped."""
-import sys, os, glob, json, collections
+import sys, os, glob, json, collections, gzip
 NMAX = 5
 RULES, FLIB, OUT, WORKER, NW = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5])
 rules = {tuple(k.split('\x01')): v for k, v in json.load(open(RULES, encoding='utf8')).items()}
@@ -11,7 +11,7 @@ SKIP = {'punct', 'case', 'cc', 'fixed', 'flat', 'mark'}
 
 def sentences(path):
     sent = []
-    for line in open(path, encoding='utf8'):
+    for line in (gzip.open(path, 'rt', encoding='utf8') if path.endswith('.gz') else open(path, encoding='utf8')):
         line = line.rstrip('\n')
         if not line:
             if sent:
@@ -24,7 +24,7 @@ def sentences(path):
 
 
 cnt = collections.Counter()
-for f in sorted(glob.glob(os.path.join(FLIB, '*.tsv')))[WORKER::NW]:
+for f in sorted(glob.glob(os.path.join(FLIB, '*.tsv')) + glob.glob(os.path.join(FLIB, '*.tsv.gz')))[WORKER::NW]:
     for sent in sentences(f):
         tags = ['<S>'] + [t[2] if len(t) > 2 else '?' for t in sent]
         pred = collections.defaultdict(set)
