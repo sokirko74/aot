@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "lex_assoc.h"
 #include "SemanticRusStructure.h"
 #include "LexFuncts.h"
 
@@ -1125,6 +1126,100 @@ long CRusSemStructure::GetChemWithoutComparativeCount(long Tag) const
             Result++;
     }
     return Result;
+}
+
+std::string CRusSemStructure::GetNodePrepForPMI(long NodeNo) const
+{
+    if (m_Nodes[NodeNo].m_PrepWordNo < 0 || m_Nodes[NodeNo].m_PrepWordNo >= (long)m_piSent->m_Words.size())
+        return "";
+    std::string s = m_piSent->m_Words[m_Nodes[NodeNo].m_PrepWordNo].m_strWord;
+    MakeLower(s);
+    static const std::unordered_map<std::string, std::string> Variants = {
+        {"об", "о"}, {"обо", "о"}, {"во", "в"}, {"со", "с"}, {"ко", "к"}, {"ото", "от"}, {"изо", "из"},
+        {"надо", "над"}, {"подо", "под"}, {"передо", "перед"}, {"безо", "без"}};
+    auto it = Variants.find(s);
+    return it == Variants.end() ? s : it->second;
+}
+
+// is A the syntactic dependent of B (the direction of a semantic relation is not syntactic: "ГОДА -BELNG->
+// ПЕРЕПИСИ", "ЖИТЕЛЕЙ -PARAM-> ЧИСЛО"): a syntax relation, a preposition, the parts of speech, the genitive
+bool CRusSemStructure::IsSyntacticDependentForPMI(long A, long B) const
+{
+    for (const auto& S : m_SynRelations)
+    {
+        if (S.m_SourceNodeNo == B && S.m_TargetNodeNo == A)
+            return true;
+        if (S.m_SourceNodeNo == A && S.m_TargetNodeNo == B)
+            return false;
+    }
+    bool PA = m_Nodes[A].HasSomePrep(), PB = m_Nodes[B].HasSomePrep();
+    if (PA != PB)
+        return PA;
+    auto IsPredicate = [this](long N) {
+        return HasRichPOS(N, VERB) || HasRichPOS(N, INFINITIVE) || HasRichPOS(N, PREDK) ||
+               HasRichPOS(N, ADVERB_PARTICIPLE) || HasRichPOS(N, PARTICIPLE) || HasRichPOS(N, ADJ_SHORT) ||
+               HasRichPOS(N, PARTICIPLE_SHORT) || m_Nodes[N].m_NodeType == Copul;
+    };
+    if (IsPredicate(A) != IsPredicate(B))
+        return IsPredicate(B);
+    auto IsNoun = [this](long N) { return HasRichPOS(N, NOUN) || HasRichPOS(N, PRONOUN); };
+    if (IsNoun(A) && IsNoun(B))
+    {
+        bool GA = m_Nodes[A].HasOneGrammem(rGenitiv) && !m_Nodes[A].HasOneGrammem(rNominativ);
+        bool GB = m_Nodes[B].HasOneGrammem(rGenitiv) && !m_Nodes[B].HasOneGrammem(rNominativ);
+        if (GA != GB)
+            return GA;
+    }
+    // an adjective or an adverb depends on a noun or a verb
+    auto IsModifier = [this](long N) {
+        return HasRichPOS(N, ADJ_FULL) || HasRichPOS(N, ADV) || HasRichPOS(N, PRONOUN_P) || HasRichPOS(N, NUMERAL);
+    };
+    if (IsModifier(A) != IsModifier(B))
+        return IsModifier(A);
+    return false;
+}
+
+// the lexical association of a relation (an experiment), HostNodeNo is the syntactic host
+bool CRusSemStructure::GetRelationPMI(long HostNodeNo, long DepNodeNo, double& pmi) const
+{
+    const CLexAssoc* A = CLexAssoc::GetInstance();
+    const CRusSemNode& S = m_Nodes[HostNodeNo];
+    const CRusSemNode& T = m_Nodes[DepNodeNo];
+    if (!S.IsWordContainer() || !T.IsWordContainer() || S.m_MainWordNo == -1 || T.m_MainWordNo == -1)
+        return false;
+    const std::string& LS = S.m_Words[S.m_MainWordNo].m_Lemma;
+    const std::string& LT = T.m_Words[T.m_MainWordNo].m_Lemma;
+    std::string PT = GetNodePrepForPMI(DepNodeNo), PS = GetNodePrepForPMI(HostNodeNo);
+    uint32_t c = 0;
+    // the preposition belongs to the dependent
+    if (PT.empty() && !PS.empty())
+        return A->GetPmi(LT, PS, LS, pmi, c);
+    return A->GetPmi(LS, PT, LT, pmi, c);
+}
+
+// the sum of the lexical association of the relations of the tree
+long CRusSemStructure::GetLexAssocPMI(long Tag) const
+{
+    const CLexAssoc* A = CLexAssoc::GetInstance();
+    if (!A || m_SemCoefs.Coefs[LexAssocPMI] == 0)
+        return 0;
+    double Sum = 0;
+    for (const auto& R : m_Relations)
+    {
+        if (!R.m_bRelUse || !HasTag(R.m_SourceNodeNo, Tag) || !HasTag(R.m_TargetNodeNo, Tag))
+            continue;
+        long Host = R.m_SourceNodeNo, Dep = R.m_TargetNodeNo;
+        if (IsSyntacticDependentForPMI(Host, Dep))
+            std::swap(Host, Dep);
+        double pmi;
+        bool bFound = GetRelationPMI(Host, Dep, pmi);
+        if (bFound)
+        {
+            Sum += std::max(-3.0, std::min(3.0, pmi));
+            LOGV << "PMI " << GetNodeStr(Host) << " -> " << GetNodeStr(Dep) << " = " << pmi;
+        }
+    }
+    return -(long)(Sum * 10);
 }
 
 long CRusSemStructure::GetAdjunctFiniteInfinitiveOrderCount(long Tag) const

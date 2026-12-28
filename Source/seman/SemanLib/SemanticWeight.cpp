@@ -43,6 +43,7 @@ void TreeVariantValueCoefs::InitAllComponents()
         {AdjunctNotAtPredicate, "AdjunctNotAtPredicate", 60, WeightType::Weight1},
         {ChemWithoutComparative, "ChemWithoutComparative", 60, WeightType::Weight1},
         {AdjunctFiniteInfinitiveOrder, "AdjunctFiniteInfinitiveOrder", 60, WeightType::Weight1},
+        {LexAssocPMI, "LexAssocPMI", 0.3, WeightType::Weight1},
     };
 };
 

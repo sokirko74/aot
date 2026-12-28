@@ -42,6 +42,7 @@ add_library(SemanLib
         stdafx.cpp
         VisualGraph.cpp
         SemanticWeightComponents.cpp
+        lex_assoc.cpp
         AllRossesHolder.h
         DictUnitInterp.h
         HierarchyHolder.h

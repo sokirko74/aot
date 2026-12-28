@@ -86,6 +86,9 @@ enum SemantiWeightComponentEnum : long
     // infinitive" attached against the word order: before both words it belongs to the finite verb ("в стране
     // пытаются создать": SynTagRus train 79% obl, 97% advmod), after both to the infinitive (95%, 92%)
     AdjunctFiniteInfinitiveOrder,
+    // minus the sum of the lexical association (PMI x 10, clipped to [-3, 3]) of the relations by the head-dependent
+    // pairs harvested from Flibusta (Dicts/SemanPMI; dev2 F1 0.782 -> 0.785 with 0.3)
+    LexAssocPMI,
     //
     SemantiWeightComponentSize
 };

@@ -1110,6 +1110,10 @@ public:
     long GetAdjunctNotAtPredicateCount(long Tag) const;
     long GetChemWithoutComparativeCount(long Tag) const;
     long GetAdjunctFiniteInfinitiveOrderCount(long Tag) const;
+    long GetLexAssocPMI(long Tag) const;
+    bool GetRelationPMI(long HostNodeNo, long DepNodeNo, double& pmi) const;
+    bool IsSyntacticDependentForPMI(long A, long B) const;
+    std::string GetNodePrepForPMI(long NodeNo) const;
 
     // проверяет некоторое семантическое согласование
     long GetMiscSemAgreeCount(long Tag) const;
