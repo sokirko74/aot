@@ -9,12 +9,15 @@ The sets (`make_sets.py`, from `~/data/UD_Russian-SynTagRus/ru_syntagrus-ud-test
   (dev F1 0.785 -> 0.893, heldout only 0.745 -> 0.791: the fixes were fitted to it), now a regression set:
   `dev1.seman.ref.json` is the output of seman at RML 907388bf, compare a new output with it.
   The lines `dev` of `results.tsv` are this set.
-- `heldout`: the next 1000 sentences (13050 words). Only for the measurements: do not look at its sentences,
-  do not run `losses.py` on it.
+- `heldout`: the next 1000 sentences (13050 words). Retired on 2026-12-28 (measured after almost every series of
+  fixes, F1 0.745 -> 0.804): kept for the history of `results.tsv`, not measured any more.
+- `heldout2`: the last 1000 sentences of the test (7800-8800, 11666 words), since 2026-12-28 instead of `heldout`.
+  Only for the measurements and only on request: do not look at its sentences, do not run `losses.py` on it.
+  First measurement (RML ec2d5510): seman P 0.860 R 0.775 F1 0.815, Natasha 0.804 (2 sentences failed in seman).
 - `dev2`: the next 200 sentences (2670 words), since 2026-12-26. We look at its errors (`losses.py`).
   At RML 907388bf: seman P 0.819 R 0.726 F1 0.769, Natasha 0.808.
 
-Run: `./run.sh dev2`, `./run.sh dev1`, `./run.sh heldout` (seman of the `build` folder of this RML, `TestSeman --word-numbers`
+Run: `./run.sh dev2`, `./run.sh dev1`, `./run.sh heldout2` (seman of the `build` folder of this RML, `TestSeman --word-numbers`
 in `$JOBS` processes, 8 by default, `parallel_seman.py`: the same output as one process; Natasha only if
 `SET.natasha.json` is missing, its venv is `natenv`). Every run appends a line to `results.tsv`:
 date, set, RML commit (`+` = uncommitted changes), seman P, R, F1, Natasha F1.
@@ -41,7 +44,7 @@ of the tree and are not counted.
 ## The deadline
 
 2026-12-21: the user set a deadline of two months (2027-02-21) for the seman project, with a checkpoint in a month
-(2027-01-21). At the checkpoint: the F1 gain on heldout and how many fixes went into the dictionaries vs. new
+(2027-01-21). At the checkpoint: the F1 gain on heldout (heldout2 since 2026-12-28) and how many fixes went into the dictionaries vs. new
 weights or small rules in the code. If heldout F1 grows by less than ~0.02 in a month or the fixes go into weights,
 consider the fork: a neural parser for the syntax and AOT seman as the explanation layer.
 
