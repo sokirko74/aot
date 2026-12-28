@@ -1126,3 +1126,35 @@ long CRusSemStructure::GetChemWithoutComparativeCount(long Tag) const
     }
     return Result;
 }
+
+long CRusSemStructure::GetAdjunctFiniteInfinitiveOrderCount(long Tag) const
+{
+    long Result = 0;
+    for (size_t k = 0; k < m_Relations.size(); k++)
+    {
+        // the chain V -> I: a finite verb or a predicative and its infinitive
+        const CRusSemRelation& VI = m_Relations[k];
+        if (!VI.m_bRelUse || !HasTag(VI.m_SourceNodeNo, Tag))
+            continue;
+        long V = VI.m_SourceNodeNo, I = VI.m_TargetNodeNo;
+        if (!(HasRichPOS(V, VERB) || HasRichPOS(V, PREDK)) || !HasRichPOS(I, INFINITIVE))
+            continue;
+        long Lo = std::min(m_Nodes[V].GetMinWordNo(), m_Nodes[I].GetMinWordNo());
+        long Hi = std::max(m_Nodes[V].GetMaxWordNo(), m_Nodes[I].GetMaxWordNo());
+        for (size_t i = 0; i < m_Relations.size(); i++)
+        {
+            const CRusSemRelation& R = m_Relations[i];
+            if (!R.m_bRelUse || (R.m_SourceNodeNo != V && R.m_SourceNodeNo != I) || R.m_TargetNodeNo == I)
+                continue;
+            long T = R.m_TargetNodeNo;
+            bool bAdverb = HasRichPOS(T, ADV) && m_Nodes[T].IsPrimitive();
+            bool bFreeGroup = m_Nodes[T].HasSomePrep() && (IsOptional(i) || R.m_Valency.m_IsAddition);
+            if (!bAdverb && !bFreeGroup)
+                continue;
+            long W = m_Nodes[T].GetMinWordNo();
+            if ((W < Lo && R.m_SourceNodeNo == I) || (W > Hi && R.m_SourceNodeNo == V))
+                Result++;
+        }
+    }
+    return Result;
+}

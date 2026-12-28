@@ -1109,6 +1109,7 @@ public:
     bool IsOborotAtStateNoun(const CRusSemRelation& R) const;
     long GetAdjunctNotAtPredicateCount(long Tag) const;
     long GetChemWithoutComparativeCount(long Tag) const;
+    long GetAdjunctFiniteInfinitiveOrderCount(long Tag) const;
 
     // проверяет некоторое семантическое согласование
     long GetMiscSemAgreeCount(long Tag) const;

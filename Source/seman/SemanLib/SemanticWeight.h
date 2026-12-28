@@ -82,6 +82,10 @@ enum SemantiWeightComponentEnum : long
     // the conjunction "чем" (COMP) attaches a clause to a word of a clause without a comparative, while a neighbouring
     // clause can have one: "понятно, что руководство с куда большим (БОЛЬШИЙ) успехом развалит страну, чем все армии"
     ChemWithoutComparative,
+    // a free adjunct (an adverb, an optional prepositional group) of the chain "a finite verb (a predicative) + its
+    // infinitive" attached against the word order: before both words it belongs to the finite verb ("в стране
+    // пытаются создать": SynTagRus train 79% obl, 97% advmod), after both to the infinitive (95%, 92%)
+    AdjunctFiniteInfinitiveOrder,
     //
     SemantiWeightComponentSize
 };

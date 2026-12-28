@@ -42,6 +42,7 @@ void TreeVariantValueCoefs::InitAllComponents()
         {GenitGroupBrokenByObject, "GenitGroupBrokenByObject", 100, WeightType::Weight1},
         {AdjunctNotAtPredicate, "AdjunctNotAtPredicate", 60, WeightType::Weight1},
         {ChemWithoutComparative, "ChemWithoutComparative", 60, WeightType::Weight1},
+        {AdjunctFiniteInfinitiveOrder, "AdjunctFiniteInfinitiveOrder", 60, WeightType::Weight1},
     };
 };
 
