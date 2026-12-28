@@ -1,0 +1,2096 @@
+# sent_id = 1
+# text = Плохие новости: Дед Мороз зиганул.
+1	Плохие	_	ADJ	_	_	2	amod	_	_
+2	новости	_	NOUN	_	_	0	root	_	_
+3	:	_	PUNCT	_	_	4	punct	_	_
+4	Дед	_	PROPN	_	_	6	parataxis	_	_
+5	Мороз	_	PROPN	_	_	4	appos	_	_
+6	зиганул	_	VERB	_	_	2	appos	_	_
+7	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 2
+# text = Это не шутка: главный волшебник из Великого Устюга поддерживает войну в Украине и даже возил подарки Африканскому корпусу Минобороны РФ.
+1	Это	_	PRON	_	_	3	nsubj	_	_
+2	не	_	PART	_	_	3	advmod	_	_
+3	шутка	_	NOUN	_	_	0	root	_	_
+4	:	_	PUNCT	_	_	10	punct	_	_
+5	главный	_	ADJ	_	_	6	amod	_	_
+6	волшебник	_	NOUN	_	_	10	parataxis	_	_
+7	из	_	ADP	_	_	9	case	_	_
+8	Великого	_	ADJ	_	_	9	amod	_	_
+9	Устюга	_	PROPN	_	_	6	nmod	_	_
+10	поддерживает	_	VERB	_	_	3	parataxis	_	_
+11	войну	_	NOUN	_	_	10	obj	_	_
+12	в	_	ADP	_	_	13	case	_	_
+13	Украине	_	PROPN	_	_	11	nmod	_	_
+14	и	_	CCONJ	_	_	16	cc	_	_
+15	даже	_	PART	_	_	16	advmod	_	_
+16	возил	_	VERB	_	_	10	conj	_	_
+17	подарки	_	NOUN	_	_	16	obj	_	_
+18	Африканскому	_	ADJ	_	_	19	amod	_	_
+19	корпусу	_	NOUN	_	_	16	iobj	_	_
+20	Минобороны	_	PROPN	_	_	19	nmod	_	_
+21	РФ	_	PROPN	_	_	20	nmod	_	_
+22	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 3
+# text = В начале декабря главный Дед Мороз из Великого Устюга (да, в России есть такой официально) отправился в свой первый тур по Африке.
+1	В	_	ADP	_	_	2	case	_	_
+2	начале	_	NOUN	_	_	19	obl	_	_
+3	декабря	_	NOUN	_	_	2	nmod	_	_
+4	главный	_	ADJ	_	_	5	amod	_	_
+5	Дед	_	PROPN	_	_	19	nsubj	_	_
+6	Мороз	_	PROPN	_	_	5	appos	_	_
+7	из	_	ADP	_	_	9	case	_	_
+8	Великого	_	ADJ	_	_	9	amod	_	_
+9	Устюга	_	PROPN	_	_	5	nmod	_	_
+10	(	_	PUNCT	_	_	15	punct	_	_
+11	да	_	PART	_	_	15	parataxis	_	_
+12	,	_	PUNCT	_	_	11	punct	_	_
+13	в	_	ADP	_	_	14	case	_	_
+14	России	_	PROPN	_	_	15	obl	_	_
+15	есть	_	VERB	_	_	5	dep	_	_
+16	такой	_	DET	_	_	15	nsubj	_	_
+17	официально	_	ADV	_	_	15	advmod	_	_
+18	)	_	PUNCT	_	_	11	punct	_	_
+19	отправился	_	VERB	_	_	0	root	_	_
+20	в	_	ADP	_	_	23	case	_	_
+21	свой	_	DET	_	_	23	det	_	_
+22	первый	_	ADJ	_	_	23	amod	_	_
+23	тур	_	NOUN	_	_	19	obl	_	_
+24	по	_	ADP	_	_	25	case	_	_
+25	Африке	_	PROPN	_	_	23	nmod	_	_
+26	.	_	PUNCT	_	_	19	punct	_	_
+
+# sent_id = 4
+# text = Поездку он начал с Республики Конго.
+1	Поездку	_	NOUN	_	_	3	obj	_	_
+2	он	_	PRON	_	_	3	nsubj	_	_
+3	начал	_	VERB	_	_	0	root	_	_
+4	с	_	ADP	_	_	5	case	_	_
+5	Республики	_	PROPN	_	_	3	obl	_	_
+6	Конго	_	PROPN	_	_	5	appos	_	_
+7	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 5
+# text = Там волшебник исполнил свои обычные обязанности: провел детский утренник в браззавильском Русском доме, доставил подарки в детский дом — а затем навестил бойцов Африканского корпуса Минобороны РФ.
+1	Там	_	ADV	_	_	3	advmod	_	_
+2	волшебник	_	NOUN	_	_	3	nsubj	_	_
+3	исполнил	_	VERB	_	_	0	root	_	_
+4	свои	_	DET	_	_	6	det	_	_
+5	обычные	_	ADJ	_	_	6	amod	_	_
+6	обязанности	_	NOUN	_	_	3	obj	_	_
+7	:	_	PUNCT	_	_	8	punct	_	_
+8	провел	_	VERB	_	_	6	parataxis	_	_
+9	детский	_	ADJ	_	_	10	amod	_	_
+10	утренник	_	NOUN	_	_	8	obj	_	_
+11	в	_	ADP	_	_	14	case	_	_
+12	браззавильском	_	ADJ	_	_	14	amod	_	_
+13	Русском	_	ADJ	_	_	14	amod	_	_
+14	доме	_	NOUN	_	_	8	obl	_	_
+15	,	_	PUNCT	_	_	8	punct	_	_
+16	доставил	_	VERB	_	_	8	dep	_	_
+17	подарки	_	NOUN	_	_	16	obj	_	_
+18	в	_	ADP	_	_	20	case	_	_
+19	детский	_	ADJ	_	_	20	amod	_	_
+20	дом	_	NOUN	_	_	16	obl	_	_
+21	—	_	PUNCT	_	_	24	punct	_	_
+22	а	_	CCONJ	_	_	24	cc	_	_
+23	затем	_	ADV	_	_	24	advmod	_	_
+24	навестил	_	VERB	_	_	8	conj	_	_
+25	бойцов	_	NOUN	_	_	24	obj	_	_
+26	Африканского	_	ADJ	_	_	27	amod	_	_
+27	корпуса	_	NOUN	_	_	25	nmod	_	_
+28	Минобороны	_	PROPN	_	_	27	nmod	_	_
+29	РФ	_	PROPN	_	_	28	nmod	_	_
+30	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 6
+# text = «Каждого помню, как под елку в детстве бегали за подарком, а сейчас они замечательным делом занимаются», — радовался Дед Мороз на встрече с наемниками.
+1	«	_	PUNCT	_	_	3	punct	_	_
+2	Каждого	_	DET	_	_	3	obj	_	_
+3	помню	_	VERB	_	_	0	root	_	_
+4	,	_	PUNCT	_	_	19	punct	_	_
+5	как	_	SCONJ	_	_	19	mark	_	_
+6	под	_	ADP	_	_	7	case	_	_
+7	елку	_	NOUN	_	_	10	obl	_	_
+8	в	_	ADP	_	_	9	case	_	_
+9	детстве	_	NOUN	_	_	10	obl	_	_
+10	бегали	_	VERB	_	_	3	ccomp	_	_
+11	за	_	ADP	_	_	12	case	_	_
+12	подарком	_	NOUN	_	_	10	obl	_	_
+13	,	_	PUNCT	_	_	19	punct	_	_
+14	а	_	CCONJ	_	_	19	cc	_	_
+15	сейчас	_	ADV	_	_	19	advmod	_	_
+16	они	_	PRON	_	_	19	nsubj	_	_
+17	замечательным	_	ADJ	_	_	18	amod	_	_
+18	делом	_	NOUN	_	_	19	obl	_	_
+19	занимаются	_	VERB	_	_	3	ccomp	_	_
+20	»	_	PUNCT	_	_	19	punct	_	_
+21	,	_	PUNCT	_	_	23	punct	_	_
+22	—	_	PUNCT	_	_	23	punct	_	_
+23	радовался	_	VERB	_	_	3	parataxis	_	_
+24	Дед	_	PROPN	_	_	23	nsubj	_	_
+25	Мороз	_	PROPN	_	_	24	appos	_	_
+26	на	_	ADP	_	_	27	case	_	_
+27	встрече	_	NOUN	_	_	23	obl	_	_
+28	с	_	ADP	_	_	29	case	_	_
+29	наемниками	_	NOUN	_	_	27	nmod	_	_
+30	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 7
+# text = «Африканский корпус» Минобороны РФ сменил в этом регионе структуры ЧВК Вагнера — после гибели его основателя Евгения Пригожина в 2023-м (сразу после неудавшегося мятежа).
+1	«	_	PUNCT	_	_	3	punct	_	_
+2	Африканский	_	ADJ	_	_	3	amod	_	_
+3	корпус	_	NOUN	_	_	7	nsubj	_	_
+4	»	_	PUNCT	_	_	3	punct	_	_
+5	Минобороны	_	PROPN	_	_	3	nmod	_	_
+6	РФ	_	PROPN	_	_	5	nmod	_	_
+7	сменил	_	VERB	_	_	0	root	_	_
+8	в	_	ADP	_	_	10	case	_	_
+9	этом	_	DET	_	_	10	det	_	_
+10	регионе	_	NOUN	_	_	7	obl	_	_
+11	структуры	_	NOUN	_	_	7	obj	_	_
+12	ЧВК	_	PROPN	_	_	11	nmod	_	_
+13	Вагнера	_	PROPN	_	_	12	nmod	_	_
+14	—	_	PUNCT	_	_	16	punct	_	_
+15	после	_	ADP	_	_	16	case	_	_
+16	гибели	_	NOUN	_	_	7	obl	_	_
+17	его	_	PRON	_	_	18	nmod	_	_
+18	основателя	_	NOUN	_	_	16	nmod	_	_
+19	Евгения	_	PROPN	_	_	18	appos	_	_
+20	Пригожина	_	PROPN	_	_	19	flat:name	_	_
+21	в	_	ADP	_	_	22	case	_	_
+22	2023-м	_	NUM	_	_	16	obl	_	_
+23	(	_	PUNCT	_	_	16	punct	_	_
+24	сразу	_	ADV	_	_	27	advmod	_	_
+25	после	_	ADP	_	_	27	case	_	_
+26	неудавшегося	_	ADJ	_	_	27	amod	_	_
+27	мятежа	_	NOUN	_	_	16	nmod	_	_
+28	)	_	PUNCT	_	_	27	punct	_	_
+29	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = 8
+# text = В Конго российские военные охраняют президента страны Дени Сассу-Нгессо, который находится у власти с 1979 года — журналисты рассказывали, что он опасается государственного переворота.
+1	В	_	ADP	_	_	2	case	_	_
+2	Конго	_	PROPN	_	_	5	obl	_	_
+3	российские	_	ADJ	_	_	4	amod	_	_
+4	военные	_	NOUN	_	_	5	nsubj	_	_
+5	охраняют	_	VERB	_	_	0	root	_	_
+6	президента	_	NOUN	_	_	5	obj	_	_
+7	страны	_	NOUN	_	_	6	nmod	_	_
+8	Дени	_	PROPN	_	_	6	appos	_	_
+9	Сассу-Нгессо	_	PROPN	_	_	8	flat:name	_	_
+10	,	_	PUNCT	_	_	12	punct	_	_
+11	который	_	PRON	_	_	12	nsubj	_	_
+12	находится	_	VERB	_	_	8	acl:relcl	_	_
+13	у	_	ADP	_	_	14	case	_	_
+14	власти	_	NOUN	_	_	12	obl	_	_
+15	с	_	ADP	_	_	17	case	_	_
+16	1979	_	ADJ	_	_	17	amod	_	_
+17	года	_	NOUN	_	_	12	obl	_	_
+18	—	_	PUNCT	_	_	20	punct	_	_
+19	журналисты	_	NOUN	_	_	20	nsubj	_	_
+20	рассказывали	_	VERB	_	_	5	dep	_	_
+21	,	_	PUNCT	_	_	24	punct	_	_
+22	что	_	SCONJ	_	_	24	mark	_	_
+23	он	_	PRON	_	_	24	nsubj	_	_
+24	опасается	_	VERB	_	_	20	ccomp	_	_
+25	государственного	_	ADJ	_	_	26	amod	_	_
+26	переворота	_	NOUN	_	_	24	obj	_	_
+27	.	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = 9
+# text = Также они тренируют бойцов армии Республики Конго — «с учетом опыта СВО».
+1	Также	_	ADV	_	_	3	advmod	_	_
+2	они	_	PRON	_	_	3	nsubj	_	_
+3	тренируют	_	VERB	_	_	0	root	_	_
+4	бойцов	_	NOUN	_	_	3	obj	_	_
+5	армии	_	NOUN	_	_	4	nmod	_	_
+6	Республики	_	PROPN	_	_	5	nmod	_	_
+7	Конго	_	PROPN	_	_	6	appos	_	_
+8	—	_	PUNCT	_	_	11	punct	_	_
+9	«	_	PUNCT	_	_	11	punct	_	_
+10	с	_	ADP	_	_	11	case	_	_
+11	учетом	_	NOUN	_	_	3	obl	_	_
+12	опыта	_	NOUN	_	_	11	nmod	_	_
+13	СВО	_	PROPN	_	_	12	nmod	_	_
+14	»	_	PUNCT	_	_	11	punct	_	_
+15	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 10
+# text = Российские военные показывают конголезским коллегам, как обращаться с техникой, которую им поставляет Москва, и учат «боевой подготовке, парашютной подготовке и методам подавления связи».
+1	Российские	_	ADJ	_	_	2	amod	_	_
+2	военные	_	NOUN	_	_	3	nsubj	_	_
+3	показывают	_	VERB	_	_	0	root	_	_
+4	конголезским	_	ADJ	_	_	5	amod	_	_
+5	коллегам	_	NOUN	_	_	3	iobj	_	_
+6	,	_	PUNCT	_	_	8	punct	_	_
+7	как	_	ADV	_	_	8	advmod	_	_
+8	обращаться	_	VERB	_	_	3	xcomp	_	_
+9	с	_	ADP	_	_	10	case	_	_
+10	техникой	_	NOUN	_	_	8	obl	_	_
+11	,	_	PUNCT	_	_	14	punct	_	_
+12	которую	_	PRON	_	_	14	obj	_	_
+13	им	_	PRON	_	_	14	iobj	_	_
+14	поставляет	_	VERB	_	_	10	acl:relcl	_	_
+15	Москва	_	PROPN	_	_	14	nsubj	_	_
+16	,	_	PUNCT	_	_	18	punct	_	_
+17	и	_	CCONJ	_	_	18	cc	_	_
+18	учат	_	VERB	_	_	3	conj	_	_
+19	«	_	PUNCT	_	_	21	punct	_	_
+20	боевой	_	ADJ	_	_	21	amod	_	_
+21	подготовке	_	NOUN	_	_	18	iobj	_	_
+22	,	_	PUNCT	_	_	24	punct	_	_
+23	парашютной	_	ADJ	_	_	24	amod	_	_
+24	подготовке	_	NOUN	_	_	21	conj	_	_
+25	и	_	CCONJ	_	_	26	cc	_	_
+26	методам	_	NOUN	_	_	21	conj	_	_
+27	подавления	_	NOUN	_	_	26	nmod	_	_
+28	связи	_	NOUN	_	_	27	nmod	_	_
+29	»	_	PUNCT	_	_	8	punct	_	_
+30	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 11
+# text = В африканском турне российского Деда Мороза оказались восемь стран: Конго, Египет, Замбия, Мадагаскар, Марокко, Танзания, Тунис и Эфиопия.
+1	В	_	ADP	_	_	3	case	_	_
+2	африканском	_	ADJ	_	_	3	amod	_	_
+3	турне	_	NOUN	_	_	7	obl	_	_
+4	российского	_	ADJ	_	_	5	amod	_	_
+5	Деда	_	PROPN	_	_	3	nmod	_	_
+6	Мороза	_	PROPN	_	_	5	appos	_	_
+7	оказались	_	VERB	_	_	0	root	_	_
+8	восемь	_	NUM	_	_	9	nummod:gov	_	_
+9	стран	_	NOUN	_	_	7	nsubj	_	_
+10	:	_	PUNCT	_	_	11	punct	_	_
+11	Конго	_	PROPN	_	_	9	parataxis	_	_
+12	,	_	PUNCT	_	_	13	punct	_	_
+13	Египет	_	PROPN	_	_	11	conj	_	_
+14	,	_	PUNCT	_	_	15	punct	_	_
+15	Замбия	_	PROPN	_	_	11	conj	_	_
+16	,	_	PUNCT	_	_	19	punct	_	_
+17	Мадагаскар	_	PROPN	_	_	11	conj	_	_
+18	,	_	PUNCT	_	_	19	punct	_	_
+19	Марокко	_	PROPN	_	_	11	conj	_	_
+20	,	_	PUNCT	_	_	21	punct	_	_
+21	Танзания	_	PROPN	_	_	11	conj	_	_
+22	,	_	PUNCT	_	_	23	punct	_	_
+23	Тунис	_	PROPN	_	_	11	conj	_	_
+24	и	_	CCONJ	_	_	25	cc	_	_
+25	Эфиопия	_	PROPN	_	_	11	conj	_	_
+26	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = 12
+# text = Елки состоялись в посольствах РФ — и в Русских домах, открытых в Африке Россотрудничеством.
+1	Елки	_	NOUN	_	_	2	nsubj	_	_
+2	состоялись	_	VERB	_	_	0	root	_	_
+3	в	_	ADP	_	_	4	case	_	_
+4	посольствах	_	NOUN	_	_	2	obl	_	_
+5	РФ	_	PROPN	_	_	4	nmod	_	_
+6	—	_	PUNCT	_	_	10	punct	_	_
+7	и	_	CCONJ	_	_	10	cc	_	_
+8	в	_	ADP	_	_	10	case	_	_
+9	Русских	_	ADJ	_	_	10	amod	_	_
+10	домах	_	NOUN	_	_	4	conj	_	_
+11	,	_	PUNCT	_	_	12	punct	_	_
+12	открытых	_	VERB	_	_	10	acl	_	_
+13	в	_	ADP	_	_	14	case	_	_
+14	Африке	_	PROPN	_	_	12	obl	_	_
+15	Россотрудничеством	_	PROPN	_	_	12	obl:agent	_	_
+16	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 13
+# text = Это ведомство — один из организаторов путешествия Деда Мороза в Африку.
+1	Это	_	DET	_	_	2	det	_	_
+2	ведомство	_	NOUN	_	_	4	nsubj	_	_
+3	—	_	PUNCT	_	_	4	punct	_	_
+4	один	_	NUM	_	_	0	root	_	_
+5	из	_	ADP	_	_	6	case	_	_
+6	организаторов	_	NOUN	_	_	4	nmod	_	_
+7	путешествия	_	NOUN	_	_	6	nmod	_	_
+8	Деда	_	PROPN	_	_	7	nmod	_	_
+9	Мороза	_	PROPN	_	_	8	appos	_	_
+10	в	_	ADP	_	_	11	case	_	_
+11	Африку	_	PROPN	_	_	7	nmod	_	_
+12	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = 14
+# text = Благодаря ему российские наемники смогли пообщаться и сфотографироваться с Дедом Морозом и записать совместные поздравления близким, следует из новости на сайте информационного агентства «Африканская инициатива».
+1	Благодаря	_	ADP	_	_	2	case	_	_
+2	ему	_	PRON	_	_	5	obl	_	_
+3	российские	_	ADJ	_	_	4	amod	_	_
+4	наемники	_	NOUN	_	_	5	nsubj	_	_
+5	смогли	_	VERB	_	_	0	root	_	_
+6	пообщаться	_	VERB	_	_	5	xcomp	_	_
+7	и	_	CCONJ	_	_	8	cc	_	_
+8	сфотографироваться	_	VERB	_	_	6	conj	_	_
+9	с	_	ADP	_	_	10	case	_	_
+10	Дедом	_	PROPN	_	_	8	obl	_	_
+11	Морозом	_	PROPN	_	_	10	flat:name	_	_
+12	и	_	CCONJ	_	_	13	cc	_	_
+13	записать	_	VERB	_	_	6	conj	_	_
+14	совместные	_	ADJ	_	_	15	amod	_	_
+15	поздравления	_	NOUN	_	_	13	obj	_	_
+16	близким	_	NOUN	_	_	13	iobj	_	_
+17	,	_	PUNCT	_	_	18	punct	_	_
+18	следует	_	VERB	_	_	5	parataxis	_	_
+19	из	_	ADP	_	_	20	case	_	_
+20	новости	_	NOUN	_	_	18	obl	_	_
+21	на	_	ADP	_	_	22	case	_	_
+22	сайте	_	NOUN	_	_	20	nmod	_	_
+23	информационного	_	ADJ	_	_	24	amod	_	_
+24	агентства	_	NOUN	_	_	22	nmod	_	_
+25	«	_	PUNCT	_	_	27	punct	_	_
+26	Африканская	_	ADJ	_	_	27	amod	_	_
+27	инициатива	_	NOUN	_	_	24	appos	_	_
+28	»	_	PUNCT	_	_	27	punct	_	_
+29	.	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = 15
+# text = Дед Мороз пожелал военным крепкого здоровья, «чтобы в семьях было все гладко да сладко, ну и каждому детишек, как в лесу моем шишек».
+1	Дед	_	PROPN	_	_	3	nsubj	_	_
+2	Мороз	_	PROPN	_	_	1	appos	_	_
+3	пожелал	_	VERB	_	_	0	root	_	_
+4	военным	_	NOUN	_	_	3	iobj	_	_
+5	крепкого	_	ADJ	_	_	6	amod	_	_
+6	здоровья	_	NOUN	_	_	3	obj	_	_
+7	,	_	PUNCT	_	_	25	punct	_	_
+8	«	_	PUNCT	_	_	14	punct	_	_
+9	чтобы	_	SCONJ	_	_	14	mark	_	_
+10	в	_	ADP	_	_	11	case	_	_
+11	семьях	_	NOUN	_	_	14	obl	_	_
+12	было	_	AUX	_	_	11	cop	_	_
+13	все	_	PRON	_	_	14	nsubj	_	_
+14	гладко	_	ADV	_	_	3	dep	_	_
+15	да	_	PART	_	_	16	advmod	_	_
+16	сладко	_	ADV	_	_	14	xcomp	_	_
+17	,	_	PUNCT	_	_	27	punct	_	_
+18	ну	_	PART	_	_	27	cc	_	_
+19	и	_	PART	_	_	21	cc	_	_
+20	каждому	_	DET	_	_	21	det	_	_
+21	детишек	_	NOUN	_	_	14	conj	_	_
+22	,	_	PUNCT	_	_	25	punct	_	_
+23	как	_	SCONJ	_	_	25	case	_	_
+24	в	_	ADP	_	_	25	case	_	_
+25	лесу	_	NOUN	_	_	27	obl	_	_
+26	моем	_	DET	_	_	25	det	_	_
+27	шишек	_	NOUN	_	_	21	obl	_	_
+28	»	_	PUNCT	_	_	27	punct	_	_
+29	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 16
+# text = Дед Мороз не всегда жил в Великом Устюге.
+1	Дед	_	PROPN	_	_	5	nsubj	_	_
+2	Мороз	_	PROPN	_	_	1	appos	_	_
+3	не	_	PART	_	_	4	advmod	_	_
+4	всегда	_	ADV	_	_	5	advmod	_	_
+5	жил	_	VERB	_	_	0	root	_	_
+6	в	_	ADP	_	_	8	case	_	_
+7	Великом	_	ADJ	_	_	8	amod	_	_
+8	Устюге	_	PROPN	_	_	5	obl	_	_
+9	.	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = 17
+# text = Эта история началась только в конце 1990-х — с идеи местного предпринимателя Владимира Кадомкина.
+1	Эта	_	DET	_	_	2	det	_	_
+2	история	_	NOUN	_	_	3	nsubj	_	_
+3	началась	_	VERB	_	_	0	root	_	_
+4	только	_	PART	_	_	6	advmod	_	_
+5	в	_	ADP	_	_	6	case	_	_
+6	конце	_	NOUN	_	_	3	obl	_	_
+7	1990-х	_	ADJ	_	_	6	nmod	_	_
+8	—	_	PUNCT	_	_	10	punct	_	_
+9	с	_	ADP	_	_	10	case	_	_
+10	идеи	_	NOUN	_	_	3	obl	_	_
+11	местного	_	ADJ	_	_	12	amod	_	_
+12	предпринимателя	_	NOUN	_	_	10	nmod	_	_
+13	Владимира	_	PROPN	_	_	12	appos	_	_
+14	Кадомкина	_	PROPN	_	_	13	flat:name	_	_
+15	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 18
+# text = Он был владельцем Новаторского лесоперерабатывающего комплекса (ЛПК).
+1	Он	_	PRON	_	_	3	nsubj	_	_
+2	был	_	AUX	_	_	3	cop	_	_
+3	владельцем	_	NOUN	_	_	0	root	_	_
+4	Новаторского	_	ADJ	_	_	6	amod	_	_
+5	лесоперерабатывающего	_	ADJ	_	_	6	amod	_	_
+6	комплекса	_	NOUN	_	_	3	nmod	_	_
+7	(	_	PUNCT	_	_	8	punct	_	_
+8	ЛПК	_	PROPN	_	_	6	appos	_	_
+9	)	_	PUNCT	_	_	8	punct	_	_
+10	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 19
+# text = Еще у него была турбаза в 15 километрах от города, и Кадомкин разумно полагал, что резиденция Деда Мороза поможет привлечь постояльцев.
+1	Еще	_	ADV	_	_	4	advmod	_	_
+2	у	_	ADP	_	_	3	case	_	_
+3	него	_	PRON	_	_	4	obl	_	_
+4	была	_	VERB	_	_	0	root	_	_
+5	турбаза	_	NOUN	_	_	4	nsubj	_	_
+6	в	_	ADP	_	_	8	case	_	_
+7	15	_	NUM	_	_	8	nummod	_	_
+8	километрах	_	NOUN	_	_	5	nmod	_	_
+9	от	_	ADP	_	_	10	case	_	_
+10	города	_	NOUN	_	_	8	nmod	_	_
+11	,	_	PUNCT	_	_	21	punct	_	_
+12	и	_	CCONJ	_	_	21	cc	_	_
+13	Кадомкин	_	PROPN	_	_	15	nsubj	_	_
+14	разумно	_	ADV	_	_	15	advmod	_	_
+15	полагал	_	VERB	_	_	4	dep	_	_
+16	,	_	PUNCT	_	_	21	punct	_	_
+17	что	_	SCONJ	_	_	21	mark	_	_
+18	резиденция	_	NOUN	_	_	21	nsubj	_	_
+19	Деда	_	PROPN	_	_	18	nmod	_	_
+20	Мороза	_	PROPN	_	_	19	appos	_	_
+21	поможет	_	VERB	_	_	15	ccomp	_	_
+22	привлечь	_	VERB	_	_	21	xcomp	_	_
+23	постояльцев	_	NOUN	_	_	22	obj	_	_
+24	.	_	PUNCT	_	_	15	punct	_	_
+
+# sent_id = 20
+# text = Сперва на турбазе появился просто отдельный коттедж, где Дед Мороз принимал экскурсионные группы.
+1	Сперва	_	ADV	_	_	4	advmod	_	_
+2	на	_	ADP	_	_	3	case	_	_
+3	турбазе	_	NOUN	_	_	4	obl	_	_
+4	появился	_	VERB	_	_	0	root	_	_
+5	просто	_	PART	_	_	6	advmod	_	_
+6	отдельный	_	ADJ	_	_	7	amod	_	_
+7	коттедж	_	NOUN	_	_	4	nsubj	_	_
+8	,	_	PUNCT	_	_	12	punct	_	_
+9	где	_	ADV	_	_	12	advmod	_	_
+10	Дед	_	PROPN	_	_	12	nsubj	_	_
+11	Мороз	_	PROPN	_	_	10	appos	_	_
+12	принимал	_	VERB	_	_	7	acl:relcl	_	_
+13	экскурсионные	_	ADJ	_	_	14	amod	_	_
+14	группы	_	NOUN	_	_	12	obj	_	_
+15	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = 21
+# text = Однако вскоре о проекте узнал Юрий Лужков, многолетний мэр Москвы — города-побратима Великого Устюга.
+1	Однако	_	ADV	_	_	5	advmod	_	_
+2	вскоре	_	ADV	_	_	5	advmod	_	_
+3	о	_	ADP	_	_	4	case	_	_
+4	проекте	_	NOUN	_	_	5	obl	_	_
+5	узнал	_	VERB	_	_	0	root	_	_
+6	Юрий	_	PROPN	_	_	5	nsubj	_	_
+7	Лужков	_	PROPN	_	_	6	flat:name	_	_
+8	,	_	PUNCT	_	_	10	punct	_	_
+9	многолетний	_	ADJ	_	_	10	amod	_	_
+10	мэр	_	NOUN	_	_	6	appos	_	_
+11	Москвы	_	PROPN	_	_	10	nmod	_	_
+12	—	_	PUNCT	_	_	13	punct	_	_
+13	города-побратима	_	NOUN	_	_	11	appos	_	_
+14	Великого	_	ADJ	_	_	15	amod	_	_
+15	Устюга	_	PROPN	_	_	13	nmod	_	_
+16	.	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = 22
+# text = «Не тронутый временем и промышленной цивилизацией город» поразил Лужкова, рассказывал он сам «Медузе» в 2016 году: «Дремучие леса, реки, великолепные пасеки — когда мы приехали и увидели все это, стало ясно, где родина российского Деда Мороза».
+1	«	_	PUNCT	_	_	3	punct	_	_
+2	Не	_	PART	_	_	3	advmod	_	_
+3	тронутый	_	VERB	_	_	8	ccomp	_	_
+4	временем	_	NOUN	_	_	3	obj	_	_
+5	и	_	CCONJ	_	_	7	cc	_	_
+6	промышленной	_	ADJ	_	_	7	amod	_	_
+7	цивилизацией	_	NOUN	_	_	4	conj	_	_
+8	город	_	NOUN	_	_	10	obj	_	_
+9	»	_	PUNCT	_	_	25	punct	_	_
+10	поразил	_	VERB	_	_	0	root	_	_
+11	Лужкова	_	PROPN	_	_	10	obj	_	_
+12	,	_	PUNCT	_	_	34	punct	_	_
+13	рассказывал	_	VERB	_	_	10	dep	_	_
+14	он	_	PRON	_	_	13	nsubj	_	_
+15	сам	_	ADJ	_	_	14	amod	_	_
+16	«	_	PUNCT	_	_	17	punct	_	_
+17	Медузе	_	NOUN	_	_	13	nmod	_	_
+18	»	_	PUNCT	_	_	17	punct	_	_
+19	в	_	ADP	_	_	21	case	_	_
+20	2016	_	ADJ	_	_	21	amod	_	_
+21	году	_	NOUN	_	_	13	obl	_	_
+22	:	_	PUNCT	_	_	10	punct	_	_
+23	«	_	PUNCT	_	_	25	punct	_	_
+24	Дремучие	_	ADJ	_	_	25	amod	_	_
+25	леса	_	NOUN	_	_	40	obj	_	_
+26	,	_	PUNCT	_	_	27	punct	_	_
+27	реки	_	NOUN	_	_	25	conj	_	_
+28	,	_	PUNCT	_	_	30	punct	_	_
+29	великолепные	_	ADJ	_	_	30	amod	_	_
+30	пасеки	_	NOUN	_	_	25	conj	_	_
+31	—	_	PUNCT	_	_	34	punct	_	_
+32	когда	_	SCONJ	_	_	34	mark	_	_
+33	мы	_	PRON	_	_	34	nsubj	_	_
+34	приехали	_	VERB	_	_	40	ccomp	_	_
+35	и	_	CCONJ	_	_	36	cc	_	_
+36	увидели	_	VERB	_	_	34	conj	_	_
+37	все	_	DET	_	_	38	det	_	_
+38	это	_	PRON	_	_	36	obj	_	_
+39	,	_	PUNCT	_	_	30	punct	_	_
+40	стало	_	VERB	_	_	13	dep	_	_
+41	ясно	_	ADJ	_	_	40	xcomp	_	_
+42	,	_	PUNCT	_	_	34	punct	_	_
+43	где	_	ADV	_	_	44	advmod	_	_
+44	родина	_	NOUN	_	_	41	nsubj	_	_
+45	российского	_	ADJ	_	_	46	amod	_	_
+46	Деда	_	PROPN	_	_	44	nmod	_	_
+47	Мороза	_	PROPN	_	_	46	flat:name	_	_
+48	»	_	PUNCT	_	_	8	punct	_	_
+49	.	_	PUNCT	_	_	40	punct	_	_
+
+# sent_id = 23
+# text = Лужков решил помочь Деду Морозу обрести малую родину в России.
+1	Лужков	_	PROPN	_	_	2	nsubj	_	_
+2	решил	_	VERB	_	_	0	root	_	_
+3	помочь	_	VERB	_	_	2	xcomp	_	_
+4	Деду	_	PROPN	_	_	3	iobj	_	_
+5	Морозу	_	PROPN	_	_	4	flat:name	_	_
+6	обрести	_	VERB	_	_	3	xcomp	_	_
+7	малую	_	ADJ	_	_	8	amod	_	_
+8	родину	_	NOUN	_	_	6	obj	_	_
+9	в	_	ADP	_	_	10	case	_	_
+10	России	_	PROPN	_	_	6	obl	_	_
+11	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 24
+# text = В срочном порядке для него возвели солидный терем в три этажа — над ним без выходных трудились рабочие Новаторского ЛПК Кадомкина, писала «Медуза».
+1	В	_	ADP	_	_	3	case	_	_
+2	срочном	_	ADJ	_	_	3	amod	_	_
+3	порядке	_	NOUN	_	_	6	obl	_	_
+4	для	_	ADP	_	_	5	case	_	_
+5	него	_	PRON	_	_	6	obl	_	_
+6	возвели	_	VERB	_	_	0	root	_	_
+7	солидный	_	ADJ	_	_	8	amod	_	_
+8	терем	_	NOUN	_	_	6	obj	_	_
+9	в	_	ADP	_	_	11	case	_	_
+10	три	_	NUM	_	_	11	nummod:gov	_	_
+11	этажа	_	NOUN	_	_	8	obl	_	_
+12	—	_	PUNCT	_	_	17	punct	_	_
+13	над	_	ADP	_	_	14	case	_	_
+14	ним	_	PRON	_	_	17	obl	_	_
+15	без	_	ADP	_	_	16	case	_	_
+16	выходных	_	ADJ	_	_	17	obl	_	_
+17	трудились	_	VERB	_	_	6	dep	_	_
+18	рабочие	_	NOUN	_	_	17	nsubj	_	_
+19	Новаторского	_	ADJ	_	_	20	amod	_	_
+20	ЛПК	_	NOUN	_	_	18	nmod	_	_
+21	Кадомкина	_	PROPN	_	_	20	appos	_	_
+22	,	_	PUNCT	_	_	23	punct	_	_
+23	писала	_	VERB	_	_	6	dep	_	_
+24	«	_	PUNCT	_	_	25	punct	_	_
+25	Медуза	_	NOUN	_	_	23	nsubj	_	_
+26	»	_	PUNCT	_	_	25	punct	_	_
+27	.	_	PUNCT	_	_	17	punct	_	_
+
+# sent_id = 25
+# text = Резиденцию буквально завалили деньгами: из федерального бюджета, московского и местного, вологодского.
+1	Резиденцию	_	NOUN	_	_	3	obj	_	_
+2	буквально	_	ADV	_	_	3	advmod	_	_
+3	завалили	_	VERB	_	_	0	root	_	_
+4	деньгами	_	NOUN	_	_	3	iobj	_	_
+5	:	_	PUNCT	_	_	8	punct	_	_
+6	из	_	ADP	_	_	8	case	_	_
+7	федерального	_	ADJ	_	_	8	amod	_	_
+8	бюджета	_	NOUN	_	_	4	parataxis	_	_
+9	,	_	PUNCT	_	_	8	punct	_	_
+10	московского	_	ADJ	_	_	8	conj	_	_
+11	и	_	CCONJ	_	_	12	cc	_	_
+12	местного	_	ADJ	_	_	10	conj	_	_
+13	,	_	PUNCT	_	_	14	punct	_	_
+14	вологодского	_	ADJ	_	_	12	conj	_	_
+15	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 26
+# text = К 2016 году, по словам начальника отдела туризма и межрегиональных связей Великоустюгского района Натальи Боринской, в нее вложили около трех миллиардов рублей, две трети — из бюджета.
+1	К	_	ADP	_	_	3	case	_	_
+2	2016	_	ADJ	_	_	3	amod	_	_
+3	году	_	NOUN	_	_	20	obl	_	_
+4	,	_	PUNCT	_	_	6	punct	_	_
+5	по	_	ADP	_	_	6	case	_	_
+6	словам	_	NOUN	_	_	20	parataxis	_	_
+7	начальника	_	NOUN	_	_	6	nmod	_	_
+8	отдела	_	NOUN	_	_	7	nmod	_	_
+9	туризма	_	NOUN	_	_	8	nmod	_	_
+10	и	_	CCONJ	_	_	12	cc	_	_
+11	межрегиональных	_	ADJ	_	_	12	amod	_	_
+12	связей	_	NOUN	_	_	9	conj	_	_
+13	Великоустюгского	_	ADJ	_	_	14	amod	_	_
+14	района	_	NOUN	_	_	8	nmod	_	_
+15	Натальи	_	PROPN	_	_	7	appos	_	_
+16	Боринской	_	PROPN	_	_	15	flat:name	_	_
+17	,	_	PUNCT	_	_	6	punct	_	_
+18	в	_	ADP	_	_	19	case	_	_
+19	нее	_	PRON	_	_	20	obl	_	_
+20	вложили	_	VERB	_	_	0	root	_	_
+21	около	_	ADP	_	_	24	case	_	_
+22	трех	_	NUM	_	_	23	nummod	_	_
+23	миллиардов	_	NOUN	_	_	24	nummod	_	_
+24	рублей	_	NOUN	_	_	20	obj	_	_
+25	,	_	PUNCT	_	_	27	punct	_	_
+26	две	_	NUM	_	_	27	nummod:gov	_	_
+27	трети	_	NOUN	_	_	20	conj	_	_
+28	—	_	PUNCT	_	_	30	punct	_	_
+29	из	_	ADP	_	_	30	case	_	_
+30	бюджета	_	NOUN	_	_	27	orphan	_	_
+31	.	_	PUNCT	_	_	20	punct	_	_
+
+# sent_id = 27
+# text = Дед Мороз принялся ездить на главные московские елки, заручился благословением патриарха Алексия II, а в 2008 году получил признание на высшем уровне: на Рождество в резиденцию приехал Путин.
+1	Дед	_	PROPN	_	_	3	nsubj	_	_
+2	Мороз	_	PROPN	_	_	1	appos	_	_
+3	принялся	_	VERB	_	_	0	root	_	_
+4	ездить	_	VERB	_	_	3	xcomp	_	_
+5	на	_	ADP	_	_	8	case	_	_
+6	главные	_	ADJ	_	_	8	amod	_	_
+7	московские	_	ADJ	_	_	8	amod	_	_
+8	елки	_	NOUN	_	_	4	nmod	_	_
+9	,	_	PUNCT	_	_	10	punct	_	_
+10	заручился	_	VERB	_	_	3	conj	_	_
+11	благословением	_	NOUN	_	_	10	obl	_	_
+12	патриарха	_	NOUN	_	_	11	nmod	_	_
+13	Алексия	_	PROPN	_	_	12	appos	_	_
+14	II	_	ADJ	_	_	13	amod	_	_
+15	,	_	PUNCT	_	_	30	punct	_	_
+16	а	_	CCONJ	_	_	30	cc	_	_
+17	в	_	ADP	_	_	19	case	_	_
+18	2008	_	ADJ	_	_	19	amod	_	_
+19	году	_	NOUN	_	_	20	obl	_	_
+20	получил	_	VERB	_	_	3	dep	_	_
+21	признание	_	NOUN	_	_	20	obj	_	_
+22	на	_	ADP	_	_	24	case	_	_
+23	высшем	_	ADJ	_	_	24	amod	_	_
+24	уровне	_	NOUN	_	_	21	obl	_	_
+25	:	_	PUNCT	_	_	30	punct	_	_
+26	на	_	ADP	_	_	27	case	_	_
+27	Рождество	_	PROPN	_	_	30	obl	_	_
+28	в	_	ADP	_	_	29	case	_	_
+29	резиденцию	_	NOUN	_	_	30	obl	_	_
+30	приехал	_	VERB	_	_	20	dep	_	_
+31	Путин	_	PROPN	_	_	30	nsubj	_	_
+32	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 28
+# text = Неожиданный визит президента произвел фурор среди ничего не подозревавших родителей, которые привезли своих детей к волшебнику.
+1	Неожиданный	_	ADJ	_	_	2	amod	_	_
+2	визит	_	NOUN	_	_	4	nsubj	_	_
+3	президента	_	NOUN	_	_	2	nmod	_	_
+4	произвел	_	VERB	_	_	0	root	_	_
+5	фурор	_	NOUN	_	_	4	obj	_	_
+6	среди	_	ADP	_	_	9	mark	_	_
+7	ничего	_	PRON	_	_	9	obl	_	_
+8	не	_	PART	_	_	9	advmod	_	_
+9	подозревавших	_	VERB	_	_	10	acl	_	_
+10	родителей	_	NOUN	_	_	4	obj	_	_
+11	,	_	PUNCT	_	_	13	punct	_	_
+12	которые	_	PRON	_	_	13	nsubj	_	_
+13	привезли	_	VERB	_	_	10	acl:relcl	_	_
+14	своих	_	DET	_	_	15	det	_	_
+15	детей	_	NOUN	_	_	13	obj	_	_
+16	к	_	ADP	_	_	17	case	_	_
+17	волшебнику	_	NOUN	_	_	13	obl	_	_
+18	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = 29
+# text = «Началось что-то невообразимое, — писали „Известия“.
+1	«	_	PUNCT	_	_	2	punct	_	_
+2	Началось	_	VERB	_	_	0	root	_	_
+3	что-то	_	PRON	_	_	2	nsubj	_	_
+4	невообразимое	_	ADJ	_	_	3	amod	_	_
+5	,	_	PUNCT	_	_	7	punct	_	_
+6	—	_	PUNCT	_	_	7	punct	_	_
+7	писали	_	VERB	_	_	2	parataxis	_	_
+8	„	_	PUNCT	_	_	9	punct	_	_
+9	Известия	_	PROPN	_	_	7	nsubj	_	_
+10	“	_	PUNCT	_	_	9	punct	_	_
+11	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 30
+# text = — Аплодисменты, крики или даже визг радости.
+1	—	_	PUNCT	_	_	2	punct	_	_
+2	Аплодисменты	_	NOUN	_	_	0	root	_	_
+3	,	_	PUNCT	_	_	4	punct	_	_
+4	крики	_	NOUN	_	_	2	conj	_	_
+5	или	_	CCONJ	_	_	8	cc	_	_
+6	даже	_	PART	_	_	7	advmod	_	_
+7	визг	_	NOUN	_	_	2	amod	_	_
+8	радости	_	NOUN	_	_	7	nmod	_	_
+9	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 31
+# text = Путин тут же спустился к народу и стал целовать детей в щеки.
+1	Путин	_	PROPN	_	_	4	nsubj	_	_
+2	тут	_	ADV	_	_	4	advmod	_	_
+3	же	_	PART	_	_	2	advmod	_	_
+4	спустился	_	VERB	_	_	0	root	_	_
+5	к	_	ADP	_	_	6	case	_	_
+6	народу	_	NOUN	_	_	4	obl	_	_
+7	и	_	CCONJ	_	_	8	cc	_	_
+8	стал	_	VERB	_	_	4	conj	_	_
+9	целовать	_	VERB	_	_	8	xcomp	_	_
+10	детей	_	NOUN	_	_	9	obj	_	_
+11	в	_	ADP	_	_	12	case	_	_
+12	щеки	_	NOUN	_	_	9	obl	_	_
+13	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = 32
+# text = Толпа зажала его в плотное кольцо, президента разглядывали, фотографировали, желали счастья в новом году…»
+1	Толпа	_	NOUN	_	_	2	nsubj	_	_
+2	зажала	_	VERB	_	_	0	root	_	_
+3	его	_	PRON	_	_	2	obj	_	_
+4	в	_	ADP	_	_	6	case	_	_
+5	плотное	_	ADJ	_	_	6	amod	_	_
+6	кольцо	_	NOUN	_	_	2	obl	_	_
+7	,	_	PUNCT	_	_	9	punct	_	_
+8	президента	_	NOUN	_	_	9	obj	_	_
+9	разглядывали	_	VERB	_	_	2	dep	_	_
+10	,	_	PUNCT	_	_	9	punct	_	_
+11	фотографировали	_	VERB	_	_	2	conj	_	_
+12	,	_	PUNCT	_	_	13	punct	_	_
+13	желали	_	VERB	_	_	2	conj	_	_
+14	счастья	_	NOUN	_	_	13	obj	_	_
+15	в	_	ADP	_	_	17	case	_	_
+16	новом	_	ADJ	_	_	17	amod	_	_
+17	году	_	NOUN	_	_	14	nmod	_	_
+18	…	_	PUNCT	_	_	13	punct	_	_
+19	»	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 33
+# text = Исполнителями роли Деда Мороза обычно называют нескольких человек (один физически не смог бы осилить все события, которые стоят в графике волшебника).
+1	Исполнителями	_	NOUN	_	_	6	xcomp	_	_
+2	роли	_	NOUN	_	_	1	nmod	_	_
+3	Деда	_	PROPN	_	_	2	nmod	_	_
+4	Мороза	_	PROPN	_	_	3	appos	_	_
+5	обычно	_	ADV	_	_	6	advmod	_	_
+6	называют	_	VERB	_	_	0	root	_	_
+7	нескольких	_	NUM	_	_	8	nummod	_	_
+8	человек	_	NOUN	_	_	6	obj	_	_
+9	(	_	PUNCT	_	_	13	punct	_	_
+10	один	_	NUM	_	_	13	nsubj	_	_
+11	физически	_	ADV	_	_	13	advmod	_	_
+12	не	_	PART	_	_	13	advmod	_	_
+13	смог	_	VERB	_	_	6	conj	_	_
+14	бы	_	AUX	_	_	13	aux	_	_
+15	осилить	_	VERB	_	_	13	xcomp	_	_
+16	все	_	DET	_	_	17	det	_	_
+17	события	_	NOUN	_	_	15	obj	_	_
+18	,	_	PUNCT	_	_	20	punct	_	_
+19	которые	_	PRON	_	_	20	nsubj	_	_
+20	стоят	_	VERB	_	_	17	acl:relcl	_	_
+21	в	_	ADP	_	_	22	case	_	_
+22	графике	_	NOUN	_	_	20	obl	_	_
+23	волшебника	_	NOUN	_	_	22	nmod	_	_
+24	)	_	PUNCT	_	_	13	punct	_	_
+25	.	_	PUNCT	_	_	6	punct	_	_
+
+# sent_id = 34
+# text = Но главного — официального — великоустюгского Деда Мороза, который в том числе выступал на кремлевских елках, вплоть до 2010-х годов играл известный театральный актер Дмитрий Назаров.
+1	Но	_	CCONJ	_	_	23	cc	_	_
+2	главного	_	ADJ	_	_	7	nsubj	_	_
+3	—	_	PUNCT	_	_	4	punct	_	_
+4	официального	_	ADJ	_	_	7	amod	_	_
+5	—	_	PUNCT	_	_	6	punct	_	_
+6	великоустюгского	_	ADJ	_	_	7	amod	_	_
+7	Деда	_	PROPN	_	_	23	nmod	_	_
+8	Мороза	_	PROPN	_	_	7	appos	_	_
+9	,	_	PUNCT	_	_	14	punct	_	_
+10	который	_	PRON	_	_	14	nsubj	_	_
+11	в	_	ADP	_	_	13	case	_	_
+12	том	_	DET	_	_	13	det	_	_
+13	числе	_	NOUN	_	_	14	obl	_	_
+14	выступал	_	VERB	_	_	7	acl:relcl	_	_
+15	на	_	ADP	_	_	17	case	_	_
+16	кремлевских	_	ADJ	_	_	17	amod	_	_
+17	елках	_	NOUN	_	_	14	obl	_	_
+18	,	_	PUNCT	_	_	4	punct	_	_
+19	вплоть	_	ADV	_	_	22	advmod	_	_
+20	до	_	ADP	_	_	19	fixed	_	_
+21	2010-х	_	ADJ	_	_	22	amod	_	_
+22	годов	_	NOUN	_	_	23	obl	_	_
+23	играл	_	VERB	_	_	0	root	_	_
+24	известный	_	ADJ	_	_	26	amod	_	_
+25	театральный	_	ADJ	_	_	26	amod	_	_
+26	актер	_	NOUN	_	_	23	nsubj	_	_
+27	Дмитрий	_	PROPN	_	_	26	appos	_	_
+28	Назаров	_	PROPN	_	_	27	flat:name	_	_
+29	.	_	PUNCT	_	_	23	punct	_	_
+
+# sent_id = 35
+# text = В 2023-м Назарова уволили из МХТ имени Чехова, где он служил с 2002 года.
+1	В	_	ADP	_	_	2	case	_	_
+2	2023-м	_	ADJ	_	_	4	obl	_	_
+3	Назарова	_	PROPN	_	_	4	obj	_	_
+4	уволили	_	VERB	_	_	0	root	_	_
+5	из	_	ADP	_	_	6	case	_	_
+6	МХТ	_	PROPN	_	_	4	obl	_	_
+7	имени	_	NOUN	_	_	6	nmod	_	_
+8	Чехова	_	PROPN	_	_	7	nmod	_	_
+9	,	_	PUNCT	_	_	12	punct	_	_
+10	где	_	ADV	_	_	12	advmod	_	_
+11	он	_	PRON	_	_	12	nsubj	_	_
+12	служил	_	VERB	_	_	6	acl:relcl	_	_
+13	с	_	ADP	_	_	15	case	_	_
+14	2002	_	ADJ	_	_	15	amod	_	_
+15	года	_	NOUN	_	_	12	obl	_	_
+16	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = 36
+# text = Эстонское издание Postimees озаглавило новость об увольнении Назарова так: «В России уволили Деда Мороза за антивоенную позицию».
+1	Эстонское	_	ADJ	_	_	2	amod	_	_
+2	издание	_	NOUN	_	_	4	nsubj	_	_
+3	Postimees	_	PROPN	_	_	2	appos	_	_
+4	озаглавило	_	VERB	_	_	0	root	_	_
+5	новость	_	NOUN	_	_	4	obj	_	_
+6	об	_	ADP	_	_	7	case	_	_
+7	увольнении	_	NOUN	_	_	5	nmod	_	_
+8	Назарова	_	PROPN	_	_	7	nmod	_	_
+9	так	_	ADV	_	_	4	advmod	_	_
+10	:	_	PUNCT	_	_	14	punct	_	_
+11	«	_	PUNCT	_	_	14	punct	_	_
+12	В	_	ADP	_	_	13	case	_	_
+13	России	_	PROPN	_	_	14	obl	_	_
+14	уволили	_	VERB	_	_	4	dep	_	_
+15	Деда	_	PROPN	_	_	14	obj	_	_
+16	Мороза	_	PROPN	_	_	15	flat:name	_	_
+17	за	_	ADP	_	_	19	case	_	_
+18	антивоенную	_	ADJ	_	_	19	amod	_	_
+19	позицию	_	NOUN	_	_	14	obl	_	_
+20	»	_	PUNCT	_	_	14	punct	_	_
+21	.	_	PUNCT	_	_	14	punct	_	_
+
+# sent_id = 37
+# text = Против Назарова возбудили дело о «дискредитации армии».
+1	Против	_	ADP	_	_	2	case	_	_
+2	Назарова	_	PROPN	_	_	3	obl	_	_
+3	возбудили	_	VERB	_	_	0	root	_	_
+4	дело	_	NOUN	_	_	3	obj	_	_
+5	о	_	ADP	_	_	7	case	_	_
+6	«	_	PUNCT	_	_	7	punct	_	_
+7	дискредитации	_	NOUN	_	_	4	nmod	_	_
+8	армии	_	NOUN	_	_	7	nmod	_	_
+9	»	_	PUNCT	_	_	7	punct	_	_
+10	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 38
+# text = Впрочем, к тому моменту он уже эмигрировал.
+1	Впрочем	_	ADV	_	_	8	parataxis	_	_
+2	,	_	PUNCT	_	_	1	punct	_	_
+3	к	_	ADP	_	_	5	case	_	_
+4	тому	_	DET	_	_	5	det	_	_
+5	моменту	_	NOUN	_	_	8	obl	_	_
+6	он	_	PRON	_	_	8	nsubj	_	_
+7	уже	_	ADV	_	_	8	advmod	_	_
+8	эмигрировал	_	VERB	_	_	0	root	_	_
+9	.	_	PUNCT	_	_	8	punct	_	_
+
+# sent_id = 39
+# text = С ним уехала жена, также уволенная из МХТ актриса Ольга Васильева.
+1	С	_	ADP	_	_	2	case	_	_
+2	ним	_	PRON	_	_	3	obl	_	_
+3	уехала	_	VERB	_	_	0	root	_	_
+4	жена	_	NOUN	_	_	3	nsubj	_	_
+5	,	_	PUNCT	_	_	7	punct	_	_
+6	также	_	ADV	_	_	7	advmod	_	_
+7	уволенная	_	VERB	_	_	10	acl	_	_
+8	из	_	ADP	_	_	9	case	_	_
+9	МХТ	_	PROPN	_	_	7	obl	_	_
+10	актриса	_	NOUN	_	_	4	nsubj	_	_
+11	Ольга	_	PROPN	_	_	10	appos	_	_
+12	Васильева	_	PROPN	_	_	11	flat:name	_	_
+13	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 40
+# text = Сейчас «главным Дедом Морозом» называют 49-летнего жителя Великого Устюга Андрея Балина.
+1	Сейчас	_	ADV	_	_	7	advmod	_	_
+2	«	_	PUNCT	_	_	4	punct	_	_
+3	главным	_	ADJ	_	_	4	amod	_	_
+4	Дедом	_	PROPN	_	_	7	xcomp	_	_
+5	Морозом	_	PROPN	_	_	4	amod	_	_
+6	»	_	PUNCT	_	_	4	punct	_	_
+7	называют	_	VERB	_	_	0	root	_	_
+8	49-летнего	_	ADJ	_	_	9	amod	_	_
+9	жителя	_	NOUN	_	_	7	obj	_	_
+10	Великого	_	ADJ	_	_	11	amod	_	_
+11	Устюга	_	PROPN	_	_	9	nmod	_	_
+12	Андрея	_	PROPN	_	_	9	appos	_	_
+13	Балина	_	PROPN	_	_	12	flat:name	_	_
+14	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = 41
+# text = Он устроился на работу в терем еще в 1999 году; правда, кем — неизвестно.
+1	Он	_	PRON	_	_	2	nsubj	_	_
+2	устроился	_	VERB	_	_	0	root	_	_
+3	на	_	ADP	_	_	4	case	_	_
+4	работу	_	NOUN	_	_	2	obl	_	_
+5	в	_	ADP	_	_	6	case	_	_
+6	терем	_	NOUN	_	_	2	obl	_	_
+7	еще	_	ADV	_	_	10	advmod	_	_
+8	в	_	ADP	_	_	10	case	_	_
+9	1999	_	ADJ	_	_	10	amod	_	_
+10	году	_	NOUN	_	_	2	obl	_	_
+11	;	_	PUNCT	_	_	16	punct	_	_
+12	правда	_	ADV	_	_	16	parataxis	_	_
+13	,	_	PUNCT	_	_	16	punct	_	_
+14	кем	_	PRON	_	_	16	nsubj	_	_
+15	—	_	PUNCT	_	_	14	punct	_	_
+16	неизвестно	_	ADJ	_	_	2	conj	_	_
+17	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 42
+# text = Тогда ему было 22, он только окончил техникум по специальности «зоотехник», писало издание о шоу-бизнесе Super.ru.
+1	Тогда	_	ADV	_	_	4	advmod	_	_
+2	ему	_	PRON	_	_	4	iobj	_	_
+3	было	_	AUX	_	_	4	dep	_	_
+4	22	_	NUM	_	_	0	root	_	_
+5	,	_	PUNCT	_	_	8	punct	_	_
+6	он	_	PRON	_	_	8	nsubj	_	_
+7	только	_	PART	_	_	8	advmod	_	_
+8	окончил	_	VERB	_	_	4	dep	_	_
+9	техникум	_	NOUN	_	_	8	obj	_	_
+10	по	_	ADP	_	_	11	case	_	_
+11	специальности	_	NOUN	_	_	9	nmod	_	_
+12	«	_	PUNCT	_	_	13	punct	_	_
+13	зоотехник	_	NOUN	_	_	11	appos	_	_
+14	»	_	PUNCT	_	_	13	punct	_	_
+15	,	_	PUNCT	_	_	8	punct	_	_
+16	писало	_	VERB	_	_	4	dep	_	_
+17	издание	_	NOUN	_	_	16	nsubj	_	_
+18	о	_	ADP	_	_	19	case	_	_
+19	шоу-бизнесе	_	NOUN	_	_	17	nmod	_	_
+20	Super	_	X	_	_	19	appos	_	_
+21	.	_	PUNCT	_	_	22	punct	_	_
+22	ru	_	X	_	_	20	appos	_	_
+23	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 43
+# text = Со временем резиденция разрослась.
+1	Со	_	ADP	_	_	2	case	_	_
+2	временем	_	NOUN	_	_	4	obl	_	_
+3	резиденция	_	NOUN	_	_	4	nsubj	_	_
+4	разрослась	_	VERB	_	_	0	root	_	_
+5	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = 44
+# text = К 2026 году у терема, где живет и принимает гостей Дед Мороз, появилось почтовое отделение — там работают «помощницы Дедушки», Почтули.
+1	К	_	ADP	_	_	3	case	_	_
+2	2026	_	ADJ	_	_	3	amod	_	_
+3	году	_	NOUN	_	_	15	obl	_	_
+4	у	_	ADP	_	_	5	case	_	_
+5	терема	_	NOUN	_	_	15	obl	_	_
+6	,	_	PUNCT	_	_	8	punct	_	_
+7	где	_	ADV	_	_	8	advmod	_	_
+8	живет	_	VERB	_	_	5	acl:relcl	_	_
+9	и	_	CCONJ	_	_	10	cc	_	_
+10	принимает	_	VERB	_	_	8	conj	_	_
+11	гостей	_	NOUN	_	_	10	obj	_	_
+12	Дед	_	PROPN	_	_	8	appos	_	_
+13	Мороз	_	PROPN	_	_	12	flat:name	_	_
+14	,	_	PUNCT	_	_	20	punct	_	_
+15	появилось	_	VERB	_	_	0	root	_	_
+16	почтовое	_	ADJ	_	_	17	amod	_	_
+17	отделение	_	NOUN	_	_	15	nsubj	_	_
+18	—	_	PUNCT	_	_	20	punct	_	_
+19	там	_	ADV	_	_	20	advmod	_	_
+20	работают	_	VERB	_	_	15	parataxis	_	_
+21	«	_	PUNCT	_	_	22	punct	_	_
+22	помощницы	_	NOUN	_	_	20	nsubj	_	_
+23	Дедушки	_	PROPN	_	_	22	nmod	_	_
+24	»	_	PUNCT	_	_	22	punct	_	_
+25	,	_	PUNCT	_	_	26	punct	_	_
+26	Почтули	_	PROPN	_	_	22	appos	_	_
+27	.	_	PUNCT	_	_	15	punct	_	_
+
+# sent_id = 45
+# text = На территории резиденции построили кузницу, Дом сказок, две чайные, открыли Тропу сказок и зоосад.
+1	На	_	ADP	_	_	2	case	_	_
+2	территории	_	NOUN	_	_	4	obl	_	_
+3	резиденции	_	NOUN	_	_	2	nmod	_	_
+4	построили	_	VERB	_	_	0	root	_	_
+5	кузницу	_	NOUN	_	_	4	obj	_	_
+6	,	_	PUNCT	_	_	7	punct	_	_
+7	Дом	_	PROPN	_	_	5	conj	_	_
+8	сказок	_	NOUN	_	_	7	nmod	_	_
+9	,	_	PUNCT	_	_	11	punct	_	_
+10	две	_	NUM	_	_	11	nummod:gov	_	_
+11	чайные	_	ADJ	_	_	5	conj	_	_
+12	,	_	PUNCT	_	_	13	punct	_	_
+13	открыли	_	VERB	_	_	4	conj	_	_
+14	Тропу	_	PROPN	_	_	13	obj	_	_
+15	сказок	_	NOUN	_	_	14	nmod	_	_
+16	и	_	CCONJ	_	_	17	cc	_	_
+17	зоосад	_	NOUN	_	_	14	conj	_	_
+18	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = 46
+# text = В самом Великом Устюге есть ее городское представительство, еще одна почта, сувенирная лавка и Дом моды Деда Мороза, где можно сшить или взять напрокат костюм.
+1	В	_	ADP	_	_	4	case	_	_
+2	самом	_	ADJ	_	_	4	amod	_	_
+3	Великом	_	ADJ	_	_	4	amod	_	_
+4	Устюге	_	PROPN	_	_	5	obl	_	_
+5	есть	_	VERB	_	_	0	root	_	_
+6	ее	_	DET	_	_	8	det	_	_
+7	городское	_	ADJ	_	_	8	amod	_	_
+8	представительство	_	NOUN	_	_	5	nsubj	_	_
+9	,	_	PUNCT	_	_	5	punct	_	_
+10	еще	_	ADV	_	_	11	advmod	_	_
+11	одна	_	NUM	_	_	12	nummod	_	_
+12	почта	_	NOUN	_	_	8	conj	_	_
+13	,	_	PUNCT	_	_	15	punct	_	_
+14	сувенирная	_	ADJ	_	_	15	amod	_	_
+15	лавка	_	NOUN	_	_	8	conj	_	_
+16	и	_	CCONJ	_	_	17	cc	_	_
+17	Дом	_	PROPN	_	_	8	conj	_	_
+18	моды	_	NOUN	_	_	17	nmod	_	_
+19	Деда	_	PROPN	_	_	17	nmod	_	_
+20	Мороза	_	PROPN	_	_	19	appos	_	_
+21	,	_	PUNCT	_	_	23	punct	_	_
+22	где	_	ADV	_	_	23	advmod	_	_
+23	можно	_	ADV	_	_	17	acl:relcl	_	_
+24	сшить	_	VERB	_	_	23	csubj	_	_
+25	или	_	CCONJ	_	_	26	cc	_	_
+26	взять	_	VERB	_	_	24	conj	_	_
+27	напрокат	_	ADV	_	_	26	advmod	_	_
+28	костюм	_	NOUN	_	_	26	obj	_	_
+29	.	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = 47
+# text = Гости Деда Мороза могут поселиться в одной из пяти гостиниц, расположенных в вотчине.
+1	Гости	_	NOUN	_	_	4	nsubj	_	_
+2	Деда	_	PROPN	_	_	1	nmod	_	_
+3	Мороза	_	PROPN	_	_	2	appos	_	_
+4	могут	_	VERB	_	_	0	root	_	_
+5	поселиться	_	VERB	_	_	4	xcomp	_	_
+6	в	_	ADP	_	_	7	case	_	_
+7	одной	_	NUM	_	_	5	obl	_	_
+8	из	_	ADP	_	_	10	case	_	_
+9	пяти	_	NUM	_	_	10	nummod	_	_
+10	гостиниц	_	NOUN	_	_	7	nmod	_	_
+11	,	_	PUNCT	_	_	12	punct	_	_
+12	расположенных	_	ADJ	_	_	10	amod	_	_
+13	в	_	ADP	_	_	14	case	_	_
+14	вотчине	_	NOUN	_	_	12	obl	_	_
+15	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = 48
+# text = Почти все они зарегистрированы на акционерное общество, которое так и называется: «Дед Мороз»; это официальное юрлицо резиденции, которое принадлежит Вологодской области.
+1	Почти	_	ADV	_	_	2	advmod	_	_
+2	все	_	DET	_	_	3	det	_	_
+3	они	_	PRON	_	_	4	nsubj:pass	_	_
+4	зарегистрированы	_	VERB	_	_	0	root	_	_
+5	на	_	ADP	_	_	7	case	_	_
+6	акционерное	_	ADJ	_	_	7	amod	_	_
+7	общество	_	NOUN	_	_	4	obl	_	_
+8	,	_	PUNCT	_	_	12	punct	_	_
+9	которое	_	PRON	_	_	12	nsubj	_	_
+10	так	_	ADV	_	_	12	advmod	_	_
+11	и	_	PART	_	_	10	fixed	_	_
+12	называется	_	VERB	_	_	7	acl:relcl	_	_
+13	:	_	PUNCT	_	_	15	punct	_	_
+14	«	_	PUNCT	_	_	15	punct	_	_
+15	Дед	_	NOUN	_	_	12	parataxis	_	_
+16	Мороз	_	PROPN	_	_	15	appos	_	_
+17	»	_	PUNCT	_	_	15	punct	_	_
+18	;	_	PUNCT	_	_	12	punct	_	_
+19	это	_	PRON	_	_	21	nsubj	_	_
+20	официальное	_	ADJ	_	_	21	amod	_	_
+21	юрлицо	_	NOUN	_	_	4	nsubj:pass	_	_
+22	резиденции	_	NOUN	_	_	21	nmod	_	_
+23	,	_	PUNCT	_	_	25	punct	_	_
+24	которое	_	PRON	_	_	25	nsubj	_	_
+25	принадлежит	_	VERB	_	_	21	acl:relcl	_	_
+26	Вологодской	_	ADJ	_	_	27	amod	_	_
+27	области	_	NOUN	_	_	25	iobj	_	_
+28	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = 49
+# text = В 2025 году АО «Дед Мороз» заработало почти 400 миллионов рублей.
+1	В	_	ADP	_	_	3	case	_	_
+2	2025	_	ADJ	_	_	3	amod	_	_
+3	году	_	NOUN	_	_	9	obl	_	_
+4	АО	_	PROPN	_	_	9	nsubj	_	_
+5	«	_	PUNCT	_	_	6	punct	_	_
+6	Дед	_	NOUN	_	_	4	appos	_	_
+7	Мороз	_	PROPN	_	_	6	appos	_	_
+8	»	_	PUNCT	_	_	6	punct	_	_
+9	заработало	_	VERB	_	_	0	root	_	_
+10	почти	_	ADV	_	_	12	advmod	_	_
+11	400	_	NUM	_	_	12	nummod	_	_
+12	миллионов	_	NOUN	_	_	13	nummod	_	_
+13	рублей	_	NOUN	_	_	9	obj	_	_
+14	.	_	PUNCT	_	_	9	punct	_	_
+
+# sent_id = 50
+# text = Директор «Деда Мороза» — чиновница Юлия Шевцова, бывшая глава Нюксенского округа Вологодской области.
+1	Директор	_	NOUN	_	_	7	dep	_	_
+2	«	_	PUNCT	_	_	3	punct	_	_
+3	Деда	_	NOUN	_	_	1	nmod	_	_
+4	Мороза	_	PROPN	_	_	3	appos	_	_
+5	»	_	PUNCT	_	_	3	punct	_	_
+6	—	_	PUNCT	_	_	7	punct	_	_
+7	чиновница	_	NOUN	_	_	0	root	_	_
+8	Юлия	_	PROPN	_	_	7	appos	_	_
+9	Шевцова	_	PROPN	_	_	8	flat:name	_	_
+10	,	_	PUNCT	_	_	12	punct	_	_
+11	бывшая	_	ADJ	_	_	12	amod	_	_
+12	глава	_	NOUN	_	_	7	conj	_	_
+13	Нюксенского	_	ADJ	_	_	14	amod	_	_
+14	округа	_	NOUN	_	_	12	nmod	_	_
+15	Вологодской	_	ADJ	_	_	16	amod	_	_
+16	области	_	NOUN	_	_	14	nmod	_	_
+17	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = 51
+# text = Но россияне узнали о Шевцовой вовсе не потому, что она руководит резиденцией волшебника.
+1	Но	_	CCONJ	_	_	3	cc	_	_
+2	россияне	_	NOUN	_	_	3	nsubj	_	_
+3	узнали	_	VERB	_	_	0	root	_	_
+4	о	_	ADP	_	_	5	case	_	_
+5	Шевцовой	_	PROPN	_	_	3	obl	_	_
+6	вовсе	_	ADV	_	_	8	advmod	_	_
+7	не	_	PART	_	_	8	advmod	_	_
+8	потому	_	ADV	_	_	3	advmod	_	_
+9	,	_	PUNCT	_	_	12	punct	_	_
+10	что	_	SCONJ	_	_	12	mark	_	_
+11	она	_	PRON	_	_	12	nsubj	_	_
+12	руководит	_	VERB	_	_	8	advcl	_	_
+13	резиденцией	_	NOUN	_	_	12	obj	_	_
+14	волшебника	_	NOUN	_	_	13	nmod	_	_
+15	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 52
+# text = В 2025 году ее 19-летняя дочь Ксения опубликовала тикток, в котором угрожала своему парню фразой «Ты чё, фраер, попутал?
+1	В	_	ADP	_	_	3	case	_	_
+2	2025	_	ADJ	_	_	3	amod	_	_
+3	году	_	NOUN	_	_	8	obl	_	_
+4	ее	_	PRON	_	_	6	nmod	_	_
+5	19-летняя	_	ADJ	_	_	6	amod	_	_
+6	дочь	_	NOUN	_	_	8	nsubj	_	_
+7	Ксения	_	PROPN	_	_	6	appos	_	_
+8	опубликовала	_	VERB	_	_	0	root	_	_
+9	тикток	_	NOUN	_	_	8	obj	_	_
+10	,	_	PUNCT	_	_	13	punct	_	_
+11	в	_	ADP	_	_	12	case	_	_
+12	котором	_	PRON	_	_	13	obl	_	_
+13	угрожала	_	VERB	_	_	9	acl:relcl	_	_
+14	своему	_	DET	_	_	15	det	_	_
+15	парню	_	NOUN	_	_	13	iobj	_	_
+16	фразой	_	NOUN	_	_	13	iobj	_	_
+17	«	_	PUNCT	_	_	19	punct	_	_
+18	Ты	_	PRON	_	_	23	nsubj	_	_
+19	чё	_	PART	_	_	23	appos	_	_
+20	,	_	PUNCT	_	_	21	punct	_	_
+21	фраер	_	NOUN	_	_	23	conj	_	_
+22	,	_	PUNCT	_	_	23	punct	_	_
+23	попутал	_	VERB	_	_	16	conj	_	_
+24	?	_	PUNCT	_	_	8	punct	_	_
+
+# sent_id = 53
+# text = Ты знаешь, кто моя мама?
+1	Ты	_	PRON	_	_	2	nsubj	_	_
+2	знаешь	_	VERB	_	_	0	root	_	_
+3	,	_	PUNCT	_	_	4	punct	_	_
+4	кто	_	PRON	_	_	2	nsubj	_	_
+5	моя	_	DET	_	_	6	det	_	_
+6	мама	_	NOUN	_	_	4	nsubj	_	_
+7	?	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 54
+# text = Мэр!
+1	Мэр	_	NOUN	_	_	0	root	_	_
+2	!	_	PUNCT	_	_	1	punct	_	_
+
+# sent_id = 55
+# text = Мы тебя на СВО отправим» (о том, что Шевцова перешла на работу к Деду Морозу, первым сообщило издание «Новая вкладка»).
+1	Мы	_	PRON	_	_	5	nsubj	_	_
+2	тебя	_	PRON	_	_	5	obj	_	_
+3	на	_	ADP	_	_	4	case	_	_
+4	СВО	_	PROPN	_	_	5	obl	_	_
+5	отправим	_	VERB	_	_	0	root	_	_
+6	»	_	PUNCT	_	_	5	punct	_	_
+7	(	_	PUNCT	_	_	9	punct	_	_
+8	о	_	ADP	_	_	9	case	_	_
+9	том	_	PRON	_	_	21	parataxis	_	_
+10	,	_	PUNCT	_	_	13	punct	_	_
+11	что	_	SCONJ	_	_	13	mark	_	_
+12	Шевцова	_	PROPN	_	_	13	nsubj	_	_
+13	перешла	_	VERB	_	_	9	acl	_	_
+14	на	_	ADP	_	_	15	case	_	_
+15	работу	_	NOUN	_	_	13	obl	_	_
+16	к	_	ADP	_	_	18	case	_	_
+17	Деду	_	PROPN	_	_	13	amod	_	_
+18	Морозу	_	PROPN	_	_	17	obl	_	_
+19	,	_	PUNCT	_	_	9	punct	_	_
+20	первым	_	ADJ	_	_	21	xcomp	_	_
+21	сообщило	_	VERB	_	_	5	dep	_	_
+22	издание	_	NOUN	_	_	21	nsubj	_	_
+23	«	_	PUNCT	_	_	25	punct	_	_
+24	Новая	_	ADJ	_	_	25	amod	_	_
+25	вкладка	_	NOUN	_	_	22	appos	_	_
+26	»	_	PUNCT	_	_	25	punct	_	_
+27	)	_	PUNCT	_	_	9	punct	_	_
+28	.	_	PUNCT	_	_	21	punct	_	_
+
+# sent_id = 56
+# text = В том же году в отчетности АО «Дед Мороз» впервые появились данные о его пожертвованиях на благотворительность.
+1	В	_	ADP	_	_	4	case	_	_
+2	том	_	DET	_	_	4	det	_	_
+3	же	_	PART	_	_	2	advmod	_	_
+4	году	_	NOUN	_	_	13	obl	_	_
+5	в	_	ADP	_	_	6	case	_	_
+6	отчетности	_	NOUN	_	_	13	obl	_	_
+7	АО	_	PROPN	_	_	6	nmod	_	_
+8	«	_	PUNCT	_	_	9	punct	_	_
+9	Дед	_	NOUN	_	_	7	appos	_	_
+10	Мороз	_	PROPN	_	_	9	appos	_	_
+11	»	_	PUNCT	_	_	9	punct	_	_
+12	впервые	_	ADV	_	_	13	advmod	_	_
+13	появились	_	VERB	_	_	0	root	_	_
+14	данные	_	NOUN	_	_	13	nsubj	_	_
+15	о	_	ADP	_	_	17	case	_	_
+16	его	_	DET	_	_	17	det	_	_
+17	пожертвованиях	_	NOUN	_	_	14	nmod	_	_
+18	на	_	ADP	_	_	19	case	_	_
+19	благотворительность	_	NOUN	_	_	17	nmod	_	_
+20	.	_	PUNCT	_	_	13	punct	_	_
+
+# sent_id = 57
+# text = Как обнаружила «Медуза», Дед Мороз перевел три миллиона рублей «участникам СВО».
+1	Как	_	SCONJ	_	_	2	mark	_	_
+2	обнаружила	_	VERB	_	_	9	parataxis	_	_
+3	«	_	PUNCT	_	_	4	punct	_	_
+4	Медуза	_	NOUN	_	_	2	nsubj	_	_
+5	»	_	PUNCT	_	_	4	punct	_	_
+6	,	_	PUNCT	_	_	2	punct	_	_
+7	Дед	_	PROPN	_	_	9	nsubj	_	_
+8	Мороз	_	PROPN	_	_	7	flat:name	_	_
+9	перевел	_	VERB	_	_	0	root	_	_
+10	три	_	NUM	_	_	11	nummod:gov	_	_
+11	миллиона	_	NOUN	_	_	12	nummod:gov	_	_
+12	рублей	_	NOUN	_	_	9	obj	_	_
+13	«	_	PUNCT	_	_	14	punct	_	_
+14	участникам	_	NOUN	_	_	9	iobj	_	_
+15	СВО	_	PROPN	_	_	14	nmod	_	_
+16	»	_	PUNCT	_	_	14	punct	_	_
+17	.	_	PUNCT	_	_	9	punct	_	_
+
+# sent_id = 58
+# text = Но Дед Мороз и сам принимает подарки.
+1	Но	_	CCONJ	_	_	6	cc	_	_
+2	Дед	_	PROPN	_	_	6	nsubj	_	_
+3	Мороз	_	PROPN	_	_	2	appos	_	_
+4	и	_	CCONJ	_	_	6	cc	_	_
+5	сам	_	ADJ	_	_	2	acl	_	_
+6	принимает	_	VERB	_	_	0	root	_	_
+7	подарки	_	NOUN	_	_	6	obj	_	_
+8	.	_	PUNCT	_	_	6	punct	_	_
+
+# sent_id = 59
+# text = Сейчас в Великом Устюге разворачивается огромный инвестиционный проект: в развитие города и вотчины с подачи Путина собираются вложить более 100 миллиардов рублей.
+1	Сейчас	_	ADV	_	_	5	advmod	_	_
+2	в	_	ADP	_	_	4	case	_	_
+3	Великом	_	ADJ	_	_	4	amod	_	_
+4	Устюге	_	PROPN	_	_	5	obl	_	_
+5	разворачивается	_	VERB	_	_	0	root	_	_
+6	огромный	_	ADJ	_	_	8	amod	_	_
+7	инвестиционный	_	ADJ	_	_	8	amod	_	_
+8	проект	_	NOUN	_	_	5	nsubj	_	_
+9	:	_	PUNCT	_	_	11	punct	_	_
+10	в	_	ADP	_	_	11	case	_	_
+11	развитие	_	NOUN	_	_	19	parataxis	_	_
+12	города	_	NOUN	_	_	11	nmod	_	_
+13	и	_	CCONJ	_	_	14	cc	_	_
+14	вотчины	_	NOUN	_	_	12	conj	_	_
+15	с	_	ADP	_	_	16	case	_	_
+16	подачи	_	NOUN	_	_	19	obl	_	_
+17	Путина	_	PROPN	_	_	16	nmod	_	_
+18	собираются	_	VERB	_	_	8	dep	_	_
+19	вложить	_	VERB	_	_	18	xcomp	_	_
+20	более	_	ADV	_	_	21	advmod	_	_
+21	100	_	NUM	_	_	22	nummod	_	_
+22	миллиардов	_	NOUN	_	_	23	nummod	_	_
+23	рублей	_	NOUN	_	_	19	obj	_	_
+24	.	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = 60
+# text = Там построят новую резиденцию, гостиничный комплекс, парки развлечений, спа-зону и исторический парк «Форт Мороз».
+1	Там	_	ADV	_	_	2	advmod	_	_
+2	построят	_	VERB	_	_	0	root	_	_
+3	новую	_	ADJ	_	_	4	amod	_	_
+4	резиденцию	_	NOUN	_	_	2	obj	_	_
+5	,	_	PUNCT	_	_	7	punct	_	_
+6	гостиничный	_	ADJ	_	_	7	amod	_	_
+7	комплекс	_	NOUN	_	_	4	conj	_	_
+8	,	_	PUNCT	_	_	9	punct	_	_
+9	парки	_	NOUN	_	_	4	conj	_	_
+10	развлечений	_	NOUN	_	_	9	nmod	_	_
+11	,	_	PUNCT	_	_	12	punct	_	_
+12	спа-зону	_	NOUN	_	_	4	conj	_	_
+13	и	_	CCONJ	_	_	14	cc	_	_
+14	исторический	_	ADJ	_	_	15	amod	_	_
+15	парк	_	NOUN	_	_	4	conj	_	_
+16	«	_	PUNCT	_	_	17	punct	_	_
+17	Форт	_	NOUN	_	_	15	appos	_	_
+18	Мороз	_	PROPN	_	_	17	appos	_	_
+19	»	_	PUNCT	_	_	17	punct	_	_
+20	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 61
+# text = Отвечает за стройку АФК Система.
+1	Отвечает	_	VERB	_	_	0	root	_	_
+2	за	_	ADP	_	_	3	case	_	_
+3	стройку	_	NOUN	_	_	1	obl	_	_
+4	АФК	_	PROPN	_	_	1	nmod	_	_
+5	Система	_	PROPN	_	_	4	appos	_	_
+6	.	_	PUNCT	_	_	1	punct	_	_
+
+# sent_id = 62
+# text = Цель этого проекта — сделать так, чтобы туристы приезжали в город и вне новогоднего сезона.
+1	Цель	_	NOUN	_	_	5	dep	_	_
+2	этого	_	DET	_	_	3	det	_	_
+3	проекта	_	NOUN	_	_	1	nmod	_	_
+4	—	_	PUNCT	_	_	5	punct	_	_
+5	сделать	_	VERB	_	_	0	root	_	_
+6	так	_	ADV	_	_	5	advmod	_	_
+7	,	_	PUNCT	_	_	10	punct	_	_
+8	чтобы	_	SCONJ	_	_	10	mark	_	_
+9	туристы	_	NOUN	_	_	10	nsubj	_	_
+10	приезжали	_	VERB	_	_	6	advcl	_	_
+11	в	_	ADP	_	_	12	case	_	_
+12	город	_	NOUN	_	_	10	obl	_	_
+13	и	_	CCONJ	_	_	16	cc	_	_
+14	вне	_	ADP	_	_	16	case	_	_
+15	новогоднего	_	ADJ	_	_	16	amod	_	_
+16	сезона	_	NOUN	_	_	10	conj	_	_
+17	.	_	PUNCT	_	_	1	punct	_	_
+
+# sent_id = 63
+# text = «„Дорогой Дед Мороз! — читал на камеру одно из писем сам Дед Мороз.
+1	«	_	PUNCT	_	_	8	punct	_	_
+2	„	_	PUNCT	_	_	4	punct	_	_
+3	Дорогой	_	ADJ	_	_	4	amod	_	_
+4	Дед	_	PROPN	_	_	0	root	_	_
+5	Мороз	_	PROPN	_	_	4	appos	_	_
+6	!	_	PUNCT	_	_	4	punct	_	_
+7	—	_	PUNCT	_	_	8	punct	_	_
+8	читал	_	VERB	_	_	4	dep	_	_
+9	на	_	ADP	_	_	10	case	_	_
+10	камеру	_	NOUN	_	_	8	obl	_	_
+11	одно	_	NUM	_	_	8	nsubj	_	_
+12	из	_	ADP	_	_	13	case	_	_
+13	писем	_	NOUN	_	_	11	nmod	_	_
+14	сам	_	ADJ	_	_	15	amod	_	_
+15	Дед	_	PROPN	_	_	8	nsubj	_	_
+16	Мороз	_	PROPN	_	_	15	flat:name	_	_
+17	.	_	PUNCT	_	_	8	punct	_	_
+
+# sent_id = 64
+# text = — Мне в этом году не нужны машинки.
+1	—	_	PUNCT	_	_	7	punct	_	_
+2	Мне	_	PRON	_	_	7	iobj	_	_
+3	в	_	ADP	_	_	5	case	_	_
+4	этом	_	DET	_	_	5	det	_	_
+5	году	_	NOUN	_	_	7	obl	_	_
+6	не	_	PART	_	_	7	advmod	_	_
+7	нужны	_	ADJ	_	_	0	root	_	_
+8	машинки	_	NOUN	_	_	7	nsubj	_	_
+9	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = 65
+# text = Я хочу, чтобы папе на передовой было тепло и чтобы он вернулся домой живым и здоровым“.
+1	Я	_	PRON	_	_	2	nsubj	_	_
+2	хочу	_	VERB	_	_	0	root	_	_
+3	,	_	PUNCT	_	_	13	punct	_	_
+4	чтобы	_	SCONJ	_	_	13	mark	_	_
+5	папе	_	NOUN	_	_	9	advcl	_	_
+6	на	_	ADP	_	_	7	case	_	_
+7	передовой	_	NOUN	_	_	9	nmod	_	_
+8	было	_	AUX	_	_	9	cop	_	_
+9	тепло	_	ADV	_	_	2	nsubj	_	_
+10	и	_	CCONJ	_	_	13	cc	_	_
+11	чтобы	_	SCONJ	_	_	13	mark	_	_
+12	он	_	PRON	_	_	13	nsubj	_	_
+13	вернулся	_	VERB	_	_	9	ccomp	_	_
+14	домой	_	ADV	_	_	13	advmod	_	_
+15	живым	_	ADJ	_	_	13	amod	_	_
+16	и	_	CCONJ	_	_	17	cc	_	_
+17	здоровым	_	ADJ	_	_	15	conj	_	_
+18	“	_	PUNCT	_	_	13	punct	_	_
+19	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 66
+# text = Какое доброе письмо!
+1	Какое	_	DET	_	_	3	det	_	_
+2	доброе	_	ADJ	_	_	3	amod	_	_
+3	письмо	_	NOUN	_	_	0	root	_	_
+4	!	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 67
+# text = Настоящий защитник растет.
+1	Настоящий	_	ADJ	_	_	2	amod	_	_
+2	защитник	_	NOUN	_	_	3	nsubj	_	_
+3	растет	_	VERB	_	_	0	root	_	_
+4	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = 68
+# text = Конечно, я исполню твое желание.
+1	Конечно	_	ADV	_	_	4	parataxis	_	_
+2	,	_	PUNCT	_	_	1	punct	_	_
+3	я	_	PRON	_	_	4	nsubj	_	_
+4	исполню	_	VERB	_	_	0	root	_	_
+5	твое	_	DET	_	_	6	det	_	_
+6	желание	_	NOUN	_	_	4	obj	_	_
+7	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = 69
+# text = А помогут мне в этом мои друзья из „Народного фронта“».
+1	А	_	CCONJ	_	_	2	cc	_	_
+2	помогут	_	VERB	_	_	0	root	_	_
+3	мне	_	PRON	_	_	2	iobj	_	_
+4	в	_	ADP	_	_	5	case	_	_
+5	этом	_	PRON	_	_	2	obl	_	_
+6	мои	_	DET	_	_	7	det	_	_
+7	друзья	_	NOUN	_	_	2	nsubj	_	_
+8	из	_	ADP	_	_	11	case	_	_
+9	„	_	PUNCT	_	_	11	punct	_	_
+10	Народного	_	ADJ	_	_	11	amod	_	_
+11	фронта	_	NOUN	_	_	7	nmod	_	_
+12	“	_	PUNCT	_	_	11	punct	_	_
+13	»	_	PUNCT	_	_	11	punct	_	_
+14	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 70
+# text = Это цитата из видео, которое главный российский Дед Мороз записал в декабре 2026 года.
+1	Это	_	PRON	_	_	2	nsubj	_	_
+2	цитата	_	NOUN	_	_	0	root	_	_
+3	из	_	ADP	_	_	4	case	_	_
+4	видео	_	NOUN	_	_	2	obl	_	_
+5	,	_	PUNCT	_	_	11	punct	_	_
+6	которое	_	PRON	_	_	11	obj	_	_
+7	главный	_	ADJ	_	_	9	amod	_	_
+8	российский	_	ADJ	_	_	9	amod	_	_
+9	Дед	_	PROPN	_	_	11	nsubj	_	_
+10	Мороз	_	PROPN	_	_	9	flat:name	_	_
+11	записал	_	VERB	_	_	4	acl:relcl	_	_
+12	в	_	ADP	_	_	13	case	_	_
+13	декабре	_	NOUN	_	_	11	obl	_	_
+14	2026	_	ADJ	_	_	15	amod	_	_
+15	года	_	NOUN	_	_	13	nmod	_	_
+16	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 71
+# text = Всего от детей и взрослых Деду Морозу приходит примерно 170-180 тысяч писем в год, судя по сообщениям в его официальном телеграм-канале.
+1	Всего	_	ADV	_	_	8	advmod	_	_
+2	от	_	ADP	_	_	3	case	_	_
+3	детей	_	NOUN	_	_	8	obl	_	_
+4	и	_	CCONJ	_	_	5	cc	_	_
+5	взрослых	_	NOUN	_	_	3	conj	_	_
+6	Деду	_	PROPN	_	_	8	appos	_	_
+7	Морозу	_	PROPN	_	_	6	flat:name	_	_
+8	приходит	_	VERB	_	_	0	root	_	_
+9	примерно	_	ADV	_	_	10	advmod	_	_
+10	170-180	_	NUM	_	_	11	nummod	_	_
+11	тысяч	_	NOUN	_	_	12	nummod	_	_
+12	писем	_	NOUN	_	_	8	nmod	_	_
+13	в	_	ADP	_	_	14	case	_	_
+14	год	_	NOUN	_	_	8	nmod	_	_
+15	,	_	PUNCT	_	_	16	punct	_	_
+16	судя	_	VERB	_	_	8	advcl	_	_
+17	по	_	ADP	_	_	18	case	_	_
+18	сообщениям	_	NOUN	_	_	16	obl	_	_
+19	в	_	ADP	_	_	22	case	_	_
+20	его	_	DET	_	_	22	det	_	_
+21	официальном	_	ADJ	_	_	22	amod	_	_
+22	телеграм-канале	_	NOUN	_	_	18	nmod	_	_
+23	.	_	PUNCT	_	_	8	punct	_	_
+
+# sent_id = 72
+# text = Об их содержании вотчина отчитывается ежегодно.
+1	Об	_	ADP	_	_	3	case	_	_
+2	их	_	DET	_	_	3	det	_	_
+3	содержании	_	NOUN	_	_	5	obl	_	_
+4	вотчина	_	NOUN	_	_	5	nsubj	_	_
+5	отчитывается	_	VERB	_	_	0	root	_	_
+6	ежегодно	_	ADV	_	_	5	advmod	_	_
+7	.	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = 73
+# text = В основном дети просят игрушки и гаджеты, а взрослые (их письма составляют около трети новогодней корреспонденции) — деньги, здоровье близких и «мир во всем мире».
+1	В	_	ADP	_	_	2	case	_	_
+2	основном	_	ADJ	_	_	4	obl	_	_
+3	дети	_	NOUN	_	_	4	nsubj	_	_
+4	просят	_	VERB	_	_	0	root	_	_
+5	игрушки	_	NOUN	_	_	4	obj	_	_
+6	и	_	CCONJ	_	_	7	cc	_	_
+7	гаджеты	_	NOUN	_	_	5	conj	_	_
+8	,	_	PUNCT	_	_	27	punct	_	_
+9	а	_	CCONJ	_	_	27	cc	_	_
+10	взрослые	_	NOUN	_	_	4	nsubj	_	_
+11	(	_	PUNCT	_	_	14	punct	_	_
+12	их	_	DET	_	_	13	det	_	_
+13	письма	_	NOUN	_	_	14	nsubj	_	_
+14	составляют	_	VERB	_	_	10	parataxis	_	_
+15	около	_	ADP	_	_	16	case	_	_
+16	трети	_	NOUN	_	_	14	obj	_	_
+17	новогодней	_	ADJ	_	_	18	amod	_	_
+18	корреспонденции	_	NOUN	_	_	16	nmod	_	_
+19	)	_	PUNCT	_	_	14	punct	_	_
+20	—	_	PUNCT	_	_	21	punct	_	_
+21	деньги	_	NOUN	_	_	10	orphan	_	_
+22	,	_	PUNCT	_	_	23	punct	_	_
+23	здоровье	_	NOUN	_	_	21	conj	_	_
+24	близких	_	NOUN	_	_	23	nmod	_	_
+25	и	_	CCONJ	_	_	27	cc	_	_
+26	«	_	PUNCT	_	_	27	punct	_	_
+27	мир	_	NOUN	_	_	21	nsubj	_	_
+28	во	_	ADP	_	_	30	case	_	_
+29	всем	_	DET	_	_	30	det	_	_
+30	мире	_	NOUN	_	_	27	nmod	_	_
+31	»	_	PUNCT	_	_	14	punct	_	_
+32	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = 74
+# text = В 2026 году Дед Мороз впервые зачитал письмо о войне.
+1	В	_	ADP	_	_	3	case	_	_
+2	2026	_	ADJ	_	_	3	amod	_	_
+3	году	_	NOUN	_	_	7	obl	_	_
+4	Дед	_	PROPN	_	_	7	nsubj	_	_
+5	Мороз	_	PROPN	_	_	4	flat:name	_	_
+6	впервые	_	ADV	_	_	7	advmod	_	_
+7	зачитал	_	VERB	_	_	0	root	_	_
+8	письмо	_	NOUN	_	_	7	obj	_	_
+9	о	_	ADP	_	_	10	case	_	_
+10	войне	_	NOUN	_	_	8	nmod	_	_
+11	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = 75
+# text = Заодно новогодний волшебник призвал жертвовать бойцам на передовой — тоже через «Народный фронт», который собирает деньги на закупку печек, генераторов, теплой одежды и спальников:
+1	Заодно	_	ADV	_	_	4	advcl	_	_
+2	новогодний	_	ADJ	_	_	3	amod	_	_
+3	волшебник	_	NOUN	_	_	4	nsubj	_	_
+4	призвал	_	VERB	_	_	0	root	_	_
+5	жертвовать	_	VERB	_	_	4	xcomp	_	_
+6	бойцам	_	NOUN	_	_	5	iobj	_	_
+7	на	_	ADP	_	_	8	case	_	_
+8	передовой	_	NOUN	_	_	6	obl	_	_
+9	—	_	PUNCT	_	_	14	punct	_	_
+10	тоже	_	ADV	_	_	14	advmod	_	_
+11	через	_	ADP	_	_	14	case	_	_
+12	«	_	PUNCT	_	_	14	punct	_	_
+13	Народный	_	ADJ	_	_	14	amod	_	_
+14	фронт	_	NOUN	_	_	5	obl	_	_
+15	»	_	PUNCT	_	_	14	punct	_	_
+16	,	_	PUNCT	_	_	18	punct	_	_
+17	который	_	PRON	_	_	18	nsubj	_	_
+18	собирает	_	VERB	_	_	14	acl:relcl	_	_
+19	деньги	_	NOUN	_	_	18	obj	_	_
+20	на	_	ADP	_	_	21	case	_	_
+21	закупку	_	NOUN	_	_	19	obl	_	_
+22	печек	_	NOUN	_	_	21	nmod	_	_
+23	,	_	PUNCT	_	_	24	punct	_	_
+24	генераторов	_	NOUN	_	_	22	conj	_	_
+25	,	_	PUNCT	_	_	27	punct	_	_
+26	теплой	_	ADJ	_	_	27	amod	_	_
+27	одежды	_	NOUN	_	_	22	conj	_	_
+28	и	_	CCONJ	_	_	29	cc	_	_
+29	спальников	_	NOUN	_	_	22	conj	_	_
+30	:	_	PUNCT	_	_	29	punct	_	_
+
+# sent_id = 76
+# text = Зима на фронте — это особое испытание и бойцам нужна наша поддержка, всего тыла, всей страны.
+1	Зима	_	NOUN	_	_	7	nsubj	_	_
+2	на	_	ADP	_	_	3	case	_	_
+3	фронте	_	NOUN	_	_	1	nmod	_	_
+4	—	_	PUNCT	_	_	1	punct	_	_
+5	это	_	PRON	_	_	7	expl	_	_
+6	особое	_	ADJ	_	_	7	amod	_	_
+7	испытание	_	NOUN	_	_	0	root	_	_
+8	и	_	CCONJ	_	_	9	cc	_	_
+9	бойцам	_	NOUN	_	_	10	conj	_	_
+10	нужна	_	ADJ	_	_	7	dep	_	_
+11	наша	_	DET	_	_	12	det	_	_
+12	поддержка	_	NOUN	_	_	10	nsubj	_	_
+13	,	_	PUNCT	_	_	15	punct	_	_
+14	всего	_	DET	_	_	15	case	_	_
+15	тыла	_	NOUN	_	_	12	iobj	_	_
+16	,	_	PUNCT	_	_	18	punct	_	_
+17	всей	_	DET	_	_	18	det	_	_
+18	страны	_	NOUN	_	_	15	iobj	_	_
+19	.	_	PUNCT	_	_	10	punct	_	_
+
+# sent_id = 77
+# text = Каждый может внести свой вклад.
+1	Каждый	_	DET	_	_	2	nsubj	_	_
+2	может	_	VERB	_	_	0	root	_	_
+3	внести	_	VERB	_	_	2	xcomp	_	_
+4	свой	_	DET	_	_	5	det	_	_
+5	вклад	_	NOUN	_	_	3	obj	_	_
+6	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 78
+# text = Чем больше людей откликнутся, тем больше мы отправим на передовую.
+1	Чем	_	SCONJ	_	_	4	mark	_	_
+2	больше	_	NUM	_	_	3	nummod:gov	_	_
+3	людей	_	NOUN	_	_	4	obj	_	_
+4	откликнутся	_	VERB	_	_	9	dep	_	_
+5	,	_	PUNCT	_	_	9	punct	_	_
+6	тем	_	SCONJ	_	_	9	mark	_	_
+7	больше	_	ADV	_	_	9	advmod	_	_
+8	мы	_	PRON	_	_	9	nsubj	_	_
+9	отправим	_	VERB	_	_	0	root	_	_
+10	на	_	ADP	_	_	11	case	_	_
+11	передовую	_	NOUN	_	_	9	obl	_	_
+12	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = 79
+# text = К пропагандистской работе Деда Мороза привлекли вскоре после аннексии Крыма в 2014 году.
+1	К	_	ADP	_	_	3	case	_	_
+2	пропагандистской	_	ADJ	_	_	3	amod	_	_
+3	работе	_	NOUN	_	_	6	obl	_	_
+4	Деда	_	PROPN	_	_	6	nmod	_	_
+5	Мороза	_	PROPN	_	_	4	flat:name	_	_
+6	привлекли	_	VERB	_	_	0	root	_	_
+7	вскоре	_	ADV	_	_	6	advmod	_	_
+8	после	_	ADP	_	_	9	case	_	_
+9	аннексии	_	NOUN	_	_	7	obl	_	_
+10	Крыма	_	PROPN	_	_	9	nmod	_	_
+11	в	_	ADP	_	_	13	case	_	_
+12	2014	_	ADJ	_	_	13	amod	_	_
+13	году	_	NOUN	_	_	9	nmod	_	_
+14	.	_	PUNCT	_	_	6	punct	_	_
+
+# sent_id = 80
+# text = В январе 2015-го он впервые отправился из Великого Устюга в путешествие по полуострову, где зажигал огни на городских елках.
+1	В	_	ADP	_	_	2	case	_	_
+2	январе	_	NOUN	_	_	6	obl	_	_
+3	2015-го	_	ADJ	_	_	2	nmod	_	_
+4	он	_	PRON	_	_	6	nsubj	_	_
+5	впервые	_	ADV	_	_	6	advmod	_	_
+6	отправился	_	VERB	_	_	0	root	_	_
+7	из	_	ADP	_	_	9	case	_	_
+8	Великого	_	ADJ	_	_	9	amod	_	_
+9	Устюга	_	PROPN	_	_	6	obl	_	_
+10	в	_	ADP	_	_	11	case	_	_
+11	путешествие	_	NOUN	_	_	6	obl	_	_
+12	по	_	ADP	_	_	13	case	_	_
+13	полуострову	_	NOUN	_	_	11	nmod	_	_
+14	,	_	PUNCT	_	_	16	punct	_	_
+15	где	_	ADV	_	_	16	advmod	_	_
+16	зажигал	_	VERB	_	_	13	acl:relcl	_	_
+17	огни	_	NOUN	_	_	16	obj	_	_
+18	на	_	ADP	_	_	20	case	_	_
+19	городских	_	ADJ	_	_	20	amod	_	_
+20	елках	_	NOUN	_	_	16	obl	_	_
+21	.	_	PUNCT	_	_	6	punct	_	_
+
+# sent_id = 81
+# text = А к «Народному фронту» Дед Мороз, судя по всему, примкнул в 2020-м.
+1	А	_	CCONJ	_	_	14	cc	_	_
+2	к	_	ADP	_	_	5	case	_	_
+3	«	_	PUNCT	_	_	5	punct	_	_
+4	Народному	_	ADJ	_	_	5	amod	_	_
+5	фронту	_	NOUN	_	_	14	obl	_	_
+6	»	_	PUNCT	_	_	5	punct	_	_
+7	Дед	_	PROPN	_	_	14	nsubj	_	_
+8	Мороз	_	PROPN	_	_	7	flat:name	_	_
+9	,	_	PUNCT	_	_	10	punct	_	_
+10	судя	_	VERB	_	_	14	parataxis	_	_
+11	по	_	ADP	_	_	12	case	_	_
+12	всему	_	PRON	_	_	10	obl	_	_
+13	,	_	PUNCT	_	_	10	punct	_	_
+14	примкнул	_	VERB	_	_	0	root	_	_
+15	в	_	ADP	_	_	16	case	_	_
+16	2020-м	_	NUM	_	_	14	obl	_	_
+17	.	_	PUNCT	_	_	14	punct	_	_
+
+# sent_id = 82
+# text = Тогда в рамках акции фронта «Мы вместе» он записал видеооткрытку детям из социального приюта в деревне Подгощи Новгородской области.
+1	Тогда	_	ADV	_	_	11	advmod	_	_
+2	в	_	ADP	_	_	3	case	_	_
+3	рамках	_	NOUN	_	_	11	obl	_	_
+4	акции	_	NOUN	_	_	3	nmod	_	_
+5	фронта	_	NOUN	_	_	4	nmod	_	_
+6	«	_	PUNCT	_	_	7	punct	_	_
+7	Мы	_	PRON	_	_	4	appos	_	_
+8	вместе	_	ADV	_	_	7	advmod	_	_
+9	»	_	PUNCT	_	_	7	punct	_	_
+10	он	_	PRON	_	_	11	nsubj	_	_
+11	записал	_	VERB	_	_	0	root	_	_
+12	видеооткрытку	_	NOUN	_	_	11	amod	_	_
+13	детям	_	NOUN	_	_	11	iobj	_	_
+14	из	_	ADP	_	_	16	case	_	_
+15	социального	_	ADJ	_	_	16	amod	_	_
+16	приюта	_	NOUN	_	_	13	obl	_	_
+17	в	_	ADP	_	_	18	case	_	_
+18	деревне	_	NOUN	_	_	16	nmod	_	_
+19	Подгощи	_	PROPN	_	_	18	appos	_	_
+20	Новгородской	_	ADJ	_	_	21	amod	_	_
+21	области	_	NOUN	_	_	18	nmod	_	_
+22	.	_	PUNCT	_	_	11	punct	_	_
+
+# sent_id = 83
+# text = На следующий год великоустюгский Дед Мороз вместе с «Народным фронтом» отправился в оккупированные Донецк и Луганск.
+1	На	_	ADP	_	_	3	case	_	_
+2	следующий	_	ADJ	_	_	3	amod	_	_
+3	год	_	NOUN	_	_	13	obl	_	_
+4	великоустюгский	_	ADJ	_	_	5	nsubj	_	_
+5	Дед	_	PROPN	_	_	13	appos	_	_
+6	Мороз	_	PROPN	_	_	5	flat:name	_	_
+7	вместе	_	ADV	_	_	13	advmod	_	_
+8	с	_	ADP	_	_	11	case	_	_
+9	«	_	PUNCT	_	_	11	punct	_	_
+10	Народным	_	ADJ	_	_	11	amod	_	_
+11	фронтом	_	NOUN	_	_	13	obl	_	_
+12	»	_	PUNCT	_	_	11	punct	_	_
+13	отправился	_	VERB	_	_	0	root	_	_
+14	в	_	ADP	_	_	16	case	_	_
+15	оккупированные	_	VERB	_	_	16	amod	_	_
+16	Донецк	_	PROPN	_	_	13	obl	_	_
+17	и	_	CCONJ	_	_	18	cc	_	_
+18	Луганск	_	PROPN	_	_	16	conj	_	_
+19	.	_	PUNCT	_	_	13	punct	_	_
+
+# sent_id = 84
+# text = Он привез подарки детям, «чьи семьи пострадали в результате конфликта в Донбассе».
+1	Он	_	PRON	_	_	2	nsubj	_	_
+2	привез	_	VERB	_	_	0	root	_	_
+3	подарки	_	NOUN	_	_	2	obj	_	_
+4	детям	_	NOUN	_	_	2	iobj	_	_
+5	,	_	PUNCT	_	_	9	punct	_	_
+6	«	_	PUNCT	_	_	9	punct	_	_
+7	чьи	_	DET	_	_	8	det	_	_
+8	семьи	_	NOUN	_	_	9	nsubj	_	_
+9	пострадали	_	VERB	_	_	4	acl:relcl	_	_
+10	в	_	ADP	_	_	11	case	_	_
+11	результате	_	NOUN	_	_	9	obl	_	_
+12	конфликта	_	NOUN	_	_	11	nmod	_	_
+13	в	_	ADP	_	_	14	case	_	_
+14	Донбассе	_	PROPN	_	_	12	nmod	_	_
+15	»	_	PUNCT	_	_	9	punct	_	_
+16	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 85
+# text = Свое отношение к войне Дед Мороз обозначил летом 2022 года, когда записал обращение к российским военным с палубы малого ракетного корабля «Великий Устюг» — в честь Дня военно-морского флота.
+1	Свое	_	DET	_	_	2	det	_	_
+2	отношение	_	NOUN	_	_	7	obj	_	_
+3	к	_	ADP	_	_	4	case	_	_
+4	войне	_	NOUN	_	_	2	nmod	_	_
+5	Дед	_	PROPN	_	_	7	nsubj	_	_
+6	Мороз	_	PROPN	_	_	5	flat:name	_	_
+7	обозначил	_	VERB	_	_	0	root	_	_
+8	летом	_	NOUN	_	_	7	obl	_	_
+9	2022	_	ADJ	_	_	10	amod	_	_
+10	года	_	NOUN	_	_	8	nmod	_	_
+11	,	_	PUNCT	_	_	13	punct	_	_
+12	когда	_	ADV	_	_	13	mark	_	_
+13	записал	_	VERB	_	_	8	advcl	_	_
+14	обращение	_	NOUN	_	_	13	obj	_	_
+15	к	_	ADP	_	_	17	case	_	_
+16	российским	_	ADJ	_	_	17	amod	_	_
+17	военным	_	NOUN	_	_	14	nmod	_	_
+18	с	_	ADP	_	_	19	case	_	_
+19	палубы	_	NOUN	_	_	13	nmod	_	_
+20	малого	_	ADJ	_	_	22	amod	_	_
+21	ракетного	_	ADJ	_	_	22	amod	_	_
+22	корабля	_	NOUN	_	_	19	nmod	_	_
+23	«	_	PUNCT	_	_	25	punct	_	_
+24	Великий	_	ADJ	_	_	25	amod	_	_
+25	Устюг	_	PROPN	_	_	22	appos	_	_
+26	»	_	PUNCT	_	_	25	punct	_	_
+27	—	_	PUNCT	_	_	29	punct	_	_
+28	в	_	ADP	_	_	29	case	_	_
+29	честь	_	NOUN	_	_	13	obl	_	_
+30	Дня	_	PROPN	_	_	29	nmod	_	_
+31	военно-морского	_	ADJ	_	_	32	amod	_	_
+32	флота	_	NOUN	_	_	30	nmod	_	_
+33	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = 86
+# text = «Вы, мои милые, там уж берегите себя <…> Будьте счастливы, возвращайтесь с победой!» — сказал Дед Мороз.
+1	«	_	PUNCT	_	_	15	punct	_	_
+2	Вы	_	PRON	_	_	9	nsubj	_	_
+3	,	_	PUNCT	_	_	5	punct	_	_
+4	мои	_	DET	_	_	5	det	_	_
+5	милые	_	ADJ	_	_	2	appos	_	_
+6	,	_	PUNCT	_	_	17	punct	_	_
+7	там	_	ADV	_	_	9	advmod	_	_
+8	уж	_	PART	_	_	7	advmod	_	_
+9	берегите	_	VERB	_	_	0	root	_	_
+10	себя	_	PRON	_	_	9	obj	_	_
+11	<	_	PUNCT	_	_	9	punct	_	_
+12	…	_	PUNCT	_	_	15	punct	_	_
+13	>	_	PUNCT	_	_	15	punct	_	_
+14	Будьте	_	AUX	_	_	15	cop	_	_
+15	счастливы	_	ADJ	_	_	9	dep	_	_
+16	,	_	PUNCT	_	_	17	punct	_	_
+17	возвращайтесь	_	VERB	_	_	15	conj	_	_
+18	с	_	ADP	_	_	19	case	_	_
+19	победой	_	NOUN	_	_	17	obl	_	_
+20	!	_	PUNCT	_	_	19	punct	_	_
+21	»	_	PUNCT	_	_	15	punct	_	_
+22	—	_	PUNCT	_	_	23	punct	_	_
+23	сказал	_	VERB	_	_	9	parataxis	_	_
+24	Дед	_	PROPN	_	_	23	nsubj	_	_
+25	Мороз	_	PROPN	_	_	24	flat:name	_	_
+26	.	_	PUNCT	_	_	15	punct	_	_
+
+# sent_id = 87
+# text = Зимой 2022 года он поехал на передовую — и отвез не только сладкие подарки, но и автомобили, тепловизоры, квадрокоптеры и антидроновые ружья.
+1	Зимой	_	NOUN	_	_	5	obl	_	_
+2	2022	_	ADJ	_	_	3	amod	_	_
+3	года	_	NOUN	_	_	1	nmod	_	_
+4	он	_	PRON	_	_	5	nsubj	_	_
+5	поехал	_	VERB	_	_	0	root	_	_
+6	на	_	ADP	_	_	7	case	_	_
+7	передовую	_	NOUN	_	_	5	obl	_	_
+8	—	_	PUNCT	_	_	10	punct	_	_
+9	и	_	CCONJ	_	_	10	cc	_	_
+10	отвез	_	VERB	_	_	5	conj	_	_
+11	не	_	PART	_	_	14	cc	_	_
+12	только	_	PART	_	_	11	fixed	_	_
+13	сладкие	_	ADJ	_	_	14	amod	_	_
+14	подарки	_	NOUN	_	_	10	obj	_	_
+15	,	_	PUNCT	_	_	18	punct	_	_
+16	но	_	CCONJ	_	_	18	cc	_	_
+17	и	_	CCONJ	_	_	16	fixed	_	_
+18	автомобили	_	NOUN	_	_	14	conj	_	_
+19	,	_	PUNCT	_	_	20	punct	_	_
+20	тепловизоры	_	NOUN	_	_	14	conj	_	_
+21	,	_	PUNCT	_	_	22	punct	_	_
+22	квадрокоптеры	_	NOUN	_	_	14	conj	_	_
+23	и	_	CCONJ	_	_	25	cc	_	_
+24	антидроновые	_	ADJ	_	_	25	amod	_	_
+25	ружья	_	NOUN	_	_	14	conj	_	_
+26	.	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = 88
+# text = «Помню вас еще маленькими — а теперь подросли, защитниками Родины стали.
+1	«	_	PUNCT	_	_	2	punct	_	_
+2	Помню	_	VERB	_	_	0	root	_	_
+3	вас	_	PRON	_	_	2	obj	_	_
+4	еще	_	ADV	_	_	5	advmod	_	_
+5	маленькими	_	ADJ	_	_	2	obl	_	_
+6	—	_	PUNCT	_	_	13	punct	_	_
+7	а	_	CCONJ	_	_	13	cc	_	_
+8	теперь	_	ADV	_	_	9	advmod	_	_
+9	подросли	_	VERB	_	_	2	conj	_	_
+10	,	_	PUNCT	_	_	9	punct	_	_
+11	защитниками	_	NOUN	_	_	13	xcomp	_	_
+12	Родины	_	PROPN	_	_	11	nmod	_	_
+13	стали	_	VERB	_	_	9	conj	_	_
+14	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = 89
+# text = Я, российский Дедушка Мороз, не мог пройти мимо.
+1	Я	_	PRON	_	_	8	nsubj	_	_
+2	,	_	PUNCT	_	_	4	punct	_	_
+3	российский	_	ADJ	_	_	4	amod	_	_
+4	Дедушка	_	PROPN	_	_	1	appos	_	_
+5	Мороз	_	PROPN	_	_	4	flat:name	_	_
+6	,	_	PUNCT	_	_	8	punct	_	_
+7	не	_	PART	_	_	8	advmod	_	_
+8	мог	_	VERB	_	_	0	root	_	_
+9	пройти	_	VERB	_	_	8	xcomp	_	_
+10	мимо	_	ADV	_	_	9	advmod	_	_
+11	.	_	PUNCT	_	_	8	punct	_	_
+
+# sent_id = 90
+# text = С моими помощниками из „Народного Фронта“ я приготовил для вас подарок — самоходные машины, а в них лежит много подарков», — приветствовал Дед Мороз луганских военнослужащих.
+1	С	_	ADP	_	_	3	case	_	_
+2	моими	_	DET	_	_	3	det	_	_
+3	помощниками	_	NOUN	_	_	10	obl	_	_
+4	из	_	ADP	_	_	7	case	_	_
+5	„	_	PUNCT	_	_	7	punct	_	_
+6	Народного	_	ADJ	_	_	7	amod	_	_
+7	Фронта	_	PROPN	_	_	3	nmod	_	_
+8	“	_	PUNCT	_	_	7	punct	_	_
+9	я	_	PRON	_	_	10	nsubj	_	_
+10	приготовил	_	VERB	_	_	0	root	_	_
+11	для	_	ADP	_	_	12	case	_	_
+12	вас	_	PRON	_	_	10	obl	_	_
+13	подарок	_	NOUN	_	_	10	obj	_	_
+14	—	_	PUNCT	_	_	16	punct	_	_
+15	самоходные	_	ADJ	_	_	16	amod	_	_
+16	машины	_	NOUN	_	_	13	dep	_	_
+17	,	_	PUNCT	_	_	21	punct	_	_
+18	а	_	CCONJ	_	_	21	cc	_	_
+19	в	_	ADP	_	_	20	case	_	_
+20	них	_	PRON	_	_	21	obl	_	_
+21	лежит	_	VERB	_	_	10	conj	_	_
+22	много	_	ADV	_	_	23	nsubj	_	_
+23	подарков	_	NOUN	_	_	21	nsubj	_	_
+24	»	_	PUNCT	_	_	10	punct	_	_
+25	,	_	PUNCT	_	_	27	punct	_	_
+26	—	_	PUNCT	_	_	27	punct	_	_
+27	приветствовал	_	VERB	_	_	10	parataxis	_	_
+28	Дед	_	PROPN	_	_	27	nsubj	_	_
+29	Мороз	_	PROPN	_	_	28	appos	_	_
+30	луганских	_	ADJ	_	_	31	amod	_	_
+31	военнослужащих	_	NOUN	_	_	27	obj	_	_
+32	.	_	PUNCT	_	_	10	punct	_	_
+
+# sent_id = 91
+# text = Околовоенными мероприятиями у Деда Мороза был наполнен весь 2026 год.
+1	Околовоенными	_	ADJ	_	_	2	dep	_	_
+2	мероприятиями	_	NOUN	_	_	7	obl	_	_
+3	у	_	ADP	_	_	4	case	_	_
+4	Деда	_	PROPN	_	_	7	obl	_	_
+5	Мороза	_	PROPN	_	_	4	flat:name	_	_
+6	был	_	AUX	_	_	7	aux:pass	_	_
+7	наполнен	_	VERB	_	_	0	root	_	_
+8	весь	_	DET	_	_	10	det	_	_
+9	2026	_	ADJ	_	_	10	amod	_	_
+10	год	_	NOUN	_	_	7	nsubj:pass	_	_
+11	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = 92
+# text = В своей вотчине он встречался с семьями из Донецка, принимал в резиденции детей российских солдат, пил с их семьями чай на рождественской ярмарке в Санкт-Петербурге и исполнял мечту четвероклассника из оккупированного Севастополя.
+1	В	_	ADP	_	_	3	case	_	_
+2	своей	_	DET	_	_	3	det	_	_
+3	вотчине	_	NOUN	_	_	5	obl	_	_
+4	он	_	PRON	_	_	5	nsubj	_	_
+5	встречался	_	VERB	_	_	0	root	_	_
+6	с	_	ADP	_	_	7	case	_	_
+7	семьями	_	NOUN	_	_	5	obl	_	_
+8	из	_	ADP	_	_	9	case	_	_
+9	Донецка	_	PROPN	_	_	7	nmod	_	_
+10	,	_	PUNCT	_	_	18	punct	_	_
+11	принимал	_	VERB	_	_	5	dep	_	_
+12	в	_	ADP	_	_	13	case	_	_
+13	резиденции	_	NOUN	_	_	11	obl	_	_
+14	детей	_	NOUN	_	_	11	nmod	_	_
+15	российских	_	ADJ	_	_	16	amod	_	_
+16	солдат	_	NOUN	_	_	14	nmod	_	_
+17	,	_	PUNCT	_	_	18	punct	_	_
+18	пил	_	VERB	_	_	5	conj	_	_
+19	с	_	ADP	_	_	21	case	_	_
+20	их	_	DET	_	_	21	det	_	_
+21	семьями	_	NOUN	_	_	18	obl	_	_
+22	чай	_	NOUN	_	_	18	obl	_	_
+23	на	_	ADP	_	_	25	case	_	_
+24	рождественской	_	ADJ	_	_	25	amod	_	_
+25	ярмарке	_	NOUN	_	_	18	obl	_	_
+26	в	_	ADP	_	_	27	case	_	_
+27	Санкт-Петербурге	_	PROPN	_	_	25	nmod	_	_
+28	и	_	CCONJ	_	_	29	cc	_	_
+29	исполнял	_	VERB	_	_	5	conj	_	_
+30	мечту	_	NOUN	_	_	29	obj	_	_
+31	четвероклассника	_	NOUN	_	_	30	nmod	_	_
+32	из	_	ADP	_	_	33	case	_	_
+33	оккупированного	_	VERB	_	_	34	obl	_	_
+34	Севастополя	_	PROPN	_	_	31	nmod	_	_
+35	.	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = 93
+# text = Региональные коллеги главного российского Деда Мороза — они официально не связаны с великоустюгской резиденцией — тоже комментировали войну.
+1	Региональные	_	ADJ	_	_	2	amod	_	_
+2	коллеги	_	NOUN	_	_	17	nsubj:pass	_	_
+3	главного	_	ADJ	_	_	5	amod	_	_
+4	российского	_	ADJ	_	_	5	amod	_	_
+5	Деда	_	PROPN	_	_	2	nmod	_	_
+6	Мороза	_	PROPN	_	_	5	appos	_	_
+7	—	_	PUNCT	_	_	11	punct	_	_
+8	они	_	PRON	_	_	11	nsubj	_	_
+9	официально	_	ADV	_	_	11	advmod	_	_
+10	не	_	PART	_	_	11	advmod	_	_
+11	связаны	_	VERB	_	_	2	parataxis	_	_
+12	с	_	ADP	_	_	14	case	_	_
+13	великоустюгской	_	ADJ	_	_	14	amod	_	_
+14	резиденцией	_	NOUN	_	_	11	obl	_	_
+15	—	_	PUNCT	_	_	11	punct	_	_
+16	тоже	_	ADV	_	_	17	advmod	_	_
+17	комментировали	_	VERB	_	_	0	root	_	_
+18	войну	_	NOUN	_	_	17	obj	_	_
+19	.	_	PUNCT	_	_	11	punct	_	_
+
+# sent_id = 94
+# text = К примеру, дальневосточный Дед Мороз заявил, что он «на стороне наших воинов» и дал им напутствие «терпеть, выдержать и победить».
+1	К	_	ADP	_	_	2	case	_	_
+2	примеру	_	NOUN	_	_	7	parataxis	_	_
+3	,	_	PUNCT	_	_	2	punct	_	_
+4	дальневосточный	_	ADJ	_	_	5	amod	_	_
+5	Дед	_	PROPN	_	_	7	nsubj	_	_
+6	Мороз	_	PROPN	_	_	5	appos	_	_
+7	заявил	_	VERB	_	_	0	root	_	_
+8	,	_	PUNCT	_	_	13	punct	_	_
+9	что	_	SCONJ	_	_	13	mark	_	_
+10	он	_	PRON	_	_	13	nsubj	_	_
+11	«	_	PUNCT	_	_	13	punct	_	_
+12	на	_	ADP	_	_	13	case	_	_
+13	стороне	_	NOUN	_	_	7	ccomp	_	_
+14	наших	_	DET	_	_	15	det	_	_
+15	воинов	_	NOUN	_	_	13	nmod	_	_
+16	»	_	PUNCT	_	_	13	punct	_	_
+17	и	_	CCONJ	_	_	18	cc	_	_
+18	дал	_	VERB	_	_	7	conj	_	_
+19	им	_	PRON	_	_	18	iobj	_	_
+20	напутствие	_	NOUN	_	_	18	obj	_	_
+21	«	_	PUNCT	_	_	22	punct	_	_
+22	терпеть	_	VERB	_	_	20	nmod	_	_
+23	,	_	PUNCT	_	_	24	punct	_	_
+24	выдержать	_	VERB	_	_	22	conj	_	_
+25	и	_	CCONJ	_	_	26	cc	_	_
+26	победить	_	VERB	_	_	22	conj	_	_
+27	»	_	PUNCT	_	_	13	punct	_	_
+28	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = 95
+# text = А Дед Мороз из усадьбы в московских Кузьминках аккуратно пожелал, «чтобы закончилась [война] и чтобы наши военные вернулись живыми, целыми, невредимыми».
+1	А	_	CCONJ	_	_	10	cc	_	_
+2	Дед	_	PROPN	_	_	10	nsubj	_	_
+3	Мороз	_	PROPN	_	_	2	appos	_	_
+4	из	_	ADP	_	_	5	case	_	_
+5	усадьбы	_	NOUN	_	_	2	nmod	_	_
+6	в	_	ADP	_	_	8	case	_	_
+7	московских	_	ADJ	_	_	8	amod	_	_
+8	Кузьминках	_	PROPN	_	_	5	nmod	_	_
+9	аккуратно	_	ADV	_	_	10	advmod	_	_
+10	пожелал	_	VERB	_	_	0	root	_	_
+11	,	_	PUNCT	_	_	14	punct	_	_
+12	«	_	PUNCT	_	_	14	punct	_	_
+13	чтобы	_	SCONJ	_	_	14	mark	_	_
+14	закончилась	_	VERB	_	_	10	advcl	_	_
+15	[	_	PUNCT	_	_	16	punct	_	_
+16	война	_	NOUN	_	_	14	nsubj	_	_
+17	]	_	PUNCT	_	_	16	punct	_	_
+18	и	_	CCONJ	_	_	27	cc	_	_
+19	чтобы	_	SCONJ	_	_	22	mark	_	_
+20	наши	_	DET	_	_	21	det	_	_
+21	военные	_	NOUN	_	_	22	nsubj	_	_
+22	вернулись	_	VERB	_	_	14	advcl	_	_
+23	живыми	_	ADJ	_	_	22	obl	_	_
+24	,	_	PUNCT	_	_	25	punct	_	_
+25	целыми	_	ADJ	_	_	23	conj	_	_
+26	,	_	PUNCT	_	_	27	punct	_	_
+27	невредимыми	_	ADJ	_	_	23	conj	_	_
+28	»	_	PUNCT	_	_	14	punct	_	_
+29	.	_	PUNCT	_	_	10	punct	_	_
+
+# sent_id = 96
+# text = «Медуза» отправила письмо Деду Морозу в Великий Устюг (без просьб, но с вопросами).
+1	«	_	PUNCT	_	_	2	punct	_	_
+2	Медуза	_	NOUN	_	_	4	nsubj	_	_
+3	»	_	PUNCT	_	_	2	punct	_	_
+4	отправила	_	VERB	_	_	0	root	_	_
+5	письмо	_	NOUN	_	_	4	obj	_	_
+6	Деду	_	PROPN	_	_	4	iobj	_	_
+7	Морозу	_	PROPN	_	_	6	flat:name	_	_
+8	в	_	ADP	_	_	10	case	_	_
+9	Великий	_	ADJ	_	_	10	amod	_	_
+10	Устюг	_	PROPN	_	_	4	nmod	_	_
+11	(	_	PUNCT	_	_	13	punct	_	_
+12	без	_	ADP	_	_	13	case	_	_
+13	просьб	_	NOUN	_	_	5	parataxis	_	_
+14	,	_	PUNCT	_	_	17	punct	_	_
+15	но	_	CCONJ	_	_	17	cc	_	_
+16	с	_	ADP	_	_	17	case	_	_
+17	вопросами	_	NOUN	_	_	13	conj	_	_
+18	)	_	PUNCT	_	_	13	punct	_	_
+19	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = 97
+# text = Он на него не ответил.
+1	Он	_	PRON	_	_	5	nsubj	_	_
+2	на	_	ADP	_	_	3	case	_	_
+3	него	_	PRON	_	_	5	obl	_	_
+4	не	_	PART	_	_	5	advmod	_	_
+5	ответил	_	VERB	_	_	0	root	_	_
+6	.	_	PUNCT	_	_	5	punct	_	_
+
