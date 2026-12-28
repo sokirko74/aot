@@ -225,7 +225,9 @@ bool CRusSemStructure::IsProjectedNew(long Tag) const
     // здесь неважно направление,  поэтому n*n/2
     for (long i = 0; i < Count; i++)
         for (long k = i + 1; k < Count; k++)
-            if (m_Relations[i].m_bRelUse && m_Relations[k].m_bRelUse && IsWordContainerRel(i) && IsWordContainerRel(k))
+            if (m_Relations[i].m_bRelUse && m_Relations[k].m_bRelUse && IsWordContainerRel(i) && IsWordContainerRel(k) &&
+                // the comparative and the word after "чем" (BuildOutcomingOf_CHEM_Obor) are not projective
+                m_Relations[i].m_SyntacticRelation != "ЧЕМ" && m_Relations[k].m_SyntacticRelation != "ЧЕМ")
             {
                 long X1 = m_Relations[i].m_SourceNodeNo;
                 long X2 = m_Relations[i].m_TargetNodeNo;
@@ -1103,6 +1105,23 @@ long CRusSemStructure::GetAdjunctNotAtPredicateCount(long Tag) const
         if (Top == -1 || Top == R.m_SourceNodeNo || HasRichPOS(Top, NOUN))
             continue;
         if (HasRichPOS(R.m_SourceNodeNo, NOUN))
+            Result++;
+    }
+    return Result;
+}
+
+// a relation of the conjunction "чем" whose host is in a clause without a comparative
+long CRusSemStructure::GetChemWithoutComparativeCount(long Tag) const
+{
+    long Result = 0;
+    for (const auto& R : m_Relations)
+    {
+        if (!HasTag(R.m_SourceNodeNo, Tag) || R.m_SynReal.m_Conj.m_UnitNo == ErrUnitNo ||
+            R.m_SynReal.m_Conj.m_DictType != OborRoss)
+            continue;
+        if (GetRoss(OborRoss)->GetEntryStr(R.m_SynReal.m_Conj.m_UnitNo) != "чем")
+            continue;
+        if (!ClauseHasCompAdj(m_Nodes[R.m_SourceNodeNo].m_ClauseNo))
             Result++;
     }
     return Result;

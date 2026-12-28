@@ -79,6 +79,9 @@ enum SemantiWeightComponentEnum : long
     // a free adjunct (an optional valency of an addition article, "? LOK" of +СУЩ) is taken by a noun, not by the
     // predicate of the clause: "В 1926 году в Ереване начались ..." is not "году в Ереване"
     AdjunctNotAtPredicate,
+    // the conjunction "чем" (COMP) attaches a clause to a word of a clause without a comparative, while a neighbouring
+    // clause can have one: "понятно, что руководство с куда большим (БОЛЬШИЙ) успехом развалит страну, чем все армии"
+    ChemWithoutComparative,
     //
     SemantiWeightComponentSize
 };

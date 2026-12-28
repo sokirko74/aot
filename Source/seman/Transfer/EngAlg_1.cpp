@@ -366,7 +366,7 @@ void CEngSemStructure::RefineAttributiveComparative()
         for (long r : outRels)
         {
             CEngSemRelation& R = m_Relations[r];
-            if (R.m_Valency.m_RelationStr != "" || R.m_SyntacticRelation != "")
+            if (R.m_Valency.m_RelationStr != "" || (R.m_SyntacticRelation != "" && R.m_SyntacticRelation != "ЧЕМ"))
                 continue;
             R.m_SourceNodeNo = m_Relations[inRels[0]].m_SourceNodeNo;
             R.m_Position = ">";

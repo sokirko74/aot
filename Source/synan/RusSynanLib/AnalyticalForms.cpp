@@ -337,6 +337,23 @@ bool CRusSentence::IsAnalyticalVerbForm(int iVerbWrd, int iSWrd, int& VerbHomNo,
     {
         const CSynHomonym& VerbHom = m_Words[iVerbWrd].GetSynHomonym(VerbHomNo);
 
+        // "становиться" (the imperfective of "стать") only with a predicative: "мне становится понятно, что ..."
+        // (otherwise "понятно" is an adverb of the verb, its valencies "кому" and "что" are lost)
+        if (VerbHom.IsLemma("СТАНОВИТЬСЯ") && (VerbHom.HasPos(VERB) || VerbHom.HasPos(INFINITIVE)))
+        {
+            for (int j = 0; j < m_Words[iSWrd].GetHomonymsCount(); j++)
+            {
+                const CSynHomonym& PredkHom = m_Words[iSWrd].GetSynHomonym(j);
+                if (PredkHom.HasPos(PREDK) &&
+                    (VerbHom.HasGrammem(rNeutrum) || VerbHom.HasPos(INFINITIVE) ||
+                     (VerbHom.HasGrammem(rThirdPerson) && VerbHom.HasGrammem(rSingular))))
+                    AnalyticHom.push_back(j);
+            }
+            if (!AnalyticHom.empty())
+                return true;
+            continue;
+        }
+
         if (VerbHom.IsLemma("БЫТЬ") ||
             (VerbHom.IsLemma("СТАТЬ") && (VerbHom.HasPos(VERB) || VerbHom.HasPos(INFINITIVE))))
         {

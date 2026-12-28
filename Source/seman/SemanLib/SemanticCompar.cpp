@@ -146,6 +146,11 @@ void CRusSemStructure::BuildOutcomingOf_CHEM_Obor(long ClauseNo)
                     // not "best"; "больший" has no degree in the morphology
                     m_Nodes[CompNodeNo].DeleteGrammems(_QM(rSuperlative));
                     m_Nodes[CompNodeNo].AddGrammems(_QM(rComparative));
+                    // the relation is not projective ("с большим успехом развалит страну, чем армии"), see
+                    // IsProjectedNew
+                    long RelNo = FindFirstRelation(CompNodeNo, AfterChemNodeNo);
+                    if (RelNo != -1)
+                        m_Relations[RelNo].m_SyntacticRelation = "ЧЕМ";
                     m_Nodes[ChemNodeNo].m_bToDelete = true;
                     break;
                 }

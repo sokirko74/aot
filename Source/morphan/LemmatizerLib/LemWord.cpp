@@ -452,7 +452,9 @@ bool CLemWord::HasAnalyticalBeRus() const
     {
         auto h = GetHomonym(i);
         if (h->m_SearchStatus == DictionaryWord // 	// "быто" предсказывается как "быть"
-            && (h->HasPos(VERB) || h->HasPos(INFINITIVE)) && (h->IsLemma("БЫТЬ") || h->IsLemma("СТАТЬ")))
+            && (h->HasPos(VERB) || h->HasPos(INFINITIVE)) &&
+            // "становиться" builds only "становится понятно" (CRusSentence::IsAnalyticalVerbForm)
+            (h->IsLemma("БЫТЬ") || h->IsLemma("СТАТЬ") || h->IsLemma("СТАНОВИТЬСЯ")))
             return true;
     }
 

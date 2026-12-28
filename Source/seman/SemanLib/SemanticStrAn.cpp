@@ -848,6 +848,7 @@ long CRusSemStructure::GetStructureWeight()
     // Пока просто не будем учитывать.
     Summa.SetWeight(RelationsLength, 0);
     Summa.SetWeight(ObligatoryValencyViolation, GetObligatoryValencyViolation(Tag));
+    Summa.SetWeight(ChemWithoutComparative, GetChemWithoutComparativeCount(Tag));
 
     // нужно сделать, поскольку под лексические функции подводятся, например, разрывные союзы.
     Summa.SetWeight(LexFunctsCount, m_LexFuncts.size());

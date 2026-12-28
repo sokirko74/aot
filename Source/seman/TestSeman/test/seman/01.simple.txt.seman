@@ -12630,7 +12630,7 @@
                     "name": "",
                     "source": "БОЛЬШЕГО",
                     "target": "БРАТ",
-                    "syntax_rel": ""
+                    "syntax_rel": "ЧЕМ"
                 }
             ],
             "aux_relations": []
@@ -12803,7 +12803,7 @@
                     "name": "",
                     "source": "ЛУЧШИЙ",
                     "target": "БРАТ",
-                    "syntax_rel": ""
+                    "syntax_rel": "ЧЕМ"
                 }
             ],
             "aux_relations": [
@@ -12931,6 +12931,92 @@
                     "source": "ДЕНЬ",
                     "target": "ЖИЗНИ",
                     "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Мне становится понятно, что он прав.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "МНЕ",
+                            "lemma": "Я",
+                            "inner_morph": "МС 1л,дт,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС 1л,дт,ед,",
+                    "interps": [
+                        " +  ROSS: я 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СТАНОВИТСЯ-ПОНЯТНО",
+                            "lemma": "ПОНЯТНО",
+                            "inner_morph": "ПРЕДК нп,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "ПРЕДК 3л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: понятно 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРАВ",
+                            "lemma": "ПРАВЫЙ",
+                            "inner_morph": "КР_ПРИЛ кач,но,од,нст,мр,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "КР_ПРИЛ кач,но,нст,мр,ед,",
+                    "interps": [
+                        " +  ROSS: правый 1",
+                        " -  ROSS: правый 2"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "СТАНОВИТСЯ-ПОНЯТНО",
+                    "target": "МНЕ",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ОН",
+                    "target": "ПРАВ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "СТАНОВИТСЯ-ПОНЯТНО",
+                    "target": "ПРАВ",
+                    "syntax_rel": "ПРИД_ПР"
                 }
             ],
             "aux_relations": []
