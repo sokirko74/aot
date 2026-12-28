@@ -533,6 +533,18 @@ bool CRusSemStructure::CheckPatternGramFetLine(CSemPattern& P, CSynRealization& 
     if ((C.GetItem(0) == P.m_pRossDoc->SubjSynONo) && HasRichPOS(P.m_SourceNo, PARTICIPLE))
         return false;
 
+    // the subject of an independent infinitive (the top of its clause) is a dative: "Мне не уйти", "им тем более не
+    // добраться" (iobj in SynTagRus)
+    if ((C.GetItem(0) == P.m_pRossDoc->SubjSynONo) && HasRichPOS(P.m_SourceNo, INFINITIVE) &&
+        (m_Clauses[m_Nodes[P.m_SourceNo].m_ClauseNo].m_ClauseSyntaxTop == P.m_SourceNo))
+    {
+        if (m_Nodes[NodeNo].HasSomePrep() || !m_Nodes[NodeNo].HasOneGrammem(rDativ) ||
+            !(HasRichPOS(NodeNo, NOUN) || HasRichPOS(NodeNo, PRONOUN)) || HasIncomingNotWeakSynRelation(NodeNo))
+            return false;
+        SynRealization.m_Grammems = _QM(rDativ);
+        return true;
+    }
+
     //у инфинитива нет валентности на подлежащее
     if ((C.GetItem(0) == P.m_pRossDoc->SubjSynONo) &&
         (HasRichPOS(P.m_SourceNo, INFINITIVE) || HasRichPOS(P.m_SourceNo, ADVERB_PARTICIPLE))

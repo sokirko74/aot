@@ -13633,5 +13633,123 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Им тем более не добраться.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ИМ",
+                            "lemma": "ОНИ",
+                            "inner_morph": "МС 3л,дт,мн,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС им,",
+                    "interps": [
+                        " +  ROSS: они 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ТЕМ",
+                            "lemma": "ТЕМ",
+                            "inner_morph": ""
+                        },
+                        {
+                            "word": "БОЛЕЕ",
+                            "lemma": "БОЛЕЕ",
+                            "inner_morph": ""
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "",
+                    "interps": [
+                        " +  RusOborots: тем_более 1"
+                    ],
+                    "node_str": "ТЕМ БОЛЕЕ"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДОБРАТЬСЯ",
+                            "lemma": "ДОБРАТЬСЯ",
+                            "inner_morph": "ИНФИНИТИВ дст,нп,св,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "ИНФИНИТИВ дст,нп,св,",
+                    "interps": [
+                        " +  ROSS: +НП_ГЛАГ 1"
+                    ],
+                    "node_str": "ДОБРАТЬСЯ (НЕ)"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "MODL",
+                    "source": "ДОБРАТЬСЯ (НЕ)",
+                    "target": "ТЕМ БОЛЕЕ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ДОБРАТЬСЯ (НЕ)",
+                    "target": "ИМ",
+                    "syntax_rel": "подл"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Мне не уйти.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "МНЕ",
+                            "lemma": "Я",
+                            "inner_morph": "МС 1л,дт,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС им,",
+                    "interps": [
+                        " +  ROSS: я 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УЙТИ",
+                            "lemma": "УЙТИ",
+                            "inner_morph": "ИНФИНИТИВ дст,нп,св,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "ИНФИНИТИВ дст,нп,св,",
+                    "interps": [
+                        " +  ROSS: уходить 1"
+                    ],
+                    "node_str": "УЙТИ (НЕ)"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "УЙТИ (НЕ)",
+                    "target": "МНЕ",
+                    "syntax_rel": "подл"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]
