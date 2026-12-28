@@ -17,7 +17,9 @@ void CRusSemStructure::MarkSemRelPOSViolations()
             && !((N.m_MainWordNo != -1)                     // "каждый должен это сделать"
                  && N.m_Words[N.m_MainWordNo].IsRusSubstPronounP()) &&
             !(HasRichPOS(N, PRONOUN_P) // "на наш взгляд" (SUB - отношение)
-              && HasRichPOS(relation.m_SourceNodeNo, NOUN)))
+              && HasRichPOS(relation.m_SourceNodeNo, NOUN)) &&
+            // a quantity word without its noun is a subject: "сколько приезжает"
+            !((relation.m_SyntacticRelation == "подл") && HasRichPOS(N, NUMERAL) && N.IsPrimitive()))
         {
             for (size_t k = 0; k < NounSemRelCount; k++)
                 if (relation.m_Valency.m_RelationStr == NounSemRel[k])
@@ -589,6 +591,13 @@ void CRusSemStructure::FindSemFetDisagree(long Tag)
                             continue;
                         };
 
+                    // a quantity word without its noun ("сколько приезжает") says nothing about the omitted noun
+                    if ((m_Relations[k].m_SyntacticRelation == "подл") && IsBareQuantitySubject(TargetNodeNo))
+                    {
+                        m_Relations[k].m_bSemFetAgree = true;
+                        continue;
+                    };
+
                     if (m_Relations[i].m_Valency.m_RelationStr == "VALUE")
                         if (m_Nodes[TargetNodeNo].m_SynGroupTypeStr == NUMERAL_NOUN_STR)
                         {
@@ -863,6 +872,13 @@ bool CRusSemStructure::CheckSubjectPredicateRelation(long SubjNodeNo, long PredN
             (atoi(m_Nodes[NodeNo].m_Words[0].GetWord().c_str()) > 1))
             return true;
     };
+    // a quantity word without its noun ("сколько приезжает", "много приехало") agrees with the third person singular
+    // or the neuter singular
+    if (IsBareQuantitySubject(SubjNodeNo))
+    {
+        uint64_t g = m_Nodes[PredNodeNo].GetGrammems();
+        return (g & _QM(rSingular)) && ((g & _QM(rThirdPerson)) || (g & _QM(rNeutrum)));
+    }
     // "часть студентов пришли": checked by the syntax (Dicts/SynAn/quant_nouns.txt)
     if (m_Nodes[SubjNodeNo].HasPOS(NOUN) && HasSynRelation(PredNodeNo, SubjNodeNo, "ПОДЛ") &&
         !m_pData->GetRusGramTab()->GleicheSubjectPredicate(m_Nodes[SubjNodeNo].m_GramCodes.c_str(),
@@ -1268,3 +1284,14 @@ long CRusSemStructure::GetAdjunctFiniteInfinitiveOrderCount(long Tag) const
     }
     return Result;
 }
+
+// a numeral of one word without a noun ("сколько", "столько", "много", "пять"): the subject of "сколько приезжает"
+bool CRusSemStructure::IsBareQuantitySubject(long NodeNo) const
+{
+    if (!m_Nodes[NodeNo].IsPrimitive() || !HasRichPOS(NodeNo, NUMERAL) || m_Nodes[NodeNo].HasSomePrep())
+        return false;
+    for (auto r : m_Nodes[NodeNo].m_OutRels)
+        if (m_Relations[r].m_bRelUse)
+            return false;
+    return true;
+};

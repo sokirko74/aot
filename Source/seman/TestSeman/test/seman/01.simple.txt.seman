@@ -13257,5 +13257,175 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Много приехало.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "МНОГО",
+                            "lemma": "МНОГО",
+                            "inner_morph": "ЧИСЛ вн,им,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "ЧИСЛ им,",
+                    "interps": [
+                        " +  ROSS: много 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРИЕХАЛО",
+                            "lemma": "ПРИЕХАТЬ",
+                            "inner_morph": "Г дст,нп,св,прш,ср,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,св,прш,ср,ед,",
+                    "interps": [
+                        " +  ROSS: приезжать 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "AGENT",
+                    "source": "ПРИЕХАЛО",
+                    "target": "МНОГО",
+                    "syntax_rel": "подл"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Он докладывает, что сколько приезжает - столько и уезжает.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДОКЛАДЫВАЕТ",
+                            "lemma": "ДОКЛАДЫВАТЬ",
+                            "inner_morph": "Г дст,пе,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,нс,3л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: докладывать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СКОЛЬКО",
+                            "lemma": "СКОЛЬКО",
+                            "inner_morph": "ЧИСЛ вн,им,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "ЧИСЛ им,",
+                    "interps": [
+                        " +  ROSS: сколько 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРИЕЗЖАЕТ",
+                            "lemma": "ПРИЕЗЖАТЬ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "Г дст,нп,нс,3л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: приезжать 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СТОЛЬКО",
+                            "lemma": "СТОЛЬКО",
+                            "inner_morph": "ЧИСЛ вн,им,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "ЧИСЛ им,",
+                    "interps": [
+                        " +  ROSS: столько 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УЕЗЖАЕТ",
+                            "lemma": "УЕЗЖАТЬ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "Г дст,нп,нс,3л,нст,ед,",
+                    "interps": [
+                        " +  ROSS: уезжать 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "AGENT",
+                    "source": "ДОКЛАДЫВАЕТ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "AGENT",
+                    "source": "ПРИЕЗЖАЕТ",
+                    "target": "СКОЛЬКО",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "SUB",
+                    "source": "УЕЗЖАЕТ",
+                    "target": "СТОЛЬКО",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ДОКЛАДЫВАЕТ",
+                    "target": "ПРИЕЗЖАЕТ",
+                    "syntax_rel": "ПРИД_ПР"
+                },
+                {
+                    "name": "AND",
+                    "source": "ДОКЛАДЫВАЕТ",
+                    "target": "УЕЗЖАЕТ",
+                    "syntax_rel": "примык"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

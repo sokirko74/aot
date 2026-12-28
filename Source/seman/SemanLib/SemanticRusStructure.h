@@ -1230,6 +1230,7 @@ public:
 
     bool CanBePrefixRelationOperator(long NodeNo) const;
 
+    bool IsBareQuantitySubject(long NodeNo) const;
     bool CheckSubjectPredicateRelation(long SubjNodeNo, long PredNodeNo);
 
     long GetSubjectPredicateViolationsCount(long Tag);
