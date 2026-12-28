@@ -673,27 +673,6 @@
                                 ],
                                 "groups": [],
                                 "clause_type": "EMPTY"
-                            },
-                            {
-                                "syn_units": [
-                                    {
-                                        "lemma": ";",
-                                        "morph_info": " ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "НАД",
-                                        "morph_info": "ПРЕДЛ ; ",
-                                        "modified_grammems": ""
-                                    },
-                                    {
-                                        "lemma": "ИМЯ",
-                                        "morph_info": "С ср,рд,ед,; ",
-                                        "modified_grammems": "ср,рд,ед,"
-                                    }
-                                ],
-                                "groups": [],
-                                "clause_type": "EMPTY"
                             }
                         ]
                     },

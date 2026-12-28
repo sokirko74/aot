@@ -1168,10 +1168,22 @@ void CMAPost::Rule_Abbreviation()
         if (W.HasDes(OUp))
             continue;
 
+        // a truncated word ("им." of ИМЯ, "театр им. Пушкина") is written with a period: "им" without it is
+        // the pronoun ("до России им не добраться")
+        CLineIter next_it = NextNotSpace(it);
+        bool bPeriodAfter = (next_it != m_Words.end()) && (next_it->m_strWord == ".");
+
         for (int HomNo = 0; HomNo < W.GetHomonymsCount(); HomNo++)
             if (W.GetHomonym(HomNo)->HasGrammem(rInitialism))
                 if (W.GetHomonymsCount() > 1 && W.GetHomonym(HomNo)->GetLemma() == W.m_strUpperWord) //свыше 50 проц
                     W.EraseHomonym(HomNo);
+                else if (W.GetHomonymsCount() > 1 && !bPeriodAfter)
+                {
+                    LOGV << "delete the truncated word " << W.GetHomonym(HomNo)->GetLemma() << " without a period: "
+                         << W.m_strWord;
+                    W.EraseHomonym(HomNo);
+                    HomNo--;
+                }
                 else if (W.GetHomonym(HomNo)->m_lPradigmID != UnknownParadigmId)
                 {
                     // a predicted homonym has no paradigm to choose the gramcodes from (`тонно-км` failed in GetAncode)
