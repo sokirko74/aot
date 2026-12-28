@@ -143,25 +143,6 @@ bool CSemStructureBuilder::BuildSentence(std::string& Sentence)
     return true;
 }
 
-bool CSemStructureBuilder::SyntRusSentence(std::string& Sentence)
-{
-    m_GlobalSpan.StartTimer("Russian Synthesis", 0);
-    m_RusStr.m_pData->InitializeIndices();
-    if (!m_RusStr.RussianSynthesis(Sentence))
-        return false;
-    m_GlobalSpan.EndTimer("Russian Synthesis");
-    return true;
-}
-
-void CSemStructureBuilder::SaveThisSentence(void)
-{
-    m_SavedSentences.push_back(m_RusStr);
-}
-
-void CSemStructureBuilder::ClearSavedSentences(void)
-{
-    m_SavedSentences.clear();
-}
 
 class MyFormatter
 {

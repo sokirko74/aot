@@ -38,7 +38,7 @@ SemanticWindow::SemanticWindow(QWidget* parent) : QWidget(parent)
     setWindowTitle("Semantic analysis");
 
     m_Text = new QPlainTextEdit(this);
-    m_Text->setPlaceholderText("A Russian sentence. \"text ## lemma1/lemma2;...\" replaces lemmas in the synthesis");
+    m_Text->setPlaceholderText("A Russian sentence");
     m_Text->setMaximumHeight(70);
     m_Text->setPlainText(QSettings().value("semanticText").toString());
 
@@ -55,10 +55,6 @@ SemanticWindow::SemanticWindow(QWidget* parent) : QWidget(parent)
     semanBtn->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_Return));
     m_TransferBtn = addButton("Transfer", "Build the English semantic structure", &SemanticWindow::onTransfer);
     m_EngSynthBtn = addButton("EngSynt", "Build the English sentence", &SemanticWindow::onEngSynthesis);
-    m_RusSynthBtn =
-        addButton("RusSynt", "Build the Russian sentence by the semantic structure", &SemanticWindow::onRusSynthesis);
-    addButton("Memo", "Remember the Russian structure (for the next sentences)", &SemanticWindow::onMemo);
-    addButton("Clear Memo", "Forget remembered structures", &SemanticWindow::onClearMemo);
     buttons->addStretch(1);
 
     // the options of CSemOptions
@@ -166,7 +162,6 @@ void SemanticWindow::setStage(Stage stage)
 {
     m_Stage = stage;
     m_TransferBtn->setEnabled(stage >= SemanStage);
-    m_RusSynthBtn->setEnabled(stage >= SemanStage);
     m_EngSynthBtn->setEnabled(stage >= TransferStage);
 }
 
@@ -262,18 +257,10 @@ void SemanticWindow::onSeman()
     {
         opts.m_ProhibitedLexVars.push_back(toUtf8(l.trimmed()));
     }
-    std::string lemmasToReplace;
-    size_t index = t.find("##");
-    if (index != std::string::npos)
-    {
-        lemmasToReplace = t.substr(index + 2);
-        t.erase(index);
-    }
     openAllDictionaries();
     auto& builder = RossDevCore::instance().semBuilder();
     setStage(NoStage);
     if (!run("Semantic analysis", [&]() {
-            builder.m_RusStr.SetLemmasToReplace(lemmasToReplace);
             builder.FindSituations(t, opts);
             builder.m_RusStr.GetGraph(m_Graph);
             builder.m_RusStr.GetClauseGraph(m_Graph);
@@ -310,31 +297,6 @@ void SemanticWindow::onEngSynthesis()
     {
         m_Result->setPlainText(fromUtf8(sentence));
     }
-}
-
-void SemanticWindow::onRusSynthesis()
-{
-    std::string sentence;
-    bool ok = false;
-    auto& builder = RossDevCore::instance().semBuilder();
-    if (run("Russian synthesis", [&]() { ok = builder.SyntRusSentence(sentence); }))
-    {
-        m_Result->setPlainText(ok ? fromUtf8(sentence) : "(the Russian synthesis failed)");
-    }
-}
-
-void SemanticWindow::onMemo()
-{
-    if (m_Stage < SemanStage)
-    {
-        return;
-    }
-    RossDevCore::instance().semBuilder().SaveThisSentence();
-}
-
-void SemanticWindow::onClearMemo()
-{
-    RossDevCore::instance().semBuilder().ClearSavedSentences();
 }
 
 void SemanticWindow::showGraph()

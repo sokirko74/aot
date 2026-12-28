@@ -10,7 +10,6 @@ public:
     CRusSemStructure m_RusStr;
     long m_CurrentSentence;
     CMyTimeSpanHolder m_GlobalSpan;
-    std::vector<CRusSemStructure> m_SavedSentences;
 
     CSemStructureBuilder(void);
 
@@ -25,12 +24,6 @@ public:
     void TranslateToEnglish(CSemOptions options = CSemOptions());
 
     bool BuildSentence(std::string& Sentence);
-
-    bool SyntRusSentence(std::string& Sentence);
-
-    void SaveThisSentence(void);
-
-    void ClearSavedSentences(void);
 
     std::string TranslateRussianText(const std::string& russian, const std::string& po);
 };

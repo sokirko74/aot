@@ -510,9 +510,6 @@ public:
     // сингнал о том, что пользователь хочет остановить весь процесс
     bool m_bShouldBeStopped;
 
-    //  информация для синтеза о том, какие леммы надо заменить на другие
-    std::map<std::string, std::string> m_SynthLemmaToReplace;
-
     // перечень всех СемУ
     const CSemNode& GetNode(int NodeNo) const;
 
@@ -1558,13 +1555,7 @@ public:
     // строит       учительница -> учитель
     bool BuildWordWithoutFemineSuffix(std::string& Word) const;
 
-    bool RussianSynthesis(std::string& Result) const;
-
-    std::string RussianSynthesisOfNode(int NodeNo);
-
     std::string GetPrepOrConjOfNode(const CRusSemNode& Node) const;
-
-    bool SemanticAnswer(std::string& Result, const std::vector<CRusSemStructure>& SavedSentences) const;
 
     bool ContainsSemCopul(long NodeNo) const;
 
@@ -1574,8 +1565,6 @@ public:
 
     // builds nodes and syntax relations of the first sentence without the semantic analysis
     bool BuildSyntaxNodesByText(std::string utf8text, int ClauseVarNo);
-
-    bool SetLemmasToReplace(std::string LemmasToReplace);
 
     std::string GetPrepOrConjFromSynReal(const CSynRealization& SynReal) const;
 

@@ -1184,29 +1184,3 @@ bool CRusSemStructure::BuildSyntaxNodesByText(std::string utf8text, int ClauseVa
         return false;
     };
 }
-
-bool CRusSemStructure::SetLemmasToReplace(std::string LemmasToReplace)
-{
-    m_SynthLemmaToReplace.clear();
-
-    MakeUpper(LemmasToReplace);
-    StringTokenizer tok(LemmasToReplace.c_str(), ";");
-    while (tok())
-    {
-        char lemma1[255];
-        char lemma2[255];
-        std::string OnePair = tok.val();
-        if (sscanf(OnePair.c_str(), "%[^/]/%[^/]", lemma1, lemma2) != 2)
-            return false;
-        std::string lem1 = lemma1;
-        Trim(lem1);
-        if (lem1.empty())
-            return false;
-        std::string lem2 = lemma2;
-        Trim(lem2);
-        if (lem2.empty())
-            return false;
-        m_SynthLemmaToReplace[lem1] = lem2;
-    };
-    return true;
-};

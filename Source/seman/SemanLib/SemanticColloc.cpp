@@ -378,3 +378,32 @@ void CRusSemStructure::BuildBlackBoxCollocs(long ClauseNo, size_t SetNo)
             m_Clauses[ClauseNo].m_ClauseSyntaxTop = nd;
     };
 };
+
+std::string CRusSemStructure::GetPrepOrConjFromSynReal(const CSynRealization& SynReal) const
+{
+    std::string Result;
+    if (!SynReal.m_Preps.empty())
+    {
+        std::string PrepAndCase = GetRoss(SynReal.m_Preps[0].m_DictType)->GetEntryStr(SynReal.m_Preps[0].m_UnitNo);
+        if (PrepAndCase.find("+") != std::string::npos)
+            PrepAndCase.erase(PrepAndCase.find("+"));
+        Result += PrepAndCase;
+    };
+
+    if (SynReal.m_Conj.m_UnitNo != ErrUnitNo)
+        Result += std::string(" ") + GetRoss(SynReal.m_Conj.m_DictType)->GetEntryStr(SynReal.m_Conj.m_UnitNo);
+
+    //  change '_' to ' ' in compound prepositions an conjunctions
+    for (auto& result_item : Result)
+        if (result_item == '_')
+            result_item = ' ';
+
+    return Result;
+};
+
+std::string CRusSemStructure::GetPrepOrConjOfNode(const CRusSemNode& Node) const
+{
+    std::string Result = GetPrepOrConjFromSynReal(Node.m_SynReal);
+
+    return Result;
+};

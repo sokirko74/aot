@@ -31,9 +31,6 @@ public slots:
     void onSeman();
     void onTransfer();
     void onEngSynthesis();
-    void onRusSynthesis();
-    void onMemo();
-    void onClearMemo();
 
 private:
     // the analysis steps that have been done for the current text
@@ -56,7 +53,6 @@ private:
     QComboBox* m_GraphType;
     QPushButton* m_TransferBtn;
     QPushButton* m_EngSynthBtn;
-    QPushButton* m_RusSynthBtn;
     SemGraphView* m_View;
     QTextBrowser* m_Selection;
     QTabWidget* m_Info;

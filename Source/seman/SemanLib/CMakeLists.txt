@@ -5,15 +5,12 @@ project(SemanLib)
 add_library(SemanLib
         AllRossesHolder.cpp
         DictUnitInterp.cpp
-        GenerateNewForm.cpp
         HierarchyHolder.cpp
         "struct_dict_holder.cpp"
-        RussianSynthesis.cpp
         SemPattern.cpp
         SemStructureBuilder.cpp
         SemanHypotGraph.cpp
         SemanPattern.cpp
-        "answers.cpp"
         sem_options.cpp
         sem_options.h
         SemanticClause.cpp
