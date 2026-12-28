@@ -1075,6 +1075,34 @@ CRusSemNode Create_EST_Node(CRusSemStructure& R, long ClauseNo)
     throw CExpc("cannot find \"быть\" in the Russian Dictionary");
 };
 
+// a clause without a predicate with a subject (a noun or a pronoun in the nominative without a preposition) and an
+// adverb of place (SF = LOK in its article): "но он здесь", "но воз и ныне там"; it has the zero copula "есть".
+// Returns the subject or -1.
+long CRusSemStructure::GetZeroCopulaSubject(long ClauseNo) const
+{
+    const CRusSemClause& C = m_Clauses[ClauseNo];
+    if (C.m_ClauseType != UnknownSyntaxElement || C.m_bBracketed)
+        return -1;
+    long Subj = -1;
+    bool bLocAdverb = false;
+    for (long i = C.m_BeginNodeNo; i < C.m_EndNodeNo; i++)
+    {
+        const CRusSemNode& N = m_Nodes[i];
+        if (!N.IsWordContainer())
+            continue;
+        if (HasRichPOS(i, VERB) || HasRichPOS(i, INFINITIVE) || HasRichPOS(i, PREDK) || HasRichPOS(i, ADJ_SHORT) ||
+            HasRichPOS(i, PARTICIPLE_SHORT) || HasRichPOS(i, ADVERB_PARTICIPLE) || HasRichPOS(i, PARTICIPLE))
+            return -1;
+        if ((HasRichPOS(i, NOUN) || HasRichPOS(i, PRONOUN)) && N.HasOneGrammem(rNominativ) && !N.HasSomePrep() &&
+            Subj == -1)
+            Subj = i;
+        if (N.HasPOS(ADV) && !N.HasSomePrep() && (N.GetType() == Ross) && (N.GetUnitNo() != ErrUnitNo) &&
+            GetRossHolder(Ross)->HasCX(N.GetUnitNo(), "LOK", "D_SEM_REL"))
+            bLocAdverb = true;
+    }
+    return bLocAdverb ? Subj : -1;
+};
+
 // переводит тире в клаузе типа "тире" в глагол "есть"
 void CRusSemStructure::ProcessDashClauses()
 {
@@ -1110,7 +1138,16 @@ void CRusSemStructure::ProcessDashClauses()
         else
             // "кто ты?"
             // "где мои деньги?"
-            if (m_Clauses[ClauseNo].m_ClauseType == UnknownSyntaxElement)
+            if (GetZeroCopulaSubject(ClauseNo) != -1)
+            {
+                // "но он здесь": the zero copula after the subject
+                long Subj = GetZeroCopulaSubject(ClauseNo);
+                FreeWordNo(m_Nodes[Subj].GetMaxWordNo() + 1);
+                CRusSemNode N = Create_EST_Node(*this, ClauseNo);
+                N.m_Words[0].m_WordNo = m_Nodes[Subj].GetMaxWordNo() + 1;
+                InsertNode(N);
+            }
+            else if (m_Clauses[ClauseNo].m_ClauseType == UnknownSyntaxElement)
             {
                 long NodeNo = GetConjWordFromClause(ClauseNo);
                 if (NodeNo == -1)

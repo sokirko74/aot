@@ -1838,6 +1838,9 @@ void FindAllMotherLandHypots(const CRusSemStructure& S, std::vector<CMotherLandH
                 || ((S.m_Clauses[i].m_ClauseType == COMPARATIVE_T) && (S.GetCoordSimpleConj(i) != -1)))
             {
 
+                // a clause with the zero copula is not a part of another clause ("но он здесь")
+                if (S.GetZeroCopulaSubject(i) != -1)
+                    continue;
                 // он был больше, чем учитель.
                 long NodeNo = S.FindFirstNode(i);
                 if (NodeNo == -1)

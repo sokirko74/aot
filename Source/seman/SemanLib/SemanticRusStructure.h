@@ -1424,6 +1424,7 @@ public:
 
     // переводит тире в клаузе типа "тире" в глагол "есть"
     void ProcessDashClauses();
+    long GetZeroCopulaSubject(long ClauseNo) const;
 
     bool IsQuestionClause(long ClauseNo) const { return m_Clauses[ClauseNo].m_bQuestion; };
 

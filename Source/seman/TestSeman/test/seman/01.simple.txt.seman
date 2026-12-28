@@ -13751,5 +13751,240 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Мы не предполагали, что в собрании примет участие мистер Моррис, но он здесь.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "МЫ",
+                            "lemma": "МЫ",
+                            "inner_morph": "МС 1л,им,мн,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС 1л,им,мн,",
+                    "interps": [
+                        " +  ROSS: мы 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРЕДПОЛАГАЛИ",
+                            "lemma": "ПРЕДПОЛАГАТЬ",
+                            "inner_morph": "Г дст,пе,нс,прш,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,нс,прш,мн,",
+                    "interps": [
+                        " +  ROSS: предполагать 1",
+                        " -  ROSS: предполагать 2",
+                        " -  ROSS: предполагать 3"
+                    ],
+                    "node_str": "ПРЕДПОЛАГАЛИ (НЕ)"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СОБРАНИИ",
+                            "lemma": "СОБРАНИЕ",
+                            "inner_morph": "С но,ср,пр,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,ср,пр,ед,",
+                    "interps": [
+                        " +  ROSS: собрание 1"
+                    ],
+                    "preposition": "в"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПРИМЕТ",
+                            "lemma": "ПРИНЯТЬ",
+                            "inner_morph": "Г дст,пе,св,3л,буд,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "Г дст,пе,св,3л,буд,ед,",
+                    "interps": [
+                        " +  ROSS: принимать 1",
+                        " -  ROSS: принимать 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УЧАСТИЕ",
+                            "lemma": "УЧАСТИЕ",
+                            "inner_morph": "С но,ср,вн,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,ср,вн,ед,",
+                    "interps": [
+                        " +  ROSS: участие 1",
+                        " -  ROSS: участие 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "МИСТЕР",
+                            "lemma": "МИСТЕР",
+                            "inner_morph": "С од,мр,им,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С од,мр,им,ед,",
+                    "interps": [
+                        " +  RML_THES: @ModelId4003 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "МОРРИС",
+                            "lemma": "МОРРИС",
+                            "inner_morph": "С имя,дфст,од,мр,им,ед,"
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "С имя,дфст,од,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_одуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 7,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ],
+                    "antecedent": "МИСТЕР[4]"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЕСТЬ",
+                            "lemma": "БЫТЬ",
+                            "inner_morph": "Г дст,3л,нст,ед,мн,"
+                        }
+                    ],
+                    "index": 8,
+                    "morph": "Г дст,3л,нст,ед,мн,",
+                    "interps": [
+                        " +  ROSS: быть 1",
+                        " -  ROSS: быть 2",
+                        " -  ROSS: быть 3",
+                        " -  ROSS: быть 4"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЗДЕСЬ",
+                            "lemma": "ЗДЕСЬ",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 9,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: здесь 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ПРЕДПОЛАГАЛИ (НЕ)",
+                    "target": "МЫ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ПРИМЕТ",
+                    "target": "МИСТЕР",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "ПРИМЕТ",
+                    "target": "УЧАСТИЕ",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "NAME",
+                    "source": "МИСТЕР",
+                    "target": "МОРРИС",
+                    "syntax_rel": "ДОЛЖ_ФИО"
+                },
+                {
+                    "name": "LOK",
+                    "source": "ПРИМЕТ",
+                    "target": "СОБРАНИИ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "F-ACT",
+                    "source": "ЕСТЬ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "LOK",
+                    "source": "ЕСТЬ",
+                    "target": "ЗДЕСЬ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ПРЕДПОЛАГАЛИ (НЕ)",
+                    "target": "ПРИМЕТ",
+                    "syntax_rel": "ПРИД_ПР"
+                },
+                {
+                    "name": "ISCONNECTED",
+                    "source": "ПРЕДПОЛАГАЛИ (НЕ)",
+                    "target": "ЕСТЬ",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": [
+                {
+                    "name": "SUB",
+                    "source": "УЧАСТИЕ",
+                    "target": "МИСТЕР",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "THESAME",
+                    "source": "ОН",
+                    "target": "МИСТЕР",
+                    "syntax_rel": "anaphora_relation"
+                }
+            ],
+            "lex_functs": [
+                {
+                    "name": "Oper1",
+                    "source": "УЧАСТИЕ",
+                    "target": "ПРИМЕТ"
+                }
+            ]
+        }
     }
 ]
