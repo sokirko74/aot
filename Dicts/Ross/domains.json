@@ -483,5 +483,11 @@
         "dom_ident": "D_CONTAIN",
         "is_delim": false,
         "is_free": true
+    },
+    {
+        "category": 77,
+        "dom_ident": "D_GRAMFET",
+        "is_delim": false,
+        "is_free": false
     }
 ]

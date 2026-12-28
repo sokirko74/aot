@@ -111,7 +111,7 @@ void CRusSemStructure::DeleteEmptyClauses()
 bool CRusSemStructure::ClauseHasCompAdj(long ClauseNo) const
 {
     for (size_t i = 0; i < m_Nodes.size(); i++)
-        if (IsInClause(i, ClauseNo) && (IsCompAdj(i) || HasSynRelation(i, "АНАТ_СРАВН") ||
+        if (IsInClause(i, ClauseNo) && (IsCompAdjForCHEM(i) || HasSynRelation(i, "АНАТ_СРАВН") ||
                                         (HasRichPOS(i, NUMERAL) && m_Nodes[i].HasOneGrammem(rComparative))))
             return true;
 
@@ -1830,8 +1830,13 @@ void FindAllMotherLandHypots(const CRusSemStructure& S, std::vector<CMotherLandH
                                 // если эту проверку отключить, то (1) станет одной клаузой
                                 // кроме случая с союзом "чем", например, "Петя любит Васю больше, чем Иван"
 
+                                // "чем" + a clause with a comparative: the comparative clause is the mother land even if
+                                // it is a subordinate or a predicative clause ("понятно, что руководство развалит
+                                // страну быстрее, чем все армии мира"), otherwise the conjunction "чем" (COMP)
+                                // attaches the clause to the top of the main clause ("понятно")
                                 if (IsMotherLandForPustycha(S, i - k) ||
-                                    ((S.m_Clauses[i].m_ClauseType == COMPARATIVE_T) && S.ClauseHasCompAdj(i - k)))
+                                    ((S.m_Clauses[i].m_ClauseType == COMPARATIVE_T || StartWithCHEM) &&
+                                     S.ClauseHasCompAdj(i - k)))
                                     MotherLandHyps.push_back(
                                         CMotherLandHyp(S, i - k, i, false, StartWithCHEM && S.ClauseHasCompAdj(i - k),
                                                        StartWithSOJUZ_A && S.ClauseHasNegation(i - k)));

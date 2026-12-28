@@ -12530,5 +12530,410 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Он добился большего успеха, чем брат.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДОБИЛСЯ",
+                            "lemma": "ДОБИТЬСЯ",
+                            "inner_morph": "Г дст,нп,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,нп,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: добиваться 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "БОЛЬШЕГО",
+                            "lemma": "БОЛЬШИЙ",
+                            "inner_morph": "П но,од,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "П сравн,но,мр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: больший 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "УСПЕХА",
+                            "lemma": "УСПЕХ",
+                            "inner_morph": "С но,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,мр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: успех 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "БРАТ",
+                            "lemma": "БРАТ",
+                            "inner_morph": "С од,мр,им,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С од,мр,им,ед,",
+                    "interps": [
+                        " +  RML_THES: @ModelId4003 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ДОБИЛСЯ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ДОБИЛСЯ",
+                    "target": "УСПЕХА",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "УСПЕХА",
+                    "target": "БОЛЬШЕГО",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "",
+                    "source": "БОЛЬШЕГО",
+                    "target": "БРАТ",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Возьми меньший кусок.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ВОЗЬМИ",
+                            "lemma": "ВЗЯТЬ",
+                            "inner_morph": "Г дст,пе,св,пвл,2л,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "Г дст,пе,св,пвл,2л,ед,",
+                    "interps": [
+                        " +  ROSS: брать 1",
+                        " -  ROSS: брать 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "МЕНЬШИЙ",
+                            "lemma": "МЕНЬШИЙ",
+                            "inner_morph": "П но,мр,вн,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "П но,мр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: меньший 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КУСОК",
+                            "lemma": "КУСОК",
+                            "inner_morph": "С но,мр,вн,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,мр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "OBJ",
+                    "source": "ВОЗЬМИ",
+                    "target": "КУСОК",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "КУСОК",
+                    "target": "МЕНЬШИЙ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Он сделал лучший выбор, чем брат.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОН",
+                            "lemma": "ОН",
+                            "inner_morph": "МС 3л,мр,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС од,3л,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: он 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СДЕЛАЛ",
+                            "lemma": "СДЕЛАТЬ",
+                            "inner_morph": "Г дст,пе,св,прш,мр,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,св,прш,мр,ед,",
+                    "interps": [
+                        " +  ROSS: делать 1",
+                        " -  ROSS: делать 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЛУЧШИЙ",
+                            "lemma": "ЛУЧШИЙ",
+                            "inner_morph": "П прев,но,мр,вн,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "П сравн,но,мр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: лучший 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВЫБОР",
+                            "lemma": "ВЫБОР",
+                            "inner_morph": "С дфст,но,мр,вн,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С дфст,но,мр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: выбор 1",
+                        " -  ROSS: выбор 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "БРАТ",
+                            "lemma": "БРАТ",
+                            "inner_morph": "С од,мр,им,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С од,мр,им,ед,",
+                    "interps": [
+                        " +  RML_THES: @ModelId4003 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "СДЕЛАЛ",
+                    "target": "ОН",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "СДЕЛАЛ",
+                    "target": "ВЫБОР",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ВЫБОР",
+                    "target": "ЛУЧШИЙ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "",
+                    "source": "ЛУЧШИЙ",
+                    "target": "БРАТ",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": [
+                {
+                    "name": "SUB",
+                    "source": "ВЫБОР",
+                    "target": "ОН",
+                    "syntax_rel": ""
+                }
+            ],
+            "lex_functs": [
+                {
+                    "name": "Oper1",
+                    "source": "ВЫБОР",
+                    "target": "СДЕЛАЛ"
+                }
+            ]
+        }
+    },
+    {
+        "input": "Это худший день в моей жизни.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ЭТО",
+                            "lemma": "ЭТО",
+                            "inner_morph": "МС ср,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС ср,им,ед,",
+                    "interps": [
+                        " +  ROSS: это 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ХУДШИЙ",
+                            "lemma": "ХУДШИЙ",
+                            "inner_morph": "П прев,но,од,мр,им,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "П прев,но,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: худший 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ДЕНЬ",
+                            "lemma": "ДЕНЬ",
+                            "inner_morph": "С но,мр,им,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: день 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "МОЕЙ",
+                            "lemma": "МОЙ",
+                            "inner_morph": "МС-П но,од,жр,пр,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "МС-П но,жр,пр,ед,",
+                    "interps": [
+                        " +  ROSS: мой 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЖИЗНИ",
+                            "lemma": "ЖИЗНЬ",
+                            "inner_morph": "С но,жр,пр,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С но,жр,пр,ед,",
+                    "interps": [
+                        " +  ROSS: жизнь 1"
+                    ],
+                    "preposition": "в"
+                },
+                {
+                    "words": [],
+                    "index": 5,
+                    "morph": "",
+                    "interps": [],
+                    "node_str": "Copul5"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "F-ACT",
+                    "source": "Copul5",
+                    "target": "ЭТО",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ДЕНЬ",
+                    "target": "ХУДШИЙ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "BELNG",
+                    "source": "ЖИЗНИ",
+                    "target": "МОЕЙ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "LOK",
+                    "source": "ДЕНЬ",
+                    "target": "ЖИЗНИ",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

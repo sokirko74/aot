@@ -305,6 +305,13 @@ int CEngSemStructure::InterpretOneNode(CEnglishEquivMap& mapRNodeToENode, int iR
         engNode.m_ClauseNo = RusStr.GetNode(iRusNode).m_ClauseNo;
         bool bInfinitive = engNode.HasGrammemRich(eInfinitive);
         TransferGrammems(RusStr.GetNode(iRusNode), engNode, "InterpretOneNode");
+        // a declinable comparative of ROSS ("больший" -> great + comparative = "greater"); "лучший" with прев is
+        // "best", its comparative comes from "чем" (seman BuildOutcomingOf_CHEM_Obor)
+        const CDictUnitInterp* RusInterp = RusStr.GetNode(iRusNode).GetInterp();
+        if (RusInterp && RusInterp->m_DictType == Ross && RusInterp->m_UnitNo != ErrUnitNo &&
+            !engNode.HasGrammemRich(eSupremum) &&
+            GetRossHolder(Ross)->HasItem(RusInterp->m_UnitNo, "GRAMFET", "склон_сравн", "D_GRAMFET", 0, 0))
+            engNode.AddOneGrammemRich(eComparativ);
         std::string debug = m_pData->GetEngGramTab()->GrammemsToStr(engNode.GetGrammems());
 
         if (bInfinitive)

@@ -121,6 +121,18 @@
     },
     {
         "actant": false,
+        "name": "GRAMFET",
+        "order": 131,
+        "signats": [
+            {
+                "format": "D_GRAMFET",
+                "signat_id": 0
+            }
+        ],
+        "type": 79
+    },
+    {
+        "actant": false,
         "name": "PREDIC",
         "order": 140,
         "signats": [

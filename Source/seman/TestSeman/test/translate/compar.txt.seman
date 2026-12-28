@@ -1,0 +1,22 @@
+[
+    {
+        "input": "Он добился большего успеха, чем брат.",
+        "comments": "",
+        "result": "He achieved greater success than the brother."
+    },
+    {
+        "input": "Возьми меньший кусок.",
+        "comments": "",
+        "result": "Take smaller piece."
+    },
+    {
+        "input": "Он сделал лучший выбор, чем брат.",
+        "comments": "",
+        "result": "He did better choice than the brother."
+    },
+    {
+        "input": "Это худший день в моей жизни.",
+        "comments": "",
+        "result": "It the worst day in my life."
+    }
+]

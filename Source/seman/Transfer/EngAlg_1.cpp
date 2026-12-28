@@ -341,6 +341,43 @@ void CEngSemStructure::RefineComparativeMNAwithPreps()
 }
 
 /////////////////////////////////////////////////////////////////////////////
+// RefineAttributiveComparative()
+// "он сделал лучший выбор, чем брат" -> "he made a better choice than the brother": the full-form comparative
+// (seman BuildOutcomingOf_CHEM_Obor) has an unnamed relation to the word after "чем"; in English the "than"-group
+// follows the noun of the adjective
+
+void CEngSemStructure::RefineAttributiveComparative()
+{
+    for (int i = 0; i < m_Nodes.size(); i++)
+    {
+        if (m_Nodes[i].m_NodeType == MNA || m_Nodes[i].RusNode == -1)
+            continue;
+        const CSemNode& rusNode = RusStr.GetNode(m_Nodes[i].RusNode);
+        if (rusNode.m_MainWordNo == -1 || !rusNode.GetWord(rusNode.m_MainWordNo).HasPOS(ADJ_FULL) ||
+            !rusNode.HasOneGrammem(rComparative) || (rusNode.GetGrammems() & rAllCases) == 0)
+            // a declinable comparative only ("лучший"), "золото дороже бронзы" is predicative
+            continue;
+        std::vector<long> inRels;
+        GetIncomingRelations(i, inRels, false);
+        if (inRels.size() != 1)
+            continue;
+        std::vector<long> outRels;
+        GetOutcomingRelations(i, outRels);
+        for (long r : outRels)
+        {
+            CEngSemRelation& R = m_Relations[r];
+            if (R.m_Valency.m_RelationStr != "" || R.m_SyntacticRelation != "")
+                continue;
+            R.m_SourceNodeNo = m_Relations[inRels[0]].m_SourceNodeNo;
+            R.m_Position = ">";
+            R.m_PosType = FromAlgorithmPosType;
+            SetSimpleEngPrep("than", R.m_TargetNodeNo, r);
+            break;
+        }
+    }
+}
+
+/////////////////////////////////////////////////////////////////////////////
 // RefineUnknownRelsSynRel()
 
 void CEngSemStructure::RefineUnknownRelsSynRel()

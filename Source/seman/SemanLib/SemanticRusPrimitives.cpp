@@ -689,6 +689,21 @@ bool CRusSemStructure::IsCompAdj(long NodeNo) const
 		*/
 };
 
+// "куда большей проблемой, чем ожидается": "больший" has no grammem "сравн" in the morphology, it is a declinable
+// comparative by the mark of its ROSS article (GRAMFET = склон_сравн); only the rules of "чем" use it (the genitive
+// object of BuildOutcomingOf_COMP_Obor is not for "больший")
+bool CRusSemStructure::IsCompAdjForCHEM(long NodeNo) const
+{
+    if (m_Nodes[NodeNo].m_bCompAdj || IsCompAdj(NodeNo))
+        return true;
+    if (!m_Nodes[NodeNo].IsPrimitive() || !HasRichPOS(NodeNo, ADJ_FULL))
+        return false;
+    std::string Lemma = m_Nodes[NodeNo].m_Words[0].m_Lemma;
+    MakeLower(Lemma);
+    uint16_t UnitNo = GetRossHolder(Ross)->LocateUnit(Lemma.c_str(), 1);
+    return UnitNo != ErrUnitNo && GetRossHolder(Ross)->HasItem(UnitNo, "GRAMFET", "склон_сравн", "D_GRAMFET", 0, 0);
+}
+
 CRusSemNode CRusSemStructure::CreateCopulNode(long ClauseNo)
 {
     CRusSemNode N;

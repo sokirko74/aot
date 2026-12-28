@@ -380,6 +380,7 @@ public:
 
     void RefineEngCollocPreps();
     void RefineComparativeMNAwithPreps();
+    void RefineAttributiveComparative();
     void RefineUnknownRelsSynRel();
     void CorrectNodeNumByRelNum();
     void AddFixedGrammemsToNode();

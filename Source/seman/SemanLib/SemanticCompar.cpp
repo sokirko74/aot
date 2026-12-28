@@ -107,7 +107,7 @@ void CRusSemStructure::BuildOutcomingOf_CHEM_Obor(long ClauseNo)
 
         long CompNodeNo = EndNodeNo - 1;
         for (; CompNodeNo >= m_Clauses[ClauseNo].m_BeginNodeNo; CompNodeNo--)
-            if (m_Nodes[CompNodeNo].m_bCompAdj)
+            if (IsCompAdjForCHEM(CompNodeNo))
             {
 
                 long k = CompNodeNo + 1;
@@ -136,6 +136,19 @@ void CRusSemStructure::BuildOutcomingOf_CHEM_Obor(long ClauseNo)
                 if (!CanBeDeleted(ChemNodeNo))
                     continue;
                 long AfterChemNodeNo = k;
+
+                // a full-form comparative of ROSS is an attribute ("с куда большим успехом развалит страну, чем все
+                // армии мира"): it takes only the word after "чем", it is not a coordination operator over the
+                // compared words (the MUA took "страну" from "развалит")
+                if (!m_Nodes[CompNodeNo].m_bCompAdj)
+                {
+                    // with "чем" the word is the comparative: "лучший" (сравн and прев) is "better choice than",
+                    // not "best"; "больший" has no degree in the morphology
+                    m_Nodes[CompNodeNo].DeleteGrammems(_QM(rSuperlative));
+                    m_Nodes[CompNodeNo].AddGrammems(_QM(rComparative));
+                    m_Nodes[ChemNodeNo].m_bToDelete = true;
+                    break;
+                }
 
                 for (k = m_Clauses[ClauseNo].m_BeginNodeNo; k < EndNodeNo; k++)
                     if (k != ChemNodeNo)

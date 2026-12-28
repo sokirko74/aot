@@ -636,6 +636,7 @@ bool CEngSemStructure::TranslateToEnglish()
 
         RefineEngCollocPreps();
         RefineComparativeMNAwithPreps();
+        RefineAttributiveComparative();
         RefineUnknownRelsSynRel();
         CorrectNodeNumByRelNum();
 

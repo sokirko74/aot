@@ -708,6 +708,8 @@ public:
     bool IsPredicative(long NodeNo) const;
 
     bool IsCompAdj(long NodeNo) const;
+    // a comparative or a full-form comparative of ROSS ("больший") that can take "чем"
+    bool IsCompAdjForCHEM(long NodeNo) const;
 
     CRusSemNode CreatePronounByLemma(std::string Lemma);
 

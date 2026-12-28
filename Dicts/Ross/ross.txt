@@ -3069,6 +3069,7 @@ CAT     = 1  ASP
 GF      = 1  ПРИЛ:с_опр
 DERIV   =  СУЩ ( большее )
 QUALIT  =  -
+GRAMFET =  склон_сравн
 SF      = 1  ESTIM
              Magn
 VAL     =  PROPERT , C , A1
@@ -3081,7 +3082,7 @@ SF1     = 1  THINGN
 GF2     = 1  к_доп : из+Р
 SF2     = 1  MULTI
           2  COLLEC
-ENG     = 1  greater 1
+ENG     = 1  great 1
 ============
 TITLE        = большинство
 SENSE       = 1
@@ -28581,6 +28582,24 @@ LEX2    = 1  судьба
 LF      =  S0 : ломка
 ENG     = 1  break 1
 ============
+TITLE        = лучший
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 28/12/26 12:0:0
+EXM     =  лучший игрок в команде
+           лучший выбор, чем отказ
+CAT     = 1  LABL.PROPERT
+GF      = 1  ПРИЛ:с_опр
+GRAMFET =  склон_сравн
+SF      = 1  ESTIM
+VAL     =  PROPERT , C , A1
+           RESTR , A2 , C
+GF1     = 1  X! : ИГ
+GF2     = 1  к_доп : из+Р
+SF2     = 1  COLLEC
+          2  MULTI
+ENG     = 1  good 1
+============
 TITLE        = льгота
 SENSE       = 1
 REDACT       = boris
@@ -29412,6 +29431,21 @@ GF      = 1  ЧИСЛ:нар
 VAL     =  QUANTIT , C , A1
 GF1     = 1  X! : Р_мн
 ENG     = 1  little 2
+============
+TITLE        = меньший
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 28/12/26 12:0:0
+EXM     =  меньший по размеру арбуз
+           с меньшим успехом, чем раньше
+CAT     = 1  ASP
+GF      = 1  ПРИЛ:с_опр
+GRAMFET =  склон_сравн
+SF      = 1  ESTIM
+             AntiMagn
+VAL     =  PROPERT , C , A1
+GF1     = 1  X! : ИГ
+ENG     = 1  small 1
 ============
 TITLE        = меньшинство
 SENSE       = 1
@@ -84444,6 +84478,7 @@ EXM     =  этот толстый - худший игрок в команде
            худший из людей
 CAT     = 1  LABL.PROPERT
 GF      = 1  ПРИЛ:с_опр
+GRAMFET =  склон_сравн
 SF      = 1  ESTIM
 VAL     =  PROPERT , C , A1
            RESTR , A2 , C
@@ -84451,7 +84486,7 @@ GF1     = 1  X! : ИГ
 GF2     = 1  к_доп : из+Р
 SF2     = 1  COLLEC
           2  MULTI
-ENG     = 1  worst 1
+ENG     = 1  bad 1
 ============
 TITLE        = хулить
 SENSE       = 1
