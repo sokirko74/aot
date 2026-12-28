@@ -780,6 +780,7 @@ public:
 
     bool TryClauseParenthesis(long ClauseRuleNo, long ClauseNo1, long ClauseNo2);
 
+    bool TryClauseColon(long ClauseRuleNo, long ClauseNo1, long ClauseNo2);
     bool TryBracketClause(long ClauseRuleNo, long ClauseNo1, long ClauseNo2);
 
     bool TryClauseNSO(long ClauseRuleNo, long ClauseNo1, long ClauseNo2);

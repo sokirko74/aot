@@ -1247,6 +1247,56 @@ bool CRusSemStructure::TryClauseSimpleComma(long ClauseRuleNo, long ClauseNo1, l
     return true;
 };
 
+// a clause after a colon explains the last nominal word of the clause before it ("говорят вот что: китайцы не
+// обживаются", "прикнопила обязательный плакат: увидишь немца - убей его") or this clause itself ("он сказал: я приду");
+// the valency 0+ГГ of the left word is filled before by TryClauseZeroSubordWithoutAntecedent ("я думаю: ты ушел").
+// SynTagRus train: the right clause depends on the left one in 95% of the sentences with one colon (parataxis), the
+// last nominal word before the colon or else the top of the left clause is its host in 57%.
+bool CRusSemStructure::TryClauseColon(long ClauseRuleNo, long ClauseNo1, long ClauseNo2)
+{
+    if (ClauseNo1 + 1 != ClauseNo2)
+        return false;
+    long NodeNo2 = FindFirstNode(ClauseNo2);
+    if (NodeNo2 == -1)
+        return false;
+    long NodeNo1 = m_Clauses[ClauseNo1].m_EndNodeNo - 1;
+    for (; (NodeNo1 >= m_Clauses[ClauseNo1].m_BeginNodeNo) && m_Nodes[NodeNo1].IsAbstract(); NodeNo1--)
+    {
+        // no body
+    }
+    if (NodeNo1 < m_Clauses[ClauseNo1].m_BeginNodeNo)
+        return false;
+    if (!m_Nodes[NodeNo1].HasPostPunct(':'))
+        return false;
+    if ((GetSubordConjFromTheBegining(ClauseNo2) != 0) || IsConjWord(NodeNo2))
+        return false;
+
+    std::vector<long> Nodes1, Nodes2;
+    GetClauseRootsWithoutDeleted(ClauseNo1, Nodes1);
+    GetClauseRootsWithoutDeleted(ClauseNo2, Nodes2);
+    long Root1 = GetMainRoot(*this, ClauseNo1, Nodes1);
+    long Root2 = GetMainRoot(*this, ClauseNo2, Nodes2);
+    if ((Root1 == -1) || (Root2 == -1))
+        return false;
+    if ((Nodes2.size() != 1) && (Root2 != m_Clauses[ClauseNo2].m_ClauseSyntaxTop))
+        return false;
+
+    bool bNominal = HasRichPOS(NodeNo1, NOUN) || HasRichPOS(NodeNo1, PRONOUN) || HasRichPOS(NodeNo1, PRONOUN_P) ||
+                    HasRichPOS(NodeNo1, NUMERAL) || HasRichPOS(NodeNo1, ADJ_FULL) || m_Nodes[NodeNo1].m_NodeType == MNA;
+    if (bNominal && (NodeNo1 != Root1))
+    {
+        AddRelation(CRusSemRelation(CValency("IDENT", A_C), NodeNo1, Root2, "примык"));
+    }
+    else
+    {
+        if ((Nodes1.size() != 1) && (Root1 != m_Clauses[ClauseNo1].m_ClauseSyntaxTop))
+            return false;
+        AddRelation(CRusSemRelation(CValency("TOGETHER", A_C), Root1, Root2, "примык"));
+    }
+    m_Relations.back().m_ClauseRuleNo = ClauseRuleNo;
+    return true;
+};
+
 bool CRusSemStructure::TryBracketClause(long ClauseRuleNo, long ClauseNo1, long ClauseNo2)
 {
     // я пришел (ты ушел)
@@ -2371,6 +2421,8 @@ CRusSemStructure::CRusSemStructure()
     // я знаю, ты ушел
     m_ClauseRules.push_back(
         CSemanClauseRule(&CRusSemStructure::TryClauseZeroSubordWithoutAntecedent, LeftToRight, "подчинение (0+ГГ)"));
+    // говорят вот что: китайцы не обживаются
+    m_ClauseRules.push_back(CSemanClauseRule(&CRusSemStructure::TryClauseColon, LeftToRight, "примыкание (двоеточие)"));
     // я ушел, ты пришел
     m_ClauseRules.push_back(
         CSemanClauseRule(&CRusSemStructure::TryClauseSimpleComma, LeftToRight, "сочинение (запятая)"));

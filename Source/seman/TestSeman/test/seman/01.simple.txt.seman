@@ -13021,5 +13021,132 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Данные говорят вот что: китайцы не обживаются.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ДАННЫЕ",
+                            "lemma": "ДАННЫЕ",
+                            "inner_morph": "С но,им,мн,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,им,мн,",
+                    "interps": [
+                        " +  ROSS: данные 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ГОВОРЯТ",
+                            "lemma": "ГОВОРИТЬ",
+                            "inner_morph": "Г дст,пе,нс,3л,нст,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,нс,3л,нст,мн,",
+                    "interps": [
+                        " +  ROSS: говорить 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВОТ",
+                            "lemma": "ВОТ",
+                            "inner_morph": "ЧАСТ "
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "ЧАСТ ",
+                    "interps": [
+                        " +  ROSS: вот 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЧТО",
+                            "lemma": "ЧТО",
+                            "inner_morph": "МС ср,вн,им,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "МС ср,вн,ед,",
+                    "interps": [
+                        " +  ROSS: что 1",
+                        " -  ROSS: что 2"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КИТАЙЦЫ",
+                            "lemma": "КИТАЕЦ",
+                            "inner_morph": "С од,мр,им,мн,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С од,мр,им,мн,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_одуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОБЖИВАЮТСЯ",
+                            "lemma": "ОБЖИВАТЬСЯ",
+                            "inner_morph": "Г дст,нп,нс,3л,нст,мн,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "Г дст,нп,нс,3л,нст,мн,",
+                    "interps": [
+                        " +  ROSS: +НП_ГЛАГ 1"
+                    ],
+                    "node_str": "ОБЖИВАЮТСЯ (НЕ)"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "ГОВОРЯТ",
+                    "target": "ДАННЫЕ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ГОВОРЯТ",
+                    "target": "ВОТ",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "CONTEN",
+                    "source": "ГОВОРЯТ",
+                    "target": "ЧТО",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ОБЖИВАЮТСЯ (НЕ)",
+                    "target": "КИТАЙЦЫ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "IDENT",
+                    "source": "ЧТО",
+                    "target": "ОБЖИВАЮТСЯ (НЕ)",
+                    "syntax_rel": "примык"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]
