@@ -222,6 +222,7 @@ void CRusSemStructure::InterpretSimilarNounGroups(long ClauseNo)
     for (size_t i = 0; i < m_SynRelations.size(); i++)
         if (((m_SynRelations[i].m_SynRelName == "ОДНОР_ИГ") || (m_SynRelations[i].m_SynRelName == "ОДНОР_ИНФ") ||
              (m_SynRelations[i].m_SynRelName == "ОДНОР_ЧИСЛ") || (m_SynRelations[i].m_SynRelName == "РАЗРЫВ_СОЮЗ") ||
+             (m_SynRelations[i].m_SynRelName == "ОДНОР_НАР") ||
              (m_SynRelations[i].m_SynRelName == "ОДНОР")) &&
             IsInClause(m_SynRelations[i].m_SourceNodeNo, ClauseNo))
         {

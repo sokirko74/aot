@@ -13148,5 +13148,69 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Холодно, бедно.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ХОЛОДНО",
+                            "lemma": "ХОЛОДНО",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: +НАРЕЧИЕ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": ",",
+                            "lemma": ",",
+                            "inner_morph": ""
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "",
+                    "interps": [],
+                    "node_str": "MUA: ,"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "БЕДНО",
+                            "lemma": "БЕДНО",
+                            "inner_morph": "Н "
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "Н ",
+                    "interps": [
+                        " +  ROSS: +НАРЕЧИЕ 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "",
+                    "source": "MUA: ,",
+                    "target": "ХОЛОДНО",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "",
+                    "source": "MUA: ,",
+                    "target": "БЕДНО",
+                    "syntax_rel": ""
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]
