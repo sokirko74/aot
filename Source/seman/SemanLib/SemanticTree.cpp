@@ -622,6 +622,13 @@ void CRusSemStructure::GetTree(long Tag, TreeAndValueVector& VarAndVals)
 
     EndTimer("Delete weakly connected  variants");
     StartTimer("Tree estimation", 1);
+    m_PmiPairCache.clear();
+    m_bPmiPairCacheValid = true;
+    struct Guard
+    {
+        bool& b;
+        ~Guard() { b = false; }
+    } guard{m_bPmiPairCacheValid};
 
     long l = 0;
     for (const auto& variant : Variants)
@@ -879,6 +886,18 @@ void CRusSemStructure::IndexRelations()
 
 void CRusSemStructure::ValueTreeVariant(TreeVariantValue& Value, long Tag)
 {
+    m_InRelsInUse.assign(m_Nodes.size(), CRelSet());
+    for (size_t i = 0; i < m_Relations.size(); i++)
+        if (m_Relations[i].m_bRelUse)
+            m_InRelsInUse[m_Relations[i].m_TargetNodeNo].Add(i);
+    m_InRelsInUseRelCount = m_Relations.size();
+    m_bInRelsInUseValid = true;
+    struct Guard
+    {
+        bool& b;
+        ~Guard() { b = false; }
+    } guard{m_bInRelsInUseValid};
+
     long SemanticVolume = GetSemanticVolume(Tag);
     long RelsCount = GetUseRelationsCount();
     Value.SetCoefs(&m_SemCoefs);

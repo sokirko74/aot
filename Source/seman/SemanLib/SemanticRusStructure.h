@@ -1107,6 +1107,15 @@ public:
     bool GetRelationPMI(long HostNodeNo, long DepNodeNo, double& pmi) const;
     // the PMI of "head \1 prep \1 dep" (NAN if not found): a pair is asked once for every tree variant
     mutable std::unordered_map<std::string, double> m_PmiCache;
+    // the used incoming relations of every node while ValueTreeVariant values a variant (the relations and m_bRelUse
+    // do not change there): GetIncomingRelations(NodeNo, true) scanned all relations for every node of every weight
+    std::vector<CRelSet> m_InRelsInUse;
+    bool m_bInRelsInUseValid = false;
+    size_t m_InRelsInUseRelCount = 0;
+    // the PMI of a pair of nodes while GetTree values its variants (the nodes and the relations do not change there):
+    // the key is (copula host << 40) | (host << 20) | dependent, NAN if not found
+    mutable std::unordered_map<uint64_t, double> m_PmiPairCache;
+    bool m_bPmiPairCacheValid = false;
     bool IsSyntacticDependentForPMI(long A, long B) const;
     std::string GetNodePrepForPMI(long NodeNo) const;
 

@@ -493,6 +493,11 @@ void CRusSemStructure::SetOptions(const CSemOptions& o)
 
 CRelSet CRusSemStructure::GetIncomingRelations(long NodeNo, bool UseUse) const
 {
+    if (UseUse && m_bInRelsInUseValid)
+    {
+        assert(m_InRelsInUseRelCount == m_Relations.size());
+        return m_InRelsInUse[NodeNo];
+    }
     CRelSet R;
     uint16_t RelsCount = m_Relations.size();
     for (uint16_t i = 0; i < RelsCount; i++)
