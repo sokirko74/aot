@@ -5230,7 +5230,7 @@
                         }
                     ],
                     "index": 2,
-                    "morph": "П кач,од,жр,им,ед,",
+                    "morph": "П кач,но,жр,им,ед,",
                     "interps": [
                         " +  ROSS: +ПРИЛ 1"
                     ]
@@ -5283,7 +5283,7 @@
                 {
                     "name": "SUB",
                     "source": "РАЗВИВАЕТСЯ",
-                    "target": "ТЕЛЕФОННАЯ",
+                    "target": "РАДИОСВЯЗЬ",
                     "syntax_rel": "подл"
                 },
                 {
@@ -5291,6 +5291,12 @@
                     "source": "РАЗВИВАЕТСЯ",
                     "target": "СТРАНЕ",
                     "syntax_rel": ""
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "РАДИОСВЯЗЬ",
+                    "target": "ТЕЛЕФОННАЯ",
+                    "syntax_rel": "X!"
                 },
                 {
                     "name": "ACT",
@@ -14363,6 +14369,91 @@
                     "source": "ЗНАЮ",
                     "target": "ЧТО",
                     "syntax_rel": ""
+                }
+            ],
+            "aux_relations": []
+        }
+    },
+    {
+        "input": "Так они меня и позвали.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ТАК",
+                            "lemma": "ТАК",
+                            "inner_morph": "Н указат,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "Н указат,",
+                    "interps": [
+                        " +  ROSS: так 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОНИ",
+                            "lemma": "ОНИ",
+                            "inner_morph": "МС 3л,им,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "МС 3л,им,мн,",
+                    "interps": [
+                        " +  ROSS: они 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "МЕНЯ",
+                            "lemma": "Я",
+                            "inner_morph": "МС 1л,вн,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "МС 1л,вн,ед,",
+                    "interps": [
+                        " +  ROSS: я 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПОЗВАЛИ",
+                            "lemma": "ПОЗВАТЬ",
+                            "inner_morph": "Г дст,пе,св,прш,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "Г дст,пе,св,прш,мн,",
+                    "interps": [
+                        " +  ROSS: +ПЕР_ГЛАГ 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "METHOD",
+                    "source": "ПОЗВАЛИ",
+                    "target": "ТАК",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "SUB",
+                    "source": "ПОЗВАЛИ",
+                    "target": "ОНИ",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "ПОЗВАЛИ",
+                    "target": "МЕНЯ",
+                    "syntax_rel": "п_доп"
                 }
             ],
             "aux_relations": []
