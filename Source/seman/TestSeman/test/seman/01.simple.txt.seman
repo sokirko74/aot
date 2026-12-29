@@ -14458,5 +14458,73 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "В регионах ситуация не легче.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "РЕГИОНАХ",
+                            "lemma": "РЕГИОН",
+                            "inner_morph": "С но,мр,пр,мн,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,мр,пр,мн,",
+                    "interps": [
+                        " +  RML_THES: @ModelId1003 1"
+                    ],
+                    "preposition": "В"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СИТУАЦИЯ",
+                            "lemma": "СИТУАЦИЯ",
+                            "inner_morph": "С но,жр,им,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,жр,им,ед,",
+                    "interps": [
+                        " +  ROSS: ситуация 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЛЕГЧЕ",
+                            "lemma": "ЛЕГКИЙ",
+                            "inner_morph": "П сравн,но,од,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "П сравн,но,од,",
+                    "interps": [
+                        " +  ROSS: легкий 1",
+                        " -  ROSS: легкий 2"
+                    ],
+                    "node_str": "ЛЕГЧЕ (НЕ)"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "LOK",
+                    "source": "ЛЕГЧЕ (НЕ)",
+                    "target": "РЕГИОНАХ",
+                    "syntax_rel": ""
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "СИТУАЦИЯ",
+                    "target": "ЛЕГЧЕ (НЕ)",
+                    "syntax_rel": "подл"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

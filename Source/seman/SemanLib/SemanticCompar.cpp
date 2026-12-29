@@ -318,11 +318,26 @@ void CRusSemStructure::BuildOutcomingOf_COMP_Obor(long ClauseNo)
                         break;
                     };
 
+                // without a genitive after the comparative there is nothing to compare with: the noun group before
+                // it is the subject ("В регионах ситуация не легче": СИТУАЦИЯ was a member of the comparison with
+                // the genitive "к_доп+Р", the clause lost its subject)
                 if (k == EndNodeNo)
-                    // в клаузе, где	главное	слово -	компаратив,	 может быть	не выражено
-                    //  дополнение компаратива "я	буду умнее"
-                    if (m_Clauses[ClauseNo].m_ClauseType != COMPARATIVE_T)
-                        continue;
+                {
+                    // the subject of a comparative predicate, as of a short adjective ("ОН -PROPERT-> УМЕН"): a
+                    // nominative without a preposition and without incoming relations; the comparative is the
+                    // predicate: not analytical ("я стану выше тебя"), not a member ("красивее и дороже бронзы")
+                    if (m_Clauses[ClauseNo].m_ClauseType == COMPARATIVE_T && !bAnalytical &&
+                        GetIncomingRelationsCount(CompNodeNo) == 0)
+                        for (long l = m_Clauses[ClauseNo].m_BeginNodeNo; l < EndNodeNo; l++)
+                            if (l != CompNodeNo && (HasRichPOS(l, NOUN) || HasRichPOS(l, PRONOUN)) &&
+                                m_Nodes[l].HasOneGrammem(rNominativ) && !m_Nodes[l].HasSomePrep() &&
+                                GetIncomingRelationsCount(l) == 0 && FindFirstRelation(l, CompNodeNo) == -1)
+                            {
+                                AddRelation(CRusSemRelation(CValency("PROPERT", A_C), l, CompNodeNo, "подл"));
+                                break;
+                            }
+                    continue;
+                }
 
                 /*
 			для некоторых узлов было вычислено, что для них не	нужно искать второго актанта
