@@ -792,6 +792,10 @@ long CRusSemStructure::IsLexFetAgree(long NodeNo) const
         ParentNodeNo = m_Relations[R1.m_Rels[0]].m_SourceNodeNo;
 
     CRelSet R2 = GetIncomingRelations(ParentNodeNo, true);
+    // no lexical features: nothing to agree with (almost every relation, the lemmas below are copied strings)
+    if (m_Relations[R1.m_Rels[0]].m_LexFets.empty() &&
+        (R2.m_RelsCount != 1 || m_Relations[R2.m_Rels[0]].m_LexFets.empty()))
+        return false;
 
     // ищем в вышестоящих концептах
     for (long i = -0; i < m_Nodes[NodeNo].m_HigherConcepts.size(); i++)

@@ -2372,6 +2372,9 @@ void CRusSemStructure::ApplyClauseRules(long GapSize)
 
 CRusSemStructure::CRusSemStructure()
 {
+    // the timers of the stages (the tab "Statistics" of rossdev) are off: a string, a map and clock() for every weight
+    // of every tree variant took 7% of TestSeman
+    m_bTimeSpanHolderEnabled = false;
     m_SentenceCount = 0;
     m_ClauseConnectionType = ProminentClauseRules;
     // наверно, он ушел

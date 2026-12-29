@@ -261,6 +261,7 @@ void SemanticWindow::onSeman()
     auto& builder = RossDevCore::instance().semBuilder();
     setStage(NoStage);
     if (!run("Semantic analysis", [&]() {
+            builder.m_RusStr.m_bTimeSpanHolderEnabled = true; // the tab "Statistics"
             builder.FindSituations(t, opts);
             builder.m_RusStr.GetGraph(m_Graph);
             builder.m_RusStr.GetClauseGraph(m_Graph);

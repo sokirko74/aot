@@ -1241,10 +1241,16 @@ bool CRusSemStructure::AreOldNodesOfTheSameCase(long NodeNo1, long NodeNo2) cons
     assert(m_Nodes[NodeNo2].m_MemNodeNo < m_MemNodes.size());
     const CMemNode& N2 = m_MemNodes[m_Nodes[NodeNo2].m_MemNodeNo];
 
-    long s[10000];
-    assert(N1.m_Cases.size() + N2.m_Cases.size() < 10000);
-    long* Out = set_intersection(N1.m_Cases.begin(), N1.m_Cases.end(), N2.m_Cases.begin(), N2.m_Cases.end(), s);
-    return Out > s;
+    // do the sorted lists intersect (an array of 10000 on the stack for set_intersection took 7% of TestSeman)
+    auto a = N1.m_Cases.begin(), b = N2.m_Cases.begin();
+    while (a != N1.m_Cases.end() && b != N2.m_Cases.end())
+        if (*a < *b)
+            ++a;
+        else if (*b < *a)
+            ++b;
+        else
+            return true;
+    return false;
 };
 
 /*
