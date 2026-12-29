@@ -57,7 +57,7 @@
     {
         "input": "Госбанк осуществлял регулирование денежного обращения и валютных расчетов России и через коммерческие банки принимал активное участие в кредитовании промышленности и торговли.",
         "comments": "",
-        "result": "The State Bank effected the regulation of currency of money and Russia foreign exchange settlements and he took active part in crediting industry and trade through the commercial banks."
+        "result": "The State Bank effected the regulation of currency of money and Russia foreign exchange settlements and took active part in crediting industry and trade through the commercial banks."
     },
     {
         "input": "Протокол Internet обрабатывает каждую Internet датаграмму как независимую единицу, не имеющую связи ни с какими другими датаграммами Internet.",
@@ -102,12 +102,12 @@
     {
         "input": "Президент выслушал вопрос журналиста и пообещал ответить на него в ближайшее время.",
         "comments": "",
-        "result": "The president listened to journalist's question and he promised to answer it soon."
+        "result": "The president listened to journalist's question and promised to answer it soon."
     },
     {
         "input": "Президент выслушал вопрос журналиста и пообещал ответить ему в ближайшее время.",
         "comments": "",
-        "result": "The president listened to journalist's question and he promised to answer him soon."
+        "result": "The president listened to journalist's question and promised to answer him soon."
     },
     {
         "input": "Одной из главных задач 1999 года Банк России считает восстановление доверия населения и хозяйствующих субъектов к российскому рублю , в значительной степени подорванного его резкой девальвацией .",
@@ -127,7 +127,7 @@
     {
         "input": "Неожиданно перед ними появилась молодая женщина , такая красивая , что они оба разом остановились и поглядели друг на друга",
         "comments": "",
-        "result": "Suddenly, a so beautiful young woman appeared in front of them that they both at once stopped and they looked at each other."
+        "result": "Suddenly, a so beautiful young woman appeared in front of them that they both at once stopped and looked at each other."
     },
     {
         "input": "И если стать на один из холмов , то оттуда видно такое же громадное поле",
@@ -457,7 +457,7 @@
     {
         "input": "Его создание происходило в условиях вступления России в капитализм и было первой из \"великих реформ\", проведенных в стране Императором Александром II.",
         "comments": "",
-        "result": "His foundation happened in condition of the entrance of Russia in the capitalism and it was the first of the \"great reforms\" which were carried out by emperor Alexander II in the country."
+        "result": "His foundation happened in condition of the entrance of Russia in the capitalism and was the first of the \"great reforms\" which were carried out by emperor Alexander II in the country."
     },
     {
         "input": "Когда наступит время оправданий, что я скажу тебе?",
@@ -682,7 +682,7 @@
     {
         "input": "Следователь объясняет специалисту его права и обязанности и предупреждает об ответственности за отказ или уклонение от выполнения своих обязанностей.",
         "comments": "",
-        "result": "The coroner explains his rights and duties to the specialist and he warns against responsibility for refusal or the deviation of the execution of his duties."
+        "result": "The coroner explains his rights and duties to the specialist and warns against responsibility for refusal or the deviation of the execution of his duties."
     },
     {
         "input": "Возьмите меня на фирму поваром.",

@@ -5538,26 +5538,12 @@
                 {
                     "words": [
                         {
-                            "word": "ОН",
-                            "lemma": "ОН",
-                            "inner_morph": "МС 3л,мр,им,ед,"
-                        }
-                    ],
-                    "index": 3,
-                    "morph": "МС од,3л,мр,им,ед,",
-                    "interps": [
-                        " +  ROSS: он 1"
-                    ]
-                },
-                {
-                    "words": [
-                        {
                             "word": "УВИДЕЛ",
                             "lemma": "УВИДЕТЬ",
                             "inner_morph": "Г дст,пе,св,прш,мр,ед,"
                         }
                     ],
-                    "index": 4,
+                    "index": 3,
                     "morph": "Г дст,пе,св,прш,мр,ед,",
                     "interps": [
                         " +  ROSS: увидеть 1"
@@ -5571,7 +5557,7 @@
                             "inner_morph": "С но,мр,вн,ед,"
                         }
                     ],
-                    "index": 5,
+                    "index": 4,
                     "morph": "С но,мр,вн,ед,",
                     "interps": [
                         " +  ROSS: +СУЩЕСТВ_неодуш 1"
@@ -5602,12 +5588,6 @@
                     "source": "УШЕЛ",
                     "target": "УВИДЕЛ",
                     "syntax_rel": ""
-                },
-                {
-                    "name": "SUB",
-                    "source": "УВИДЕЛ",
-                    "target": "ОН",
-                    "syntax_rel": "подл"
                 }
             ],
             "aux_relations": []
@@ -5811,26 +5791,12 @@
                 {
                     "words": [
                         {
-                            "word": "ОН",
-                            "lemma": "ОН",
-                            "inner_morph": "МС 3л,мр,им,ед,"
-                        }
-                    ],
-                    "index": 3,
-                    "morph": "МС од,3л,мр,им,ед,",
-                    "interps": [
-                        " +  ROSS: он 1"
-                    ]
-                },
-                {
-                    "words": [
-                        {
                             "word": "ПОДАЛ",
                             "lemma": "ПОДАТЬ",
                             "inner_morph": "Г дст,пе,св,прш,мр,ед,"
                         }
                     ],
-                    "index": 4,
+                    "index": 3,
                     "morph": "Г дст,пе,св,прш,мр,ед,",
                     "interps": [
                         " +  ROSS: подавать 1",
@@ -5846,7 +5812,7 @@
                             "inner_morph": "С од,жр,дт,мн,"
                         }
                     ],
-                    "index": 5,
+                    "index": 4,
                     "morph": "С од,жр,дт,мн,",
                     "interps": [
                         " +  RML_THES: @ModelId4003 1"
@@ -5860,7 +5826,7 @@
                             "inner_morph": "С но,мр,вн,мн,"
                         }
                     ],
-                    "index": 6,
+                    "index": 5,
                     "morph": "С но,мр,вн,мн,",
                     "interps": [
                         " +  ROSS: +СУЩЕСТВ_неодуш 1"
@@ -5897,12 +5863,6 @@
                     "source": "ЮРКНУЛ",
                     "target": "ПОДАЛ",
                     "syntax_rel": ""
-                },
-                {
-                    "name": "SUB",
-                    "source": "ПОДАЛ",
-                    "target": "ОН",
-                    "syntax_rel": "подл"
                 }
             ],
             "aux_relations": []

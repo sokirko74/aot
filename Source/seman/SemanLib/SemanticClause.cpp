@@ -2552,8 +2552,11 @@ long CRusSemStructure::CreateDefaultSubjectFromPreviousClause()
             && m_pData->GetRusGramTab()->GleicheSubjectPredicate(m_Nodes[PrevSubjNodeNo].m_GramCodes.c_str(),
                                                                  m_Nodes[Roots[0]].m_GramCodes.c_str())
             /* если клауза сочинена, тогда не надо восстанавливать подлежащее*/
+            // by a conjunction only ("Президент выслушал вопрос и пообещал ответить": "and promised", not "and he
+            // promised"); a clause after a comma ("сочинение (запятая)") takes it ("..., выясняет его отношение":
+            // "he learns", not "is learned"); the check substr(0, 9) was of the single-byte encoding, never true
             && ((m_Clauses[ClauseNo].m_ClauseRuleNo == -1) ||
-                (m_ClauseRules[m_Clauses[ClauseNo].m_ClauseRuleNo].m_Name.substr(0, 9) != "сочинение"))
+                (m_ClauseRules[m_Clauses[ClauseNo].m_ClauseRuleNo].m_Name != "сочинение"))
 
         )
         {
