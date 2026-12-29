@@ -1217,10 +1217,11 @@ bool CRusSemStructure::GetRelationPMI(long HostNodeNo, long DepNodeNo, double& p
     // the interrogative (relative) adverbs: "как скоро" (the pair is not harvested, PMI -1.05 against a rare verb)
     if (HasRichPOS(DepNodeNo, ADV) && m_Nodes[DepNodeNo].HasOneGrammem(rInterrogative))
         return false;
-    std::string PT = GetNodePrepForPMI(DepNodeNo), PS = GetNodePrepForPMI(HostNodeNo);
+    // the preposition of the dependent only (the host is chosen by IsSyntacticDependentForPMI): a preposition of the
+    // host belongs to its own host ("имеет с использованием линий связи": not СВЯЗЬ "с использованием" ЛИНИЯ, 0
+    // against ЛИНИЯ СВЯЗЬ +2.99 of a variant with the noun "использованием", dev1 №72)
     uint32_t c = 0;
-    // the preposition belongs to the dependent
-    bool bFound = (PT.empty() && !PS.empty()) ? A->GetPmi(LT, PS, LS, pmi, c) : A->GetPmi(LS, PT, LT, pmi, c);
+    bool bFound = A->GetPmi(LS, GetNodePrepForPMI(DepNodeNo), LT, pmi, c);
     // a positive association needs 5 pairs: "политика метрополий" (3 times, +1.8) took "метрополий" from the nearest
     // conjunct "культуру" (0 times)
     if (bFound && pmi > 0 && c < 5)
@@ -1234,14 +1235,45 @@ long CRusSemStructure::GetLexAssocPMI(long Tag) const
     const CLexAssoc* A = CLexAssoc::GetInstance();
     if (!A || m_SemCoefs.Coefs[LexAssocPMI] == 0)
         return 0;
+    auto IsUsed = [&](const CRusSemRelation& R) {
+        return R.m_bRelUse && HasTag(R.m_SourceNodeNo, Tag) && HasTag(R.m_TargetNodeNo, Tag);
+    };
+    // the copula "быть" and the zero copula "ЕСТЬ" (F-ACT and S-ACT) are "cop" in the harvested pairs (UD): the
+    // nominal predicate (S-ACT) takes the subject and the circumstances of the copula; there are almost no pairs
+    // "БЫТЬ -> ADJ", the copula got "ЕСТЬ -> НОМИНАЛЬНЫЙ" -2.43 and lost to "КОММУНИЗМ -> НОМИНАЛЬНЫЙ" (dev2 №74,
+    // "Коммунизм в Китае - фактически номинальный" with the weight 0.8)
+    std::map<long, long> CopulaPredicate;
+    for (const auto& R : m_Relations)
+    {
+        const CRusSemNode& N = m_Nodes[R.m_SourceNodeNo];
+        if (!IsUsed(R) || R.m_Valency.m_RelationStr != "S-ACT" || !N.IsWordContainer() || N.m_Words.size() != 1 ||
+            N.m_Words[0].m_Lemma != "БЫТЬ")
+            continue;
+        for (const auto& F : m_Relations)
+            if (IsUsed(F) && F.m_SourceNodeNo == R.m_SourceNodeNo && F.m_Valency.m_RelationStr == "F-ACT")
+                CopulaPredicate[R.m_SourceNodeNo] = R.m_TargetNodeNo;
+    }
     double Sum = 0;
     for (const auto& R : m_Relations)
     {
-        if (!R.m_bRelUse || !HasTag(R.m_SourceNodeNo, Tag) || !HasTag(R.m_TargetNodeNo, Tag))
+        if (!IsUsed(R))
             continue;
         long Host = R.m_SourceNodeNo, Dep = R.m_TargetNodeNo;
-        if (IsSyntacticDependentForPMI(Host, Dep))
-            std::swap(Host, Dep);
+        auto C = CopulaPredicate.find(Host);
+        if (C != CopulaPredicate.end())
+        {
+            if (C->second == Dep)
+                continue;
+            Host = C->second;
+        }
+        else
+        {
+            C = CopulaPredicate.find(Dep);
+            if (C != CopulaPredicate.end())
+                Dep = C->second;
+            if (IsSyntacticDependentForPMI(Host, Dep))
+                std::swap(Host, Dep);
+        }
         double pmi;
         bool bFound = GetRelationPMI(Host, Dep, pmi);
         if (bFound)
