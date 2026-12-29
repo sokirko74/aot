@@ -1,25 +1,21 @@
 #pragma once
-#include <cstdint>
+#include "lex_assoc_format.h"
+#include <memory>
 #include <string>
-#include <utility>
-#include <vector>
 
 // the lexical association of a head and a dependent (with its preposition) by the pairs harvested from Flibusta
-// (Dicts/SemanPMI, see its README.md)
+// (Dicts/SemanPMI, see its README.md): the automaton pmi_pairs.automat (lex_assoc_format.h) built by PmiAutomGen
 class CLexAssoc
 {
-    // the counts of the lines H, D and P by the 64-bit hash of the line kind and its fields (no strings: 2.4 s and
-    // 390 MB for 3M keys in unordered_map<string>), sorted by the hash
-    std::vector<std::pair<uint64_t, uint32_t>> m_Counts;
-    bool Find(uint64_t key, uint32_t& count) const;
-
+    std::unique_ptr<CMorphAutomat> m_Automat;
     double m_N = 0;
+    // the value of a key (without the annotation char), false if the key is not in the automaton
+    bool Find(const std::string& key, uint32_t& value) const;
 
 public:
     bool Load(const std::string& path);
     bool IsEmpty() const { return m_N == 0; }
-    // false if a word is rare (no marginal count)
-    bool GetPmi(const std::string& head, const std::string& prep, const std::string& dep, double& pmi,
-                uint32_t& count) const;
+    // false if a word is rare (no marginal count) or not in the alphabet; a positive PMI needs 5 pairs
+    bool GetPmi(const std::string& head, const std::string& prep, const std::string& dep, double& pmi) const;
     static const CLexAssoc* GetInstance();
 };

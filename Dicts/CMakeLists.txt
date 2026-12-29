@@ -30,6 +30,7 @@ add_subdirectory (Collocs)
 add_subdirectory (EngCollocs)
 add_subdirectory (GerSynan)
 add_subdirectory (SrcBinDict)
+add_subdirectory (SemanPMI)
 
 add_custom_target ( 
     GermanGLRSynan

@@ -82,7 +82,7 @@ if (BUILD_DICTS)
         Aoss
         Collocs
         EngCollocs
-        TimeRoss) 
+        SemanPMI) 
 endif()
 
 add_subdirectory(tests)

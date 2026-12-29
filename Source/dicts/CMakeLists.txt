@@ -8,4 +8,5 @@ add_subdirectory (BinaryDictsLib)
 add_subdirectory (AprDictGen)
 add_subdirectory (asp_read)
 add_subdirectory (deriv_read)
+add_subdirectory (PmiAutomGen)
 

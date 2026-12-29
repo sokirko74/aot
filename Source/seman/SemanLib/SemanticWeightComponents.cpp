@@ -1220,13 +1220,20 @@ bool CRusSemStructure::GetRelationPMI(long HostNodeNo, long DepNodeNo, double& p
     // the preposition of the dependent only (the host is chosen by IsSyntacticDependentForPMI): a preposition of the
     // host belongs to its own host ("имеет с использованием линий связи": not СВЯЗЬ "с использованием" ЛИНИЯ, 0
     // against ЛИНИЯ СВЯЗЬ +2.99 of a variant with the noun "использованием", dev1 №72)
-    uint32_t c = 0;
-    bool bFound = A->GetPmi(LS, GetNodePrepForPMI(DepNodeNo), LT, pmi, c);
-    // a positive association needs 5 pairs: "политика метрополий" (3 times, +1.8) took "метрополий" from the nearest
-    // conjunct "культуру" (0 times)
-    if (bFound && pmi > 0 && c < 5)
-        pmi = 0;
-    return bFound;
+    std::string prep = GetNodePrepForPMI(DepNodeNo);
+    std::string key = LS + '\1' + prep + '\1' + LT;
+    auto it = m_PmiCache.find(key);
+    if (it == m_PmiCache.end())
+    {
+        if (m_PmiCache.size() > 100000)
+            m_PmiCache.clear();
+        double v;
+        it = m_PmiCache.emplace(key, A->GetPmi(LS, prep, LT, v) ? v : NAN).first;
+    }
+    if (std::isnan(it->second))
+        return false;
+    pmi = it->second;
+    return true;
 }
 
 // the sum of the lexical association of the relations of the tree

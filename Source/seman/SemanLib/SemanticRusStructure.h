@@ -10,6 +10,7 @@
 #include "synan/SynCommonLib/RelationsIterator.h"
 
 #include <stack>
+#include <unordered_map>
 
 class CRusMorphHomonym
 {
@@ -1104,6 +1105,8 @@ public:
     long GetAdjunctFiniteInfinitiveOrderCount(long Tag) const;
     long GetLexAssocPMI(long Tag) const;
     bool GetRelationPMI(long HostNodeNo, long DepNodeNo, double& pmi) const;
+    // the PMI of "head \1 prep \1 dep" (NAN if not found): a pair is asked once for every tree variant
+    mutable std::unordered_map<std::string, double> m_PmiCache;
     bool IsSyntacticDependentForPMI(long A, long B) const;
     std::string GetNodePrepForPMI(long NodeNo) const;
 

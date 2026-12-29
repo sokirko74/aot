@@ -1,7 +1,14 @@
 # SemanPMI: head-dependent pairs of Flibusta for the seman weight LexAssocPMI
 
-`pmi_pairs.tsv.gz` is read by seman (`SemanLib/lex_assoc.cpp`): the key `RML_SEMAN_PMI` of `Bin/rml.ini`; an environment
-variable `RML_SEMAN_PMI` overrides it, an empty one switches the weight off. The weight `LexAssocPMI` (0.3) adds
+`pmi_pairs.tsv.gz` is the table; seman reads the automaton `pmi_pairs.automat` built from it by
+`Source/dicts/PmiAutomGen` (the target `SemanPMI` of BUILD_DICTS, by hand: `PmiAutomGen pmi_pairs.tsv.gz
+pmi_pairs.automat`; 26 s, 24 MB, not in git): the key `RML_SEMAN_PMI` of `Bin/rml.ini`; an environment variable
+`RML_SEMAN_PMI` overrides it (an automaton of another table), an empty one switches the weight off. The automaton
+(`SemanLib/lex_assoc_format.h`, a CMorphAutomat as the morphology) keeps the marginals in steps of 5% and the PMI of a
+pair in 10 steps of 0.6 (dev2 and dev1 unchanged against the exact PMI); a lemma with a Latin letter, a digit or
+another char out of the Russian alphabet is not in it (5308 of 3M keys). The start of TestSeman with the table:
+2.72 s and 602 MB (unordered_map of strings), 0.92 s and 315 MB (64-bit hashes), 0.30 s and 237 MB (the automaton,
+2026-12-29). The weight `LexAssocPMI` (0.3) adds
 `-10 * clip(PMI, -3, 3)` for every relation of a tree, `PMI = log((c + 0.5) / (E + 0.5))`, `E = c(head) * c(prep,
 dep) / N`; the host of a relation is the syntactic one (`IsSyntacticDependentForPMI`), not the source of the semantic
 relation; a positive PMI needs c >= 5 (otherwise 0); only a content dependent that is not an interrogative adverb
@@ -25,6 +32,7 @@ dep count`; lemmas of aot (upper case, Ё -> Е), the variants of a preposition 
    "case" edge) folded into its noun; it reads `*.tsv` and `*.tsv.gz`.
 4. `merge.py pairs.tsv h*.tsv`: the sum over the relation labels, the pairs seen once dropped (75.6M edges).
 5. `make_table.py pairs.tsv pmi_pairs.tsv.gz`: the pairs with count >= 3 and marginals >= 20.
+6. `PmiAutomGen pmi_pairs.tsv.gz pmi_pairs.automat` (BUILD_DICTS does it).
 
 ## Paused (2026-12-29)
 
