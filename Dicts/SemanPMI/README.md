@@ -25,3 +25,22 @@ dep count`; lemmas of aot (upper case, Ё -> Е), the variants of a preposition 
    "case" edge) folded into its noun; it reads `*.tsv` and `*.tsv.gz`.
 4. `merge.py pairs.tsv h*.tsv`: the sum over the relation labels, the pairs seen once dropped (75.6M edges).
 5. `make_table.py pairs.tsv pmi_pairs.tsv.gz`: the pairs with count >= 3 and marginals >= 20.
+
+## Paused (2026-12-29)
+
+Nothing more was gained, the table stays Flibusta-200 with the weight 0.3. Tried (dev2 / dev1 F1, the table above:
+0.800 / 0.899 before RML 59033a5d):
+- bigger tables: Flibusta-400 (+ the sentences 201-400, 4.4M pairs) 0.798 / 0.898, ruwiki (4.1M) 0.799 / 0.898, both
+  (6.9M) 0.798 / 0.898;
+- the weight 0.4-1.0: 0.798-0.801 / 0.896-0.899 (noise), 1.0 breaks 01.simple ("Это худший день в моей жизни": ЭТО
+  -LOK-> ЖИЗНИ, "предписывает гражданам платить": ПЛАТИТЬ -ADR-> ГРАЖДАНАМ);
+- a negative PMI only if E >= 5 or E > 10: no gain, E > 10 breaks 04.comparative.
+Fixed (59033a5d): a copula with F-ACT and S-ACT is its predicate (no pairs "БЫТЬ -> ADJ"), the preposition of the host
+is not the preposition of a pair.
+
+The main defect: the pairs "noun -> prepositional group" are almost not harvested ("КОМНАТА в ...": 0 of 118k pairs
+of "КОМНАТА"): the rules need 95%, a PP after a noun goes to it in 77% in SynTagRus train even at the start of a
+sentence ("Цена на нефть ...", 236 of 307; to the verb 49: "Мир со страхом наблюдал"). An unseen pair with a
+frequent noun is negative ("КОМНАТА в МОСКВА" E = 7.9, -2.8), with a rare one about 0 ("ПОДМОСКОВЬЕ в МОСКВА"), so a
+PP is pushed away from frequent nouns (dev2 №191, "день в моей жизни" with 1.0). Next step, if any: harvest these
+pairs (a rule below 95% or another parser) or do not count PMI for "noun -> PP".
