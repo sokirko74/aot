@@ -14526,5 +14526,78 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Началась война между странами.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "НАЧАЛАСЬ",
+                            "lemma": "НАЧАТЬСЯ",
+                            "inner_morph": "Г дст,нп,св,прш,жр,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "Г дст,нп,св,прш,жр,ед,",
+                    "interps": [
+                        " +  ROSS: начинаться 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ВОЙНА",
+                            "lemma": "ВОЙНА",
+                            "inner_morph": "С но,жр,им,ед,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,жр,им,ед,",
+                    "interps": [
+                        " +  ROSS: война 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СТРАНАМИ",
+                            "lemma": "СТРАНА",
+                            "inner_morph": "С но,жр,тв,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,жр,тв,мн,",
+                    "interps": [
+                        " +  RML_THES: @ModelId1003 1"
+                    ],
+                    "preposition": "между"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "SUB",
+                    "source": "НАЧАЛАСЬ",
+                    "target": "ВОЙНА",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "ACT",
+                    "source": "ВОЙНА",
+                    "target": "СТРАНАМИ",
+                    "syntax_rel": "к_доп"
+                }
+            ],
+            "aux_relations": [],
+            "lex_functs": [
+                {
+                    "name": "IncepFunc0",
+                    "source": "ВОЙНА",
+                    "target": "НАЧАЛАСЬ"
+                }
+            ]
+        }
     }
 ]

@@ -723,12 +723,16 @@ bool CSemanticStructure::IsNounOrMNANoun(int iNode) const
 bool CSemanticStructure::CheckGroupBeginAndCase(std::string ItemStr, size_t NodeNo, long& PrepNo) const
 {
     const CSemNode& N = GetNode(NodeNo);
-    if (ItemStr.length() > 3)
-        if (ItemStr.substr(ItemStr.length() - 3) == "_мн")
-        {
-            if (!N.HasOneGrammem(rPlural) && (N.m_NodeType != MNA))
-                return false;
-        };
+    // "между+Т_мн" (78 articles of ROSS: "война между странами"): a plural or a coordination ("между мной и тобой"),
+    // the preposition is "между+Т" of the oborots; the byte length of "_мн" was of the single-byte encoding, the
+    // check never worked, and "между+Т_мн" was not found in the oborots, so such a valency was never filled
+    const std::string Plural = "_мн";
+    if (endswith(ItemStr, Plural))
+    {
+        if (!N.HasOneGrammem(rPlural) && (N.m_NodeType != MNA))
+            return false;
+        ItemStr.resize(ItemStr.length() - Plural.length());
+    };
 
     uint16_t DictPrepNo = GetRossHolder(OborRoss)->LocateUnit(ItemStr.c_str(), 1);
     for (PrepNo = 0; PrepNo < N.m_SynReal.m_Preps.size(); PrepNo++)
