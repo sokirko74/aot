@@ -2,6 +2,8 @@
 text" per article) through TestMapost, every NWORKERS-th batch of BATCH articles starting from WORKER; the output is
 the format of flib_tag.py, gzipped (OUTDIR/wWORKER_BATCH.tsv.gz: "word TAB lemma TAB tag" per token, an empty line between
 sentences). The stress marks are removed ("Литва́"). A batch that is done is not redone (restart-safe)."""
+import glob
+import itertools
 import os, re, subprocess, sys, collections, bisect, gzip
 
 WORKER, NW, OUT = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
@@ -92,16 +94,21 @@ def write(dst, toks):
 os.makedirs(OUT, exist_ok=True)
 batch, articles = 0, []
 with open(TEXT, encoding='utf8', errors='replace') as f:
-    for line in f:
-        articles.append(line)
-        if len(articles) < BATCH:
-            continue
+    # None after the last line: the last batch is shorter than BATCH
+    for line in itertools.chain(f, [None]):
+        if line is not None:
+            articles.append(line)
+            if len(articles) < BATCH:
+                continue
+        elif not articles:
+            break
         b, arts, articles = batch, articles, []
         batch += 1
         if b % NW != WORKER:
             continue
         dst = os.path.join(OUT, 'w%d_%06d.tsv.gz' % (WORKER, b))
-        if os.path.exists(dst):
+        # done by any worker (the number of workers may change between the runs)
+        if glob.glob(os.path.join(OUT, 'w*_%06d.tsv.gz' % b)):
             continue
         lines = [s for a in arts for s in sentences(a.split('\t', 1)[-1])]
         try:
