@@ -72,8 +72,9 @@ void CRusSemStructure::InitPassivePattern(size_t NodeNo, BYTE ValencyNo, CSemPat
         {
             std::string SynRel = Q.GetSynRelStr(i);
             std::string SynFet = Q.GetSynFetStr(i);
-            if ((SynRel == "ПРИД_ПР") || ((SynFet.length() > 4) && ((SynFet.substr(SynFet.length() - 3) == "+ГГ") ||
-                                                                    (SynFet.substr(SynFet.length() - 4) == "+инф"))))
+            // the infinitive is the subject of the passive ("Деньгами мамам предлагается распорядиться": csubj:pass
+            // of SynTagRus); the byte lengths of "+ГГ" were of the single-byte encoding, never true in UTF-8
+            if ((SynRel == "ПРИД_ПР") || endswith(SynFet, "+ГГ") || endswith(SynFet, "+инф") || (SynFet == "инф"))
             {
                 P.AddGramCortege(Q.GetGramCorteges()[i]);
             };
