@@ -541,9 +541,6 @@ bool CSemanticStructure::GleicheSemFet(const std::vector<uint64_t>& SemFets1, co
     if (SemFets1.empty() || SemFets2.empty())
         return true;
 
-    std::string debug1 = GetSemFetsInOneStr(SemFets1);
-    std::string debug2 = GetSemFetsInOneStr(SemFets2);
-
     for (const auto& semFets1_item : SemFets1)
         for (const auto& semFets2_item : SemFets2)
             if (bInclusion)

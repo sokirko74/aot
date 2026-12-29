@@ -3,53 +3,93 @@
 #include <zlib.h>
 #include <cmath>
 #include <cstdlib>
-#include <sstream>
+#include <algorithm>
 #include <vector>
+
+// FNV-1a over the kind and the fields, a field ends with the byte 1 (no field has it)
+static uint64_t HashKey(char kind, const char* f1, size_t n1, const char* f2 = nullptr, size_t n2 = 0,
+                        const char* f3 = nullptr, size_t n3 = 0)
+{
+    uint64_t h = 14695981039346656037ULL;
+    auto add = [&h](const char* s, size_t n) {
+        for (size_t i = 0; i < n; i++)
+            h = (h ^ (unsigned char)s[i]) * 1099511628211ULL;
+        h = (h ^ 1) * 1099511628211ULL;
+    };
+    add(&kind, 1);
+    add(f1, n1);
+    if (f2)
+        add(f2, n2);
+    if (f3)
+        add(f3, n3);
+    return h;
+}
 
 bool CLexAssoc::Load(const std::string& path)
 {
     gzFile inp = gzopen(path.c_str(), "rb"); // reads a plain text file too
     if (!inp)
         return false;
-    std::string line;
-    std::vector<std::string> f;
+    gzbuffer(inp, 1 << 20);
     char buf[1024];
+    const char* f[5];
+    size_t n[5];
     while (gzgets(inp, buf, sizeof(buf)))
     {
-        line = buf;
-        if (!line.empty() && line.back() == '\n')
-            line.pop_back();
-        if (line.empty())
+        // the fields of "KIND TAB a TAB b ... TAB count"
+        size_t k = 0;
+        const char* start = buf;
+        for (char* c = buf;; c++)
+            if (*c == '\t' || *c == '\n' || *c == '\r' || *c == 0)
+            {
+                if (k < 5)
+                {
+                    f[k] = start;
+                    n[k] = c - start;
+                    k++;
+                }
+                if (*c != '\t')
+                    break;
+                start = c + 1;
+            }
+        if (k < 2 || n[0] != 1)
             continue;
-        f.clear();
-        std::stringstream ss(line);
-        std::string item;
-        while (std::getline(ss, item, '\t'))
-            f.push_back(item);
-        if (f[0] == "N")
-            m_N = atof(f[1].c_str());
-        else if (f[0] == "H")
-            m_Heads[f[1]] = atoi(f[2].c_str());
-        else if (f[0] == "D")
-            m_Deps[f[1] + "|" + f[2]] = atoi(f[3].c_str());
-        else if (f[0] == "P")
-            m_Pairs[f[1] + "|" + f[2] + "|" + f[3]] = atoi(f[4].c_str());
+        char kind = f[0][0];
+        uint32_t count = (uint32_t)atoi(f[k - 1]);
+        if (kind == 'N')
+            m_N = atof(f[1]);
+        else if (kind == 'H' && k == 3)
+            m_Counts.emplace_back(HashKey('H', f[1], n[1]), count);
+        else if (kind == 'D' && k == 4)
+            m_Counts.emplace_back(HashKey('D', f[1], n[1], f[2], n[2]), count);
+        else if (kind == 'P' && k == 5)
+            m_Counts.emplace_back(HashKey('P', f[1], n[1], f[2], n[2], f[3], n[3]), count);
     }
     gzclose(inp);
+    std::sort(m_Counts.begin(), m_Counts.end());
     return m_N > 0;
+}
+
+bool CLexAssoc::Find(uint64_t key, uint32_t& count) const
+{
+    auto it = std::lower_bound(m_Counts.begin(), m_Counts.end(), std::make_pair(key, (uint32_t)0));
+    if (it == m_Counts.end() || it->first != key)
+        return false;
+    count = it->second;
+    return true;
 }
 
 bool CLexAssoc::GetPmi(const std::string& head, const std::string& prep, const std::string& dep, double& pmi,
                        uint32_t& count) const
 {
-    auto h = m_Heads.find(head);
-    auto d = m_Deps.find(prep + "|" + dep);
-    if (h == m_Heads.end() || d == m_Deps.end())
+    uint32_t ch, cd;
+    if (!Find(HashKey('H', head.data(), head.size()), ch) ||
+        !Find(HashKey('D', prep.data(), prep.size(), dep.data(), dep.size()), cd))
         return false;
-    auto p = m_Pairs.find(head + "|" + prep + "|" + dep);
-    count = (p == m_Pairs.end()) ? 0 : p->second;
+    if (!Find(HashKey('P', head.data(), head.size(), prep.data(), prep.size(), dep.data(), dep.size()), count))
+        count = 0;
     // the smoothing by the expected count: an unseen pair of rare words is not positive
-    double E = (double)h->second * d->second / m_N;
+    double E = (double)ch * cd / m_N;
     pmi = log((count + 0.5) / (E + 0.5));
     return true;
 }

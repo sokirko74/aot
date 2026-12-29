@@ -1,12 +1,17 @@
 #pragma once
+#include <cstdint>
 #include <string>
-#include <unordered_map>
+#include <utility>
+#include <vector>
 
 // the lexical association of a head and a dependent (with its preposition) by the pairs harvested from Flibusta
 // (Dicts/SemanPMI, see its README.md)
 class CLexAssoc
 {
-    std::unordered_map<std::string, uint32_t> m_Heads, m_Deps, m_Pairs;
+    // the counts of the lines H, D and P by the 64-bit hash of the line kind and its fields (no strings: 2.4 s and
+    // 390 MB for 3M keys in unordered_map<string>), sorted by the hash
+    std::vector<std::pair<uint64_t, uint32_t>> m_Counts;
+    bool Find(uint64_t key, uint32_t& count) const;
 
     double m_N = 0;
 
