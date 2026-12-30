@@ -2506,6 +2506,33 @@ bool CRusSemStructure::IsPunctuationNode(long NodeNo) const
            ispunct((unsigned char)N.m_Words[0].GetWord()[0]);
 };
 
+// "Но больше всего - здравого смысла", "Больше всего вопросов связано с уровнем жизни": the oborot "больше всего" (an
+// adverb of measure, SF DEGREE and QUANTOR in Obor: "больше всего", "меньше всего") does not govern the counted noun, a genitive without a
+// preposition and without a host in the clause takes it as "много домов" (ДОМОВ -QUANTIT-> МНОГО); SynTagRus: the
+// genitive is nsubj of "больше" (as "Работы много", "Денег нет")
+void CRusSemStructure::AttachGenitiveToComparativeMeasure()
+{
+    for (long ClauseNo = 0; ClauseNo < m_Clauses.size(); ClauseNo++)
+    {
+        const CRusSemClause& C = m_Clauses[ClauseNo];
+        long Measure = -1;
+        for (long i = C.m_BeginNodeNo; i < C.m_EndNodeNo && Measure == -1; i++)
+            if (m_Nodes[i].IsWordContainer() && m_Nodes[i].GetType() == OborRoss && m_Nodes[i].m_Words.size() > 1 &&
+                HasSemFetPro(m_Nodes[i], "DEGREE") && HasSemFetPro(m_Nodes[i], "QUANTOR"))
+                Measure = i;
+        if (Measure == -1)
+            continue;
+        for (long i = C.m_BeginNodeNo; i < C.m_EndNodeNo; i++)
+            if (i != Measure && m_Nodes[i].IsWordContainer() && HasRichPOS(i, NOUN) && !m_Nodes[i].HasSomePrep() &&
+                m_Nodes[i].HasOneGrammem(rGenitiv) && !m_Nodes[i].HasOneGrammem(rNominativ) &&
+                GetIncomingRelations(i, false).m_RelsCount == 0)
+            {
+                AddRelation(CRusSemRelation(CValency("QUANTIT", A_C), i, Measure, "QUANTIT"));
+                break;
+            }
+    }
+};
+
 void CRusSemStructure::AttachClauseStartOrphans()
 {
     for (long ClauseNo = 0; ClauseNo < m_Clauses.size(); ClauseNo++)

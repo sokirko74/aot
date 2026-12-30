@@ -148,6 +148,7 @@ long CRusSemStructure::Idealize()
         ClearInterpsForFreeTimeGroups();
         Bonus += CreateDefaultSubjectFromPreviousClause();
         AttachClauseStartOrphans();
+        AttachGenitiveToComparativeMeasure();
         ConvertVSE2_toOperator();
         SolveImperativeHomonymy();
     }

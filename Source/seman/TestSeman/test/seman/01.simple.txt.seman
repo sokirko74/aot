@@ -14755,5 +14755,99 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Но больше всего - здравого смысла.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "БОЛЬШЕ",
+                            "lemma": "БОЛЬШЕ",
+                            "inner_morph": ""
+                        },
+                        {
+                            "word": "ВСЕГО",
+                            "lemma": "ВСЕГО",
+                            "inner_morph": ""
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "",
+                    "interps": [
+                        " +  RusOborots: больше_всего 1"
+                    ],
+                    "node_str": "БОЛЬШЕ ВСЕГО"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЕСТЬ",
+                            "lemma": "БЫТЬ",
+                            "inner_morph": "Г дст,3л,нст,ед,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,3л,нст,ед,мн,",
+                    "interps": [
+                        " -  ROSS: быть 1",
+                        " +  ROSS: быть 2",
+                        " -  ROSS: быть 3",
+                        " -  ROSS: быть 4"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЗДРАВОГО",
+                            "lemma": "ЗДРАВЫЙ",
+                            "inner_morph": "П кач,но,од,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "П кач,но,мр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: +ПРИЛ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "СМЫСЛА",
+                            "lemma": "СМЫСЛ",
+                            "inner_morph": "С но,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,мр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "PROPERT",
+                    "source": "СМЫСЛА",
+                    "target": "ЗДРАВОГО",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "DEGREE",
+                    "source": "ЕСТЬ",
+                    "target": "БОЛЬШЕ ВСЕГО",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "QUANTIT",
+                    "source": "СМЫСЛА",
+                    "target": "БОЛЬШЕ ВСЕГО",
+                    "syntax_rel": "QUANTIT"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

@@ -1453,6 +1453,8 @@ public:
     // создает подлежащее для клаузы быз подлежащего по пред. клаузе
     long CreateDefaultSubjectFromPreviousClause();
     void AttachClauseStartOrphans();
+    // "Но больше всего - здравого смысла": the counted genitive of a measure of a comparative
+    void AttachGenitiveToComparativeMeasure();
     bool IsPunctuationNode(long NodeNo) const;
 
     // ищет аббревиатуры терминов
