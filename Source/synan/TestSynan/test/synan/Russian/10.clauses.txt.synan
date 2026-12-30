@@ -1351,8 +1351,8 @@
                     },
                     {
                         "start": 0,
-                        "last": 6,
-                        "words": "- Вы , наверно , сыщик ?",
+                        "last": 7,
+                        "words": "- Вы , наверно , - сыщик ?",
                         "good_synvars": [
                             {
                                 "syn_units": [
@@ -1372,6 +1372,11 @@
                                         "modified_grammems": ""
                                     },
                                     {
+                                        "lemma": "-",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
                                         "lemma": "СЫЩИК",
                                         "morph_info": "С мр,им,ед,; ",
                                         "modified_grammems": "мр,им,ед,"
@@ -1383,7 +1388,7 @@
                                     }
                                 ],
                                 "groups": [],
-                                "clause_type": "EMPTY"
+                                "clause_type": "ТИРЕ"
                             },
                             {
                                 "syn_units": [
@@ -1403,6 +1408,11 @@
                                         "modified_grammems": ""
                                     },
                                     {
+                                        "lemma": "-",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
                                         "lemma": "СЫЩИК",
                                         "morph_info": "С мр,им,ед,; ",
                                         "modified_grammems": "мр,им,ед,"
@@ -1414,12 +1424,23 @@
                                     }
                                 ],
                                 "groups": [],
-                                "clause_type": "EMPTY"
+                                "clause_type": "ТИРЕ"
                             }
                         ]
                     }
                 ],
-                "relations": [],
+                "relations": [
+                    {
+                        "src": "-",
+                        "trg": "наверно",
+                        "name": "ВВОДН_КЛАУЗА",
+                        "gramrel": "",
+                        "src_lemma": "-",
+                        "src_grm": "",
+                        "trg_lemma": "НАВЕРНО",
+                        "trg_grm": ""
+                    }
+                ],
                 "terms": []
             }
         ]
@@ -1456,8 +1477,8 @@
                     },
                     {
                         "start": 0,
-                        "last": 5,
-                        "words": "Она , наверно , добрая .",
+                        "last": 6,
+                        "words": "Она , наверно , - добрая .",
                         "good_synvars": [
                             {
                                 "syn_units": [
@@ -1472,6 +1493,11 @@
                                         "modified_grammems": ""
                                     },
                                     {
+                                        "lemma": "-",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
                                         "lemma": "ДОБРЫЙ",
                                         "morph_info": "П но,од,жр,им,ед,; ",
                                         "modified_grammems": "но,од,жр,им,ед,"
@@ -1483,7 +1509,7 @@
                                     }
                                 ],
                                 "groups": [],
-                                "clause_type": "EMPTY"
+                                "clause_type": "ТИРЕ"
                             },
                             {
                                 "syn_units": [
@@ -1498,6 +1524,11 @@
                                         "modified_grammems": ""
                                     },
                                     {
+                                        "lemma": "-",
+                                        "morph_info": " ",
+                                        "modified_grammems": ""
+                                    },
+                                    {
                                         "lemma": "ДОБРЫЙ",
                                         "morph_info": "П но,од,жр,им,ед,; ",
                                         "modified_grammems": "но,од,жр,им,ед,"
@@ -1509,12 +1540,23 @@
                                     }
                                 ],
                                 "groups": [],
-                                "clause_type": "EMPTY"
+                                "clause_type": "ТИРЕ"
                             }
                         ]
                     }
                 ],
-                "relations": [],
+                "relations": [
+                    {
+                        "src": "-",
+                        "trg": "наверно",
+                        "name": "ВВОДН_КЛАУЗА",
+                        "gramrel": "",
+                        "src_lemma": "-",
+                        "src_grm": "",
+                        "trg_lemma": "НАВЕРНО",
+                        "trg_grm": ""
+                    }
+                ],
                 "terms": []
             }
         ]

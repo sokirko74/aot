@@ -79,6 +79,8 @@ void CRusSentence::BuildDash(int iClauseNum, int iWrdAfter, bool bCopul)
 
     if (bCopul)
     {
+        if (m_bDashOnlyBeforeParenthesis)
+            return;
         pClause.ChangeAllClauseTypesToOneType(SClauseType(COPUL_T, -1, -1));
 
         return;
@@ -94,6 +96,22 @@ void CRusSentence::BuildDash(int iClauseNum, int iWrdAfter, bool bCopul)
         return;
 
     int DashWordNo = iWrdAfter + 1;
+    // "Это, кстати, - немаловажный момент": the dash after the parenthesis and its comma, not before the comma of the
+    // word (in seman the comma of "Это" stood between it and the copula, so it could not be the subject)
+    bool bBeforeParenthesis = false;
+    for (int i = 0; i < GetClausesCount(); i++)
+        // the parenthesis inside this clause (after the union of clauses), not a clause after it
+        if (i != iClauseNum && GetClause(i).HasType(INP_T) && GetClause(i).m_iFirstWord == DashWordNo &&
+            GetClause(i).m_iLastWord < pClause.m_iLastWord)
+        {
+            DashWordNo = GetClause(i).m_iLastWord + 1;
+            if (DashWordNo < m_Words.size() && m_Words[DashWordNo].m_strWord == ",")
+                DashWordNo++;
+            bBeforeParenthesis = true;
+            break;
+        }
+    if (m_bDashOnlyBeforeParenthesis && !bBeforeParenthesis)
+        return;
     m_Words.insert(m_Words.begin() + DashWordNo, CreateDash(this));
 
     RecalculateIndicesAfterInsertingWord(DashWordNo);
@@ -123,8 +141,9 @@ bool CRusSentence::IsEtoSubject(const CSynWord& Eto) const
     return Eto.m_bNeuralWeights;
 }
 
-void CRusSentence::TryToRebuildDashInClause()
+void CRusSentence::TryToRebuildDashInClause(bool bOnlyBeforeParenthesis)
 {
+    m_bDashOnlyBeforeParenthesis = bOnlyBeforeParenthesis;
     StringVector v_CopulList;
     InitCopulList(v_CopulList);
 
@@ -221,7 +240,9 @@ void CRusSentence::TryToRebuildDashInClause()
             1 == Adj_Nom.size() && -1 == Prep_U) //ему 21 год
             Noun_Nom.clear();
 
-        if (0 == Noun_Nom.size() && 0 == Eto.size() && 1 == Adj_Nom.size() && -1 == Prep_U) // Глаза красивые.
+        // the second pass does not delete homonyms: the syntax variants of the clauses refer to them
+        if (0 == Noun_Nom.size() && 0 == Eto.size() && 1 == Adj_Nom.size() && -1 == Prep_U && // Глаза красивые.
+            !bOnlyBeforeParenthesis)
             for (j = pClause.m_iFirstWord; j <= pClause.m_iLastWord; j++)
             {
                 m_Words[j].SetHomonymsDel(true);

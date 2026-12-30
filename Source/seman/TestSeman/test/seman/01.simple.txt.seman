@@ -14647,5 +14647,113 @@
             ],
             "aux_relations": []
         }
+    },
+    {
+        "input": "Это, кстати, немаловажный момент.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ЭТО",
+                            "lemma": "ЭТО",
+                            "inner_morph": "МС ср,им,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "МС ср,им,ед,",
+                    "interps": [
+                        " +  ROSS: это 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЕСТЬ",
+                            "lemma": "БЫТЬ",
+                            "inner_morph": "Г дст,3л,нст,ед,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,3л,нст,ед,мн,",
+                    "interps": [
+                        " +  ROSS: быть 1",
+                        " -  ROSS: быть 2",
+                        " -  ROSS: быть 3",
+                        " -  ROSS: быть 4"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "НЕМАЛОВАЖНЫЙ",
+                            "lemma": "НЕМАЛОВАЖНЫЙ",
+                            "inner_morph": "П но,од,мр,им,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "П но,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: +ПРИЛ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "МОМЕНТ",
+                            "lemma": "МОМЕНТ",
+                            "inner_morph": "С но,мр,им,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,мр,им,ед,",
+                    "interps": [
+                        " +  ROSS: момент 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КСТАТИ",
+                            "lemma": "КСТАТИ",
+                            "inner_morph": "ВВОДН "
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "ВВОДН ",
+                    "interps": [
+                        " +  RusOborots: кстати 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "F-ACT",
+                    "source": "ЕСТЬ",
+                    "target": "ЭТО",
+                    "syntax_rel": "подл"
+                },
+                {
+                    "name": "S-ACT",
+                    "source": "ЕСТЬ",
+                    "target": "МОМЕНТ",
+                    "syntax_rel": "отпредик"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "МОМЕНТ",
+                    "target": "НЕМАЛОВАЖНЫЙ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "МСДЛ",
+                    "source": "ЕСТЬ",
+                    "target": "КСТАТИ",
+                    "syntax_rel": "ВВОДН"
+                }
+            ],
+            "aux_relations": []
+        }
     }
 ]

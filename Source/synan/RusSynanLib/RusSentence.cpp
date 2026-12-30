@@ -627,6 +627,18 @@ BuildInitialClausesLabel:
         OneRunOfClauseRules(m_vectorPrimitiveRules);
         assert(IsValid());
 
+        // the clauses united by the primitive rules: "Это, кстати, немаловажный момент" was "Это" and "немаловажный
+        // момент" before the parenthesis was enclosed; the dash is a new word, the syntax variants refer to the word
+        // numbers, so they are rebuilt (as after the union of clauses)
+        size_t WordsCount = m_Words.size();
+        LOGV << "TryToRebuildDashInClause (after the primitive rules)";
+        TryToRebuildDashInClause(true);
+        m_bDashOnlyBeforeParenthesis = false;
+        if (m_Words.size() != WordsCount)
+            for (auto& C : m_Clauses)
+                C.BuildSynVariants();
+        assert(IsValid());
+
         LOGV << "RunSyntaxInClause(RulesAfterSimClauses)";
         RunSyntaxInClauses(RulesAfterSimClauses);
 

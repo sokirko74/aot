@@ -147,7 +147,10 @@ public:
 
     void TryBuildVerbLemmaWithKa();
     void TryToAddComparativeTypeToClause();
-    void TryToRebuildDashInClause();
+    // bOnlyBeforeParenthesis: the second pass after the union of clauses, only a dash right before a parenthesis
+    // ("Это, кстати, - немаловажный момент"), the other united clauses were not dash clauses for a reason
+    void TryToRebuildDashInClause(bool bOnlyBeforeParenthesis = false);
+    bool m_bDashOnlyBeforeParenthesis = false;
     bool IsEtoSubject(const CSynWord& Eto) const;
 
     bool BuildClauses() override;
