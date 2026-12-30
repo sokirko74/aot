@@ -1,0 +1,2475 @@
+# sent_id = dev3-1
+# text = Прошло уже более четырёх лет с тех пор, как казахстанские владельцы PlayStation потеряли доступ к официальному онлайн-магазину PS Store.
+1	Прошло	_	VERB	_	Aspect=Perf|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+2	уже	_	ADV	_	Degree=Pos	5	advmod	_	_
+3	более	_	ADV	_	Degree=Cmp	4	advmod	_	_
+4	четырёх	_	NUM	_	Case=Gen	5	nummod	_	_
+5	лет	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	1	nsubj	_	_
+6	с	_	ADP	_	_	1	mark	_	_
+7	тех	_	DET	_	Case=Gen|Number=Plur	6	fixed	_	_
+8	пор	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	6	fixed	_	_
+9	,	_	PUNCT	_	_	14	punct	_	_
+10	как	_	SCONJ	_	_	6	fixed	_	_
+11	казахстанские	_	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	12	amod	_	_
+12	владельцы	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	14	nsubj	_	_
+13	PlayStation	_	X	_	Foreign=Yes	12	nmod	_	_
+14	потеряли	_	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	1	advcl	_	_
+15	доступ	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	14	obj	_	_
+16	к	_	ADP	_	_	18	case	_	_
+17	официальному	_	ADJ	_	Case=Dat|Degree=Pos|Gender=Masc|Number=Sing	18	amod	_	_
+18	онлайн-магазину	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	15	nmod	_	_
+19	PS	_	X	_	Foreign=Yes	18	appos	_	_
+20	Store	_	X	_	Foreign=Yes	19	flat:foreign	_	_
+21	.	_	PUNCT	_	_	1	punct	_	_
+
+# sent_id = dev3-2
+# text = За это время в стране сменились министры цифрового развития, прошли десятки брифингов, отправлены официальные письма в Калифорнию и Японию, подключено посольство РК в Токио — но воз и ныне там.
+1	За	_	ADP	_	_	3	case	_	_
+2	это	_	DET	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	3	det	_	_
+3	время	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	6	obl	_	_
+4	в	_	ADP	_	_	5	case	_	_
+5	стране	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	6	obl	_	_
+6	сменились	_	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+7	министры	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	6	nsubj	_	_
+8	цифрового	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	9	amod	_	_
+9	развития	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	7	nmod	_	_
+10	,	_	PUNCT	_	_	30	punct	_	_
+11	прошли	_	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	6	conj	_	_
+12	десятки	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	11	nsubj	_	_
+13	брифингов	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	12	nmod	_	_
+14	,	_	PUNCT	_	_	15	punct	_	_
+15	отправлены	_	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	6	conj	_	_
+16	официальные	_	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	17	amod	_	_
+17	письма	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	15	nsubj:pass	_	_
+18	в	_	ADP	_	_	19	case	_	_
+19	Калифорнию	_	PROPN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	15	obl	_	_
+20	и	_	CCONJ	_	_	21	cc	_	_
+21	Японию	_	PROPN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	19	conj	_	_
+22	,	_	PUNCT	_	_	30	punct	_	_
+23	подключено	_	VERB	_	Aspect=Perf|Gender=Neut|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	6	conj	_	_
+24	посольство	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	23	nsubj:pass	_	_
+25	РК	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	24	nmod	_	_
+26	в	_	ADP	_	_	27	case	_	_
+27	Токио	_	PROPN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	24	nmod	_	_
+28	—	_	PUNCT	_	_	15	punct	_	_
+29	но	_	CCONJ	_	_	33	cc	_	_
+30	воз	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	33	nsubj	_	_
+31	и	_	PART	_	_	32	advmod	_	_
+32	ныне	_	ADV	_	Degree=Pos	33	advmod	_	_
+33	там	_	ADV	_	Degree=Pos	6	conj	_	_
+34	.	_	PUNCT	_	_	23	punct	_	_
+
+# sent_id = dev3-3
+# text = Отдельного региона Казахстана в PlayStation Network как не было, так и нет.
+1	Отдельного	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	2	amod	_	_
+2	региона	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	9	nsubj	_	_
+3	Казахстана	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	2	nmod	_	_
+4	в	_	ADP	_	_	5	case	_	_
+5	PlayStation	_	X	_	Foreign=Yes	2	nmod	_	_
+6	Network	_	X	_	Foreign=Yes	5	flat:foreign	_	_
+7	как	_	SCONJ	_	_	9	mark	_	_
+8	не	_	PART	_	Polarity=Neg	9	advmod	_	_
+9	было	_	VERB	_	Aspect=Imp|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+10	,	_	PUNCT	_	_	13	punct	_	_
+11	так	_	ADV	_	Degree=Pos	13	cc	_	_
+12	и	_	PART	_	_	11	fixed	_	_
+13	нет	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	9	conj	_	_
+14	.	_	PUNCT	_	_	9	punct	_	_
+
+# sent_id = dev3-4
+# text = Проблема возникла в марте 2022 года, когда Sony Interactive Entertainment приостановила работу PlayStation Store в России в связи с санкциями.
+1	Проблема	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	2	nsubj	_	_
+2	возникла	_	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+3	в	_	ADP	_	_	4	case	_	_
+4	марте	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	2	obl	_	_
+5	2022	_	ADJ	_	_	6	amod	_	_
+6	года	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	4	nmod	_	_
+7	,	_	PUNCT	_	_	12	punct	_	_
+8	когда	_	SCONJ	_	_	12	advmod	_	_
+9	Sony	_	X	_	Foreign=Yes	12	nsubj	_	_
+10	Interactive	_	X	_	Foreign=Yes	9	flat:foreign	_	_
+11	Entertainment	_	X	_	Foreign=Yes	9	flat:foreign	_	_
+12	приостановила	_	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	4	acl:relcl	_	_
+13	работу	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	12	obj	_	_
+14	PlayStation	_	X	_	Foreign=Yes	13	nmod	_	_
+15	Store	_	X	_	Foreign=Yes	14	flat:foreign	_	_
+16	в	_	ADP	_	_	17	case	_	_
+17	России	_	PROPN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	13	nmod	_	_
+18	в	_	ADP	_	_	21	case	_	_
+19	связи	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	18	fixed	_	_
+20	с	_	ADP	_	_	18	fixed	_	_
+21	санкциями	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Plur	12	obl	_	_
+22	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = dev3-5
+# text = Казахстан в системе PlayStation никогда не существовал как отдельный регион — поэтому подавляющее большинство местных геймеров регистрировали аккаунты на российский регион и оплачивали покупки через российские платёжные сервисы.
+1	Казахстан	_	PROPN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	17	nsubj	_	_
+2	в	_	ADP	_	_	3	case	_	_
+3	системе	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	7	obl	_	_
+4	PlayStation	_	X	_	Foreign=Yes	3	appos	_	_
+5	никогда	_	ADV	_	Degree=Pos	7	advmod	_	_
+6	не	_	PART	_	Polarity=Neg	7	advmod	_	_
+7	существовал	_	VERB	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+8	как	_	SCONJ	_	_	10	mark	_	_
+9	отдельный	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	10	amod	_	_
+10	регион	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	7	advcl	_	_
+11	—	_	PUNCT	_	_	7	punct	_	_
+12	поэтому	_	ADV	_	Degree=Pos	17	advmod	_	_
+13	подавляющее	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	14	amod	_	_
+14	большинство	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	17	nsubj	_	_
+15	местных	_	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	16	amod	_	_
+16	геймеров	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	14	nmod	_	_
+17	регистрировали	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	7	parataxis	_	_
+18	аккаунты	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	17	obj	_	_
+19	на	_	ADP	_	_	21	case	_	_
+20	российский	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	21	amod	_	_
+21	регион	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	17	obl	_	_
+22	и	_	CCONJ	_	_	23	cc	_	_
+23	оплачивали	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	17	conj	_	_
+24	покупки	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	23	obj	_	_
+25	через	_	ADP	_	_	28	case	_	_
+26	российские	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	28	amod	_	_
+27	платёжные	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	28	amod	_	_
+28	сервисы	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	23	obl	_	_
+29	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = dev3-6
+# text = После ухода Sony с российского рынка под удар автоматически попали и казахстанцы: около 50 тысяч владельцев PlayStation в стране лишились доступа к покупкам игр, хотя сами консоли в Казахстане продаются официально.
+1	После	_	ADP	_	_	2	case	_	_
+2	ухода	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	10	obl	_	_
+3	Sony	_	X	_	Foreign=Yes	2	nmod	_	_
+4	с	_	ADP	_	_	6	case	_	_
+5	российского	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	6	amod	_	_
+6	рынка	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	2	nmod	_	_
+7	под	_	ADP	_	_	8	case	_	_
+8	удар	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	10	obl	_	_
+9	автоматически	_	ADV	_	Degree=Pos	10	advmod	_	_
+10	попали	_	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+11	и	_	PART	_	_	12	advmod	_	_
+12	казахстанцы	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	10	nsubj	_	_
+13	:	_	PUNCT	_	_	32	punct	_	_
+14	около	_	ADP	_	_	17	case	_	_
+15	50	_	NUM	_	_	16	nummod	_	_
+16	тысяч	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	17	nummod	_	_
+17	владельцев	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	21	nsubj	_	_
+18	PlayStation	_	X	_	Foreign=Yes	17	nmod	_	_
+19	в	_	ADP	_	_	20	case	_	_
+20	стране	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	21	obl	_	_
+21	лишились	_	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Mid	10	parataxis	_	_
+22	доступа	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	21	obj	_	_
+23	к	_	ADP	_	_	24	case	_	_
+24	покупкам	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Plur	22	nmod	_	_
+25	игр	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	24	nmod	_	_
+26	,	_	PUNCT	_	_	32	punct	_	_
+27	хотя	_	SCONJ	_	_	32	mark	_	_
+28	сами	_	DET	_	Case=Nom|Degree=Pos|Number=Plur	29	det	_	_
+29	консоли	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	32	nsubj:pass	_	_
+30	в	_	ADP	_	_	31	case	_	_
+31	Казахстане	_	PROPN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	32	obl	_	_
+32	продаются	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	21	advcl	_	_
+33	официально	_	ADV	_	Degree=Pos	32	advmod	_	_
+34	.	_	PUNCT	_	_	10	punct	_	_
+
+# sent_id = dev3-7
+# text = Март 2023 года.
+1	Март	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	0	root	_	_
+2	2023	_	ADJ	_	_	3	amod	_	_
+3	года	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	1	nmod	_	_
+4	.	_	PUNCT	_	_	1	punct	_	_
+
+# sent_id = dev3-8
+# text = Тогдашний глава МЦРИАП Багдат Мусин впервые публично прокомментировал ситуацию.
+1	Тогдашний	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	2	amod	_	_
+2	глава	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	8	nsubj	_	_
+3	МЦРИАП	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	2	nmod	_	_
+4	Багдат	_	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	2	appos	_	_
+5	Мусин	_	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	4	flat:name	_	_
+6	впервые	_	ADV	_	Degree=Pos	8	advmod	_	_
+7	публично	_	ADV	_	Degree=Pos	8	advmod	_	_
+8	прокомментировал	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+9	ситуацию	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	8	obj	_	_
+10	.	_	PUNCT	_	_	8	punct	_	_
+
+# sent_id = dev3-9
+# text = По его словам, казахстанская сторона на тот момент не смогла получить ответы от Sony.
+1	По	_	ADP	_	_	3	case	_	_
+2	его	_	DET	_	_	3	det	_	_
+3	словам	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	11	parataxis	_	_
+4	,	_	PUNCT	_	_	3	punct	_	_
+5	казахстанская	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	6	amod	_	_
+6	сторона	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	11	nsubj	_	_
+7	на	_	ADP	_	_	9	case	_	_
+8	тот	_	DET	_	Case=Acc|Gender=Masc|Number=Sing	9	det	_	_
+9	момент	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	11	obl	_	_
+10	не	_	PART	_	Polarity=Neg	11	advmod	_	_
+11	смогла	_	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+12	получить	_	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	11	xcomp	_	_
+13	ответы	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	12	obj	_	_
+14	от	_	ADP	_	_	15	case	_	_
+15	Sony	_	X	_	Foreign=Yes	12	obl	_	_
+16	.	_	PUNCT	_	_	11	punct	_	_
+
+# sent_id = dev3-10
+# text = С этого момента и началась многолетняя переписка с японской корпорацией.
+1	С	_	ADP	_	_	3	case	_	_
+2	этого	_	DET	_	Case=Gen|Gender=Masc|Number=Sing	3	det	_	_
+3	момента	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	5	obl	_	_
+4	и	_	PART	_	_	5	advmod	_	_
+5	началась	_	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	0	root	_	_
+6	многолетняя	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	7	amod	_	_
+7	переписка	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	5	nsubj	_	_
+8	с	_	ADP	_	_	10	case	_	_
+9	японской	_	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	10	amod	_	_
+10	корпорацией	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	7	nmod	_	_
+11	.	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = dev3-11
+# text = Ноябрь 2023 года.
+1	Ноябрь	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	0	root	_	_
+2	2023	_	ADJ	_	_	3	amod	_	_
+3	года	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	1	nmod	_	_
+4	.	_	PUNCT	_	_	1	punct	_	_
+
+# sent_id = dev3-12
+# text = Вице-министр Асхат Оразбек в Сенате впервые сообщил неприятную правду: «На текущий момент корпорация Sony не планирует предоставлять доступ к аккаунтам Sony PlayStation в нашем регионе».
+1	Вице-министр	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	7	nsubj	_	_
+2	Асхат	_	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	1	appos	_	_
+3	Оразбек	_	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	2	flat:name	_	_
+4	в	_	ADP	_	_	5	case	_	_
+5	Сенате	_	PROPN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	7	obl	_	_
+6	впервые	_	ADV	_	Degree=Pos	7	advmod	_	_
+7	сообщил	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+8	неприятную	_	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	9	amod	_	_
+9	правду	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	7	obj	_	_
+10	:	_	PUNCT	_	_	18	punct	_	_
+11	«	_	PUNCT	_	_	18	punct	_	_
+12	На	_	ADP	_	_	14	case	_	_
+13	текущий	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	14	amod	_	_
+14	момент	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	18	obl	_	_
+15	корпорация	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	18	nsubj	_	_
+16	Sony	_	X	_	Foreign=Yes	15	nmod	_	_
+17	не	_	PART	_	Polarity=Neg	18	advmod	_	_
+18	планирует	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	7	parataxis	_	_
+19	предоставлять	_	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	18	xcomp	_	_
+20	доступ	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	19	obj	_	_
+21	к	_	ADP	_	_	22	case	_	_
+22	аккаунтам	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Plur	20	nmod	_	_
+23	Sony	_	X	_	Foreign=Yes	22	nmod	_	_
+24	PlayStation	_	X	_	Foreign=Yes	23	flat:foreign	_	_
+25	в	_	ADP	_	_	27	case	_	_
+26	нашем	_	DET	_	Case=Loc|Gender=Masc|Number=Sing	27	det	_	_
+27	регионе	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	19	obl	_	_
+28	»	_	PUNCT	_	_	18	punct	_	_
+29	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = dev3-13
+# text = Он же раскрыл и причину отказа — Sony опасается, что через казахстанские аккаунты санкции будут обходить россияне, поскольку граждане России имеют возможность открывать счета в казахстанских банках.
+1	Он	_	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3	3	nsubj	_	_
+2	же	_	PART	_	_	1	advmod	_	_
+3	раскрыл	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+4	и	_	PART	_	_	5	advmod	_	_
+5	причину	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	3	obj	_	_
+6	отказа	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	5	nmod	_	_
+7	—	_	PUNCT	_	_	9	punct	_	_
+8	Sony	_	X	_	Foreign=Yes	9	nsubj	_	_
+9	опасается	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	3	parataxis	_	_
+10	,	_	PUNCT	_	_	17	punct	_	_
+11	что	_	SCONJ	_	_	17	mark	_	_
+12	через	_	ADP	_	_	14	case	_	_
+13	казахстанские	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	14	amod	_	_
+14	аккаунты	_	NOUN	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	17	obl	_	_
+15	санкции	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	17	obj	_	_
+16	будут	_	AUX	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	17	aux	_	_
+17	обходить	_	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	9	ccomp	_	_
+18	россияне	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	17	nsubj	_	_
+19	,	_	PUNCT	_	_	23	punct	_	_
+20	поскольку	_	SCONJ	_	_	23	mark	_	_
+21	граждане	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	23	nsubj	_	_
+22	России	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	21	nmod	_	_
+23	имеют	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	17	advcl	_	_
+24	возможность	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	23	obj	_	_
+25	открывать	_	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	24	acl	_	_
+26	счета	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	25	obj	_	_
+27	в	_	ADP	_	_	29	case	_	_
+28	казахстанских	_	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	29	amod	_	_
+29	банках	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Plur	25	obl	_	_
+30	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = dev3-14
+# text = В том же месяце МЦРИАП отправило письма в офис Sony Interactive Entertainment в Калифорнии.
+1	В	_	ADP	_	_	4	case	_	_
+2	том	_	DET	_	Case=Loc|Gender=Masc|Number=Sing	4	det	_	_
+3	же	_	PART	_	_	2	advmod	_	_
+4	месяце	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	6	obl	_	_
+5	МЦРИАП	_	PROPN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	6	nsubj	_	_
+6	отправило	_	VERB	_	Aspect=Perf|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+7	письма	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	6	obj	_	_
+8	в	_	ADP	_	_	9	case	_	_
+9	офис	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	6	obl	_	_
+10	Sony	_	X	_	Foreign=Yes	9	nmod	_	_
+11	Interactive	_	X	_	Foreign=Yes	10	flat:foreign	_	_
+12	Entertainment	_	X	_	Foreign=Yes	10	flat:foreign	_	_
+13	в	_	ADP	_	_	14	case	_	_
+14	Калифорнии	_	PROPN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	9	nmod	_	_
+15	.	_	PUNCT	_	_	6	punct	_	_
+
+# sent_id = dev3-15
+# text = Ответа не получили — запрос перенаправили в японский офис Sony.
+1	Ответа	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	3	obj	_	_
+2	не	_	PART	_	Polarity=Neg	3	advmod	_	_
+3	получили	_	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+4	—	_	PUNCT	_	_	6	punct	_	_
+5	запрос	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	6	obj	_	_
+6	перенаправили	_	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	3	parataxis	_	_
+7	в	_	ADP	_	_	9	case	_	_
+8	японский	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	9	amod	_	_
+9	офис	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	6	obl	_	_
+10	Sony	_	X	_	Foreign=Yes	9	nmod	_	_
+11	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = dev3-16
+# text = Тогда к переговорам подключили посольство Казахстана в Японии.
+1	Тогда	_	ADV	_	Degree=Pos	4	advmod	_	_
+2	к	_	ADP	_	_	3	case	_	_
+3	переговорам	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Plur	4	obl	_	_
+4	подключили	_	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+5	посольство	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	4	obj	_	_
+6	Казахстана	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	5	nmod	_	_
+7	в	_	ADP	_	_	8	case	_	_
+8	Японии	_	PROPN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	5	nmod	_	_
+9	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = dev3-17
+# text = Декабрь 2023 года.
+1	Декабрь	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	0	root	_	_
+2	2023	_	ADJ	_	_	3	amod	_	_
+3	года	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	1	nmod	_	_
+4	.	_	PUNCT	_	_	1	punct	_	_
+
+# sent_id = dev3-18
+# text = В МЦРИАП подвели итог дипломатических усилий: представители корпорации Sony Group в устном порядке сообщили, что, учитывая нынешние реалии, японская компания на данный момент затрудняется ответить на этот вопрос.
+1	В	_	ADP	_	_	2	case	_	_
+2	МЦРИАП	_	PROPN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	3	obl	_	_
+3	подвели	_	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+4	итог	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	3	obj	_	_
+5	дипломатических	_	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	6	amod	_	_
+6	усилий	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	4	nmod	_	_
+7	:	_	PUNCT	_	_	8	punct	_	_
+8	представители	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	15	nsubj	_	_
+9	корпорации	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	8	nmod	_	_
+10	Sony	_	X	_	Foreign=Yes	9	appos	_	_
+11	Group	_	X	_	Foreign=Yes	10	flat:foreign	_	_
+12	в	_	ADP	_	_	14	case	_	_
+13	устном	_	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	14	amod	_	_
+14	порядке	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	15	obl	_	_
+15	сообщили	_	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	3	parataxis	_	_
+16	,	_	PUNCT	_	_	28	punct	_	_
+17	что	_	SCONJ	_	_	28	mark	_	_
+18	,	_	PUNCT	_	_	17	punct	_	_
+19	учитывая	_	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	28	advcl	_	_
+20	нынешние	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	21	amod	_	_
+21	реалии	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	19	obj	_	_
+22	,	_	PUNCT	_	_	19	punct	_	_
+23	японская	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	24	amod	_	_
+24	компания	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	28	nsubj	_	_
+25	на	_	ADP	_	_	27	case	_	_
+26	данный	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	27	amod	_	_
+27	момент	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	28	obl	_	_
+28	затрудняется	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	15	ccomp	_	_
+29	ответить	_	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	28	xcomp	_	_
+30	на	_	ADP	_	_	32	case	_	_
+31	этот	_	DET	_	Case=Acc|Gender=Masc|Number=Sing	32	det	_	_
+32	вопрос	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	29	obl	_	_
+33	.	_	PUNCT	_	_	15	punct	_	_
+
+# sent_id = dev3-19
+# text = Параллельно тысячи казахстанцев устроили флешмоб в официальном Instagram PlayStation, оставив десятки тысяч комментариев под одним из постов с просьбой подключить страну к PSN.
+1	Параллельно	_	ADV	_	Degree=Pos	4	advmod	_	_
+2	тысячи	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	4	nsubj	_	_
+3	казахстанцев	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	2	nmod	_	_
+4	устроили	_	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+5	флешмоб	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	4	obj	_	_
+6	в	_	ADP	_	_	8	case	_	_
+7	официальном	_	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	8	amod	_	_
+8	Instagram	_	X	_	Foreign=Yes	4	obl	_	_
+9	PlayStation	_	X	_	Foreign=Yes	8	nmod	_	_
+10	,	_	PUNCT	_	_	11	punct	_	_
+11	оставив	_	VERB	_	Aspect=Perf|Tense=Past|VerbForm=Conv|Voice=Act	4	advcl	_	_
+12	десятки	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	11	obj	_	_
+13	тысяч	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	14	nummod	_	_
+14	комментариев	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	12	nmod	_	_
+15	под	_	ADP	_	_	16	case	_	_
+16	одним	_	NUM	_	Case=Ins|Gender=Masc|Number=Sing	11	obl	_	_
+17	из	_	ADP	_	_	18	case	_	_
+18	постов	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	16	nmod	_	_
+19	с	_	ADP	_	_	20	case	_	_
+20	просьбой	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	14	nmod	_	_
+21	подключить	_	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	20	acl	_	_
+22	страну	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	21	obj	_	_
+23	к	_	ADP	_	_	24	case	_	_
+24	PSN	_	X	_	Foreign=Yes	21	obl	_	_
+25	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = dev3-20
+# text = Июнь 2024 года.
+1	Июнь	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	0	root	_	_
+2	2024	_	ADJ	_	_	3	amod	_	_
+3	года	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	1	nmod	_	_
+4	.	_	PUNCT	_	_	1	punct	_	_
+
+# sent_id = dev3-21
+# text = В кресло министра цифрового развития сел Жаслан Мадиев, и тема перешла к нему по наследству.
+1	В	_	ADP	_	_	2	case	_	_
+2	кресло	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	6	obl	_	_
+3	министра	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	2	nmod	_	_
+4	цифрового	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	5	amod	_	_
+5	развития	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	3	nmod	_	_
+6	сел	_	VERB	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	0	root	_	_
+7	Жаслан	_	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	6	nsubj	_	_
+8	Мадиев	_	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	7	flat:name	_	_
+9	,	_	PUNCT	_	_	12	punct	_	_
+10	и	_	CCONJ	_	_	12	cc	_	_
+11	тема	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	12	nsubj	_	_
+12	перешла	_	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	6	conj	_	_
+13	к	_	ADP	_	_	14	case	_	_
+14	нему	_	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Person=3	12	obl	_	_
+15	по	_	ADP	_	_	16	case	_	_
+16	наследству	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	12	obl	_	_
+17	.	_	PUNCT	_	_	12	punct	_	_
+
+# sent_id = dev3-22
+# text = На брифинге он произнёс ставшую почти крылатой фразу: «Надежда умирает последней».
+1	На	_	ADP	_	_	2	case	_	_
+2	брифинге	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	4	obl	_	_
+3	он	_	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3	4	nsubj	_	_
+4	произнёс	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+5	ставшую	_	VERB	_	Aspect=Perf|Case=Acc|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part|Voice=Act	8	acl	_	_
+6	почти	_	ADV	_	Degree=Pos	7	advmod	_	_
+7	крылатой	_	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	5	xcomp	_	_
+8	фразу	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	4	obj	_	_
+9	:	_	PUNCT	_	_	12	punct	_	_
+10	«	_	PUNCT	_	_	12	punct	_	_
+11	Надежда	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	12	nsubj	_	_
+12	умирает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	4	parataxis	_	_
+13	последней	_	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	12	xcomp	_	_
+14	»	_	PUNCT	_	_	12	punct	_	_
+15	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = dev3-23
+# text = Министр признал, что встретиться с представителями Sony после вступления в должность ему так и не удалось, и конкретные сроки решения вопроса назвать отказался.
+1	Министр	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	2	nsubj	_	_
+2	признал	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+3	,	_	PUNCT	_	_	17	punct	_	_
+4	что	_	SCONJ	_	_	17	mark	_	_
+5	встретиться	_	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Mid	17	csubj	_	_
+6	с	_	ADP	_	_	7	case	_	_
+7	представителями	_	NOUN	_	Animacy=Anim|Case=Ins|Gender=Masc|Number=Plur	5	obl	_	_
+8	Sony	_	X	_	Foreign=Yes	7	nmod	_	_
+9	после	_	ADP	_	_	10	case	_	_
+10	вступления	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	5	obl	_	_
+11	в	_	ADP	_	_	12	case	_	_
+12	должность	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	10	nmod	_	_
+13	ему	_	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Person=3	17	iobj	_	_
+14	так	_	ADV	_	Degree=Pos	17	advmod	_	_
+15	и	_	PART	_	_	14	fixed	_	_
+16	не	_	PART	_	Polarity=Neg	17	advmod	_	_
+17	удалось	_	VERB	_	Aspect=Perf|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	2	ccomp	_	_
+18	,	_	PUNCT	_	_	25	punct	_	_
+19	и	_	CCONJ	_	_	25	cc	_	_
+20	конкретные	_	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	21	amod	_	_
+21	сроки	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	24	obj	_	_
+22	решения	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	21	nmod	_	_
+23	вопроса	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	22	nmod	_	_
+24	назвать	_	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	25	xcomp	_	_
+25	отказался	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	2	conj	_	_
+26	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = dev3-24
+# text = Ноябрь 2024 года.
+1	Ноябрь	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	0	root	_	_
+2	2024	_	ADJ	_	_	3	amod	_	_
+3	года	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	1	nmod	_	_
+4	.	_	PUNCT	_	_	1	punct	_	_
+
+# sent_id = dev3-25
+# text = Мадиев впервые публично озвучил, чего именно опасается Sony: компания видит риск в том, что граждане стран, где ей запрещено работать, получат доступ через казахстанские аккаунты.
+1	Мадиев	_	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	4	nsubj	_	_
+2	впервые	_	ADV	_	Degree=Pos	4	advmod	_	_
+3	публично	_	ADV	_	Degree=Pos	4	advmod	_	_
+4	озвучил	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+5	,	_	PUNCT	_	_	8	punct	_	_
+6	чего	_	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	8	obj	_	_
+7	именно	_	PART	_	_	6	advmod	_	_
+8	опасается	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	4	ccomp	_	_
+9	Sony	_	X	_	Foreign=Yes	8	nsubj	_	_
+10	:	_	PUNCT	_	_	12	punct	_	_
+11	компания	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	12	nsubj	_	_
+12	видит	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	4	parataxis	_	_
+13	риск	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	12	obj	_	_
+14	в	_	ADP	_	_	15	case	_	_
+15	том	_	PRON	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	13	nmod	_	_
+16	,	_	PUNCT	_	_	12	punct	_	_
+17	что	_	SCONJ	_	_	26	mark	_	_
+18	граждане	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	26	nsubj	_	_
+19	стран	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	18	nmod	_	_
+20	,	_	PUNCT	_	_	23	punct	_	_
+21	где	_	ADV	_	Degree=Pos	23	advmod	_	_
+22	ей	_	PRON	_	Case=Dat|Gender=Fem|Number=Sing|Person=3	23	iobj	_	_
+23	запрещено	_	VERB	_	Aspect=Perf|Gender=Neut|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	19	acl:relcl	_	_
+24	работать	_	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	23	csubj:pass	_	_
+25	,	_	PUNCT	_	_	8	punct	_	_
+26	получат	_	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	15	acl	_	_
+27	доступ	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	26	obj	_	_
+28	через	_	ADP	_	_	30	case	_	_
+29	казахстанские	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	30	amod	_	_
+30	аккаунты	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	26	obl	_	_
+31	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = dev3-26
+# text = Министр также сообщил, что передал запрос Sony через посольство Японии в Казахстане, но обратной связи всё ещё нет.
+1	Министр	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	3	nsubj	_	_
+2	также	_	PART	_	Degree=Pos	3	advmod	_	_
+3	сообщил	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+4	,	_	PUNCT	_	_	6	punct	_	_
+5	что	_	SCONJ	_	_	6	mark	_	_
+6	передал	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	3	ccomp	_	_
+7	запрос	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	6	obj	_	_
+8	Sony	_	X	_	Foreign=Yes	7	nmod	_	_
+9	через	_	ADP	_	_	10	case	_	_
+10	посольство	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	6	obl	_	_
+11	Японии	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	10	nmod	_	_
+12	в	_	ADP	_	_	13	case	_	_
+13	Казахстане	_	PROPN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	10	nmod	_	_
+14	,	_	PUNCT	_	_	20	punct	_	_
+15	но	_	CCONJ	_	_	20	cc	_	_
+16	обратной	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	17	amod	_	_
+17	связи	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	20	nsubj	_	_
+18	всё	_	PART	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	19	advmod	_	_
+19	ещё	_	ADV	_	Degree=Pos	20	advmod	_	_
+20	нет	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	6	conj	_	_
+21	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = dev3-27
+# text = Май 2025 года.
+1	Май	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	0	root	_	_
+2	2025	_	ADJ	_	_	3	amod	_	_
+3	года	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	1	nmod	_	_
+4	.	_	PUNCT	_	_	1	punct	_	_
+
+# sent_id = dev3-28
+# text = На полях форума AIF-2025 Мадиев фактически признал, что переговорный процесс заглох.
+1	На	_	ADP	_	_	2	case	_	_
+2	полях	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Plur	7	obl	_	_
+3	форума	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	2	nmod	_	_
+4	AIF-2025	_	X	_	Foreign=Yes	3	appos	_	_
+5	Мадиев	_	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	7	nsubj	_	_
+6	фактически	_	ADV	_	Degree=Pos	7	advmod	_	_
+7	признал	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+8	,	_	PUNCT	_	_	12	punct	_	_
+9	что	_	SCONJ	_	_	12	mark	_	_
+10	переговорный	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	11	amod	_	_
+11	процесс	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	12	nsubj	_	_
+12	заглох	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	7	ccomp	_	_
+13	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = dev3-29
+# text = По его словам, МЦРИАП направил официальный запрос в компанию, но обратной связи нет.
+1	По	_	ADP	_	_	3	case	_	_
+2	его	_	DET	_	_	3	det	_	_
+3	словам	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	6	parataxis	_	_
+4	,	_	PUNCT	_	_	3	punct	_	_
+5	МЦРИАП	_	PROPN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	6	nsubj	_	_
+6	направил	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+7	официальный	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	8	amod	_	_
+8	запрос	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	6	obj	_	_
+9	в	_	ADP	_	_	10	case	_	_
+10	компанию	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	6	obl	_	_
+11	,	_	PUNCT	_	_	15	punct	_	_
+12	но	_	CCONJ	_	_	15	cc	_	_
+13	обратной	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	14	amod	_	_
+14	связи	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	15	nsubj	_	_
+15	нет	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	6	conj	_	_
+16	.	_	PUNCT	_	_	6	punct	_	_
+
+# sent_id = dev3-30
+# text = Министр охарактеризовал Sony как «очень бюрократичную» организацию и закончил комментарий обнадёживающим «мы никогда не сдаёмся».
+1	Министр	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	2	nsubj	_	_
+2	охарактеризовал	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+3	Sony	_	X	_	Foreign=Yes	2	obj	_	_
+4	как	_	SCONJ	_	_	9	mark	_	_
+5	«	_	PUNCT	_	_	7	punct	_	_
+6	очень	_	ADV	_	Degree=Pos	7	advmod	_	_
+7	бюрократичную	_	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	9	amod	_	_
+8	»	_	PUNCT	_	_	7	punct	_	_
+9	организацию	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	2	advcl	_	_
+10	и	_	CCONJ	_	_	11	cc	_	_
+11	закончил	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	2	conj	_	_
+12	комментарий	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	11	obj	_	_
+13	обнадёживающим	_	ADJ	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	11	obl	_	_
+14	«	_	PUNCT	_	_	7	punct	_	_
+15	мы	_	PRON	_	Case=Nom|Number=Plur|Person=1	18	nsubj	_	_
+16	никогда	_	ADV	_	Degree=Pos	18	advmod	_	_
+17	не	_	PART	_	Polarity=Neg	18	advmod	_	_
+18	сдаёмся	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	13	appos	_	_
+19	»	_	PUNCT	_	_	18	punct	_	_
+20	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = dev3-31
+# text = Декабрь 2025 года.
+1	Декабрь	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	0	root	_	_
+2	2025	_	ADJ	_	_	3	amod	_	_
+3	года	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	1	nmod	_	_
+4	.	_	PUNCT	_	_	1	punct	_	_
+
+# sent_id = dev3-32
+# text = Появилась новая версия объяснения.
+1	Появилась	_	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	0	root	_	_
+2	новая	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	3	amod	_	_
+3	версия	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	1	nsubj	_	_
+4	объяснения	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	3	nmod	_	_
+5	.	_	PUNCT	_	_	1	punct	_	_
+
+# sent_id = dev3-33
+# text = Вице-министр цифрового развития Дмитрий Мун объяснил отсутствие казахстанского региона неожиданной причиной — нехваткой населения.
+1	Вице-министр	_	NOUN	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	6	nsubj	_	_
+2	цифрового	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	3	amod	_	_
+3	развития	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	1	nmod	_	_
+4	Дмитрий	_	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	1	appos	_	_
+5	Мун	_	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	4	flat:name	_	_
+6	объяснил	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+7	отсутствие	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	6	obj	_	_
+8	казахстанского	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	9	amod	_	_
+9	региона	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	7	nmod	_	_
+10	неожиданной	_	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	11	amod	_	_
+11	причиной	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	6	obl	_	_
+12	—	_	PUNCT	_	_	13	punct	_	_
+13	нехваткой	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	11	appos	_	_
+14	населения	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	13	nmod	_	_
+15	.	_	PUNCT	_	_	6	punct	_	_
+
+# sent_id = dev3-34
+# text = «Почему в Казахстане долгое время не было Subway?
+1	«	_	PUNCT	_	_	8	punct	_	_
+2	Почему	_	ADV	_	Degree=Pos	8	advmod	_	_
+3	в	_	ADP	_	_	4	case	_	_
+4	Казахстане	_	PROPN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	8	obl	_	_
+5	долгое	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	6	amod	_	_
+6	время	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	8	obl	_	_
+7	не	_	PART	_	Polarity=Neg	8	advmod	_	_
+8	было	_	VERB	_	Aspect=Imp|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+9	Subway	_	X	_	Foreign=Yes	8	nsubj	_	_
+10	?	_	PUNCT	_	_	8	punct	_	_
+
+# sent_id = dev3-35
+# text = Потому что у франшизы есть определённое требование, какое количество людей должно быть и какое количество пользователей должно быть, чтобы они туда пришли», — провёл аналогию чиновник.
+1	Потому	_	ADV	_	Degree=Pos	5	mark	_	_
+2	что	_	SCONJ	_	_	1	fixed	_	_
+3	у	_	ADP	_	_	4	case	_	_
+4	франшизы	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	5	obl	_	_
+5	есть	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+6	определённое	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	7	amod	_	_
+7	требование	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	5	nsubj	_	_
+8	,	_	PUNCT	_	_	12	punct	_	_
+9	какое	_	DET	_	Case=Nom|Gender=Neut|Number=Sing	10	det	_	_
+10	количество	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	12	nsubj	_	_
+11	людей	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	10	nmod	_	_
+12	должно	_	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	7	acl	_	_
+13	быть	_	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	12	xcomp	_	_
+14	и	_	CCONJ	_	_	18	cc	_	_
+15	какое	_	DET	_	Case=Nom|Gender=Neut|Number=Sing	16	det	_	_
+16	количество	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	12	nsubj	_	_
+17	пользователей	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	16	nmod	_	_
+18	должно	_	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	12	conj	_	_
+19	быть	_	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	18	xcomp	_	_
+20	,	_	PUNCT	_	_	24	punct	_	_
+21	чтобы	_	SCONJ	_	Mood=Cnd	24	mark	_	_
+22	они	_	PRON	_	Case=Nom|Number=Plur|Person=3	24	nsubj	_	_
+23	туда	_	ADV	_	Degree=Pos	24	advmod	_	_
+24	пришли	_	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	12	advcl	_	_
+25	»	_	PUNCT	_	_	12	punct	_	_
+26	,	_	PUNCT	_	_	28	punct	_	_
+27	—	_	PUNCT	_	_	28	punct	_	_
+28	провёл	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	5	parataxis	_	_
+29	аналогию	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	28	obj	_	_
+30	чиновник	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	28	nsubj	_	_
+31	.	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = dev3-36
+# text = По его словам, Казахстану не хватает количества пользователей, чтобы Sony выделила страну в отдельный регион.
+1	По	_	ADP	_	_	3	case	_	_
+2	его	_	DET	_	_	3	det	_	_
+3	словам	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	7	parataxis	_	_
+4	,	_	PUNCT	_	_	3	punct	_	_
+5	Казахстану	_	PROPN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	7	iobj	_	_
+6	не	_	PART	_	Polarity=Neg	7	advmod	_	_
+7	хватает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+8	количества	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	7	nsubj	_	_
+9	пользователей	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	8	nmod	_	_
+10	,	_	PUNCT	_	_	13	punct	_	_
+11	чтобы	_	SCONJ	_	Mood=Cnd	13	mark	_	_
+12	Sony	_	X	_	Foreign=Yes	13	nsubj	_	_
+13	выделила	_	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	7	advcl	_	_
+14	страну	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	13	obj	_	_
+15	в	_	ADP	_	_	17	case	_	_
+16	отдельный	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	17	amod	_	_
+17	регион	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	13	obl	_	_
+18	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = dev3-37
+# text = При этом точное число «необходимых пользователей» Мун пообещал уточнить у самой Sony.
+1	При	_	ADP	_	_	2	case	_	_
+2	этом	_	PRON	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	10	obl	_	_
+3	точное	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	4	amod	_	_
+4	число	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	11	obj	_	_
+5	«	_	PUNCT	_	_	7	punct	_	_
+6	необходимых	_	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	7	amod	_	_
+7	пользователей	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	4	nmod	_	_
+8	»	_	PUNCT	_	_	7	punct	_	_
+9	Мун	_	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	10	nsubj	_	_
+10	пообещал	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+11	уточнить	_	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	10	xcomp	_	_
+12	у	_	ADP	_	_	14	case	_	_
+13	самой	_	DET	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	14	det	_	_
+14	Sony	_	X	_	Foreign=Yes	11	obl	_	_
+15	.	_	PUNCT	_	_	10	punct	_	_
+
+# sent_id = dev3-38
+# text = В качестве «достижения» вице-министр преподнёс возможность оплачивать покупки в зарубежных регионах PS Store казахстанскими банковскими картами, отметив, что этот вопрос не могли решить более семи лет.
+1	В	_	ADP	_	_	4	case	_	_
+2	качестве	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	1	fixed	_	_
+3	«	_	PUNCT	_	_	4	punct	_	_
+4	достижения	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	7	obl	_	_
+5	»	_	PUNCT	_	_	4	punct	_	_
+6	вице-министр	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	7	nsubj	_	_
+7	преподнёс	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+8	возможность	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	7	obj	_	_
+9	оплачивать	_	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	8	acl	_	_
+10	покупки	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	9	obj	_	_
+11	в	_	ADP	_	_	13	case	_	_
+12	зарубежных	_	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	13	amod	_	_
+13	регионах	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Plur	9	obl	_	_
+14	PS	_	X	_	Foreign=Yes	13	nmod	_	_
+15	Store	_	X	_	Foreign=Yes	14	flat:foreign	_	_
+16	казахстанскими	_	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	18	amod	_	_
+17	банковскими	_	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	18	amod	_	_
+18	картами	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Plur	9	obl	_	_
+19	,	_	PUNCT	_	_	20	punct	_	_
+20	отметив	_	VERB	_	Aspect=Perf|Tense=Past|VerbForm=Conv|Voice=Act	7	advcl	_	_
+21	,	_	PUNCT	_	_	26	punct	_	_
+22	что	_	SCONJ	_	_	26	mark	_	_
+23	этот	_	DET	_	Case=Acc|Gender=Masc|Number=Sing	24	det	_	_
+24	вопрос	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	26	nsubj	_	_
+25	не	_	PART	_	Polarity=Neg	26	advmod	_	_
+26	могли	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	20	ccomp	_	_
+27	решить	_	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	26	xcomp	_	_
+28	более	_	ADV	_	Degree=Cmp	30	advmod	_	_
+29	семи	_	NUM	_	Case=Gen	30	nummod	_	_
+30	лет	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	27	obl	_	_
+31	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = dev3-39
+# text = Аргумент о «санкционных рисках» давно вызывает критику со стороны игрового сообщества.
+1	Аргумент	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	8	nsubj	_	_
+2	о	_	ADP	_	_	5	case	_	_
+3	«	_	PUNCT	_	_	5	punct	_	_
+4	санкционных	_	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	5	amod	_	_
+5	рисках	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Plur	1	nmod	_	_
+6	»	_	PUNCT	_	_	5	punct	_	_
+7	давно	_	ADV	_	Degree=Pos	8	advmod	_	_
+8	вызывает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+9	критику	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	8	obj	_	_
+10	со	_	ADP	_	_	13	case	_	_
+11	стороны	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	10	fixed	_	_
+12	игрового	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	13	amod	_	_
+13	сообщества	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	9	nmod	_	_
+14	.	_	PUNCT	_	_	8	punct	_	_
+
+# sent_id = dev3-40
+# text = Автор петиции о выделении Казахстана в отдельный регион Иван Чикин ранее отмечал, что обоснование не выдерживает никакой критики, поскольку российские геймеры сейчас регистрируют свои аккаунты в Турции без особых сложностей.
+1	Автор	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	12	nsubj	_	_
+2	петиции	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	1	nmod	_	_
+3	о	_	ADP	_	_	4	case	_	_
+4	выделении	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	2	nmod	_	_
+5	Казахстана	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	4	nmod	_	_
+6	в	_	ADP	_	_	8	case	_	_
+7	отдельный	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	8	amod	_	_
+8	регион	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	4	nmod	_	_
+9	Иван	_	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	1	appos	_	_
+10	Чикин	_	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	9	flat:name	_	_
+11	ранее	_	ADV	_	Degree=Pos	12	advmod	_	_
+12	отмечал	_	VERB	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+13	,	_	PUNCT	_	_	17	punct	_	_
+14	что	_	SCONJ	_	_	17	mark	_	_
+15	обоснование	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	17	nsubj	_	_
+16	не	_	PART	_	Polarity=Neg	17	advmod	_	_
+17	выдерживает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	12	ccomp	_	_
+18	никакой	_	DET	_	Case=Gen|Gender=Fem|Number=Sing	19	det	_	_
+19	критики	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	17	obj	_	_
+20	,	_	PUNCT	_	_	25	punct	_	_
+21	поскольку	_	SCONJ	_	_	25	mark	_	_
+22	российские	_	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	23	amod	_	_
+23	геймеры	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	25	nsubj	_	_
+24	сейчас	_	ADV	_	Degree=Pos	25	advmod	_	_
+25	регистрируют	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	17	advcl	_	_
+26	свои	_	DET	_	Animacy=Inan|Case=Acc|Number=Plur	27	det	_	_
+27	аккаунты	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	25	obj	_	_
+28	в	_	ADP	_	_	29	case	_	_
+29	Турции	_	PROPN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	25	obl	_	_
+30	без	_	ADP	_	_	32	case	_	_
+31	особых	_	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	32	amod	_	_
+32	сложностей	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	25	obl	_	_
+33	.	_	PUNCT	_	_	12	punct	_	_
+
+# sent_id = dev3-41
+# text = По мнению эксперта, реальная проблема, скорее всего, заключается в другом: у Sony может не быть достоверных данных об объёме и потенциале казахстанского рынка, поскольку до 2022 года все местные геймеры были учтены как часть российского региона.
+1	По	_	ADP	_	_	2	case	_	_
+2	мнению	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	11	parataxis	_	_
+3	эксперта	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	2	nmod	_	_
+4	,	_	PUNCT	_	_	2	punct	_	_
+5	реальная	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	6	amod	_	_
+6	проблема	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	11	nsubj	_	_
+7	,	_	PUNCT	_	_	8	punct	_	_
+8	скорее	_	ADV	_	Degree=Pos	11	parataxis	_	_
+9	всего	_	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	8	obl	_	_
+10	,	_	PUNCT	_	_	8	punct	_	_
+11	заключается	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	0	root	_	_
+12	в	_	ADP	_	_	13	case	_	_
+13	другом	_	DET	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	11	obl	_	_
+14	:	_	PUNCT	_	_	17	punct	_	_
+15	у	_	ADP	_	_	16	case	_	_
+16	Sony	_	X	_	Foreign=Yes	17	obl	_	_
+17	может	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	11	parataxis	_	_
+18	не	_	PART	_	Polarity=Neg	19	advmod	_	_
+19	быть	_	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	17	xcomp	_	_
+20	достоверных	_	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	21	amod	_	_
+21	данных	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	17	nsubj	_	_
+22	об	_	ADP	_	_	23	case	_	_
+23	объёме	_	NOUN	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	21	nmod	_	_
+24	и	_	CCONJ	_	_	25	cc	_	_
+25	потенциале	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	23	conj	_	_
+26	казахстанского	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	27	amod	_	_
+27	рынка	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	25	nmod	_	_
+28	,	_	PUNCT	_	_	37	punct	_	_
+29	поскольку	_	SCONJ	_	_	37	mark	_	_
+30	до	_	ADP	_	_	32	case	_	_
+31	2022	_	ADJ	_	_	32	amod	_	_
+32	года	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	37	obl	_	_
+33	все	_	DET	_	Case=Nom|Number=Plur	35	det	_	_
+34	местные	_	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	35	amod	_	_
+35	геймеры	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	37	nsubj:pass	_	_
+36	были	_	AUX	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	37	aux:pass	_	_
+37	учтены	_	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	17	advcl	_	_
+38	как	_	SCONJ	_	_	39	mark	_	_
+39	часть	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	37	obl	_	_
+40	российского	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	41	amod	_	_
+41	региона	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	39	nmod	_	_
+42	.	_	PUNCT	_	_	11	punct	_	_
+
+# sent_id = dev3-42
+# text = Представители игровой индустрии также обращают внимание, что открытие нового региона — это не просто строчка в списке.
+1	Представители	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	5	nsubj	_	_
+2	игровой	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	3	amod	_	_
+3	индустрии	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	1	nmod	_	_
+4	также	_	PART	_	Degree=Pos	5	advmod	_	_
+5	обращают	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+6	внимание	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	5	obj	_	_
+7	,	_	PUNCT	_	_	16	punct	_	_
+8	что	_	SCONJ	_	_	16	mark	_	_
+9	открытие	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	16	nsubj	_	_
+10	нового	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	11	amod	_	_
+11	региона	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	9	nmod	_	_
+12	—	_	PUNCT	_	_	9	punct	_	_
+13	это	_	PART	_	_	16	expl	_	_
+14	не	_	PART	_	Polarity=Neg	15	advmod	_	_
+15	просто	_	PART	_	_	16	advmod	_	_
+16	строчка	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	6	acl	_	_
+17	в	_	ADP	_	_	18	case	_	_
+18	списке	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	16	nmod	_	_
+19	.	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = dev3-43
+# text = Подключение нового региона требует запуска новых процессов внутри компании, подключения сотрудников и погружения в рынок.
+1	Подключение	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	4	nsubj	_	_
+2	нового	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	3	amod	_	_
+3	региона	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	1	nmod	_	_
+4	требует	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+5	запуска	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	4	obj	_	_
+6	новых	_	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	7	amod	_	_
+7	процессов	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	5	nmod	_	_
+8	внутри	_	ADP	_	_	9	case	_	_
+9	компании	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	7	nmod	_	_
+10	,	_	PUNCT	_	_	11	punct	_	_
+11	подключения	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	5	conj	_	_
+12	сотрудников	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	11	nmod	_	_
+13	и	_	CCONJ	_	_	14	cc	_	_
+14	погружения	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	5	conj	_	_
+15	в	_	ADP	_	_	16	case	_	_
+16	рынок	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	14	nmod	_	_
+17	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = dev3-44
+# text = С учётом сложной геополитической обстановки и осторожной корпоративной политики Sony, мотивации тратить ресурсы на относительно небольшой рынок у японцев попросту нет.
+1	С	_	ADP	_	_	2	case	_	_
+2	учётом	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	22	obl	_	_
+3	сложной	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	5	amod	_	_
+4	геополитической	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	5	amod	_	_
+5	обстановки	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	2	nmod	_	_
+6	и	_	CCONJ	_	_	9	cc	_	_
+7	осторожной	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	9	amod	_	_
+8	корпоративной	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	9	amod	_	_
+9	политики	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	5	conj	_	_
+10	Sony	_	X	_	Foreign=Yes	9	nmod	_	_
+11	,	_	PUNCT	_	_	12	punct	_	_
+12	мотивации	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	22	nsubj	_	_
+13	тратить	_	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	12	acl	_	_
+14	ресурсы	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	13	obj	_	_
+15	на	_	ADP	_	_	18	case	_	_
+16	относительно	_	ADV	_	Degree=Pos	17	advmod	_	_
+17	небольшой	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	18	amod	_	_
+18	рынок	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	13	obl	_	_
+19	у	_	ADP	_	_	20	case	_	_
+20	японцев	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	22	obl	_	_
+21	попросту	_	PART	_	_	22	advmod	_	_
+22	нет	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+23	.	_	PUNCT	_	_	22	punct	_	_
+
+# sent_id = dev3-45
+# text = Пока чиновники пишут письма, геймеры выкручиваются сами.
+1	Пока	_	SCONJ	_	Degree=Pos	3	mark	_	_
+2	чиновники	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	3	nsubj	_	_
+3	пишут	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	7	advcl	_	_
+4	письма	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	3	obj	_	_
+5	,	_	PUNCT	_	_	3	punct	_	_
+6	геймеры	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	7	nsubj	_	_
+7	выкручиваются	_	VERB	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	0	root	_	_
+8	сами	_	DET	_	Case=Nom|Degree=Pos|Number=Plur	7	obl:float	_	_
+9	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = dev3-46
+# text = Долгое время популярным способом покупки игр оставалась оплата через турецкий регион PS Store с помощью карт сервиса Ininal.
+1	Долгое	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	2	amod	_	_
+2	время	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	7	obl	_	_
+3	популярным	_	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	4	amod	_	_
+4	способом	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	7	xcomp	_	_
+5	покупки	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	4	nmod	_	_
+6	игр	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	5	nmod	_	_
+7	оставалась	_	VERB	_	Aspect=Imp|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	0	root	_	_
+8	оплата	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	7	nsubj	_	_
+9	через	_	ADP	_	_	11	case	_	_
+10	турецкий	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	11	amod	_	_
+11	регион	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	8	nmod	_	_
+12	PS	_	X	_	Foreign=Yes	11	appos	_	_
+13	Store	_	X	_	Foreign=Yes	12	flat:foreign	_	_
+14	с	_	ADP	_	_	16	case	_	_
+15	помощью	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	14	fixed	_	_
+16	карт	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	8	nmod	_	_
+17	сервиса	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	16	nmod	_	_
+18	Ininal	_	X	_	Foreign=Yes	17	appos	_	_
+19	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = dev3-47
+# text = Однако в марте 2025 года эта лазейка закрылась — турецкий сервис перестал работать после ареста владельца компании Эркана Корка в Турции.
+1	Однако	_	ADV	_	Degree=Pos	8	advmod	_	_
+2	в	_	ADP	_	_	3	case	_	_
+3	марте	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	8	obl	_	_
+4	2025	_	ADJ	_	_	5	amod	_	_
+5	года	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	3	nmod	_	_
+6	эта	_	DET	_	Case=Nom|Gender=Fem|Number=Sing	7	det	_	_
+7	лазейка	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	8	nsubj	_	_
+8	закрылась	_	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	0	root	_	_
+9	—	_	PUNCT	_	_	12	punct	_	_
+10	турецкий	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	11	amod	_	_
+11	сервис	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	12	nsubj	_	_
+12	перестал	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	8	parataxis	_	_
+13	работать	_	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	12	xcomp	_	_
+14	после	_	ADP	_	_	15	case	_	_
+15	ареста	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	13	obl	_	_
+16	владельца	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	15	nmod	_	_
+17	компании	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	16	nmod	_	_
+18	Эркана	_	PROPN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	16	appos	_	_
+19	Корка	_	PROPN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	18	flat:name	_	_
+20	в	_	ADP	_	_	21	case	_	_
+21	Турции	_	PROPN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	15	nmod	_	_
+22	.	_	PUNCT	_	_	8	punct	_	_
+
+# sent_id = dev3-48
+# text = Правда, в ноябре 2025 года появился новый просвет: в соцсетях и на форумах стали появляться сообщения о том, что банковские карты казахстанских банков снова проходят при оплате в зарубежных регионах PlayStation Store.
+1	Правда	_	ADV	_	Degree=Pos	7	parataxis	_	_
+2	,	_	PUNCT	_	_	1	punct	_	_
+3	в	_	ADP	_	_	4	case	_	_
+4	ноябре	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	7	obl	_	_
+5	2025	_	ADJ	_	_	6	amod	_	_
+6	года	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	4	nmod	_	_
+7	появился	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	0	root	_	_
+8	новый	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	9	amod	_	_
+9	просвет	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	7	nsubj	_	_
+10	:	_	PUNCT	_	_	12	punct	_	_
+11	в	_	ADP	_	_	12	case	_	_
+12	соцсетях	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Plur	17	obl	_	_
+13	и	_	CCONJ	_	_	15	cc	_	_
+14	на	_	ADP	_	_	15	case	_	_
+15	форумах	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Plur	12	conj	_	_
+16	стали	_	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	7	parataxis	_	_
+17	появляться	_	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Mid	16	xcomp	_	_
+18	сообщения	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	16	nsubj	_	_
+19	о	_	ADP	_	_	20	case	_	_
+20	том	_	PRON	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	18	nmod	_	_
+21	,	_	PUNCT	_	_	28	punct	_	_
+22	что	_	SCONJ	_	_	28	mark	_	_
+23	банковские	_	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	24	amod	_	_
+24	карты	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	28	nsubj	_	_
+25	казахстанских	_	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	26	amod	_	_
+26	банков	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	24	nmod	_	_
+27	снова	_	ADV	_	Degree=Pos	28	advmod	_	_
+28	проходят	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	20	acl	_	_
+29	при	_	ADP	_	_	30	case	_	_
+30	оплате	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	28	obl	_	_
+31	в	_	ADP	_	_	33	case	_	_
+32	зарубежных	_	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	33	amod	_	_
+33	регионах	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Plur	30	nmod	_	_
+34	PlayStation	_	X	_	Foreign=Yes	33	nmod	_	_
+35	Store	_	X	_	Foreign=Yes	34	flat:foreign	_	_
+36	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = dev3-49
+# text = По словам игроков, транзакции срабатывают в Турции, Индии, Украине и ряде других стран, где PSN всё ещё работает.
+1	По	_	ADP	_	_	2	case	_	_
+2	словам	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	6	parataxis	_	_
+3	игроков	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Plur	2	nmod	_	_
+4	,	_	PUNCT	_	_	2	punct	_	_
+5	транзакции	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	6	nsubj	_	_
+6	срабатывают	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+7	в	_	ADP	_	_	8	case	_	_
+8	Турции	_	PROPN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	6	obl	_	_
+9	,	_	PUNCT	_	_	10	punct	_	_
+10	Индии	_	PROPN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	8	conj	_	_
+11	,	_	PUNCT	_	_	12	punct	_	_
+12	Украине	_	PROPN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	8	conj	_	_
+13	и	_	CCONJ	_	_	14	cc	_	_
+14	ряде	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	8	conj	_	_
+15	других	_	DET	_	Case=Gen|Degree=Pos|Number=Plur	16	amod	_	_
+16	стран	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	14	nmod	_	_
+17	,	_	PUNCT	_	_	22	punct	_	_
+18	где	_	ADV	_	Degree=Pos	22	advmod	_	_
+19	PSN	_	X	_	Foreign=Yes	22	nsubj	_	_
+20	всё	_	PART	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	21	advmod	_	_
+21	ещё	_	ADV	_	Degree=Pos	22	advmod	_	_
+22	работает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	16	acl:relcl	_	_
+23	.	_	PUNCT	_	_	6	punct	_	_
+
+# sent_id = dev3-50
+# text = Официальных заявлений Sony при этом не последовало.
+1	Официальных	_	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	2	amod	_	_
+2	заявлений	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	7	nsubj	_	_
+3	Sony	_	X	_	Foreign=Yes	2	nmod	_	_
+4	при	_	ADP	_	_	5	case	_	_
+5	этом	_	PRON	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	7	obl	_	_
+6	не	_	PART	_	Polarity=Neg	7	advmod	_	_
+7	последовало	_	VERB	_	Aspect=Perf|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+8	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = dev3-51
+# text = За четыре года казахстанские чиновники прошли путь от «работаем над вопросом» до «нам не хватает населения для Subway».
+1	За	_	ADP	_	_	3	case	_	_
+2	четыре	_	NUM	_	Animacy=Inan|Case=Acc	3	nummod:gov	_	_
+3	года	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	6	obl	_	_
+4	казахстанские	_	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	5	amod	_	_
+5	чиновники	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	6	nsubj	_	_
+6	прошли	_	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+7	путь	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	6	obj	_	_
+8	от	_	ADP	_	_	10	case	_	_
+9	«	_	PUNCT	_	_	18	punct	_	_
+10	работаем	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	7	nmod	_	_
+11	над	_	ADP	_	_	12	case	_	_
+12	вопросом	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	10	obl	_	_
+13	»	_	PUNCT	_	_	18	punct	_	_
+14	до	_	ADP	_	_	18	case	_	_
+15	«	_	PUNCT	_	_	18	punct	_	_
+16	нам	_	PRON	_	Case=Dat|Number=Plur|Person=1	18	iobj	_	_
+17	не	_	PART	_	Polarity=Neg	18	advmod	_	_
+18	хватает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	7	nmod	_	_
+19	населения	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	18	nsubj	_	_
+20	для	_	ADP	_	_	21	case	_	_
+21	Subway	_	X	_	Foreign=Yes	18	obl	_	_
+22	»	_	PUNCT	_	_	18	punct	_	_
+23	.	_	PUNCT	_	_	6	punct	_	_
+
+# sent_id = dev3-52
+# text = Сменилось два министра, отправлены письма в три страны, подключены посольства — а казахстанский регион в PlayStation Store как не существовал, так и не существует.
+1	Сменилось	_	VERB	_	Aspect=Perf|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	0	root	_	_
+2	два	_	NUM	_	Case=Nom|Gender=Masc	3	nummod:gov	_	_
+3	министра	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	1	nsubj	_	_
+4	,	_	PUNCT	_	_	22	punct	_	_
+5	отправлены	_	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	1	conj	_	_
+6	письма	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	5	nsubj:pass	_	_
+7	в	_	ADP	_	_	9	case	_	_
+8	три	_	NUM	_	Animacy=Inan|Case=Acc	9	nummod:gov	_	_
+9	страны	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	5	obl	_	_
+10	,	_	PUNCT	_	_	22	punct	_	_
+11	подключены	_	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	1	conj	_	_
+12	посольства	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	11	nsubj:pass	_	_
+13	—	_	PUNCT	_	_	27	punct	_	_
+14	а	_	CCONJ	_	_	22	cc	_	_
+15	казахстанский	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	16	amod	_	_
+16	регион	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	22	nsubj	_	_
+17	в	_	ADP	_	_	18	case	_	_
+18	PlayStation	_	X	_	Foreign=Yes	16	nmod	_	_
+19	Store	_	X	_	Foreign=Yes	18	flat:foreign	_	_
+20	как	_	SCONJ	_	_	22	mark	_	_
+21	не	_	PART	_	Polarity=Neg	22	advmod	_	_
+22	существовал	_	VERB	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	1	conj	_	_
+23	,	_	PUNCT	_	_	27	punct	_	_
+24	так	_	ADV	_	Degree=Pos	27	cc	_	_
+25	и	_	PART	_	_	24	fixed	_	_
+26	не	_	PART	_	Polarity=Neg	27	advmod	_	_
+27	существует	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	22	conj	_	_
+28	.	_	PUNCT	_	_	1	punct	_	_
+
+# sent_id = dev3-53
+# text = Реальные подвижки за всё это время произошли всего две: появилась техническая возможность оплачивать покупки в чужих регионах казахстанскими картами (и то — без официального подтверждения от Sony), и геймеры самостоятельно нашли обходные пути через Турцию, Индию и Украину.
+1	Реальные	_	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	2	amod	_	_
+2	подвижки	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Plur	7	nsubj	_	_
+3	за	_	ADP	_	_	6	case	_	_
+4	всё	_	DET	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	6	det	_	_
+5	это	_	DET	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	6	det	_	_
+6	время	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	7	obl	_	_
+7	произошли	_	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+8	всего	_	PART	_	_	9	advmod	_	_
+9	две	_	NUM	_	Case=Nom|Gender=Fem	2	nummod	_	_
+10	:	_	PUNCT	_	_	11	punct	_	_
+11	появилась	_	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	7	parataxis	_	_
+12	техническая	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	13	amod	_	_
+13	возможность	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	11	nsubj	_	_
+14	оплачивать	_	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	13	acl	_	_
+15	покупки	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Plur	14	obj	_	_
+16	в	_	ADP	_	_	18	case	_	_
+17	чужих	_	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	18	amod	_	_
+18	регионах	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Plur	14	obl	_	_
+19	казахстанскими	_	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	20	amod	_	_
+20	картами	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Plur	14	obl	_	_
+21	(	_	PUNCT	_	_	23	punct	_	_
+22	и	_	PART	_	_	27	advmod	_	_
+23	то	_	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	22	fixed	_	_
+24	—	_	PUNCT	_	_	27	punct	_	_
+25	без	_	ADP	_	_	27	case	_	_
+26	официального	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	27	amod	_	_
+27	подтверждения	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	11	parataxis	_	_
+28	от	_	ADP	_	_	29	case	_	_
+29	Sony	_	X	_	Foreign=Yes	27	nmod	_	_
+30	)	_	PUNCT	_	_	23	punct	_	_
+31	,	_	PUNCT	_	_	35	punct	_	_
+32	и	_	CCONJ	_	_	35	cc	_	_
+33	геймеры	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Plur	35	nsubj	_	_
+34	самостоятельно	_	ADV	_	Degree=Pos	35	advmod	_	_
+35	нашли	_	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	11	conj	_	_
+36	обходные	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	37	amod	_	_
+37	пути	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	35	obj	_	_
+38	через	_	ADP	_	_	39	case	_	_
+39	Турцию	_	PROPN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	37	nmod	_	_
+40	,	_	PUNCT	_	_	41	punct	_	_
+41	Индию	_	PROPN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	39	conj	_	_
+42	и	_	CCONJ	_	_	43	cc	_	_
+43	Украину	_	PROPN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	39	conj	_	_
+44	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = dev3-54
+# text = Все остальные результаты сводятся к фразе «надежда умирает последней» и обещаниям продолжать переписку.
+1	Все	_	DET	_	Case=Nom|Number=Plur	3	det	_	_
+2	остальные	_	DET	_	Case=Nom|Degree=Pos|Number=Plur	3	amod	_	_
+3	результаты	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	4	nsubj	_	_
+4	сводятся	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	0	root	_	_
+5	к	_	ADP	_	_	6	case	_	_
+6	фразе	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	4	obl	_	_
+7	«	_	PUNCT	_	_	9	punct	_	_
+8	надежда	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	9	nsubj	_	_
+9	умирает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	6	appos	_	_
+10	последней	_	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	9	xcomp	_	_
+11	»	_	PUNCT	_	_	9	punct	_	_
+12	и	_	CCONJ	_	_	13	cc	_	_
+13	обещаниям	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	6	conj	_	_
+14	продолжать	_	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	13	acl	_	_
+15	переписку	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	14	obj	_	_
+16	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = dev3-55
+# text = На фоне того, что Sony открывает новые регионы в куда менее платёжеспособных странах, и того, что проблема носит скорее регуляторный, чем технический характер, возникает закономерный вопрос: а ведутся ли вообще полноценные переговоры — или вся работа МЦРИАП сводится к ритуальным ответам журналистам раз в полгода?
+1	На	_	ADP	_	_	2	case	_	_
+2	фоне	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	29	obl	_	_
+3	того	_	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	2	nmod	_	_
+4	,	_	PUNCT	_	_	7	punct	_	_
+5	что	_	SCONJ	_	_	7	mark	_	_
+6	Sony	_	X	_	Foreign=Yes	7	nsubj	_	_
+7	открывает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	3	acl	_	_
+8	новые	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	9	amod	_	_
+9	регионы	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	7	obj	_	_
+10	в	_	ADP	_	_	11	case	_	_
+11	куда	_	ADV	_	Degree=Pos	12	advmod	_	_
+12	менее	_	ADV	_	Degree=Cmp	13	advmod	_	_
+13	платёжеспособных	_	ADJ	_	Case=Loc|Degree=Pos|Number=Plur	14	amod	_	_
+14	странах	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Plur	7	obl	_	_
+15	,	_	PUNCT	_	_	17	punct	_	_
+16	и	_	CCONJ	_	_	17	cc	_	_
+17	того	_	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	3	conj	_	_
+18	,	_	PUNCT	_	_	21	punct	_	_
+19	что	_	SCONJ	_	_	21	mark	_	_
+20	проблема	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	21	nsubj	_	_
+21	носит	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	17	acl	_	_
+22	скорее	_	ADV	_	Degree=Pos	23	advmod	_	_
+23	регуляторный	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	27	amod	_	_
+24	,	_	PUNCT	_	_	27	punct	_	_
+25	чем	_	SCONJ	_	_	26	mark	_	_
+26	технический	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	23	obl	_	_
+27	характер	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	21	obj	_	_
+28	,	_	PUNCT	_	_	34	punct	_	_
+29	возникает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+30	закономерный	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	31	amod	_	_
+31	вопрос	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	29	nsubj	_	_
+32	:	_	PUNCT	_	_	34	punct	_	_
+33	а	_	CCONJ	_	_	34	cc	_	_
+34	ведутся	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	29	parataxis	_	_
+35	ли	_	PART	_	_	34	advmod	_	_
+36	вообще	_	ADV	_	Degree=Pos	34	advmod	_	_
+37	полноценные	_	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	38	amod	_	_
+38	переговоры	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	34	nsubj	_	_
+39	—	_	PUNCT	_	_	42	punct	_	_
+40	или	_	CCONJ	_	_	44	cc	_	_
+41	вся	_	DET	_	Case=Nom|Gender=Fem|Number=Sing	42	det	_	_
+42	работа	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	44	nsubj	_	_
+43	МЦРИАП	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	42	nmod	_	_
+44	сводится	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	34	conj	_	_
+45	к	_	ADP	_	_	47	case	_	_
+46	ритуальным	_	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	47	amod	_	_
+47	ответам	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Plur	44	obl	_	_
+48	журналистам	_	NOUN	_	Animacy=Anim|Case=Dat|Gender=Masc|Number=Plur	47	nmod	_	_
+49	раз	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	44	obl	_	_
+50	в	_	ADP	_	_	51	case	_	_
+51	полгода	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	49	nmod	_	_
+52	?	_	PUNCT	_	_	29	punct	_	_
+
+# sent_id = dev3-56
+# text = В редакцию обратился житель Астаны Мурат Исакбаев, который утверждает, что получил штраф за превышение средней скорости на трассе Шымкент — Тараз, однако считает предписание незаконным и просит Департамент полиции Жамбылской области отменить административное взыскание.
+1	В	_	ADP	_	_	2	case	_	_
+2	редакцию	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	3	obl	_	_
+3	обратился	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Mid	0	root	_	_
+4	житель	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	3	nsubj	_	_
+5	Астаны	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	4	nmod	_	_
+6	Мурат	_	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	4	appos	_	_
+7	Исакбаев	_	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	6	flat:name	_	_
+8	,	_	PUNCT	_	_	10	punct	_	_
+9	который	_	DET	_	Case=Nom|Gender=Masc|Number=Sing	10	nsubj	_	_
+10	утверждает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	4	acl:relcl	_	_
+11	,	_	PUNCT	_	_	13	punct	_	_
+12	что	_	SCONJ	_	_	13	mark	_	_
+13	получил	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	10	ccomp	_	_
+14	штраф	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	13	obj	_	_
+15	за	_	ADP	_	_	16	case	_	_
+16	превышение	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	14	nmod	_	_
+17	средней	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	18	amod	_	_
+18	скорости	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	16	nmod	_	_
+19	на	_	ADP	_	_	20	case	_	_
+20	трассе	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	16	nmod	_	_
+21	Шымкент	_	PROPN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	20	appos	_	_
+22	—	_	PUNCT	_	_	23	punct	_	_
+23	Тараз	_	PROPN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	21	nmod	_	_
+24	,	_	PUNCT	_	_	26	punct	_	_
+25	однако	_	ADV	_	Degree=Pos	26	advmod	_	_
+26	считает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	10	conj	_	_
+27	предписание	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	26	obj	_	_
+28	незаконным	_	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	26	xcomp	_	_
+29	и	_	CCONJ	_	_	30	cc	_	_
+30	просит	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	10	conj	_	_
+31	Департамент	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	30	obj	_	_
+32	полиции	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	31	nmod	_	_
+33	Жамбылской	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	34	amod	_	_
+34	области	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	32	nmod	_	_
+35	отменить	_	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	30	xcomp	_	_
+36	административное	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Neut|Number=Sing	37	amod	_	_
+37	взыскание	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	35	obj	_	_
+38	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = dev3-57
+# text = По словам гражданина, в материалах дела есть противоречия, которые, по его мнению, ставят под сомнение корректность фиксации нарушения.
+1	По	_	ADP	_	_	2	case	_	_
+2	словам	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	8	parataxis	_	_
+3	гражданина	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	2	nmod	_	_
+4	,	_	PUNCT	_	_	2	punct	_	_
+5	в	_	ADP	_	_	6	case	_	_
+6	материалах	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Plur	8	obl	_	_
+7	дела	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	6	nmod	_	_
+8	есть	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+9	противоречия	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	8	nsubj	_	_
+10	,	_	PUNCT	_	_	17	punct	_	_
+11	которые	_	DET	_	Case=Nom|Number=Plur	17	nsubj	_	_
+12	,	_	PUNCT	_	_	15	punct	_	_
+13	по	_	ADP	_	_	15	case	_	_
+14	его	_	DET	_	_	15	det	_	_
+15	мнению	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	17	parataxis	_	_
+16	,	_	PUNCT	_	_	15	punct	_	_
+17	ставят	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	9	acl:relcl	_	_
+18	под	_	ADP	_	_	19	case	_	_
+19	сомнение	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	17	obl	_	_
+20	корректность	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	17	obj	_	_
+21	фиксации	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	20	nmod	_	_
+22	нарушения	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	21	nmod	_	_
+23	.	_	PUNCT	_	_	8	punct	_	_
+
+# sent_id = dev3-58
+# text = Речь идет о предписании №263100030140572 от 19 марта 2026 года.
+1	Речь	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	2	nsubj	_	_
+2	идет	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+3	о	_	ADP	_	_	4	case	_	_
+4	предписании	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	2	obl	_	_
+5	№	_	SYM	_	_	4	appos	_	_
+6	263100030140572	_	NUM	_	_	5	appos	_	_
+7	от	_	ADP	_	_	8	case	_	_
+8	19	_	NUM	_	_	4	nmod	_	_
+9	марта	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	8	flat	_	_
+10	2026	_	ADJ	_	_	11	amod	_	_
+11	года	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	8	nmod	_	_
+12	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = dev3-59
+# text = Согласно документу, автомобиль Toyota Estima с государственным номером 936AKF01 был зафиксирован 18 марта 2026 года на участке автодороги Шымкент — Тараз в направлении Тараз — Шымкент.
+1	Согласно	_	ADP	_	_	2	case	_	_
+2	документу	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	14	parataxis	_	_
+3	,	_	PUNCT	_	_	2	punct	_	_
+4	автомобиль	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	14	nsubj:pass	_	_
+5	Toyota	_	X	_	Foreign=Yes	4	appos	_	_
+6	Estima	_	X	_	Foreign=Yes	5	flat:foreign	_	_
+7	с	_	ADP	_	_	9	case	_	_
+8	государственным	_	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	9	amod	_	_
+9	номером	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	4	nmod	_	_
+10	936	_	NUM	_	_	9	appos	_	_
+11	AKF	_	X	_	Foreign=Yes	10	flat:foreign	_	_
+12	01	_	NUM	_	_	10	flat	_	_
+13	был	_	AUX	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	14	aux:pass	_	_
+14	зафиксирован	_	VERB	_	Aspect=Perf|Gender=Masc|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	0	root	_	_
+15	18	_	NUM	_	_	14	obl	_	_
+16	марта	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	15	flat	_	_
+17	2026	_	ADJ	_	_	18	amod	_	_
+18	года	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	15	nmod	_	_
+19	на	_	ADP	_	_	20	case	_	_
+20	участке	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	14	obl	_	_
+21	автодороги	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	20	nmod	_	_
+22	Шымкент	_	PROPN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	21	appos	_	_
+23	—	_	PUNCT	_	_	24	punct	_	_
+24	Тараз	_	PROPN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	22	nmod	_	_
+25	в	_	ADP	_	_	26	case	_	_
+26	направлении	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	20	nmod	_	_
+27	Тараз	_	PROPN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	26	appos	_	_
+28	—	_	PUNCT	_	_	29	punct	_	_
+29	Шымкент	_	PROPN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	27	nmod	_	_
+30	.	_	PUNCT	_	_	14	punct	_	_
+
+# sent_id = dev3-60
+# text = В предписании указано, что транспортное средство въехало в зону контроля в 20:56:23, а покинуло ее в 21:06:34.
+1	В	_	ADP	_	_	2	case	_	_
+2	предписании	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	3	obl	_	_
+3	указано	_	VERB	_	Aspect=Perf|Gender=Neut|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	0	root	_	_
+4	,	_	PUNCT	_	_	8	punct	_	_
+5	что	_	SCONJ	_	_	8	mark	_	_
+6	транспортное	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	7	amod	_	_
+7	средство	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	8	nsubj	_	_
+8	въехало	_	VERB	_	Aspect=Perf|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	3	ccomp	_	_
+9	в	_	ADP	_	_	10	case	_	_
+10	зону	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	8	obl	_	_
+11	контроля	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	10	nmod	_	_
+12	в	_	ADP	_	_	13	case	_	_
+13	20	_	NUM	_	_	8	obl	_	_
+14	:	_	PUNCT	_	_	13	punct	_	_
+15	56	_	NUM	_	_	13	nmod	_	_
+16	:	_	PUNCT	_	_	15	punct	_	_
+17	23	_	NUM	_	_	13	nmod	_	_
+18	,	_	PUNCT	_	_	20	punct	_	_
+19	а	_	CCONJ	_	_	20	cc	_	_
+20	покинуло	_	VERB	_	Aspect=Perf|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	8	conj	_	_
+21	ее	_	PRON	_	Case=Acc|Gender=Fem|Number=Sing|Person=3	20	obj	_	_
+22	в	_	ADP	_	_	23	case	_	_
+23	21	_	NUM	_	_	20	obl	_	_
+24	:	_	PUNCT	_	_	13	punct	_	_
+25	06	_	NUM	_	_	23	nmod	_	_
+26	:	_	PUNCT	_	_	27	punct	_	_
+27	34	_	NUM	_	_	23	nmod	_	_
+28	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = dev3-61
+# text = По данным административного документа, расстояние между точками фиксации составило 18,866 километра, время в пути — 10 минут 11 секунд.
+1	По	_	ADP	_	_	2	case	_	_
+2	данным	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	10	parataxis	_	_
+3	административного	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	4	amod	_	_
+4	документа	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	2	nmod	_	_
+5	,	_	PUNCT	_	_	2	punct	_	_
+6	расстояние	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	10	nsubj	_	_
+7	между	_	ADP	_	_	8	case	_	_
+8	точками	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Plur	6	nmod	_	_
+9	фиксации	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	8	nmod	_	_
+10	составило	_	VERB	_	Aspect=Perf|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+11	18,866	_	NUM	_	_	12	nummod	_	_
+12	километра	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	10	obj	_	_
+13	,	_	PUNCT	_	_	19	punct	_	_
+14	время	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	10	conj	_	_
+15	в	_	ADP	_	_	16	case	_	_
+16	пути	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	14	nmod	_	_
+17	—	_	PUNCT	_	_	19	punct	_	_
+18	10	_	NUM	_	_	19	nummod	_	_
+19	минут	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	14	orphan	_	_
+20	11	_	NUM	_	_	21	nummod	_	_
+21	секунд	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	19	nmod	_	_
+22	.	_	PUNCT	_	_	10	punct	_	_
+
+# sent_id = dev3-62
+# text = На основании этих данных система рассчитала среднюю скорость автомобиля на уровне 111 километров в час.
+1	На	_	ADP	_	_	2	case	_	_
+2	основании	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	6	obl	_	_
+3	этих	_	DET	_	Case=Gen|Number=Plur	4	det	_	_
+4	данных	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	2	nmod	_	_
+5	система	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	6	nsubj	_	_
+6	рассчитала	_	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+7	среднюю	_	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	8	amod	_	_
+8	скорость	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	6	obj	_	_
+9	автомобиля	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	8	nmod	_	_
+10	на	_	ADP	_	_	11	case	_	_
+11	уровне	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	6	obl	_	_
+12	111	_	NUM	_	_	13	nummod	_	_
+13	километров	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	11	nmod	_	_
+14	в	_	ADP	_	_	15	case	_	_
+15	час	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	13	nmod	_	_
+16	.	_	PUNCT	_	_	6	punct	_	_
+
+# sent_id = dev3-63
+# text = При этом разрешенная скорость, указанная в предписании, составила 91 километр в час, а скорость с учетом исключения погрешности расчета — 109 километров в час.
+1	При	_	ADP	_	_	2	case	_	_
+2	этом	_	PRON	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	10	obl	_	_
+3	разрешенная	_	VERB	_	Aspect=Perf|Case=Nom|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	4	amod	_	_
+4	скорость	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	10	nsubj	_	_
+5	,	_	PUNCT	_	_	6	punct	_	_
+6	указанная	_	VERB	_	Aspect=Perf|Case=Nom|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	4	acl	_	_
+7	в	_	ADP	_	_	8	case	_	_
+8	предписании	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	6	obl	_	_
+9	,	_	PUNCT	_	_	6	punct	_	_
+10	составила	_	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+11	91	_	NUM	_	_	12	nummod	_	_
+12	километр	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	10	obj	_	_
+13	в	_	ADP	_	_	14	case	_	_
+14	час	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	12	nmod	_	_
+15	,	_	PUNCT	_	_	17	punct	_	_
+16	а	_	CCONJ	_	_	17	cc	_	_
+17	скорость	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	10	conj	_	_
+18	с	_	ADP	_	_	19	case	_	_
+19	учетом	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	17	nmod	_	_
+20	исключения	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	19	nmod	_	_
+21	погрешности	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	20	nmod	_	_
+22	расчета	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	21	nmod	_	_
+23	—	_	PUNCT	_	_	17	punct	_	_
+24	109	_	NUM	_	_	25	nummod	_	_
+25	километров	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	17	orphan	_	_
+26	в	_	ADP	_	_	27	case	_	_
+27	час	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	25	nmod	_	_
+28	.	_	PUNCT	_	_	10	punct	_	_
+
+# sent_id = dev3-64
+# text = За это владельцу автомобиля был назначен штраф в размере 21 625 тенге.
+1	За	_	ADP	_	_	2	case	_	_
+2	это	_	PRON	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	6	obl	_	_
+3	владельцу	_	NOUN	_	Animacy=Anim|Case=Dat|Gender=Masc|Number=Sing	6	iobj	_	_
+4	автомобиля	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	3	nmod	_	_
+5	был	_	AUX	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	6	aux:pass	_	_
+6	назначен	_	VERB	_	Aspect=Perf|Gender=Masc|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	0	root	_	_
+7	штраф	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	6	nsubj:pass	_	_
+8	в	_	ADP	_	_	9	case	_	_
+9	размере	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	7	nmod	_	_
+10	21	_	NUM	_	_	11	nummod	_	_
+11	625	_	NUM	_	_	12	nummod	_	_
+12	тенге	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	9	nmod	_	_
+13	.	_	PUNCT	_	_	6	punct	_	_
+
+# sent_id = dev3-65
+# text = В документе также указано, что в течение семи суток с момента надлежащего доставления предписания гражданин вправе оплатить 50% от суммы штрафа — 10 812,5 тенге.
+1	В	_	ADP	_	_	2	case	_	_
+2	документе	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	4	obl	_	_
+3	также	_	PART	_	Degree=Pos	4	advmod	_	_
+4	указано	_	VERB	_	Aspect=Perf|Gender=Neut|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	0	root	_	_
+5	,	_	PUNCT	_	_	17	punct	_	_
+6	что	_	SCONJ	_	_	17	mark	_	_
+7	в	_	ADP	_	_	10	case	_	_
+8	течение	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	7	fixed	_	_
+9	семи	_	NUM	_	Case=Gen	10	nummod	_	_
+10	суток	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	18	obl	_	_
+11	с	_	ADP	_	_	12	case	_	_
+12	момента	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	10	nmod	_	_
+13	надлежащего	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	14	amod	_	_
+14	доставления	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	12	nmod	_	_
+15	предписания	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	14	nmod	_	_
+16	гражданин	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	17	nsubj	_	_
+17	вправе	_	VERB	_	Degree=Pos	4	ccomp	_	_
+18	оплатить	_	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	17	xcomp	_	_
+19	50	_	NUM	_	_	20	nummod	_	_
+20	%	_	SYM	_	_	18	obj	_	_
+21	от	_	ADP	_	_	22	case	_	_
+22	суммы	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	20	nmod	_	_
+23	штрафа	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	22	nmod	_	_
+24	—	_	PUNCT	_	_	27	punct	_	_
+25	10	_	NUM	_	_	26	nummod	_	_
+26	812,5	_	NUM	_	_	27	nummod	_	_
+27	тенге	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	20	appos	_	_
+28	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = dev3-66
+# text = Однако Мурат Исакбаев в своей жалобе заявляет, что не согласен с предписанием и считает его подлежащим отмене.
+1	Однако	_	ADV	_	Degree=Pos	7	advmod	_	_
+2	Мурат	_	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	7	nsubj	_	_
+3	Исакбаев	_	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	2	flat:name	_	_
+4	в	_	ADP	_	_	6	case	_	_
+5	своей	_	DET	_	Case=Loc|Gender=Fem|Number=Sing	6	det	_	_
+6	жалобе	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	7	obl	_	_
+7	заявляет	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+8	,	_	PUNCT	_	_	11	punct	_	_
+9	что	_	SCONJ	_	_	11	mark	_	_
+10	не	_	PART	_	Polarity=Neg	11	advmod	_	_
+11	согласен	_	ADJ	_	Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	7	ccomp	_	_
+12	с	_	ADP	_	_	13	case	_	_
+13	предписанием	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	11	obl	_	_
+14	и	_	CCONJ	_	_	15	cc	_	_
+15	считает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	11	conj	_	_
+16	его	_	PRON	_	Case=Acc|Gender=Masc|Number=Sing|Person=3	15	obj	_	_
+17	подлежащим	_	ADJ	_	Degree=Pos	15	xcomp	_	_
+18	отмене	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	17	obl	_	_
+19	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = dev3-67
+# text = По словам гражданина, протокол был обжалован 5 апреля 2026 года через Публичный сектор административных производств Комитета по правовой статистике и специальным учетам Генеральной прокуратуры РК, однако, как утверждает заявитель, до сих пор не рассмотрен, а официальный ответ ему не поступил.
+1	По	_	ADP	_	_	2	case	_	_
+2	словам	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	7	parataxis	_	_
+3	гражданина	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	2	nmod	_	_
+4	,	_	PUNCT	_	_	2	punct	_	_
+5	протокол	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	7	nsubj:pass	_	_
+6	был	_	AUX	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	7	aux:pass	_	_
+7	обжалован	_	VERB	_	Aspect=Perf|Gender=Masc|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	0	root	_	_
+8	5	_	NUM	_	_	7	obl	_	_
+9	апреля	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	8	flat	_	_
+10	2026	_	ADJ	_	_	11	amod	_	_
+11	года	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	8	nmod	_	_
+12	через	_	ADP	_	_	14	case	_	_
+13	Публичный	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	14	amod	_	_
+14	сектор	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	7	obl	_	_
+15	административных	_	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	16	amod	_	_
+16	производств	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	14	nmod	_	_
+17	Комитета	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	14	nmod	_	_
+18	по	_	ADP	_	_	20	case	_	_
+19	правовой	_	ADJ	_	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	20	amod	_	_
+20	статистике	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	17	nmod	_	_
+21	и	_	CCONJ	_	_	23	cc	_	_
+22	специальным	_	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	23	amod	_	_
+23	учетам	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Plur	20	conj	_	_
+24	Генеральной	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	25	amod	_	_
+25	прокуратуры	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	17	nmod	_	_
+26	РК	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	25	nmod	_	_
+27	,	_	PUNCT	_	_	45	punct	_	_
+28	однако	_	ADV	_	Degree=Pos	38	advmod	_	_
+29	,	_	PUNCT	_	_	28	punct	_	_
+30	как	_	SCONJ	_	_	31	mark	_	_
+31	утверждает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	38	parataxis	_	_
+32	заявитель	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	31	nsubj	_	_
+33	,	_	PUNCT	_	_	31	punct	_	_
+34	до	_	ADP	_	_	38	advmod	_	_
+35	сих	_	DET	_	Case=Gen|Number=Plur	34	fixed	_	_
+36	пор	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	34	fixed	_	_
+37	не	_	PART	_	Polarity=Neg	38	advmod	_	_
+38	рассмотрен	_	VERB	_	Aspect=Perf|Gender=Masc|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	7	conj	_	_
+39	,	_	PUNCT	_	_	45	punct	_	_
+40	а	_	CCONJ	_	_	45	cc	_	_
+41	официальный	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	42	amod	_	_
+42	ответ	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	45	nsubj	_	_
+43	ему	_	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Person=3	45	iobj	_	_
+44	не	_	PART	_	Polarity=Neg	45	advmod	_	_
+45	поступил	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	38	conj	_	_
+46	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = dev3-68
+# text = Один из главных доводов заявителя касается серийных номеров приборов фотовидеофиксации.
+1	Один	_	NUM	_	Case=Nom|Gender=Masc|Number=Sing	6	nsubj	_	_
+2	из	_	ADP	_	_	4	case	_	_
+3	главных	_	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	4	amod	_	_
+4	доводов	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	1	nmod	_	_
+5	заявителя	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	4	nmod	_	_
+6	касается	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	0	root	_	_
+7	серийных	_	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	8	amod	_	_
+8	номеров	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	6	obj	_	_
+9	приборов	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	8	nmod	_	_
+10	фотовидеофиксации	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	9	nmod	_	_
+11	.	_	PUNCT	_	_	6	punct	_	_
+
+# sent_id = dev3-69
+# text = В предписании, по его словам, указаны два комплекса ZEREK-2 с серийными номерами H01X01R1P05 и H01X01R1P04.
+1	В	_	ADP	_	_	2	case	_	_
+2	предписании	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	8	obl	_	_
+3	,	_	PUNCT	_	_	6	punct	_	_
+4	по	_	ADP	_	_	6	case	_	_
+5	его	_	DET	_	_	6	det	_	_
+6	словам	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	8	parataxis	_	_
+7	,	_	PUNCT	_	_	6	punct	_	_
+8	указаны	_	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	0	root	_	_
+9	два	_	NUM	_	Case=Nom|Gender=Masc	10	nummod:gov	_	_
+10	комплекса	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	8	nsubj:pass	_	_
+11	ZEREK-2	_	X	_	Foreign=Yes	10	appos	_	_
+12	с	_	ADP	_	_	14	case	_	_
+13	серийными	_	ADJ	_	Case=Ins|Degree=Pos|Number=Plur	14	amod	_	_
+14	номерами	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Plur	10	nmod	_	_
+15	H	_	X	_	_	14	appos	_	_
+16	01	_	NUM	_	_	15	flat	_	_
+17	X	_	X	_	_	15	flat	_	_
+18	01	_	NUM	_	_	15	flat	_	_
+19	R	_	X	_	_	15	flat	_	_
+20	1	_	NUM	_	_	15	flat	_	_
+21	P	_	X	_	_	15	flat	_	_
+22	05	_	NUM	_	_	15	flat	_	_
+23	и	_	CCONJ	_	_	24	cc	_	_
+24	H	_	X	_	_	15	conj	_	_
+25	01	_	NUM	_	_	24	flat	_	_
+26	X	_	X	_	_	24	flat	_	_
+27	01	_	NUM	_	_	24	flat	_	_
+28	R	_	X	_	_	24	flat	_	_
+29	1	_	NUM	_	_	24	flat	_	_
+30	P	_	X	_	_	24	flat	_	_
+31	04	_	NUM	_	_	24	flat	_	_
+32	.	_	PUNCT	_	_	8	punct	_	_
+
+# sent_id = dev3-70
+# text = Для них приведены сведения о поверке: сертификаты BC-06-25-3431448 и BC-06-25-3431443, дата поверки — 14 мая 2025 года, срок действия — до 14 мая 2027 года.
+1	Для	_	ADP	_	_	2	case	_	_
+2	них	_	PRON	_	Case=Gen|Number=Plur|Person=3	3	obl	_	_
+3	приведены	_	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	0	root	_	_
+4	сведения	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	3	nsubj:pass	_	_
+5	о	_	ADP	_	_	6	case	_	_
+6	поверке	_	NOUN	_	Animacy=Anim|Case=Loc|Gender=Masc|Number=Plur	4	nmod	_	_
+7	:	_	PUNCT	_	_	8	punct	_	_
+8	сертификаты	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	3	parataxis	_	_
+9	BC-06-25-3431448	_	X	_	Foreign=Yes	8	appos	_	_
+10	и	_	CCONJ	_	_	11	cc	_	_
+11	BC-06-25-3431443	_	X	_	Foreign=Yes	9	conj	_	_
+12	,	_	PUNCT	_	_	13	punct	_	_
+13	дата	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	16	nsubj	_	_
+14	поверки	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	13	nmod	_	_
+15	—	_	PUNCT	_	_	16	punct	_	_
+16	14	_	NUM	_	_	8	conj	_	_
+17	мая	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	16	flat	_	_
+18	2025	_	ADJ	_	_	19	amod	_	_
+19	года	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	16	nmod	_	_
+20	,	_	PUNCT	_	_	13	punct	_	_
+21	срок	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	25	nsubj	_	_
+22	действия	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	21	nmod	_	_
+23	—	_	PUNCT	_	_	25	punct	_	_
+24	до	_	ADP	_	_	25	case	_	_
+25	14	_	NUM	_	_	8	conj	_	_
+26	мая	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	25	flat	_	_
+27	2027	_	ADJ	_	_	28	amod	_	_
+28	года	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	25	nmod	_	_
+29	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = dev3-71
+# text = При этом заявитель утверждает, что на самих фотоснимках в поле «Lane» якобы отражены другие идентификаторы — H01X01R1P01F01 и H01X01R1P02F01.
+1	При	_	ADP	_	_	2	case	_	_
+2	этом	_	PRON	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	4	obl	_	_
+3	заявитель	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	4	nsubj	_	_
+4	утверждает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+5	,	_	PUNCT	_	_	16	punct	_	_
+6	что	_	SCONJ	_	_	16	mark	_	_
+7	на	_	ADP	_	_	9	case	_	_
+8	самих	_	DET	_	Case=Loc|Degree=Pos|Number=Plur	9	det	_	_
+9	фотоснимках	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Plur	16	obl	_	_
+10	в	_	ADP	_	_	11	case	_	_
+11	поле	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	9	nmod	_	_
+12	«	_	PUNCT	_	_	13	punct	_	_
+13	Lane	_	X	_	Foreign=Yes	11	appos	_	_
+14	»	_	PUNCT	_	_	13	punct	_	_
+15	якобы	_	ADV	_	Degree=Pos	16	advmod	_	_
+16	отражены	_	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	4	ccomp	_	_
+17	другие	_	DET	_	Case=Nom|Degree=Pos|Number=Plur	18	amod	_	_
+18	идентификаторы	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	16	nsubj:pass	_	_
+19	—	_	PUNCT	_	_	20	punct	_	_
+20	H	_	X	_	_	18	appos	_	_
+21	01	_	NUM	_	_	20	flat	_	_
+22	X	_	X	_	_	20	flat	_	_
+23	01	_	NUM	_	_	20	flat	_	_
+24	R	_	X	_	_	20	flat	_	_
+25	1	_	NUM	_	_	20	flat	_	_
+26	P	_	X	_	_	20	flat	_	_
+27	01	_	NUM	_	_	20	flat	_	_
+28	F	_	X	_	_	20	flat	_	_
+29	01	_	NUM	_	_	20	flat	_	_
+30	и	_	CCONJ	_	_	31	cc	_	_
+31	H	_	X	_	_	20	conj	_	_
+32	01	_	NUM	_	_	31	flat	_	_
+33	X	_	X	_	_	31	flat	_	_
+34	01	_	NUM	_	_	31	flat	_	_
+35	R	_	X	_	_	31	flat	_	_
+36	1	_	NUM	_	_	31	flat	_	_
+37	P	_	X	_	_	31	flat	_	_
+38	02	_	NUM	_	_	31	flat	_	_
+39	F	_	X	_	_	31	flat	_	_
+40	01	_	NUM	_	_	31	flat	_	_
+41	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = dev3-72
+# text = По мнению гражданина, это может означать, что фотоматериалы были получены с приборов, которые не совпадают с указанными в предписании.
+1	По	_	ADP	_	_	2	case	_	_
+2	мнению	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	6	parataxis	_	_
+3	гражданина	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	2	nmod	_	_
+4	,	_	PUNCT	_	_	2	punct	_	_
+5	это	_	PRON	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	6	nsubj	_	_
+6	может	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+7	означать	_	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	6	xcomp	_	_
+8	,	_	PUNCT	_	_	12	punct	_	_
+9	что	_	SCONJ	_	_	12	mark	_	_
+10	фотоматериалы	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	12	nsubj:pass	_	_
+11	были	_	AUX	_	Aspect=Imp|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	12	aux:pass	_	_
+12	получены	_	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	7	ccomp	_	_
+13	с	_	ADP	_	_	14	case	_	_
+14	приборов	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	12	obl	_	_
+15	,	_	PUNCT	_	_	18	punct	_	_
+16	которые	_	DET	_	Case=Nom|Number=Plur	18	nsubj	_	_
+17	не	_	PART	_	Polarity=Neg	18	advmod	_	_
+18	совпадают	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	14	acl:relcl	_	_
+19	с	_	ADP	_	_	20	case	_	_
+20	указанными	_	VERB	_	Aspect=Perf|Case=Ins|Number=Plur|Tense=Past|VerbForm=Part|Voice=Pass	18	obl	_	_
+21	в	_	ADP	_	_	22	case	_	_
+22	предписании	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	20	obl	_	_
+23	.	_	PUNCT	_	_	6	punct	_	_
+
+# sent_id = dev3-73
+# text = В связи с этим он просит полицию предоставить технические документы и актуальные метрологические свидетельства именно по фактическим приборам фиксации.
+1	В	_	ADP	_	_	4	case	_	_
+2	связи	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	1	fixed	_	_
+3	с	_	ADP	_	_	1	fixed	_	_
+4	этим	_	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	6	obl	_	_
+5	он	_	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3	6	nsubj	_	_
+6	просит	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+7	полицию	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	6	obj	_	_
+8	предоставить	_	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	6	xcomp	_	_
+9	технические	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	10	amod	_	_
+10	документы	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	8	obj	_	_
+11	и	_	CCONJ	_	_	14	cc	_	_
+12	актуальные	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	14	amod	_	_
+13	метрологические	_	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	14	amod	_	_
+14	свидетельства	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	10	conj	_	_
+15	именно	_	PART	_	_	18	advmod	_	_
+16	по	_	ADP	_	_	18	case	_	_
+17	фактическим	_	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	18	amod	_	_
+18	приборам	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Plur	8	obl	_	_
+19	фиксации	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	18	nmod	_	_
+20	.	_	PUNCT	_	_	6	punct	_	_
+
+# sent_id = dev3-74
+# text = Еще один довод касается доказательной базы.
+1	Еще	_	ADV	_	Degree=Pos	2	advmod	_	_
+2	один	_	NUM	_	Case=Nom|Gender=Masc|Number=Sing	3	nummod	_	_
+3	довод	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	4	nsubj	_	_
+4	касается	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	0	root	_	_
+5	доказательной	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	6	amod	_	_
+6	базы	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	4	obj	_	_
+7	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = dev3-75
+# text = В жалобе указано, что в личном кабинете ПСАП отсутствует видеозапись нарушения.
+1	В	_	ADP	_	_	2	case	_	_
+2	жалобе	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	3	obl	_	_
+3	указано	_	VERB	_	Aspect=Perf|Gender=Neut|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	0	root	_	_
+4	,	_	PUNCT	_	_	10	punct	_	_
+5	что	_	SCONJ	_	_	10	mark	_	_
+6	в	_	ADP	_	_	8	case	_	_
+7	личном	_	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	8	amod	_	_
+8	кабинете	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	10	obl	_	_
+9	ПСАП	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	8	nmod	_	_
+10	отсутствует	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	3	ccomp	_	_
+11	видеозапись	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	10	nsubj	_	_
+12	нарушения	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	11	nmod	_	_
+13	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = dev3-76
+# text = Заявитель считает, что при отсутствии полной видеозаписи и при наличии только фотоматериалов невозможно всесторонне проверить обстоятельства движения автомобиля на спорном участке.
+1	Заявитель	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	2	nsubj	_	_
+2	считает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+3	,	_	PUNCT	_	_	14	punct	_	_
+4	что	_	SCONJ	_	_	14	mark	_	_
+5	при	_	ADP	_	_	6	case	_	_
+6	отсутствии	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	14	obl	_	_
+7	полной	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	8	amod	_	_
+8	видеозаписи	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	6	nmod	_	_
+9	и	_	CCONJ	_	_	11	cc	_	_
+10	при	_	ADP	_	_	11	case	_	_
+11	наличии	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	6	conj	_	_
+12	только	_	PART	_	_	13	advmod	_	_
+13	фотоматериалов	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	11	nmod	_	_
+14	невозможно	_	ADJ	_	Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	2	ccomp	_	_
+15	всесторонне	_	ADV	_	Degree=Pos	16	advmod	_	_
+16	проверить	_	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	14	csubj	_	_
+17	обстоятельства	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	16	obj	_	_
+18	движения	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	17	nmod	_	_
+19	автомобиля	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	18	nmod	_	_
+20	на	_	ADP	_	_	22	case	_	_
+21	спорном	_	ADJ	_	Case=Loc|Degree=Pos|Gender=Masc|Number=Sing	22	amod	_	_
+22	участке	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	18	nmod	_	_
+23	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = dev3-77
+# text = Отдельно гражданин ставит под сомнение расчет расстояния.
+1	Отдельно	_	ADV	_	Degree=Pos	3	advmod	_	_
+2	гражданин	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	3	nsubj	_	_
+3	ставит	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+4	под	_	ADP	_	_	5	case	_	_
+5	сомнение	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	3	obl	_	_
+6	расчет	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	3	obj	_	_
+7	расстояния	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	6	nmod	_	_
+8	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = dev3-78
+# text = В предписании указано, что дистанция 18,866 километра была измерена комплексом измерительной передвижной дорожной лаборатории «ТРАССА» с серийным номером 617 и сертификатом № С-ВУ/14-08-2025/456060413.
+1	В	_	ADP	_	_	2	case	_	_
+2	предписании	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	3	obl	_	_
+3	указано	_	VERB	_	Aspect=Perf|Gender=Neut|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	0	root	_	_
+4	,	_	PUNCT	_	_	10	punct	_	_
+5	что	_	SCONJ	_	_	10	mark	_	_
+6	дистанция	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	10	nsubj:pass	_	_
+7	18,866	_	NUM	_	_	8	nummod	_	_
+8	километра	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	6	nmod	_	_
+9	была	_	AUX	_	Aspect=Imp|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	10	aux:pass	_	_
+10	измерена	_	VERB	_	Aspect=Perf|Gender=Fem|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	3	ccomp	_	_
+11	комплексом	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	10	obl	_	_
+12	измерительной	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	15	amod	_	_
+13	передвижной	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	15	amod	_	_
+14	дорожной	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	15	amod	_	_
+15	лаборатории	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	11	nmod	_	_
+16	«	_	PUNCT	_	_	17	punct	_	_
+17	ТРАССА	_	PROPN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	15	appos	_	_
+18	»	_	PUNCT	_	_	17	punct	_	_
+19	с	_	ADP	_	_	21	case	_	_
+20	серийным	_	ADJ	_	Case=Ins|Degree=Pos|Gender=Masc|Number=Sing	21	amod	_	_
+21	номером	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	11	nmod	_	_
+22	617	_	NUM	_	_	21	appos	_	_
+23	и	_	CCONJ	_	_	24	cc	_	_
+24	сертификатом	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	21	conj	_	_
+25	№	_	SYM	_	_	24	appos	_	_
+26	С-ВУ	_	PROPN	_	_	25	appos	_	_
+27	/	_	PUNCT	_	_	28	punct	_	_
+28	14-08-2025/456060413	_	NUM	_	_	26	flat	_	_
+29	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = dev3-79
+# text = Заявитель обращает внимание, что этот комплекс не является тем же прибором, который осуществлял фотофиксацию автомобиля, а порядок, дата и условия измерения расстояния в предписании подробно не раскрыты.
+1	Заявитель	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	2	nsubj	_	_
+2	обращает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+3	внимание	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	2	obj	_	_
+4	,	_	PUNCT	_	_	9	punct	_	_
+5	что	_	SCONJ	_	_	9	mark	_	_
+6	этот	_	DET	_	Case=Nom|Gender=Masc|Number=Sing	7	det	_	_
+7	комплекс	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	9	nsubj	_	_
+8	не	_	PART	_	Polarity=Neg	9	advmod	_	_
+9	является	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	2	ccomp	_	_
+10	тем	_	DET	_	Case=Ins|Gender=Masc|Number=Sing	12	det	_	_
+11	же	_	PART	_	_	10	advmod	_	_
+12	прибором	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	9	xcomp	_	_
+13	,	_	PUNCT	_	_	15	punct	_	_
+14	который	_	DET	_	Case=Nom|Gender=Masc|Number=Sing	15	nsubj	_	_
+15	осуществлял	_	VERB	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	12	acl:relcl	_	_
+16	фотофиксацию	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	15	obj	_	_
+17	автомобиля	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	16	nmod	_	_
+18	,	_	PUNCT	_	_	31	punct	_	_
+19	а	_	CCONJ	_	_	31	cc	_	_
+20	порядок	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	31	nsubj:pass	_	_
+21	,	_	PUNCT	_	_	22	punct	_	_
+22	дата	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	20	conj	_	_
+23	и	_	CCONJ	_	_	24	cc	_	_
+24	условия	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	20	conj	_	_
+25	измерения	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	24	nmod	_	_
+26	расстояния	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	25	nmod	_	_
+27	в	_	ADP	_	_	28	case	_	_
+28	предписании	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	31	obl	_	_
+29	подробно	_	ADV	_	Degree=Pos	31	advmod	_	_
+30	не	_	PART	_	Polarity=Neg	31	advmod	_	_
+31	раскрыты	_	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	9	conj	_	_
+32	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = dev3-80
+# text = В жалобе также говорится, что на фотоснимках указаны разные значения скорости: при въезде в зону контроля — 58 километров в час, при выезде — 118 километров в час.
+1	В	_	ADP	_	_	2	case	_	_
+2	жалобе	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	4	obl	_	_
+3	также	_	PART	_	Degree=Pos	4	advmod	_	_
+4	говорится	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	0	root	_	_
+5	,	_	PUNCT	_	_	9	punct	_	_
+6	что	_	SCONJ	_	_	9	mark	_	_
+7	на	_	ADP	_	_	8	case	_	_
+8	фотоснимках	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Plur	9	obl	_	_
+9	указаны	_	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	4	ccomp	_	_
+10	разные	_	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	11	amod	_	_
+11	значения	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	9	nsubj:pass	_	_
+12	скорости	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	11	nmod	_	_
+13	:	_	PUNCT	_	_	9	punct	_	_
+14	при	_	ADP	_	_	15	case	_	_
+15	въезде	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	21	orphan	_	_
+16	в	_	ADP	_	_	17	case	_	_
+17	зону	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	15	nmod	_	_
+18	контроля	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	17	nmod	_	_
+19	—	_	PUNCT	_	_	15	punct	_	_
+20	58	_	NUM	_	_	21	nummod	_	_
+21	километров	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	9	parataxis	_	_
+22	в	_	ADP	_	_	23	case	_	_
+23	час	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	21	nmod	_	_
+24	,	_	PUNCT	_	_	29	punct	_	_
+25	при	_	ADP	_	_	26	case	_	_
+26	выезде	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	29	orphan	_	_
+27	—	_	PUNCT	_	_	26	punct	_	_
+28	118	_	NUM	_	_	29	nummod	_	_
+29	километров	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	21	conj	_	_
+30	в	_	ADP	_	_	31	case	_	_
+31	час	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	29	nmod	_	_
+32	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = dev3-81
+# text = При этом гражданин оспаривает именно расчет средней скорости, полагая, что математический расчет сам по себе не доказывает нарушение в каждый момент движения.
+1	При	_	ADP	_	_	2	case	_	_
+2	этом	_	PRON	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	4	obl	_	_
+3	гражданин	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	4	nsubj	_	_
+4	оспаривает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+5	именно	_	PART	_	_	6	advmod	_	_
+6	расчет	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	4	obj	_	_
+7	средней	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	8	amod	_	_
+8	скорости	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	6	nmod	_	_
+9	,	_	PUNCT	_	_	10	punct	_	_
+10	полагая	_	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	4	advcl	_	_
+11	,	_	PUNCT	_	_	19	punct	_	_
+12	что	_	SCONJ	_	_	19	mark	_	_
+13	математический	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	14	amod	_	_
+14	расчет	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	19	nsubj	_	_
+15	сам	_	DET	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing	19	obl:float	_	_
+16	по	_	ADP	_	_	17	case	_	_
+17	себе	_	PRON	_	Case=Dat	15	nmod	_	_
+18	не	_	PART	_	Polarity=Neg	19	advmod	_	_
+19	доказывает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	10	ccomp	_	_
+20	нарушение	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	19	obj	_	_
+21	в	_	ADP	_	_	23	case	_	_
+22	каждый	_	DET	_	Case=Acc|Gender=Masc|Number=Sing	23	det	_	_
+23	момент	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	19	obl	_	_
+24	движения	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	23	nmod	_	_
+25	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = dev3-82
+# text = В то же время следует отметить, что указанная им скорость 118 километров в час превышает разрешенный в предписании предел 91 километр в час, поэтому этот довод требует отдельной правовой и технической оценки со стороны компетентного органа.
+1	В	_	ADP	_	_	4	case	_	_
+2	то	_	DET	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	4	det	_	_
+3	же	_	PART	_	_	2	advmod	_	_
+4	время	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	5	obl	_	_
+5	следует	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+6	отметить	_	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	5	csubj	_	_
+7	,	_	PUNCT	_	_	16	punct	_	_
+8	что	_	SCONJ	_	_	16	mark	_	_
+9	указанная	_	VERB	_	Aspect=Perf|Case=Nom|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	11	acl	_	_
+10	им	_	PRON	_	Case=Ins|Gender=Masc|Number=Sing|Person=3	9	obl:agent	_	_
+11	скорость	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	16	nsubj	_	_
+12	118	_	NUM	_	_	13	nummod	_	_
+13	километров	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	11	appos	_	_
+14	в	_	ADP	_	_	15	case	_	_
+15	час	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	13	nmod	_	_
+16	превышает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	6	ccomp	_	_
+17	разрешенный	_	VERB	_	Animacy=Inan|Aspect=Perf|Case=Acc|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	20	acl	_	_
+18	в	_	ADP	_	_	19	case	_	_
+19	предписании	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	17	obl	_	_
+20	предел	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	16	obj	_	_
+21	91	_	NUM	_	_	22	nummod	_	_
+22	километр	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	20	appos	_	_
+23	в	_	ADP	_	_	24	case	_	_
+24	час	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	22	nmod	_	_
+25	,	_	PUNCT	_	_	29	punct	_	_
+26	поэтому	_	ADV	_	Degree=Pos	29	advmod	_	_
+27	этот	_	DET	_	Case=Nom|Gender=Masc|Number=Sing	28	det	_	_
+28	довод	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	29	nsubj	_	_
+29	требует	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	16	conj	_	_
+30	отдельной	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	34	amod	_	_
+31	правовой	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	34	amod	_	_
+32	и	_	CCONJ	_	_	33	cc	_	_
+33	технической	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	31	conj	_	_
+34	оценки	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	29	obj	_	_
+35	со	_	ADP	_	_	38	case	_	_
+36	стороны	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	35	fixed	_	_
+37	компетентного	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	38	amod	_	_
+38	органа	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	34	nmod	_	_
+39	.	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = dev3-83
+# text = Мурат Исакбаев ссылается на принцип презумпции невиновности, предусмотренный статьей 8 КоАП РК, и считает, что неустранимые сомнения должны толковаться в пользу лица, привлекаемого к административной ответственности.
+1	Мурат	_	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	3	nsubj	_	_
+2	Исакбаев	_	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	1	flat:name	_	_
+3	ссылается	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	0	root	_	_
+4	на	_	ADP	_	_	5	case	_	_
+5	принцип	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	3	obl	_	_
+6	презумпции	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	5	nmod	_	_
+7	невиновности	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	6	nmod	_	_
+8	,	_	PUNCT	_	_	9	punct	_	_
+9	предусмотренный	_	VERB	_	Aspect=Perf|Case=Nom|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	5	acl	_	_
+10	статьей	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	9	obl:agent	_	_
+11	8	_	NUM	_	_	10	appos	_	_
+12	КоАП	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	10	nmod	_	_
+13	РК	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	12	nmod	_	_
+14	,	_	PUNCT	_	_	16	punct	_	_
+15	и	_	CCONJ	_	_	16	cc	_	_
+16	считает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	3	conj	_	_
+17	,	_	PUNCT	_	_	21	punct	_	_
+18	что	_	SCONJ	_	_	21	mark	_	_
+19	неустранимые	_	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	20	amod	_	_
+20	сомнения	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Plur	21	nsubj	_	_
+21	должны	_	ADJ	_	Degree=Pos|Number=Plur|Variant=Short	16	ccomp	_	_
+22	толковаться	_	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Pass	21	xcomp	_	_
+23	в	_	ADP	_	_	24	case	_	_
+24	пользу	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	22	obl	_	_
+25	лица	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Neut|Number=Sing	24	nmod	_	_
+26	,	_	PUNCT	_	_	27	punct	_	_
+27	привлекаемого	_	VERB	_	Aspect=Perf|Case=Gen|Gender=Neut|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	25	acl	_	_
+28	к	_	ADP	_	_	30	case	_	_
+29	административной	_	ADJ	_	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	30	amod	_	_
+30	ответственности	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	27	obl	_	_
+31	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = dev3-84
+# text = Он просит отменить предписание и прекратить производство по делу в связи с недоказанностью события административного правонарушения.
+1	Он	_	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3	2	nsubj	_	_
+2	просит	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+3	отменить	_	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	2	xcomp	_	_
+4	предписание	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	3	obj	_	_
+5	и	_	CCONJ	_	_	6	cc	_	_
+6	прекратить	_	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	3	conj	_	_
+7	производство	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Sing	6	obj	_	_
+8	по	_	ADP	_	_	9	case	_	_
+9	делу	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	7	nmod	_	_
+10	в	_	ADP	_	_	13	case	_	_
+11	связи	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	10	fixed	_	_
+12	с	_	ADP	_	_	10	fixed	_	_
+13	недоказанностью	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	6	obl	_	_
+14	события	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	13	nmod	_	_
+15	административного	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	16	amod	_	_
+16	правонарушения	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	14	nmod	_	_
+17	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = dev3-85
+# text = В случае если Департамент полиции Жамбылской области не согласится с доводами заявителя, гражданин просит провести служебную проверку.
+1	В	_	ADP	_	_	9	mark	_	_
+2	случае	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	1	fixed	_	_
+3	если	_	SCONJ	_	_	1	fixed	_	_
+4	Департамент	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	9	nsubj	_	_
+5	полиции	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	4	nmod	_	_
+6	Жамбылской	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	7	amod	_	_
+7	области	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	5	nmod	_	_
+8	не	_	PART	_	Polarity=Neg	9	advmod	_	_
+9	согласится	_	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	15	advcl	_	_
+10	с	_	ADP	_	_	11	case	_	_
+11	доводами	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Plur	9	obl	_	_
+12	заявителя	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	11	nmod	_	_
+13	,	_	PUNCT	_	_	4	punct	_	_
+14	гражданин	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	15	nsubj	_	_
+15	просит	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+16	провести	_	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	15	xcomp	_	_
+17	служебную	_	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	18	amod	_	_
+18	проверку	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	16	obj	_	_
+19	.	_	PUNCT	_	_	15	punct	_	_
+
+# sent_id = dev3-86
+# text = В частности, он требует истребовать полную видеозапись движения автомобиля на указанном участке, документы о порядке и условиях измерения расстояния лабораторией «ТРАССА», а также технические паспорта и метрологические свидетельства приборов ZEREK-2.
+1	В	_	ADP	_	_	5	discourse	_	_
+2	частности	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	1	fixed	_	_
+3	,	_	PUNCT	_	_	1	punct	_	_
+4	он	_	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3	5	nsubj	_	_
+5	требует	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+6	истребовать	_	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	5	xcomp	_	_
+7	полную	_	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	8	amod	_	_
+8	видеозапись	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	6	obj	_	_
+9	движения	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	8	nmod	_	_
+10	автомобиля	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	9	nmod	_	_
+11	на	_	ADP	_	_	13	case	_	_
+12	указанном	_	VERB	_	Aspect=Perf|Case=Loc|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	13	amod	_	_
+13	участке	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	9	nmod	_	_
+14	,	_	PUNCT	_	_	15	punct	_	_
+15	документы	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	8	conj	_	_
+16	о	_	ADP	_	_	17	case	_	_
+17	порядке	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	15	nmod	_	_
+18	и	_	CCONJ	_	_	19	cc	_	_
+19	условиях	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Plur	17	conj	_	_
+20	измерения	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	19	nmod	_	_
+21	расстояния	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	20	nmod	_	_
+22	лабораторией	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	20	nmod	_	_
+23	«	_	PUNCT	_	_	24	punct	_	_
+24	ТРАССА	_	PROPN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	22	appos	_	_
+25	»	_	PUNCT	_	_	24	punct	_	_
+26	,	_	PUNCT	_	_	30	punct	_	_
+27	а	_	CCONJ	_	_	30	cc	_	_
+28	также	_	PART	_	Degree=Pos	27	fixed	_	_
+29	технические	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	30	amod	_	_
+30	паспорта	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	8	conj	_	_
+31	и	_	CCONJ	_	_	33	cc	_	_
+32	метрологические	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	33	amod	_	_
+33	свидетельства	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	30	conj	_	_
+34	приборов	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	30	nmod	_	_
+35	ZEREK-2	_	X	_	Foreign=Yes	34	appos	_	_
+36	.	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = dev3-87
+# text = Редакция считает необходимым получить официальную позицию Департамента полиции Жамбылской области и Комитета по правовой статистике и специальным учетам Генеральной прокуратуры РК.
+1	Редакция	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	2	nsubj	_	_
+2	считает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+3	необходимым	_	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing	2	xcomp	_	_
+4	получить	_	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	2	xcomp	_	_
+5	официальную	_	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	6	amod	_	_
+6	позицию	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	4	obj	_	_
+7	Департамента	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	6	nmod	_	_
+8	полиции	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	7	nmod	_	_
+9	Жамбылской	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	10	amod	_	_
+10	области	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	8	nmod	_	_
+11	и	_	CCONJ	_	_	12	cc	_	_
+12	Комитета	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	7	conj	_	_
+13	по	_	ADP	_	_	15	case	_	_
+14	правовой	_	ADJ	_	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	15	amod	_	_
+15	статистике	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	12	nmod	_	_
+16	и	_	CCONJ	_	_	18	cc	_	_
+17	специальным	_	ADJ	_	Case=Dat|Degree=Pos|Number=Plur	18	amod	_	_
+18	учетам	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Plur	15	conj	_	_
+19	Генеральной	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	20	amod	_	_
+20	прокуратуры	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	12	nmod	_	_
+21	РК	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	20	nmod	_	_
+22	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = dev3-88
+# text = Ведомствам предстоит пояснить, почему в предписании указаны одни серийные номера приборов, а заявитель в фотоматериалах видит другие идентификаторы, имеется ли видеозапись нарушения, каким образом проверялась дистанция между точками фиксации, достаточно ли представленных материалов для привлечения гражданина к административной ответственности, а также по какой причине жалоба, поданная 5 апреля 2026 года через Публичный сектор административных производств, до сих пор, по словам заявителя, не рассмотрена.
+1	Ведомствам	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	2	iobj	_	_
+2	предстоит	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+3	пояснить	_	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	2	csubj	_	_
+4	,	_	PUNCT	_	_	8	punct	_	_
+5	почему	_	ADV	_	Degree=Pos	8	advmod	_	_
+6	в	_	ADP	_	_	7	case	_	_
+7	предписании	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	8	obl	_	_
+8	указаны	_	VERB	_	Aspect=Perf|Number=Plur|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	3	ccomp	_	_
+9	одни	_	DET	_	Case=Nom|Degree=Pos|Number=Plur	11	det	_	_
+10	серийные	_	ADJ	_	Case=Nom|Degree=Pos|Number=Plur	11	amod	_	_
+11	номера	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Plur	8	nsubj:pass	_	_
+12	приборов	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	11	nmod	_	_
+13	,	_	PUNCT	_	_	73	punct	_	_
+14	а	_	CCONJ	_	_	18	cc	_	_
+15	заявитель	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	18	nsubj	_	_
+16	в	_	ADP	_	_	17	case	_	_
+17	фотоматериалах	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	18	obl	_	_
+18	видит	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	8	conj	_	_
+19	другие	_	DET	_	Animacy=Inan|Case=Acc|Degree=Pos|Number=Plur	20	amod	_	_
+20	идентификаторы	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Plur	18	obj	_	_
+21	,	_	PUNCT	_	_	22	punct	_	_
+22	имеется	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Mid	8	conj	_	_
+23	ли	_	PART	_	_	22	advmod	_	_
+24	видеозапись	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	22	nsubj	_	_
+25	нарушения	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	24	nmod	_	_
+26	,	_	PUNCT	_	_	29	punct	_	_
+27	каким	_	DET	_	Case=Ins|Gender=Masc|Number=Sing	28	det	_	_
+28	образом	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Masc|Number=Sing	29	obl	_	_
+29	проверялась	_	VERB	_	Aspect=Imp|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Pass	8	conj	_	_
+30	дистанция	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	29	nsubj:pass	_	_
+31	между	_	ADP	_	_	32	case	_	_
+32	точками	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Plur	30	nmod	_	_
+33	фиксации	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	32	nmod	_	_
+34	,	_	PUNCT	_	_	22	punct	_	_
+35	достаточно	_	ADV	_	Degree=Pos	8	conj	_	_
+36	ли	_	PART	_	_	35	advmod	_	_
+37	представленных	_	VERB	_	Aspect=Perf|Case=Gen|Number=Plur|Tense=Past|VerbForm=Part|Voice=Pass	38	amod	_	_
+38	материалов	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	35	nsubj	_	_
+39	для	_	ADP	_	_	40	case	_	_
+40	привлечения	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	35	obl	_	_
+41	гражданина	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	40	nmod	_	_
+42	к	_	ADP	_	_	44	case	_	_
+43	административной	_	ADJ	_	Case=Dat|Degree=Pos|Gender=Fem|Number=Sing	44	amod	_	_
+44	ответственности	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	40	nmod	_	_
+45	,	_	PUNCT	_	_	73	punct	_	_
+46	а	_	CCONJ	_	_	73	cc	_	_
+47	также	_	PART	_	Degree=Pos	46	fixed	_	_
+48	по	_	ADP	_	_	50	case	_	_
+49	какой	_	DET	_	Case=Dat|Gender=Fem|Number=Sing	50	det	_	_
+50	причине	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	73	obl	_	_
+51	жалоба	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	73	nsubj:pass	_	_
+52	,	_	PUNCT	_	_	53	punct	_	_
+53	поданная	_	VERB	_	Aspect=Perf|Case=Nom|Gender=Fem|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	51	acl	_	_
+54	5	_	NUM	_	_	53	obl	_	_
+55	апреля	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	54	flat	_	_
+56	2026	_	ADJ	_	_	57	amod	_	_
+57	года	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	54	nmod	_	_
+58	через	_	ADP	_	_	60	case	_	_
+59	Публичный	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	60	amod	_	_
+60	сектор	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	53	obl	_	_
+61	административных	_	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	62	amod	_	_
+62	производств	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	60	nmod	_	_
+63	,	_	PUNCT	_	_	53	punct	_	_
+64	до	_	ADP	_	_	73	advmod	_	_
+65	сих	_	DET	_	Case=Gen|Number=Plur	64	fixed	_	_
+66	пор	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Plur	64	fixed	_	_
+67	,	_	PUNCT	_	_	69	punct	_	_
+68	по	_	ADP	_	_	69	case	_	_
+69	словам	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	73	parataxis	_	_
+70	заявителя	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	69	nmod	_	_
+71	,	_	PUNCT	_	_	69	punct	_	_
+72	не	_	PART	_	Polarity=Neg	73	advmod	_	_
+73	рассмотрена	_	VERB	_	Aspect=Perf|Gender=Fem|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	8	conj	_	_
+74	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = dev3-89
+# text = Министерство обороны России объявило о двухдневном перемирии в войне против Украины на 8 и 9 мая 2026 года.
+1	Министерство	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	4	nsubj	_	_
+2	обороны	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	1	nmod	_	_
+3	России	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	1	nmod	_	_
+4	объявило	_	VERB	_	Aspect=Perf|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+5	о	_	ADP	_	_	7	case	_	_
+6	двухдневном	_	ADJ	_	Case=Loc|Degree=Pos|Gender=Neut|Number=Sing	7	amod	_	_
+7	перемирии	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	4	obl	_	_
+8	в	_	ADP	_	_	9	case	_	_
+9	войне	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	7	nmod	_	_
+10	против	_	ADP	_	_	11	case	_	_
+11	Украины	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	9	nmod	_	_
+12	на	_	ADP	_	_	13	case	_	_
+13	8	_	NUM	_	_	7	nmod	_	_
+14	и	_	CCONJ	_	_	15	cc	_	_
+15	9	_	NUM	_	_	13	conj	_	_
+16	мая	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	13	flat	_	_
+17	2026	_	ADJ	_	_	18	amod	_	_
+18	года	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	13	nmod	_	_
+19	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = dev3-90
+# text = Ведомство заявило, что решение принято по распоряжению президента России Владимира Путина в связи с празднованием 81-й годовщины Победы во Второй мировой войне.
+1	Ведомство	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	2	nsubj	_	_
+2	заявило	_	VERB	_	Aspect=Perf|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+3	,	_	PUNCT	_	_	6	punct	_	_
+4	что	_	SCONJ	_	_	6	mark	_	_
+5	решение	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	6	nsubj:pass	_	_
+6	принято	_	VERB	_	Aspect=Perf|Gender=Neut|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Pass	2	ccomp	_	_
+7	по	_	ADP	_	_	8	case	_	_
+8	распоряжению	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Sing	6	obl	_	_
+9	президента	_	NOUN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	8	nmod	_	_
+10	России	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	9	nmod	_	_
+11	Владимира	_	PROPN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	9	appos	_	_
+12	Путина	_	PROPN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	11	flat:name	_	_
+13	в	_	ADP	_	_	16	case	_	_
+14	связи	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	13	fixed	_	_
+15	с	_	ADP	_	_	13	fixed	_	_
+16	празднованием	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	6	obl	_	_
+17	81-й	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	18	amod	_	_
+18	годовщины	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	16	nmod	_	_
+19	Победы	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	18	nmod	_	_
+20	во	_	ADP	_	_	23	case	_	_
+21	Второй	_	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	23	amod	_	_
+22	мировой	_	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	23	amod	_	_
+23	войне	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	19	nmod	_	_
+24	.	_	PUNCT	_	_	2	punct	_	_
+
+# sent_id = dev3-91
+# text = О планах Москвы сообщило казахстанское издание «Власть» со ссылкой на Русскую службу Би-би-си.
+1	О	_	ADP	_	_	2	case	_	_
+2	планах	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Plur	4	obl	_	_
+3	Москвы	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	2	nmod	_	_
+4	сообщило	_	VERB	_	Aspect=Perf|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+5	казахстанское	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Neut|Number=Sing	6	amod	_	_
+6	издание	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	4	nsubj	_	_
+7	«	_	PUNCT	_	_	8	punct	_	_
+8	Власть	_	PROPN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	6	appos	_	_
+9	»	_	PUNCT	_	_	8	punct	_	_
+10	со	_	ADP	_	_	11	case	_	_
+11	ссылкой	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Fem|Number=Sing	4	obl	_	_
+12	на	_	ADP	_	_	14	case	_	_
+13	Русскую	_	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	14	amod	_	_
+14	службу	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	11	nmod	_	_
+15	Би-би-си	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	14	nmod	_	_
+16	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = dev3-92
+# text = Российская сторона заявила, что рассчитывает на аналогичный шаг со стороны Украины.
+1	Российская	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	2	amod	_	_
+2	сторона	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	3	nsubj	_	_
+3	заявила	_	VERB	_	Aspect=Perf|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+4	,	_	PUNCT	_	_	6	punct	_	_
+5	что	_	SCONJ	_	_	6	mark	_	_
+6	рассчитывает	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	3	ccomp	_	_
+7	на	_	ADP	_	_	9	case	_	_
+8	аналогичный	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	9	amod	_	_
+9	шаг	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	6	obl	_	_
+10	со	_	ADP	_	_	12	case	_	_
+11	стороны	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	10	fixed	_	_
+12	Украины	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	9	nmod	_	_
+13	.	_	PUNCT	_	_	3	punct	_	_
+
+# sent_id = dev3-93
+# text = Одновременно Минобороны РФ предупредило о готовности нанести ответный удар, если, по версии Москвы, украинская сторона попытается сорвать мероприятия к 9 мая.
+1	Одновременно	_	ADV	_	Degree=Pos	4	advmod	_	_
+2	Минобороны	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	4	nsubj	_	_
+3	РФ	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	2	nmod	_	_
+4	предупредило	_	VERB	_	Aspect=Perf|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+5	о	_	ADP	_	_	6	case	_	_
+6	готовности	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	4	obl	_	_
+7	нанести	_	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	6	acl	_	_
+8	ответный	_	ADJ	_	Animacy=Inan|Case=Acc|Degree=Pos|Gender=Masc|Number=Sing	9	amod	_	_
+9	удар	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Masc|Number=Sing	7	obj	_	_
+10	,	_	PUNCT	_	_	19	punct	_	_
+11	если	_	SCONJ	_	_	19	mark	_	_
+12	,	_	PUNCT	_	_	11	punct	_	_
+13	по	_	ADP	_	_	14	case	_	_
+14	версии	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Fem|Number=Sing	19	parataxis	_	_
+15	Москвы	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	14	nmod	_	_
+16	,	_	PUNCT	_	_	14	punct	_	_
+17	украинская	_	ADJ	_	Case=Nom|Degree=Pos|Gender=Fem|Number=Sing	18	amod	_	_
+18	сторона	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	19	nsubj	_	_
+19	попытается	_	VERB	_	Aspect=Perf|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Mid	7	advcl	_	_
+20	сорвать	_	VERB	_	Aspect=Perf|VerbForm=Inf|Voice=Act	19	xcomp	_	_
+21	мероприятия	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Neut|Number=Plur	20	obj	_	_
+22	к	_	ADP	_	_	23	case	_	_
+23	9	_	NUM	_	_	21	nmod	_	_
+24	мая	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	23	flat	_	_
+25	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = dev3-94
+# text = Речь, в частности, шла об угрозе массированного удара по центру Киева.
+1	Речь	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	6	nsubj	_	_
+2	,	_	PUNCT	_	_	3	punct	_	_
+3	в	_	ADP	_	_	6	discourse	_	_
+4	частности	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	3	fixed	_	_
+5	,	_	PUNCT	_	_	3	punct	_	_
+6	шла	_	VERB	_	Aspect=Imp|Gender=Fem|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+7	об	_	ADP	_	_	8	case	_	_
+8	угрозе	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	6	obl	_	_
+9	массированного	_	ADJ	_	Aspect=Perf|Case=Gen|Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|Voice=Pass	10	amod	_	_
+10	удара	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	8	nmod	_	_
+11	по	_	ADP	_	_	12	case	_	_
+12	центру	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	10	nmod	_	_
+13	Киева	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	12	nmod	_	_
+14	.	_	PUNCT	_	_	6	punct	_	_
+
+# sent_id = dev3-95
+# text = Президент Украины Владимир Зеленский после этого заявил, что Киев не получал официального обращения от России с разъяснением параметров прекращения огня.
+1	Президент	_	NOUN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	7	nsubj	_	_
+2	Украины	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	1	nmod	_	_
+3	Владимир	_	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	1	appos	_	_
+4	Зеленский	_	PROPN	_	Animacy=Anim|Case=Nom|Gender=Masc|Number=Sing	3	flat:name	_	_
+5	после	_	ADP	_	_	6	case	_	_
+6	этого	_	PRON	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	7	obl	_	_
+7	заявил	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+8	,	_	PUNCT	_	_	12	punct	_	_
+9	что	_	SCONJ	_	_	12	mark	_	_
+10	Киев	_	PROPN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	12	nsubj	_	_
+11	не	_	PART	_	Polarity=Neg	12	advmod	_	_
+12	получал	_	VERB	_	Aspect=Imp|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	7	ccomp	_	_
+13	официального	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	14	amod	_	_
+14	обращения	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	12	obj	_	_
+15	от	_	ADP	_	_	16	case	_	_
+16	России	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	14	nmod	_	_
+17	с	_	ADP	_	_	18	case	_	_
+18	разъяснением	_	NOUN	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	14	nmod	_	_
+19	параметров	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Plur	18	nmod	_	_
+20	прекращения	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Sing	19	nmod	_	_
+21	огня	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	20	nmod	_	_
+22	.	_	PUNCT	_	_	7	punct	_	_
+
+# sent_id = dev3-96
+# text = Тем не менее он сообщил о введении «режима тишины» с 00:00 в ночь с 5 на 6 мая.
+1	Тем	_	PRON	_	Animacy=Inan|Case=Ins|Gender=Neut|Number=Sing	5	discourse	_	_
+2	не	_	PART	_	Polarity=Neg	1	fixed	_	_
+3	менее	_	ADV	_	Degree=Cmp	1	fixed	_	_
+4	он	_	PRON	_	Case=Nom|Gender=Masc|Number=Sing|Person=3	5	nsubj	_	_
+5	сообщил	_	VERB	_	Aspect=Perf|Gender=Masc|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+6	о	_	ADP	_	_	7	case	_	_
+7	введении	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	5	obl	_	_
+8	«	_	PUNCT	_	_	9	punct	_	_
+9	режима	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	7	nmod	_	_
+10	тишины	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	9	nmod	_	_
+11	»	_	PUNCT	_	_	9	punct	_	_
+12	с	_	ADP	_	_	13	case	_	_
+13	00	_	NUM	_	_	7	nmod	_	_
+14	:	_	PUNCT	_	_	13	punct	_	_
+15	00	_	NUM	_	_	13	nummod	_	_
+16	в	_	ADP	_	_	17	case	_	_
+17	ночь	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	7	nmod	_	_
+18	с	_	ADP	_	_	19	case	_	_
+19	5	_	NUM	_	_	17	nummod	_	_
+20	на	_	ADP	_	_	21	case	_	_
+21	6	_	NUM	_	_	19	nmod	_	_
+22	мая	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	19	flat	_	_
+23	.	_	PUNCT	_	_	5	punct	_	_
+
+# sent_id = dev3-97
+# text = По словам Зеленского, Украина намерена действовать «зеркально», начиная с этого момента.
+1	По	_	ADP	_	_	2	case	_	_
+2	словам	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	6	parataxis	_	_
+3	Зеленского	_	PROPN	_	Animacy=Anim|Case=Gen|Gender=Masc|Number=Sing	2	nmod	_	_
+4	,	_	PUNCT	_	_	2	punct	_	_
+5	Украина	_	PROPN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	6	nsubj	_	_
+6	намерена	_	ADJ	_	Degree=Pos|Gender=Fem|Number=Sing|Variant=Short	0	root	_	_
+7	действовать	_	VERB	_	Aspect=Imp|VerbForm=Inf|Voice=Act	6	xcomp	_	_
+8	«	_	PUNCT	_	_	9	punct	_	_
+9	зеркально	_	ADV	_	Degree=Pos	7	advmod	_	_
+10	»	_	PUNCT	_	_	9	punct	_	_
+11	,	_	PUNCT	_	_	12	punct	_	_
+12	начиная	_	VERB	_	Aspect=Imp|Tense=Pres|VerbForm=Conv|Voice=Act	7	advcl	_	_
+13	с	_	ADP	_	_	15	case	_	_
+14	этого	_	DET	_	Case=Gen|Gender=Masc|Number=Sing	15	det	_	_
+15	момента	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	12	obl	_	_
+16	.	_	PUNCT	_	_	6	punct	_	_
+
+# sent_id = dev3-98
+# text = Об этом также сообщили «Власть» и ряд украинских СМИ, включая «Украинскую правду».
+1	Об	_	ADP	_	_	2	case	_	_
+2	этом	_	PRON	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	4	obl	_	_
+3	также	_	PART	_	Degree=Pos	4	advmod	_	_
+4	сообщили	_	VERB	_	Aspect=Perf|Mood=Ind|Number=Plur|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+5	«	_	PUNCT	_	_	6	punct	_	_
+6	Власть	_	PROPN	_	Animacy=Inan|Case=Nom|Gender=Fem|Number=Sing	4	nsubj	_	_
+7	»	_	PUNCT	_	_	6	punct	_	_
+8	и	_	CCONJ	_	_	9	cc	_	_
+9	ряд	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Masc|Number=Sing	6	conj	_	_
+10	украинских	_	ADJ	_	Case=Gen|Degree=Pos|Number=Plur	11	amod	_	_
+11	СМИ	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Neut|Number=Plur	9	nmod	_	_
+12	,	_	PUNCT	_	_	13	punct	_	_
+13	включая	_	ADV	_	Degree=Pos	11	advmod	_	_
+14	«	_	PUNCT	_	_	16	punct	_	_
+15	Украинскую	_	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing	16	amod	_	_
+16	правду	_	NOUN	_	Animacy=Inan|Case=Acc|Gender=Fem|Number=Sing	13	obj	_	_
+17	»	_	PUNCT	_	_	16	punct	_	_
+18	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = dev3-99
+# text = Объявление о перемирии прозвучало на фоне подготовки Москвы к параду на Красной площади 9 мая.
+1	Объявление	_	NOUN	_	Animacy=Inan|Case=Nom|Gender=Neut|Number=Sing	4	nsubj	_	_
+2	о	_	ADP	_	_	3	case	_	_
+3	перемирии	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Neut|Number=Sing	1	nmod	_	_
+4	прозвучало	_	VERB	_	Aspect=Perf|Gender=Neut|Mood=Ind|Number=Sing|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	_
+5	на	_	ADP	_	_	6	case	_	_
+6	фоне	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	4	obl	_	_
+7	подготовки	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	6	nmod	_	_
+8	Москвы	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	7	nmod	_	_
+9	к	_	ADP	_	_	10	case	_	_
+10	параду	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Masc|Number=Sing	7	nmod	_	_
+11	на	_	ADP	_	_	13	case	_	_
+12	Красной	_	ADJ	_	Case=Loc|Degree=Pos|Gender=Fem|Number=Sing	13	amod	_	_
+13	площади	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Fem|Number=Sing	10	nmod	_	_
+14	9	_	NUM	_	_	10	nmod	_	_
+15	мая	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Masc|Number=Sing	14	flat	_	_
+16	.	_	PUNCT	_	_	4	punct	_	_
+
+# sent_id = dev3-100
+# text = По данным «Власти», в 2026 году в параде не будет военной техники из-за текущей оперативной обстановки.
+1	По	_	ADP	_	_	2	case	_	_
+2	данным	_	NOUN	_	Animacy=Inan|Case=Dat|Gender=Neut|Number=Plur	13	parataxis	_	_
+3	«	_	PUNCT	_	_	4	punct	_	_
+4	Власти	_	PROPN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	2	nmod	_	_
+5	»	_	PUNCT	_	_	4	punct	_	_
+6	,	_	PUNCT	_	_	2	punct	_	_
+7	в	_	ADP	_	_	9	case	_	_
+8	2026	_	ADJ	_	_	9	amod	_	_
+9	году	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	13	obl	_	_
+10	в	_	ADP	_	_	11	case	_	_
+11	параде	_	NOUN	_	Animacy=Inan|Case=Loc|Gender=Masc|Number=Sing	13	obl	_	_
+12	не	_	PART	_	Polarity=Neg	13	advmod	_	_
+13	будет	_	VERB	_	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+14	военной	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	15	amod	_	_
+15	техники	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	13	nsubj	_	_
+16	из-за	_	ADP	_	_	19	case	_	_
+17	текущей	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	19	amod	_	_
+18	оперативной	_	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Sing	19	amod	_	_
+19	обстановки	_	NOUN	_	Animacy=Inan|Case=Gen|Gender=Fem|Number=Sing	13	obl	_	_
+20	.	_	PUNCT	_	_	11	punct	_	_
+

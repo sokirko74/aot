@@ -1,5 +1,5 @@
 #!/bin/bash
-# run.sh SET (dev2, dev1 or heldout): seman of this RML (its build folder) on SET.txt in $JOBS processes (8,
+# run.sh SET (dev2, dev1, heldout2; dev3 by TestSeman/test/dev3/run.sh): seman of this RML (its build folder) on SET.txt in $JOBS processes (8,
 # parallel_seman.py), Natasha if its output is missing, then evaluate.py SET. The data: $SYNTAGRUS_EVAL_DATA (~/data/syntag_rus/eval), made by make_sets.py.
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd); SET=$1
