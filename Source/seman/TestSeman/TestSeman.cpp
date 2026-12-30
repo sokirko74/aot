@@ -138,6 +138,11 @@ void SemStructureForText(const CRusSemStructure& semStr, CJsonObject& o)
     getRelations(semStr, AuxRels, aux_rels);
     o.move_to_member("aux_relations", aux_rels.get_value());
 
+    // the garbage collector: the words without a host hung on the top of their clause, only for the metric
+    CJsonObject garbage(o.get_doc(), rapidjson::kArrayType);
+    getRelations(semStr, semStr.GetGarbageRelations(), garbage);
+    o.move_to_member("garbage_relations", garbage.get_value());
+
     // the lexical functions (Oper1 "играть" of "роль"): a relation of the structure that is not in m_Relations
     if (!semStr.m_LexFuncts.empty())
     {

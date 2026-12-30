@@ -61,7 +61,8 @@
                     "syntax_rel": "п_доп"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -211,7 +212,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -298,7 +300,8 @@
                     "syntax_rel": "к_доп"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -405,7 +408,8 @@
                     "syntax_rel": "ПРИЛ_СУЩ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -511,7 +515,8 @@
                     "syntax_rel": "ОДНОР_ПРИЛ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -624,7 +629,8 @@
                     "target": "ФИРМ",
                     "syntax_rel": ""
                 }
-            ]
+            ],
+            "garbage_relations": []
         }
     },
     {
@@ -736,7 +742,8 @@
                     "target": "ФИРМ",
                     "syntax_rel": ""
                 }
-            ]
+            ],
+            "garbage_relations": []
         }
     },
     {
@@ -822,7 +829,8 @@
                     "syntax_rel": "к_доп"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -952,7 +960,8 @@
                     "syntax_rel": "ПРИЛ_СУЩ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -1104,7 +1113,8 @@
                     "syntax_rel": "ВВОДН"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -1262,7 +1272,8 @@
                     "syntax_rel": "ВВОДН"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -1327,7 +1338,8 @@
                     "syntax_rel": "подл"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -1413,7 +1425,8 @@
                     "syntax_rel": "НСО"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -1533,7 +1546,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -1641,7 +1655,8 @@
                     "syntax_rel": "ПРИЛ_СУЩ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -1820,7 +1835,8 @@
                     "syntax_rel": "ВВОДН"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -1950,7 +1966,8 @@
                     "syntax_rel": "к_доп"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -2017,7 +2034,8 @@
                     "syntax_rel": "ЭЛЕКТ_ИГ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -2122,7 +2140,8 @@
                     "syntax_rel": "X!"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -2194,7 +2213,8 @@
                     "target": "ЕМУ",
                     "syntax_rel": ""
                 }
-            ]
+            ],
+            "garbage_relations": []
         }
     },
     {
@@ -2260,7 +2280,8 @@
                     "syntax_rel": "к_доп"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -2343,7 +2364,8 @@
                     "syntax_rel": "ЧИСЛ_СУЩ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -2451,7 +2473,8 @@
                     "syntax_rel": "ПРИЛ_СУЩ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -2576,7 +2599,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -2738,7 +2762,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -2919,7 +2944,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -3079,7 +3105,8 @@
                     "target": "ФИЛИАЛ",
                     "syntax_rel": ""
                 }
-            ]
+            ],
+            "garbage_relations": []
         }
     },
     {
@@ -3257,7 +3284,8 @@
                     "target": "ОТЕ",
                     "syntax_rel": "anaphora_relation"
                 }
-            ]
+            ],
+            "garbage_relations": []
         }
     },
     {
@@ -3322,7 +3350,8 @@
                     "syntax_rel": "подл"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -3431,6 +3460,7 @@
                 }
             ],
             "aux_relations": [],
+            "garbage_relations": [],
             "lex_functs": [
                 {
                     "name": "Func0",
@@ -3543,7 +3573,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -3637,6 +3668,7 @@
                     "syntax_rel": ""
                 }
             ],
+            "garbage_relations": [],
             "lex_functs": [
                 {
                     "name": "Oper1",
@@ -3847,7 +3879,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -4071,7 +4104,8 @@
                     "syntax_rel": "врем_группа"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -4201,7 +4235,8 @@
                     "syntax_rel": "врем_группа"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -4310,7 +4345,8 @@
                     "syntax_rel": "X!"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -4417,7 +4453,8 @@
                     "syntax_rel": "X!"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -4537,7 +4574,8 @@
                     "target": "ОТНОШЕНИЯ",
                     "syntax_rel": ""
                 }
-            ]
+            ],
+            "garbage_relations": []
         }
     },
     {
@@ -4665,6 +4703,7 @@
                 }
             ],
             "aux_relations": [],
+            "garbage_relations": [],
             "lex_functs": [
                 {
                     "name": "IncepFunc0",
@@ -4795,7 +4834,8 @@
                     "syntax_rel": "к_доп"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -4901,7 +4941,8 @@
                     "syntax_rel": "ПРИЛ_СУЩ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -5184,7 +5225,8 @@
                     "syntax_rel": "к_доп"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -5311,7 +5353,8 @@
                     "syntax_rel": "примык"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -5419,7 +5462,8 @@
                     "syntax_rel": "ПРИЛ_СУЩ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -5484,7 +5528,8 @@
                     "syntax_rel": "X!"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -5590,7 +5635,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -5737,7 +5783,8 @@
                     "syntax_rel": "примык"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -5865,7 +5912,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -5933,7 +5981,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -5999,7 +6048,8 @@
                     "syntax_rel": "X!"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -6065,7 +6115,8 @@
                     "syntax_rel": "X!"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -6132,7 +6183,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -6281,7 +6333,8 @@
                     "syntax_rel": "врем_группа"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -6366,7 +6419,8 @@
                     "syntax_rel": "ПРИЛ_СУЩ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -6431,7 +6485,8 @@
                     "syntax_rel": "к_доп"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -6541,7 +6596,8 @@
                     "syntax_rel": "X!"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -6649,7 +6705,8 @@
                     "syntax_rel": "X!"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -6726,7 +6783,8 @@
                     "syntax_rel": "подл"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -6834,7 +6892,8 @@
                     "syntax_rel": "к_доп"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -6920,7 +6979,8 @@
                     "syntax_rel": "подл"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -7028,7 +7088,8 @@
                     "syntax_rel": "п_доп"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -7114,7 +7175,8 @@
                     "syntax_rel": "X!"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -7241,7 +7303,8 @@
                     "syntax_rel": "X!"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -7395,7 +7458,8 @@
                     "syntax_rel": "ПРИЛ_СУЩ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -7590,7 +7654,8 @@
                     "target": "ПРИНЦ",
                     "syntax_rel": "anaphora_relation"
                 }
-            ]
+            ],
+            "garbage_relations": []
         }
     },
     {
@@ -7617,7 +7682,8 @@
                 }
             ],
             "relations": [],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -7709,7 +7775,8 @@
                     "target": "ОН",
                     "syntax_rel": ""
                 }
-            ]
+            ],
+            "garbage_relations": []
         }
     },
     {
@@ -7856,7 +7923,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -7941,7 +8009,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -8026,7 +8095,8 @@
                     "syntax_rel": "X!"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -8157,7 +8227,8 @@
                     "syntax_rel": "X!"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -8244,7 +8315,8 @@
                     "syntax_rel": "X!"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -8310,7 +8382,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -8418,7 +8491,8 @@
                     "syntax_rel": "X!"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -8484,7 +8558,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -8590,7 +8665,8 @@
                     "syntax_rel": "ЧИСЛ_СУЩ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -8667,7 +8743,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -8713,7 +8790,8 @@
                     "syntax_rel": "подл"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -8772,7 +8850,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -8935,7 +9014,15 @@
                     "syntax_rel": "к_доп"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": [
+                {
+                    "name": "PROPERT",
+                    "source": "ПРЕПЯТСТВУЕТ",
+                    "target": "ИНТЕРНЕТ",
+                    "syntax_rel": "garbage"
+                }
+            ]
         }
     },
     {
@@ -9046,7 +9133,8 @@
                     "syntax_rel": "ПРИЛ_СУЩ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -9198,7 +9286,8 @@
                     "syntax_rel": "к_доп"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -9282,7 +9371,8 @@
                     "syntax_rel": "ЧИСЛ_СУЩ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -9368,7 +9458,8 @@
                     "syntax_rel": "к_доп"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -9433,7 +9524,8 @@
                     "syntax_rel": "ЧИСЛ_СУЩ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -9517,7 +9609,8 @@
                     "syntax_rel": "ЧИСЛ_СУЩ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -9655,7 +9748,8 @@
                     "syntax_rel": "ПРИЛ_СУЩ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -9756,7 +9850,8 @@
                     "syntax_rel": "ПРИЛ_СУЩ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -9997,6 +10092,7 @@
                     "syntax_rel": ""
                 }
             ],
+            "garbage_relations": [],
             "lex_functs": [
                 {
                     "name": "Oper1",
@@ -10131,7 +10227,8 @@
                     "syntax_rel": "ПРИЛ_СУЩ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -10279,7 +10376,8 @@
                     "syntax_rel": "ОДНОР_ПРИЛ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -10427,7 +10525,8 @@
                     "syntax_rel": "п_доп"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -10720,7 +10819,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -10872,7 +10972,8 @@
                     "syntax_rel": "подл"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -11044,6 +11145,7 @@
                 }
             ],
             "aux_relations": [],
+            "garbage_relations": [],
             "lex_functs": [
                 {
                     "name": "S0.Oper1",
@@ -11176,7 +11278,8 @@
                     "syntax_rel": "X!"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -11270,7 +11373,8 @@
                     "target": "ОН",
                     "syntax_rel": ""
                 }
-            ]
+            ],
+            "garbage_relations": []
         }
     },
     {
@@ -11335,7 +11439,8 @@
                     "syntax_rel": "ПРИД_ПР"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -11401,7 +11506,8 @@
                     "syntax_rel": "к_доп"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -11466,7 +11572,8 @@
                     "syntax_rel": "к_доп"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -11558,7 +11665,8 @@
                     "target": "МНЕ",
                     "syntax_rel": ""
                 }
-            ]
+            ],
+            "garbage_relations": []
         }
     },
     {
@@ -11673,6 +11781,7 @@
                     "syntax_rel": ""
                 }
             ],
+            "garbage_relations": [],
             "lex_functs": [
                 {
                     "name": "Real2",
@@ -11817,7 +11926,8 @@
                     "target": "РУКОВОДСТВО",
                     "syntax_rel": ""
                 }
-            ]
+            ],
+            "garbage_relations": []
         }
     },
     {
@@ -11902,7 +12012,8 @@
                     "syntax_rel": "ПРИЛ_СУЩ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -11988,7 +12099,8 @@
                     "syntax_rel": "к_доп"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -12114,7 +12226,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -12241,7 +12354,8 @@
                     "syntax_rel": "X!"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -12389,7 +12503,8 @@
                     "syntax_rel": "ВВОДН"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -12494,7 +12609,8 @@
                     "syntax_rel": "НАР_НАР"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -12599,7 +12715,8 @@
                     "syntax_rel": "ЧЕМ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -12665,7 +12782,8 @@
                     "syntax_rel": "ПРИЛ_СУЩ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -12780,6 +12898,7 @@
                     "syntax_rel": ""
                 }
             ],
+            "garbage_relations": [],
             "lex_functs": [
                 {
                     "name": "Oper1",
@@ -12899,7 +13018,8 @@
                     "syntax_rel": "X!"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -12985,7 +13105,8 @@
                     "syntax_rel": "ПРИД_ПР"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -13112,7 +13233,8 @@
                     "syntax_rel": "примык"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -13176,7 +13298,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -13221,7 +13344,8 @@
                     "syntax_rel": "X!"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -13266,7 +13390,8 @@
                     "syntax_rel": "подл"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -13391,7 +13516,8 @@
                     "syntax_rel": "примык"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -13483,7 +13609,8 @@
                     "target": "ОТЕЦ",
                     "syntax_rel": ""
                 }
-            ]
+            ],
+            "garbage_relations": []
         }
     },
     {
@@ -13597,7 +13724,8 @@
                     "syntax_rel": "примык"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -13669,7 +13797,8 @@
                     "syntax_rel": "подл"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -13715,7 +13844,8 @@
                     "syntax_rel": "подл"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -13944,6 +14074,7 @@
                     "syntax_rel": "anaphora_relation"
                 }
             ],
+            "garbage_relations": [],
             "lex_functs": [
                 {
                     "name": "Oper1",
@@ -14139,7 +14270,8 @@
                     "syntax_rel": "подл"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -14245,7 +14377,8 @@
                     "syntax_rel": "подл"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -14331,7 +14464,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -14416,7 +14550,8 @@
                     "syntax_rel": "п_доп"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -14484,7 +14619,8 @@
                     "syntax_rel": "подл"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -14551,6 +14687,7 @@
                 }
             ],
             "aux_relations": [],
+            "garbage_relations": [],
             "lex_functs": [
                 {
                     "name": "IncepFunc0",
@@ -14645,7 +14782,8 @@
                     "syntax_rel": "ПРИЛ_СУЩ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -14753,7 +14891,8 @@
                     "syntax_rel": "ВВОДН"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -14847,7 +14986,8 @@
                     "syntax_rel": "QUANTIT"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     }
 ]

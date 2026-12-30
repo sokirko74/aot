@@ -39,7 +39,9 @@ depends on the first one, as "conj" of UD. The "то" of "о том, что" tha
 -THEME-> ЗАВОЮЮТ) is put back between the host and the clause, as in UD (том -> миф, завоюют -> том). The
 additional relations of seman (the implied subject of an adverbial participle, a participle or an infinitive:
 "находясь -> Армения", "предоставлять -> компания") are printed in `aux_relations` by TestSeman, they are not edges
-of the tree and are not counted.
+of the tree and are not counted. The garbage collector of seman (`GetGarbageRelations`, 2026-12-30) hangs a word
+without a host on the top of its clause (a genitive on the nearest noun before it): `garbage_relations`, not edges of
+the semantic graph (not translated), counted as edges, since in UD every word has a head (dev2 0.803 -> 0.810).
 
 ## The deadline
 

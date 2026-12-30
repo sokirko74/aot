@@ -127,7 +127,8 @@
                     "syntax_rel": "к_доп"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -309,6 +310,7 @@
                 }
             ],
             "aux_relations": [],
+            "garbage_relations": [],
             "lex_functs": [
                 {
                     "name": "AntiBon",
@@ -435,7 +437,8 @@
                     "target": "КОГО",
                     "syntax_rel": ""
                 }
-            ]
+            ],
+            "garbage_relations": []
         }
     },
     {
@@ -534,7 +537,8 @@
                     "target": "ОН",
                     "syntax_rel": ""
                 }
-            ]
+            ],
+            "garbage_relations": []
         }
     },
     {
@@ -622,6 +626,7 @@
                     "syntax_rel": ""
                 }
             ],
+            "garbage_relations": [],
             "lex_functs": [
                 {
                     "name": "Oper1",

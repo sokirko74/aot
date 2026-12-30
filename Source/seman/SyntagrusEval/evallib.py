@@ -112,7 +112,10 @@ def node_token_set(nd, syn_words, m, spans):
 def convert_mua(r, node_tokens):
     # a coordination node of seman ("MUA: И" -> its members) to UD: the first member is the head of the other members
     # and takes the relations of the coordination node
-    rels = [(x["source_node"], x["target_node"]) for x in r["relations"] + r.get("lex_functs", [])
+    # the garbage collector of seman: the words without a host hung on the top of their clause (garbage_relations),
+    # not edges of the semantic graph, but in UD every word has a head
+    rels = [(x["source_node"], x["target_node"])
+            for x in r["relations"] + r.get("lex_functs", []) + r.get("garbage_relations", [])
             if x["name"] != "THESAME"]
     # a relative pronoun of seman refers to its antecedent ("THESAME КОТОРАЯ -> КОМПАНИИ"); in UD the antecedent is
     # the head of the relative clause (acl:relcl КОМПАНИИ -> ПРИОБРЕЛА): the top of the tree of the pronoun

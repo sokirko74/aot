@@ -2558,6 +2558,68 @@ void CRusSemStructure::AttachClauseStartOrphans()
     }
 };
 
+// the garbage collector: the roots of a clause without a host but the main one are hung on it ("Собственно, их банным
+// процедурам я и обязан": ПРОЦЕДУРАМ was lost), a genitive without a preposition on the nearest noun before it
+// ("дорога Армении"); not the edges of the semantic graph (not translated), printed as garbage_relations for the
+// metric, as in UD every word has a head (dev2 F1 0.803 -> 0.809, dev1 0.900); not the function words, the adjectives
+// (their host is a noun), the words of a lexical function ("роль" of "играть") and a root whose relations lead into the
+// tree of the main root ("СМЫСЛА -QUANTIT-> БОЛЬШЕ ВСЕГО")
+std::vector<CRusSemRelation> CRusSemStructure::GetGarbageRelations() const
+{
+    std::vector<CRusSemRelation> Result;
+    auto Reachable = [this](long From) {
+        std::set<long> R;
+        std::vector<long> Stack{From};
+        while (!Stack.empty())
+        {
+            long n = Stack.back();
+            Stack.pop_back();
+            if (!R.insert(n).second)
+                continue;
+            for (const auto& rel : m_Relations)
+                if (rel.m_SourceNodeNo == n)
+                    Stack.push_back(rel.m_TargetNodeNo);
+        }
+        return R;
+    };
+    for (long ClauseNo = 0; ClauseNo < m_Clauses.size(); ClauseNo++)
+    {
+        std::vector<long> Roots;
+        GetClauseRootsWithoutDeleted(ClauseNo, Roots);
+        if (Roots.size() < 2)
+            continue;
+        long Top = GetMainRoot(*this, ClauseNo, Roots);
+        if (Top == -1 || !m_Nodes[Top].IsWordContainer() || HasRichPOS(Top, PARTICLE))
+            continue;
+        std::set<long> TopTree = Reachable(Top);
+        for (long r : Roots)
+        {
+            if (r == Top || !m_Nodes[r].IsWordContainer() || IsPunctuationNode(r) || HasRichPOS(r, ADJ_FULL) ||
+                HasRichPOS(r, PRONOUN_P) || HasRichPOS(r, NUMERAL_P) || HasRichPOS(r, PARTICLE) ||
+                HasRichPOS(r, CONJ) || HasRichPOS(r, PREP) || GetIncomingRelations(r, false).m_RelsCount > 0)
+                continue;
+            if (std::any_of(m_LexFuncts.begin(), m_LexFuncts.end(), [r](const CLexFunctRel& l) {
+                    return l.m_SourceNodeNo == r || l.m_TargetNodeNo == r;
+                }))
+                continue;
+            std::set<long> Tree = Reachable(r);
+            if (std::any_of(Tree.begin(), Tree.end(), [&](long n) { return n != r && TopTree.count(n); }))
+                continue;
+            long Host = Top;
+            if (HasRichPOS(r, NOUN) && !m_Nodes[r].HasSomePrep() && m_Nodes[r].HasOneGrammem(rGenitiv) &&
+                !m_Nodes[r].HasOneGrammem(rNominativ))
+                for (long n = r - 1; n >= m_Clauses[ClauseNo].m_BeginNodeNo; n--)
+                    if (m_Nodes[n].IsWordContainer() && HasRichPOS(n, NOUN))
+                    {
+                        Host = n;
+                        break;
+                    }
+            Result.push_back(CRusSemRelation(CValency("PROPERT", A_C), Host, r, "garbage"));
+        }
+    }
+    return Result;
+};
+
 long CRusSemStructure::CreateDefaultSubjectFromPreviousClause()
 {
     long Bonus = 0;

@@ -1455,6 +1455,7 @@ public:
     void AttachClauseStartOrphans();
     // "Но больше всего - здравого смысла": the counted genitive of a measure of a comparative
     void AttachGenitiveToComparativeMeasure();
+    std::vector<CRusSemRelation> GetGarbageRelations() const;
     bool IsPunctuationNode(long NodeNo) const;
 
     // ищет аббревиатуры терминов

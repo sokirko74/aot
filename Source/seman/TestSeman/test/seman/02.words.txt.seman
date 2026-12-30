@@ -20,7 +20,8 @@
                 }
             ],
             "relations": [],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     }
 ]

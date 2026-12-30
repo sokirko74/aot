@@ -144,7 +144,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -250,7 +251,8 @@
                     "syntax_rel": "п_доп"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -374,7 +376,8 @@
                     "syntax_rel": "подл"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -522,7 +525,8 @@
                     "syntax_rel": ""
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     },
     {
@@ -703,7 +707,8 @@
                     "syntax_rel": "ПРИЛ_СУЩ"
                 }
             ],
-            "aux_relations": []
+            "aux_relations": [],
+            "garbage_relations": []
         }
     }
 ]
