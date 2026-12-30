@@ -1111,9 +1111,12 @@ void CRusSemStructure::ProcessDashClauses()
         if (m_Clauses[ClauseNo].m_ClauseType == DASH_T)
         {
             bool NodeWasCreated = false;
+            long DashNodeNo = -1;
             for (long NodeNo = m_Clauses[ClauseNo].m_BeginNodeNo; NodeNo < m_Clauses[ClauseNo].m_EndNodeNo; NodeNo++)
                 if (m_Nodes[NodeNo].IsOneDash())
                 {
+                    if (DashNodeNo == -1)
+                        DashNodeNo = NodeNo;
                     CRusSemNode N = Create_EST_Node(*this, ClauseNo);
                     N.m_Words[0].m_WordNo = m_Nodes[NodeNo].m_Words[0].m_WordNo;
                     m_Nodes[NodeNo] = N;
@@ -1125,10 +1128,10 @@ void CRusSemStructure::ProcessDashClauses()
                     NodeWasCreated = true;
                 };
 
-            // Во фразе "Мир - это сон" уничтожаем "это"
+            // Во фразе "Мир - это сон" уничтожаем "это"; "это" before the dash is the subject ("Это (-) момент": the
+            // dash of the synax, dev2 №68, №0)
             if (NodeWasCreated)
-                for (long NodeNo = m_Clauses[ClauseNo].m_BeginNodeNo; NodeNo < m_Clauses[ClauseNo].m_EndNodeNo;
-                     NodeNo++)
+                for (long NodeNo = DashNodeNo + 1; NodeNo < m_Clauses[ClauseNo].m_EndNodeNo; NodeNo++)
                     if (m_Nodes[NodeNo].IsLemma("ЭТО") && CanBeDeleted(NodeNo))
                     {
                         DelNode(NodeNo);
