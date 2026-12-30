@@ -237,6 +237,12 @@ bool CRusFormatCaller::format_for_number_adverb(CGroup& G)
     if (HasInSet(g_BigNumerals, Wi.get_lemma()))
         return false;
 
+    // "больше всего", "меньше всех": the pronoun is the measure of the comparative, not the counted noun (SynTagRus
+    // train: "всего" depends on "больше/меньше" as obl in 46 of 49, the counted noun on "больше": "больше всего
+    // вопросов"); the oborots "больше всего", "меньше всего" of Obor; "больше всего ВВП" has the noun as the main word
+    if (Wj.has_grammem(rComparative) && Wi.HasPOS(PRONOUN) && Wi.get_lemma() == "ВСЕ")
+        return false;
+
     G.m_iLastWord = get_maximal_group(i).m_iLastWord;
 
     if (G.m_iLastWord >= sent.size())
