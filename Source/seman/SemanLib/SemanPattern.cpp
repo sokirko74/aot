@@ -895,6 +895,12 @@ bool CRusSemStructure::CheckPatternGramFetLine(CSemPattern& P, CSynRealization& 
                 // комплексы типа "врач-терапевт", "студент-заочник"
                 // у приложения нет своего предлога ("при оценке ... в широком смысле": не приложение)
                 if (!m_Nodes[NodeNo].HasSomePrep())
+                // a common noun in the genitive after a genitive host is its genitive dependent, not an apposition
+                // ("номеров приборов фотовидеофиксации": not "номеров" -VALUE-> "приборов"; SynTagRus: two
+                // adjacent common nouns in the same oblique case are nmod 4813 times, appos 27 times)
+                if (!(m_Nodes[NodeNo].IsPrimitive() && HasRichPOS(NodeNo, NOUN) && !SynMainWord.m_ILE &&
+                      !m_Nodes[NodeNo].m_bQuoteMarks && SynMainWord.m_CharCase == LowLow &&
+                      m_Nodes[NodeNo].HasGrammems(_QM(rGenitiv)) && m_Nodes[P.m_SourceNo].HasGrammems(_QM(rGenitiv))))
                 if (m_pData->GetRusGramTab()->GleicheCaseNumber(m_Nodes[P.m_SourceNo].m_GramCodes.c_str(),
                                                                 m_Nodes[NodeNo].m_GramCodes.c_str()) ||
                     SynMainWord.m_ILE)

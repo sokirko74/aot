@@ -552,7 +552,23 @@ void CGroups::BuildAutomaticSynrels()
         {
             int w1 = get_main_word_in_group(G);
             int w2 = get_main_word_in_group(get_maximal_subgroup(GroupNo, G.m_iLastWord));
+            // a chain of genitives: the next genitive depends on the nearest genitive, not on the head of the chain
+            // ("номеров приборов фотовидеофиксации": ФОТОВИДЕОФИКСАЦИИ -> ПРИБОРОВ, as in SynTagRus)
+            int MainGroupNo = find_group(G.m_MainGroup);
+            const CGroup* Nearest = nullptr;
+            if (MainGroupNo != -1 && m_Groups[MainGroupNo].m_GroupType == GetOpt()->m_GenNounGroupType)
+            {
+                Nearest = &get_maximal_subgroup((size_t)MainGroupNo, G.m_MainGroup.m_iLastWord);
+                w1 = get_main_word_in_group(*Nearest);
+            }
             create_syn_rel(G, w1, w2, GetOpt()->m_GenNounGroupType);
+            if (Nearest)
+            {
+                // the grammems of the relation are added to its source in semantics: the source is the nearest
+                // genitive, not the head of the chain ("развитие мысли Армении": МЫСЛИ is not neuter)
+                m_Relations.back().m_iGrammems = Nearest->GetGrammems();
+                m_Relations.back().m_GramCodes = Nearest->m_GramCodes;
+            }
         }
         else if (G.m_GroupType == GetOpt()->m_PrepNounGroupType)
         {

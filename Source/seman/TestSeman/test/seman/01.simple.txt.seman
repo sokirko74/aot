@@ -10617,10 +10617,10 @@
                         }
                     ],
                     "index": 5,
-                    "morph": "С но,им,",
+                    "morph": "С но,мр,рд,ед,",
                     "interps": [
-                        " +  ROSS: состав 1",
-                        " -  RML_THES: @ModelId4003 1"
+                        " -  ROSS: состав 1",
+                        " +  RML_THES: @ModelId4003 1"
                     ]
                 },
                 {
@@ -10754,16 +10754,16 @@
                     "syntax_rel": "ПРИЛ_СУЩ"
                 },
                 {
-                    "name": "S-ACT",
-                    "source": "ЗАМЕНЫ",
-                    "target": "СОСТАВА",
-                    "syntax_rel": "прим_опр"
-                },
-                {
                     "name": "SUB",
                     "source": "ТРЕБУЕТ",
                     "target": "СЕТЬ",
                     "syntax_rel": "подл"
+                },
+                {
+                    "name": "F-ACT",
+                    "source": "ЗАМЕНЫ",
+                    "target": "СОСТАВА",
+                    "syntax_rel": "к_доп"
                 },
                 {
                     "name": "CONTEN",
