@@ -1,3 +1,4 @@
+#include <numeric>
 #include "stdafx.h"
 #include "SemanticRusStructure.h"
 #include "HierarchyHolder.h"
@@ -2616,6 +2617,53 @@ std::vector<CRusSemRelation> CRusSemStructure::GetGarbageRelations() const
                     }
             Result.push_back(CRusSemRelation(CValency("PROPERT", A_C), Host, r, "garbage"));
         }
+    }
+    // the top of a clause without a host after a dash or a colon is hung on the top of the first such clause, the root
+    // of the sentence ("Ответа не получили - запрос перенаправили в японский офис Sony": ПЕРЕНАПРАВИЛИ -> ПОЛУЧИЛИ; SynTagRus: a verb
+    // in parataxis depends on the root of the sentence 4930 times, on another word 2911 times)
+    long SentRoot = -1;
+    std::vector<long> ClauseOrder(m_Clauses.size());
+    std::iota(ClauseOrder.begin(), ClauseOrder.end(), 0);
+    std::sort(ClauseOrder.begin(), ClauseOrder.end(), [this](long a, long b) {
+        return m_Clauses[a].m_BeginNodeNo < m_Clauses[b].m_BeginNodeNo;
+    });
+    for (long ClauseNo : ClauseOrder)
+    {
+        std::vector<long> Roots;
+        GetClauseRootsWithoutDeleted(ClauseNo, Roots);
+        if (Roots.empty())
+            continue;
+        long Top = GetMainRoot(*this, ClauseNo, Roots);
+        if (Top == -1 || !m_Nodes[Top].IsWordContainer() || IsPunctuationNode(Top) ||
+            GetIncomingRelations(Top, false).m_RelsCount > 0 ||
+            std::any_of(Result.begin(), Result.end(), [Top](const CRusSemRelation& r) { return r.m_TargetNodeNo == Top; }))
+            continue;
+        if (SentRoot == -1)
+        {
+            SentRoot = Top;
+            continue;
+        }
+        // only a clause after a dash or a colon (all the clauses: dev3 14 right of 45 new relations, F1 0.808 -> 0.805):
+        // an unattached subordinate clause has its host nearby ("Мадиев
+        // озвучил, чего опасается Sony: компания видит риск в том, что граждане стран, где ей запрещено работать, ...":
+        // КОМПАНИЯ ВИДИТ, not ЗАПРЕЩЕНО)
+        long First = -1;
+        for (long i = m_Clauses[ClauseNo].m_BeginNodeNo; i < m_Clauses[ClauseNo].m_EndNodeNo && First == -1; i++)
+            if (m_Nodes[i].IsWordContainer() && !IsPunctuationNode(i))
+                First = i;
+        if (First == -1)
+            continue;
+        long FirstWordNo = m_Nodes[First].GetMinWordNo();
+        // the punctuation marks are kept in CRusSemWord::m_PostPuncts of the word before them
+        bool bAfterDash = false;
+        for (const auto& N : m_Nodes)
+            for (const auto& W : N.m_Words)
+                if (W.m_WordNo != -1 && W.m_WordNo < FirstWordNo && FirstWordNo - W.m_WordNo <= 2 &&
+                    (W.m_PostPuncts.find("—") != std::string::npos || W.m_PostPuncts.find("-") != std::string::npos ||
+                     W.m_PostPuncts.find(":") != std::string::npos))
+                    bAfterDash = true;
+        if (bAfterDash)
+            Result.push_back(CRusSemRelation(CValency("PROPERT", A_C), SentRoot, Top, "garbage"));
     }
     return Result;
 };

@@ -64,8 +64,9 @@ void CRusSemWord::InitWordFeatures(const CSentence* piSent, long WordNo)
     m_PostPuncts = "";
     for (long i = WordNo + 1; i < piSent->m_Words.size(); i++)
     {
+        // by the graphematical descriptor: iswpunct of the first byte of UTF-8 missed "—", "«", "»", "…"
         std::string w = piSent->m_Words[i].m_strWord;
-        if (!w.empty() && std::iswpunct(w[0]))
+        if (!w.empty() && (piSent->m_Words[i].HasDes(OPun) || std::iswpunct((unsigned char)w[0])))
             m_PostPuncts += w;
         else
             break;

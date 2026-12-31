@@ -15119,5 +15119,162 @@
             "aux_relations": [],
             "garbage_relations": []
         }
+    },
+    {
+        "input": "Ответа не получили — запрос перенаправили в японский офис Sony.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ОТВЕТА",
+                            "lemma": "ОТВЕТ",
+                            "inner_morph": "С но,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "С но,мр,вн,рд,ед,",
+                    "interps": [
+                        " +  ROSS: ответ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПОЛУЧИЛИ",
+                            "lemma": "ПОЛУЧИТЬ",
+                            "inner_morph": "Г дст,пе,св,прш,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "Г дст,пе,св,прш,мн,",
+                    "interps": [
+                        " +  ROSS: получать 1"
+                    ],
+                    "node_str": "ПОЛУЧИЛИ (НЕ)"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЗАПРОС",
+                            "lemma": "ЗАПРОС",
+                            "inner_morph": "С но,мр,вн,им,ед,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "С но,мр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: запрос 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПЕРЕНАПРАВИЛИ",
+                            "lemma": "ПЕРЕНАПРАВИТЬ",
+                            "inner_morph": "Г дст,пе,св,прш,мн,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "Г дст,пе,св,прш,мн,",
+                    "interps": [
+                        " +  ROSS: +ПЕР_ГЛАГ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЯПОНСКИЙ",
+                            "lemma": "ЯПОНСКИЙ",
+                            "inner_morph": "П но,мр,вн,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "П но,мр,вн,ед,",
+                    "interps": [
+                        " +  RML_THES: @ModelId4004 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ОФИС",
+                            "lemma": "ОФИС",
+                            "inner_morph": "С но,мр,вн,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С но,мр,вн,ед,",
+                    "interps": [
+                        " +  ROSS: офис 1",
+                        " -  RML_THES: @ModelId4003 1"
+                    ],
+                    "preposition": "в"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "SONY",
+                            "lemma": "SONY",
+                            "inner_morph": "С но,зв,пр,тв,вн,дт,рд,им,"
+                        }
+                    ],
+                    "index": 6,
+                    "morph": "С но,зв,пр,тв,вн,дт,рд,им,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                }
+            ],
+            "relations": [
+                {
+                    "name": "OBJ",
+                    "source": "ПОЛУЧИЛИ (НЕ)",
+                    "target": "ОТВЕТА",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "ПЕРЕНАПРАВИЛИ",
+                    "target": "ЗАПРОС",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "PROPERT",
+                    "source": "ОФИС",
+                    "target": "ЯПОНСКИЙ",
+                    "syntax_rel": "ПРИЛ_СУЩ"
+                },
+                {
+                    "name": "IDENT",
+                    "source": "ОФИС",
+                    "target": "SONY",
+                    "syntax_rel": "прим_опр"
+                },
+                {
+                    "name": "TRG-PNT",
+                    "source": "ПЕРЕНАПРАВИЛИ",
+                    "target": "ОФИС",
+                    "syntax_rel": "X!"
+                }
+            ],
+            "aux_relations": [],
+            "garbage_relations": [
+                {
+                    "name": "PROPERT",
+                    "source": "ПОЛУЧИЛИ (НЕ)",
+                    "target": "ПЕРЕНАПРАВИЛИ",
+                    "syntax_rel": "garbage"
+                }
+            ],
+            "lex_functs": [
+                {
+                    "name": "Oper2",
+                    "source": "ОТВЕТА",
+                    "target": "ПОЛУЧИЛИ (НЕ)"
+                }
+            ]
+        }
     }
 ]
