@@ -2964,7 +2964,8 @@
                     "index": 0,
                     "morph": "С но,мр,им,ед,",
                     "interps": [
-                        " +  RML_THES: @ModelId4003 1"
+                        " +  ROSS: филиал 1",
+                        " -  RML_THES: @ModelId4003 1"
                     ]
                 },
                 {
@@ -14984,6 +14985,135 @@
                     "source": "СМЫСЛА",
                     "target": "БОЛЬШЕ ВСЕГО",
                     "syntax_rel": "QUANTIT"
+                }
+            ],
+            "aux_relations": [],
+            "garbage_relations": []
+        }
+    },
+    {
+        "input": "Тогда к переговорам подключили посольство Казахстана в Японии.",
+        "comments": "",
+        "result": {
+            "nodes": [
+                {
+                    "words": [
+                        {
+                            "word": "ТОГДА",
+                            "lemma": "ТОГДА",
+                            "inner_morph": "Н указат,"
+                        }
+                    ],
+                    "index": 0,
+                    "morph": "Н указат,",
+                    "interps": [
+                        " +  ROSS: тогда 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПЕРЕГОВОРАМ",
+                            "lemma": "ПЕРЕГОВОРЫ",
+                            "inner_morph": "С но,дт,мн,"
+                        }
+                    ],
+                    "index": 1,
+                    "morph": "С но,дт,мн,",
+                    "interps": [
+                        " +  ROSS: переговоры 1"
+                    ],
+                    "preposition": "к"
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПОДКЛЮЧИЛИ",
+                            "lemma": "ПОДКЛЮЧИТЬ",
+                            "inner_morph": "Г дст,пе,св,прш,мн,"
+                        }
+                    ],
+                    "index": 2,
+                    "morph": "Г дст,пе,св,прш,мн,",
+                    "interps": [
+                        " +  ROSS: +ПЕР_ГЛАГ 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ПОСОЛЬСТВО",
+                            "lemma": "ПОСОЛЬСТВО",
+                            "inner_morph": "С но,ср,вн,ед,"
+                        }
+                    ],
+                    "index": 3,
+                    "morph": "С но,ср,вн,ед,",
+                    "interps": [
+                        " +  ROSS: посольство 1",
+                        " -  RML_THES: @ModelId4003 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "КАЗАХСТАНА",
+                            "lemma": "КАЗАХСТАН",
+                            "inner_morph": "С дфст,лок,но,мр,рд,ед,"
+                        }
+                    ],
+                    "index": 4,
+                    "morph": "С дфст,лок,но,мр,рд,ед,",
+                    "interps": [
+                        " +  ROSS: +СУЩЕСТВ_неодуш 1"
+                    ]
+                },
+                {
+                    "words": [
+                        {
+                            "word": "ЯПОНИИ",
+                            "lemma": "ЯПОНИЯ",
+                            "inner_morph": "С дфст,лок,но,жр,пр,ед,"
+                        }
+                    ],
+                    "index": 5,
+                    "morph": "С дфст,лок,но,жр,пр,ед,",
+                    "interps": [
+                        " +  RML_THES: 1176440 1"
+                    ],
+                    "preposition": "в"
+                }
+            ],
+            "relations": [
+                {
+                    "name": "TIME",
+                    "source": "ПОДКЛЮЧИЛИ",
+                    "target": "ТОГДА",
+                    "syntax_rel": "X!"
+                },
+                {
+                    "name": "OBJ",
+                    "source": "ПОДКЛЮЧИЛИ",
+                    "target": "ПОСОЛЬСТВО",
+                    "syntax_rel": "п_доп"
+                },
+                {
+                    "name": "BELNG",
+                    "source": "КАЗАХСТАНА",
+                    "target": "ПОСОЛЬСТВО",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "LOK",
+                    "source": "ЯПОНИИ",
+                    "target": "ПОСОЛЬСТВО",
+                    "syntax_rel": "к_доп"
+                },
+                {
+                    "name": "TRG-PNT",
+                    "source": "ПОДКЛЮЧИЛИ",
+                    "target": "ПЕРЕГОВОРАМ",
+                    "syntax_rel": "X!"
                 }
             ],
             "aux_relations": [],

@@ -26058,6 +26058,25 @@ SF1     = 1  DEV
           5  SUBST
 ENG     = 1  structure 1
 ============
+TITLE        = консульство
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 31/12/26 12:0:0
+EXM     =  консульство России в Нью-Йорке
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  ORG
+VAL     =  BELNG , C , A1
+           LOK , C , A2
+GF1     = 1  к_доп : Р
+SF1     = 1  LOK
+          2  ORG
+GF2     = 1  к_доп : в+П
+SF2     = 1  LOK
+COMM    =  "посольство Казахстана в Японии": the place of the office is its valency, not a free circumstance of the
+           verb (SynTagRus: nmod of the noun; dev3 №15, "офис Sony в Калифорнии" №13)
+ENG     = 1  consulate 1
+============
 TITLE        = консультант
 SENSE       = 1
 REDACT       = boris
@@ -44601,6 +44620,25 @@ CAT     = 1  LABL.SIT
 LF      =  Func0 : возникать 1
 ENG     = 1  estrangement
 ============
+TITLE        = офис
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 31/12/26 12:0:0
+EXM     =  офис Sony в Калифорнии
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  ORG
+VAL     =  BELNG , C , A1
+           LOK , C , A2
+GF1     = 1  к_доп : Р
+SF1     = 1  LOK
+          2  ORG
+GF2     = 1  к_доп : в+П
+SF2     = 1  LOK
+COMM    =  "посольство Казахстана в Японии": the place of the office is its valency, not a free circumstance of the
+           verb (SynTagRus: nmod of the noun; dev3 №15, "офис Sony в Калифорнии" №13)
+ENG     = 1  office 1
+============
 TITLE        = официальный
 SENSE       = 1
 TIME_CREATE       = 24/1/1 12:15:10
@@ -52490,6 +52528,25 @@ GF1     = 1  к_доп : в+П
 SF1     = 1  ORG
 ENG     = 1  ambassador 1
 ============
+TITLE        = посольство
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 31/12/26 12:0:0
+EXM     =  посольство Казахстана в Японии
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  ORG
+VAL     =  BELNG , C , A1
+           LOK , C , A2
+GF1     = 1  к_доп : Р
+SF1     = 1  LOK
+          2  ORG
+GF2     = 1  к_доп : в+П
+SF2     = 1  LOK
+COMM    =  "посольство Казахстана в Японии": the place of the office is its valency, not a free circumstance of the
+           verb (SynTagRus: nmod of the noun; dev3 №15, "офис Sony в Калифорнии" №13)
+ENG     = 1  embassy 1
+============
 TITLE        = поспешно
 SENSE       = 1
 AUTHOR       = boris
@@ -54620,6 +54677,25 @@ SF1     = 1  ORG
 TERM    =  представительные органы
 SYN     =  выборный
 ENG     = 1  representative
+============
+TITLE        = представительство
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 31/12/26 12:0:0
+EXM     =  представительство компании в Москве
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  ORG
+VAL     =  BELNG , C , A1
+           LOK , C , A2
+GF1     = 1  к_доп : Р
+SF1     = 1  LOK
+          2  ORG
+GF2     = 1  к_доп : в+П
+SF2     = 1  LOK
+COMM    =  "посольство Казахстана в Японии": the place of the office is its valency, not a free circumstance of the
+           verb (SynTagRus: nmod of the noun; dev3 №15, "офис Sony в Калифорнии" №13)
+ENG     = 1  representative office 1
 ============
 TITLE        = представление
 SENSE       = 1
@@ -83369,6 +83445,25 @@ ENG     = 1  settled
 DOMAIN  =  фин
            эконом
 WEIGHT  = 1  3
+============
+TITLE        = филиал
+SENSE       = 1
+AUTHOR       = claude
+TIME_CREATE       = 31/12/26 12:0:0
+EXM     =  филиал банка в Алматы
+CAT     = 1  LABL.OBJ
+GF      = 1  СУЩ:ИГ
+SF      = 1  ORG
+VAL     =  BELNG , C , A1
+           LOK , C , A2
+GF1     = 1  к_доп : Р
+SF1     = 1  LOK
+          2  ORG
+GF2     = 1  к_доп : в+П
+SF2     = 1  LOK
+COMM    =  "посольство Казахстана в Японии": the place of the office is its valency, not a free circumstance of the
+           verb (SynTagRus: nmod of the noun; dev3 №15, "офис Sony в Калифорнии" №13)
+ENG     = 1  branch 1
 ============
 TITLE        = философия
 SENSE       = 1
